@@ -199,11 +199,12 @@ components:
     HealthResponse:
       type: object
       additionalProperties: false
-      required: [status, version, dataset_sha256_ok, checked_utc]
+      required: [status, version, dataset_sha256_ok, uptime_s, checked_utc]
       properties:
         status: { type: string, enum: [ok, degraded] }
         version: { type: string }
         dataset_sha256_ok: { type: boolean }
+        uptime_s: { type: number, minimum: 0 }
         checked_utc: { type: string, format: date-time }
     EntityMetrics:
       type: object
@@ -409,7 +410,7 @@ components:
               paper_count: { type: ["integer", "null"] }
     WebForensicsSnapshot:
       type: object
-      required: [target_origin, checked_utc, freshness, http_status, ttfb_ms, headers, seo_flags]
+      required: [target_origin, checked_utc, freshness, http_status, ttfb_ms, headers, seo_flags, countries_status]
       properties:
         target_origin: { type: string }
         checked_utc: { type: string }
@@ -424,6 +425,7 @@ components:
         seo_flags:
           type: object
           additionalProperties: { type: boolean }
+        countries_status: { type: ["integer", "null"] }
     WebForensicsResponse:
       type: object
       required: [checked_utc, origins]

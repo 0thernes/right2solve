@@ -17,7 +17,7 @@ All runtime datasets are read-only, SHA-256-verified JSON artifacts compiled by 
 ### 2. `ScoreBreakdown`
 - **Primary Key:** `entity_id` (foreign key -> `EntityMetrics.id`)
 - **Source of Truth:** Computed deterministically by `Right2SolveScoring` (Lean), `scripts/verify_scoring_oracle.py` (Python `fractions.Fraction`), and `web/src/lib/scoring.ts` (TypeScript integer math).
-- **Fields:** `asoi: 0..1000`, `fvtai: 0..1000`, `rsei: 0..1000`, `rcti: 0..1000`, `ormec_default_1000: 0..100000` (scaled thousandths at `(30, 30, 25, 15)`).
+- **Fields:** `asoi: 0..1000`, `fvtai: 0..1000`, `rsei: 0..1000`, `rcti: 0..1000`, `ormec1000: 0..100000` (scaled thousandths at `(30, 30, 25, 15)`).
 
 ### 3. `AuditFinding`
 - **Primary Key:** `id` (`"MF-01".."MF-32"`, `"CW-01".."CW-20"`)

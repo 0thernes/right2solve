@@ -33,7 +33,7 @@ test:
 lint:
     @if [ -d web ] && [ -f web/package.json ]; then (cd web && npx tsc --noEmit && npm run lint); fi
     @echo "Checking zero unformed LLC claims..."
-    @! grep -rnE "0thernes[[:space:]]+LLC" AGENTS.md README.md CLAIMS.md CITATION.cff .zenodo.json LICENSE LICENSE-DOCS SECURITY.md LIMITATIONS.md docs/plan/ docs/adr/ docs/*.md api/ || true
+    @! grep -rnE "0thernes[[:space:]]+LLC" --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=superpowers --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.lake --exclude-dir=.venv --exclude-dir=venv --exclude=justfile .
 
 # Build production web application
 build:

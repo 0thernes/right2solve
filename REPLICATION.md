@@ -39,4 +39,5 @@ Raw >5 MB primary LTS JSON evidence used to compile the derived datasets in `dat
 
 | Date | Replicator | Environment | Version | Result | Notes |
 |---|---|---|---|---|---|
-| 2026-12-05 | Alexander S. Donahue (author, automated verification) | Windows 11, PowerShell 7.6.10, Python 3.12 (`pyyaml`, `jsonschema`), Git 2.56.1 | `1.0.0` (Task 1) | PASS (Task 1 checks) | Schema validation (`repo.yaml` vs `repo-standard.schema.json`), OpenAPI/CFF/Zenodo parse, zero unformed LLC strings, and `Audit-Repo.ps1` baseline recorded prior to Tasks 2–9. |
+
+*No independent third-party or fresh-context external replication runs have been recorded yet (`B44: todo`). Author Task 1 foundation checks are recorded in commit `b49b412`.*
