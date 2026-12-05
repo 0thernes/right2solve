@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart LR
-  User["Researcher / Auditor / SRE (Browser or CLI)"] -->|HTTPS GET + ?mode=arena|referee| R2S["right2solve.com Platform (Next.js 16 on Vercel)"]
+  User["Researcher / Auditor / SRE (Browser or CLI)"] -->|"HTTPS GET (?mode=arena or referee)"| R2S["right2solve.com Platform (Next.js 16 on Vercel)"]
   User -->|Clean-clone CLI| Repo["0thernes/right2solve Monorepo (Lean 4.35.0 + Python + Tectonic)"]
   R2S -->|Passive stream-capped HTTP GET <= 64 KB, 5s timeout| LTS["lefttosolve.com (Public HTML & /countries)"]
   R2S -->|Passive HTTP GET raw JSON, 5s timeout| Archive["raw.githubusercontent.com/0thernes/0thernes-research-archive"]
