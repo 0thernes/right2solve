@@ -1,0 +1,525 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+
+"""Falsifiable tests for Task 2 datasets, passive forensics schema, and exact scoring oracle."""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = REPO_ROOT / "data"
+SCRIPTS_DIR = REPO_ROOT / "scripts"
+
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+EXPECTED_ENTITY_IDS = {
+    "othernes",
+    "marcusbuffett",
+    "jleguina",
+    "Genbox",
+    "ivillar",
+    "xor2k",
+    "Volkopat",
+    "dogaozden",
+    "Mapika",
+    "coracle-us",
+    "tatashbar",
+    "connoranderson",
+    "Solfanbtc",
+    "max-otc",
+    "AndrewG179",
+}
+
+ENTITY_KEYS = {
+    "id",
+    "name",
+    "role",
+    "frozen_pdfs",
+    "dois",
+    "swhids",
+    "has_orcid",
+    "confirmed_research",
+    "reviewed_total",
+    "flagged_bogus",
+    "independent_kernels",
+    "zero_mathlib_pct",
+    "choice_free_pct",
+    "proved_theorems",
+    "has_palomar_tamper",
+    "has_nonvacuity_adversarial",
+    "zero_native_custom_ax",
+    "auto_implicit_false",
+    "oracle_languages",
+    "has_slsa",
+    "has_rfc3161",
+    "has_ots",
+    "fair4rs_passed",
+    "has_claims_ledger",
+    "has_prereg_limits",
+    "raw_catalog_proofs",
+    "confirmed_oeis_forum",
+    "nine_day_prs",
+}
+
+SCORE_KEYS = {"entity_id", "asoi", "fvtai", "rsei", "rcti", "ormec1000"}
+
+R7_CLASSES = (
+    "bug",
+    "error",
+    "issue",
+    "problem",
+    "concern",
+    "dilemma",
+    "conflict",
+    "gap",
+    "hole",
+    "blindspot",
+)
+
+EXPECTED_MATH_CLASS_COUNTS = {
+    "bug": 3,
+    "error": 1,
+    "issue": 5,
+    "problem": 4,
+    "concern": 3,
+    "dilemma": 3,
+    "conflict": 3,
+    "gap": 5,
+    "hole": 4,
+    "blindspot": 1,
+}
+
+NAMED_RESEARCH_AND_NON_OEIS_EXTRA = {
+    "tatashbar",
+    "coracle-us",
+    "Mapika",
+    "marcusbuffett",
+    "rleshner",
+    "eliayousf",
+    "pmaster",
+    "cjchaffin",
+    "dk8827",
+    "tbarton16",
+    "Cameron-Lyons",
+    "connoranderson",
+    "Genbox",
+    "Solfanbtc",
+    "MMexicann",
+}
+
+
+def _fraction_oracle(e: dict[str, object]) -> tuple[int, int, int, int]:
+    """Independent reference arithmetic using exact rational floor comparisons."""
+    frozen_pdfs = int(e["frozen_pdfs"])  # type: ignore[arg-type]
+    dois = int(e["dois"])  # type: ignore[arg-type]
+    swhids = int(e["swhids"])  # type: ignore[arg-type]
+    has_orcid = bool(e["has_orcid"])
+    confirmed_research = int(e["confirmed_research"])  # type: ignore[arg-type]
+    reviewed_total = int(e["reviewed_total"])  # type: ignore[arg-type]
+    flagged_bogus = int(e["flagged_bogus"])  # type: ignore[arg-type]
+
+    fidelity = (
+        0
+        if reviewed_total == 0
+        else int(Fraction((reviewed_total - flagged_bogus) * 200, reviewed_total))
+    )
+    asoi = (
+        min(250, frozen_pdfs * 25)
+        + min(100, dois * 10)
+        + min(100, swhids * 10)
+        + (50 if has_orcid else 0)
+        + min(300, confirmed_research * 35)
+        + fidelity
+    )
+
+    proved = int(e["proved_theorems"]) + 1  # type: ignore[arg-type]
+    log2_p1 = 0 if proved <= 1 else proved.bit_length() - 1
+    fvtai = (
+        min(250, int(e["independent_kernels"]) * 42)  # type: ignore[arg-type]
+        + int(Fraction(int(e["zero_mathlib_pct"]) * 150, 100))  # type: ignore[arg-type]
+        + int(Fraction(int(e["choice_free_pct"]) * 100, 100))  # type: ignore[arg-type]
+        + min(200, int(Fraction(log2_p1 * 200, 18)))
+        + (100 if e["has_palomar_tamper"] else 0)
+        + (100 if e["has_nonvacuity_adversarial"] else 0)
+        + (50 if e["zero_native_custom_ax"] else 0)
+        + (50 if e["auto_implicit_false"] else 0)
+    )
+
+    rsei = (
+        min(250, int(e["oracle_languages"]) * 32)  # type: ignore[arg-type]
+        + (100 if e["has_slsa"] else 0)
+        + (75 if e["has_rfc3161"] else 0)
+        + (75 if e["has_ots"] else 0)
+        + int(Fraction(int(e["fair4rs_passed"]) * 250, 16))  # type: ignore[arg-type]
+        + (125 if e["has_claims_ledger"] else 0)
+        + (125 if e["has_prereg_limits"] else 0)
+    )
+
+    rcti = (
+        min(400, int(Fraction(int(e["raw_catalog_proofs"]) * 400, 2027)))  # type: ignore[arg-type]
+        + min(350, int(Fraction(int(e["confirmed_oeis_forum"]) * 350, 586)))  # type: ignore[arg-type]
+        + min(250, int(Fraction(int(e["nine_day_prs"]) * 250, 2027)))  # type: ignore[arg-type]
+    )
+    return asoi, fvtai, rsei, rcti
+
+
+def test_entity_blind_bounds_and_dominance() -> None:
+    from scripts.verify_scoring_oracle import (
+        compute_entity_scores,
+        fraction_cross_check,
+        nat_log2,
+        ormec1000,
+        verify_exhaustive_simplex,
+    )
+
+    assert nat_log2(0) == 0
+    assert nat_log2(1) == 0
+    assert nat_log2(2) == 1
+    assert nat_log2(227377 + 1) == 17
+    assert nat_log2(262144) == 18
+
+    scorecard = json.loads((DATA_DIR / "scorecard.json").read_text(encoding="utf-8"))
+    assert scorecard["meta"]["grand_problems_retired"] == "0 / 2,000"
+    assert "not peer reviewed" in scorecard["meta"]["epistemic_notice"].lower()
+    assert scorecard["weights"] == {"wA": 30, "wF": 30, "wR": 25, "wC": 15}
+
+    entities = scorecard["entities"]
+    scores = scorecard["scores"]
+    assert len(entities) == 15
+    assert len(scores) == 15
+    assert {e["id"] for e in entities} == EXPECTED_ENTITY_IDS
+
+    scores_by_id = {s["entity_id"]: s for s in scores}
+    for e in entities:
+        assert set(e.keys()) == ENTITY_KEYS
+        assert e["reviewed_total"] >= e["flagged_bogus"]
+        computed = compute_entity_scores(e)
+        frac_expected = _fraction_oracle(e)
+        assert (computed["asoi"], computed["fvtai"], computed["rsei"], computed["rcti"]) == frac_expected
+        for k in ("asoi", "fvtai", "rsei", "rcti"):
+            assert 0 <= computed[k] <= 1000
+        std_ormec = ormec1000(computed, 30, 30, 25, 15)
+        assert 0 <= std_ormec <= 100000
+        assert set(scores_by_id[e["id"]].keys()) == SCORE_KEYS
+        assert scores_by_id[e["id"]]["ormec1000"] == std_ormec
+        assert scores_by_id[e["id"]]["asoi"] == computed["asoi"]
+        assert scores_by_id[e["id"]]["fvtai"] == computed["fvtai"]
+        assert scores_by_id[e["id"]]["rsei"] == computed["rsei"]
+        assert scores_by_id[e["id"]]["rcti"] == computed["rcti"]
+
+    oth_score = scores_by_id["othernes"]
+    for eid, sc in scores_by_id.items():
+        if eid != "othernes":
+            assert oth_score["ormec1000"] > sc["ormec1000"] * 3
+
+    # Exhaustive check across ALL integer simplex points (wA, wF, wR, wC) with wC <= 50
+    simplex_result = verify_exhaustive_simplex(entities, max_wc=50)
+    assert simplex_result["checked_points"] > 20000
+    assert simplex_result["failures"] == []
+
+    # Honest loss boundary at pure throughput weight wC = 100
+    jleguina = scores_by_id["jleguina"]
+    assert ormec1000(jleguina, 0, 0, 0, 100) > ormec1000(oth_score, 0, 0, 0, 100)
+
+    # Negative checks: invalid entity metrics and weights must raise ValueError
+    bad_entity = dict(entities[0], reviewed_total=5, flagged_bogus=6)
+    with pytest.raises(ValueError, match="reviewed_total"):
+        compute_entity_scores(bad_entity)
+    for field, bad_val in (
+        ("frozen_pdfs", -1),
+        ("proved_theorems", -5),
+        ("flagged_bogus", -1),
+        ("zero_mathlib_pct", 101),
+        ("choice_free_pct", 101),
+        ("fair4rs_passed", 17),
+    ):
+        with pytest.raises(ValueError):
+            compute_entity_scores(dict(entities[0], **{field: bad_val}))
+        with pytest.raises(ValueError):
+            fraction_cross_check(dict(entities[0], **{field: bad_val}))
+    for bad_w in ((-1, 31, 35, 35), (30, 30, 25, 10)):
+        with pytest.raises(ValueError):
+            ormec1000(oth_score, *bad_w)
+    for bad_sc in (
+        dict(oth_score, asoi=1001),
+        dict(oth_score, rcti=-1),
+    ):
+        with pytest.raises(ValueError):
+            ormec1000(bad_sc, 30, 30, 25, 15)
+
+    # Zero estimates in 32-benchmark matrix
+    assert len(scorecard["benchmarks"]) == 32
+    honest_losses = [b for b in scorecard["benchmarks"] if b["outcome"] == "honest_loss"]
+    assert len(honest_losses) >= 3
+    for b in scorecard["benchmarks"]:
+        assert "~" not in str(b["othernes"])
+        assert "~" not in str(b["lts_best"])
+
+
+def test_lts_ledger_conservation() -> None:
+    scorecard = json.loads((DATA_DIR / "scorecard.json").read_text(encoding="utf-8"))
+    lts = scorecard["lts_ledger"]
+
+    assert lts["total_proofs"] == 35558
+    assert lts["total_points"] == 954140
+    assert lts["unique_solvers"] == 1237
+    assert lts["contributors_joined"] == 5705
+    assert lts["handed_back_total"] == 380884
+
+    outcomes = lts["outcomes"]
+    expected_counts = {
+        "pending": 8258,
+        "known": 7862,
+        "open": 2693,
+        "misstated": 1918,
+        "step": 14745,
+        "warmup": 82,
+    }
+    expected_points = {
+        "pending": 371102,
+        "known": 284812,
+        "open": 122251,
+        "misstated": 93682,
+        "step": 82100,
+        "warmup": 193,
+    }
+    assert sum(outcomes[k]["count"] for k in expected_counts) == 35558
+    assert sum(outcomes[k]["points"] for k in expected_points) == 954140
+    for k in expected_counts:
+        assert outcomes[k]["count"] == expected_counts[k]
+        assert outcomes[k]["points"] == expected_points[k]
+
+    non_confirmed_share = (954140 - outcomes["open"]["points"]) / 954140
+    assert non_confirmed_share > 0.871
+
+    vel_sum = sum(row["count"] for row in lts["daily_velocity"])
+    assert vel_sum == 35558
+
+    pfx_rows = {r["prefix"]: r for r in lts["open_review_by_prefix"]}
+    assert sum(r["total"] for r in pfx_rows.values()) == 9366
+    assert sum(r["confirmed"] for r in pfx_rows.values()) == 2699
+    assert sum(r["known"] for r in pfx_rows.values()) == 4508
+    assert sum(r["flagged"] for r in pfx_rows.values()) == 2159
+    arxiv_row = pfx_rows["arxiv-*"]
+    assert (arxiv_row["known"] + arxiv_row["flagged"]) / arxiv_row["total"] > 0.944
+    wp_row = pfx_rows["wp-*"]
+    assert wp_row["confirmed"] == 0
+
+
+def test_audit_52_unique_single_class() -> None:
+    audit = json.loads((DATA_DIR / "audit.json").read_text(encoding="utf-8"))
+    findings = audit["findings"]
+    assert audit["total"] == 52
+    assert len(findings) == 52
+
+    ids = [f["id"] for f in findings]
+    titles = [f["title"] for f in findings]
+    assert len(set(ids)) == 52
+    assert len(set(titles)) == 52
+
+    math_findings = [f for f in findings if f["domain"] == "math_formal"]
+    cyber_findings = [f for f in findings if f["domain"] == "cyber_web"]
+    assert len(math_findings) == 32
+    assert len(cyber_findings) == 20
+
+    required_keys = {
+        "id",
+        "domain",
+        "r7_class",
+        "severity",
+        "title",
+        "evidence_summary",
+        "source_anchor",
+        "r2s_defense",
+    }
+    for f in findings:
+        assert set(f.keys()) == required_keys
+        assert isinstance(f["r7_class"], str)
+        assert f["r7_class"] in R7_CLASSES
+        assert f["severity"] in {"critical", "high", "medium"}
+        assert f["evidence_summary"].strip()
+        assert f["source_anchor"].strip()
+        assert f["r2s_defense"].strip()
+
+    math_counts = {c: sum(1 for f in math_findings if f["r7_class"] == c) for c in R7_CLASSES}
+    cyber_counts = {c: sum(1 for f in cyber_findings if f["r7_class"] == c) for c in R7_CLASSES}
+    assert math_counts == EXPECTED_MATH_CLASS_COUNTS
+    assert cyber_counts == {c: 2 for c in R7_CLASSES}
+    assert audit["counts_by_class"] == {
+        c: math_counts[c] + cyber_counts[c] for c in R7_CLASSES
+    }
+
+
+def test_payload_budgets_and_manifest() -> None:
+    budgets = {
+        "scorecard.json": 45 * 1024,
+        "audit.json": 55 * 1024,
+        "explorer.json": 65 * 1024,
+        "web_forensics_baseline.json": 18 * 1024,
+    }
+    for fn, limit in budgets.items():
+        p = DATA_DIR / fn
+        assert p.is_file(), f"Missing {p}"
+        assert p.stat().st_size < limit, f"{fn} exceeded budget {limit}: {p.stat().st_size}"
+
+    solvers_path = DATA_DIR / "solvers.json"
+    assert solvers_path.is_file()
+    solvers_bytes = solvers_path.read_bytes()
+    solvers_gz = gzip.compress(solvers_bytes, compresslevel=9)
+    assert len(solvers_gz) < 35 * 1024, f"solvers.json gzip {len(solvers_gz)} >= 35 KB"
+
+    solvers_data = json.loads(solvers_bytes.decode("utf-8"))
+    rows = solvers_data["rows"]
+    assert solvers_data["total"] == 1237
+    assert len(rows) == 1237
+
+    expected_solver_keys = {
+        "rank",
+        "handle",
+        "is_named",
+        "official_points",
+        "total_prs",
+        "confirmed_open",
+        "confirmed_research",
+        "flagged_bogus",
+        "flagged_rate_bps",
+        "pending_prs",
+    }
+    for idx, row in enumerate(rows, start=1):
+        assert set(row.keys()) == expected_solver_keys
+        assert row["rank"] == idx
+        assert 0 <= row["flagged_rate_bps"] <= 10000
+        if idx <= 25 or row["handle"] in NAMED_RESEARCH_AND_NON_OEIS_EXTRA:
+            assert row["is_named"] is True
+            assert not row["handle"].startswith("solver_#")
+        else:
+            assert row["is_named"] is False
+            assert row["handle"] == f"solver_#{idx:04d}"
+
+    # Verify explorer.json structure and counts
+    explorer = json.loads((DATA_DIR / "explorer.json").read_text(encoding="utf-8"))
+    assert explorer["summary"]["tier1_count"] == 40
+    assert explorer["summary"]["tier2_count"] == 17
+    assert explorer["summary"]["total_dois"] == 34
+    assert explorer["summary"]["total_swhids"] == 57
+    assert explorer["summary"]["ledger_total"] == 120
+    assert explorer["summary"]["tier1_pending"] == 0
+    assert len(explorer["papers"]) == 57
+    assert len(explorer["bridges"]) == 4
+    assert len(explorer["summary"]["external_resolutions_9"]) == 9
+    palomar_ids = {p["palomar_id"] for p in explorer["summary"]["palomar_live_entries"]}
+    assert "PALOMAR-2026-12-03-000057" in palomar_ids
+    assert len(palomar_ids) == 15
+    assert "pl53d62ibcxh" in json.dumps(explorer["summary"]["palomar_in_progress"])
+
+    # Verify web_forensics_baseline.json
+    wf = json.loads((DATA_DIR / "web_forensics_baseline.json").read_text(encoding="utf-8"))
+    assert len(wf["origins"]) >= 2
+    for snap in wf["origins"]:
+        for req_k in (
+            "target_origin",
+            "checked_utc",
+            "freshness",
+            "http_status",
+            "ttfb_ms",
+            "headers",
+            "seo_flags",
+            "countries_status",
+        ):
+            assert req_k in snap
+
+    # Verify MANIFEST.sha256 byte-for-byte
+    manifest_lines = [
+        ln.strip()
+        for ln in (DATA_DIR / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+    parsed_manifest = {}
+    for ln in manifest_lines:
+        digest, fname = ln.split(None, 1)
+        assert re.fullmatch(r"[0-9a-f]{64}", digest)
+        parsed_manifest[fname.lstrip("*./")] = digest
+    for fn in (
+        "scorecard.json",
+        "solvers.json",
+        "audit.json",
+        "explorer.json",
+        "web_forensics_baseline.json",
+    ):
+        actual = hashlib.sha256((DATA_DIR / fn).read_bytes()).hexdigest()
+        assert parsed_manifest[fn] == actual
+
+    raw_manifest = (DATA_DIR / "RAW_EVIDENCE_MANIFEST.sha256").read_text(encoding="utf-8")
+    assert len([ln for ln in raw_manifest.splitlines() if ln.strip()]) >= 3
+
+    # Legal & secret hygiene
+    for p in list(DATA_DIR.glob("*.json")) + list(SCRIPTS_DIR.glob("*.py")) + [Path(__file__)]:
+        txt = p.read_text(encoding="utf-8")
+        assert not re.search(r"0thernes\s+LLC", txt), f"Forbidden LLC string in {p}"
+        assert not re.search(
+            r"submit\.palomar-registry\.org/s#[0-9a-f]{16,}", txt
+        ), f"Private Palomar status fragment in {p}"
+
+
+def test_verify_only_clean_clone_mode(tmp_path: Path) -> None:
+    # Ensure all data files and manifests are LF-only and tracked by git (catches .gitignore/CRLF drift)
+    for fn in (
+        "audit.json",
+        "explorer.json",
+        "scorecard.json",
+        "solvers.json",
+        "web_forensics_baseline.json",
+        "MANIFEST.sha256",
+        "RAW_EVIDENCE_MANIFEST.sha256",
+    ):
+        raw_bytes = (DATA_DIR / fn).read_bytes()
+        assert b"\r\n" not in raw_bytes, f"CRLF detected in data/{fn}; breaks eol=lf MANIFEST parity"
+        tracked = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", f"data/{fn}"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+        assert tracked.returncode == 0, f"data/{fn} is NOT tracked by git!"
+
+    clean_scripts = tmp_path / "scripts"
+    clean_data = tmp_path / "data"
+    shutil.copytree(SCRIPTS_DIR, clean_scripts)
+    shutil.copytree(DATA_DIR, clean_data)
+
+    env = dict(os.environ)
+    env["RIGHT2SOLVE_CLEAN_CLONE_TEST"] = "1"
+    res = subprocess.run(
+        [sys.executable, str(clean_scripts / "build_datasets.py"), "--verify-only"],
+        cwd=str(tmp_path),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0, f"--verify-only failed: {res.stdout}\n{res.stderr}"
+
+    # Negative tamper test: alter a single character and confirm --verify-only fails
+    sc_path = clean_data / "scorecard.json"
+    sc_bytes = sc_path.read_bytes()
+    sc_path.write_bytes(sc_bytes + b"\n")
+    tamper_res = subprocess.run(
+        [sys.executable, str(clean_scripts / "build_datasets.py"), "--verify-only"],
+        cwd=str(tmp_path),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert tamper_res.returncode != 0

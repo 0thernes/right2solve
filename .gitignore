@@ -23,7 +23,7 @@ CLAUDE.local.md
 *.log
 tmp/
 .tmp/
-audit.json
+/audit.json
 
 # Web / Node / Next.js / Playwright build & test artifacts
 node_modules/
