@@ -1,0 +1,61 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# Agent SDD scratchpad (never stage or commit)
+.superpowers/
+
+# Secrets and local config (commit .env.example instead)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+CLAUDE.local.md
+
+# Logs, temp, and audit scratch output
+*.log
+tmp/
+.tmp/
+audit.json
+
+# Web / Node / Next.js / Playwright build & test artifacts
+node_modules/
+web/node_modules/
+.next/
+web/.next/
+out/
+web/out/
+coverage/
+web/coverage/
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo
+
+# Lean 4 build cache
+.lake/
+lean/.lake/
+
+# LaTeX build intermediates (dist/ frozen PDF & arXiv tarball are tracked)
+paper/build/
+
+# Python caches and virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw >5 MB dumps (archived via GitHub Release asset + RAW_EVIDENCE_MANIFEST.sha256)
+data/raw/
+raw_evidence/
+*.raw.json

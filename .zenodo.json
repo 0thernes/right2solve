@@ -1,0 +1,43 @@
+{
+  "title": "right2solve: Entity-Blind Formal Benchmarking, Multi-Kernel Verification & Passive Web/SRE Forensics of Automated Proof Mills",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-05",
+  "description": "Solo-operated Next.js 16 + Three.js + ECharts platform, zero-Mathlib zero-Classical.choice Lean 4.35.0 formalization (Right2SolveScoring), Python rational oracle, passive HTTP/TLS/SRE forensic baseline, and AMS-LaTeX white paper comparing the 0thernes multi-kernel corpus against lefttosolve.com / open-math-agents.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "formal verification",
+    "Lean 4",
+    "zero-Mathlib",
+    "benchmarking",
+    "SRE",
+    "web security",
+    "reproducible research",
+    "cryptographic provenance"
+  ],
+  "notes": "Dual open license: code (web/, lean/, scripts/, .github/) under Apache-2.0; manuscripts, frozen PDFs, documentation, and datasets (paper/, dist/, docs/, data/, README.md) under CC-BY-4.0. Independent scientific & forensic audit — not peer reviewed.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/right2solve",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://right2solve.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/0thernes/0thernes-research-archive",
+      "relation": "isPartOf",
+      "scheme": "url"
+    }
+  ]
+}

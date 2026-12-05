@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you cite this platform, formalization, or white paper, please use these metadata. Code is Apache-2.0; manuscripts, datasets, and documentation are CC-BY-4.0."
+title: "right2solve: Entity-Blind Formal Benchmarking, Multi-Kernel Verification & Passive Web/SRE Forensics of Automated Proof Mills"
+abstract: "Solo-operated scientific benchmarking platform, zero-Mathlib Lean 4.35.0 scoring verification suite, passive web/SRE forensic counter-architecture, and AMS-LaTeX white paper comparing the 0thernes multi-kernel corpus against lefttosolve.com / open-math-agents."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    alias: "0thernes"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+version: "1.0.0"
+date-released: "2026-12-05"
+repository-code: "https://github.com/0thernes/right2solve"
+url: "https://right2solve.com"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - "formal verification"
+  - "Lean 4"
+  - "zero-Mathlib"
+  - "benchmarking"
+  - "software reliability engineering"
+  - "web security"
+  - "reproducible research"
+  - "cryptographic provenance"

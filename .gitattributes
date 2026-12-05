@@ -1,0 +1,28 @@
+# Normalize line endings; shell scripts and justfile stay LF even on Windows.
+* text=auto eol=lf
+*.sh text eol=lf
+justfile text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.woff binary
+*.woff2 binary
+*.tsr binary
+*.ots binary
+
+# Generated or reference files: hide from language stats and collapse in diffs
+llms-full.txt linguist-generated=true
+scripts/audit-checks.tsv linguist-generated=true
+data/*.json linguist-generated=true
+web/src/data/*.json linguist-generated=true

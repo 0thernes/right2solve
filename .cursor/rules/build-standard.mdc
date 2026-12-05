@@ -1,0 +1,7 @@
+---
+description: Build Standard v1.2.0 & Build Pipeline Models v1.1.1 rules. Canonical rules live in AGENTS.md.
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repository root; it is the single source of truth for commands, hard rules (`R1`–`R9`), identity & licensing rules, finding classes, and phase status.
+Do not duplicate or override `AGENTS.md` here.

@@ -1,0 +1,19 @@
+# right2solve
+
+> Entity-blind formal verification benchmark, passive web/SRE forensic audit, and Next.js 16 reference counter-architecture for `right2solve.com` (`0thernes/right2solve`), built to Build Standard v1.2.0 and Build Pipeline Models v1.1.1.
+
+Start with `AGENTS.md` for canonical rules, identity/licensing constraints, and commands.
+
+## Agent instructions
+
+- [AGENTS.md](AGENTS.md): canonical instructions, current phase (`P5`), hard rules (`R1`–`R9`), finding classes, and traps
+- [Architecture](docs/architecture.md): C4 Level 1/2 diagrams, scaling plan, and observability
+- [OpenAPI contract](api/openapi.yaml): OpenAPI 3.1.0 schema and byte budgets for all 7 `/api/*` endpoints
+- [Verification ladder](docs/verification.md): Build Standard `B01`–`B45` status and rationale
+
+## Project docs
+
+- [README](README.md): purpose, epistemic honesty boundaries, quickstart, architecture, and licensing
+- [Claims ledger](CLAIMS.md): planned claims (`C01`–`C12`), commands, tests, and falsification conditions
+- [Limitations](LIMITATIONS.md): independent audit scope (`0 / 2,000` grand problems retired), where LTS wins, and real-vs-metaphor
+- [Replication protocol](REPLICATION.md): clean-clone verification commands

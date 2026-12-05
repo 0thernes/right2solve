@@ -1,0 +1,11 @@
+title = "gitleaks config for 0thernes/right2solve"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exclude audit scripts' own secret-pattern regexes and public academic hashes"
+paths = [
+  '''^scripts/audit-repo\.sh$''',
+  '''^scripts/Audit-Repo\.ps1$''',
+]
