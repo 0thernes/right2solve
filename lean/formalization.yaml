@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+version: "v0.4"
+release_version: "1.0.0"
+
+project:
+  name: "Right2Solve: Entity-Blind Pure-Integer ORMEC Scoring Dominance and LTS Ledger Conservation"
+  description: >-
+    Zero-Mathlib, zero-Classical.choice Lean 4.35.0 formalization certifying the
+    entity-blind pure-integer/rational Right2SolveScoring benchmark rubric
+    (ASOI, FVTAI, RSEI, RCTI, ORMEC1000) across all 15 evaluation entities
+    (0thernes + 14 lefttosolve.com benchmark leaders), universal sub-index and
+    composite bounds, componentwise monotonicity (including Nat.log2 theorem
+    scaling), exact score parity with data/scorecard.json, >3x standard-weight
+    dominance, universal simplex dominance across all natural-number weight
+    vectors (wA, wF, wR, wC) summing to 100 with wC <= 50, exact accounting
+    conservation and signal-to-noise bounds on the 35,558-PR / 954,140-point
+    LTS ledger, constructive non-vacuity witnesses, and sharp honest-loss
+    adversarial crossover refutations at wC = 51 and wC = 100.
+  authors:
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
+  responsible_maintainers:
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv:
+    - "cs.LO"
+    - "cs.SE"
+    - "math.HO"
+  msc2020:
+    - "03B35"
+    - "68V15"
+    - "68T05"
+
+sources:
+  - title: "Right2Solve: Forensic & Formal Verification Audit of Single-Kernel Automated Proof Mills"
+    authors:
+      - name: "Alexander Stephen Donahue"
+        github: "0thernes"
+        orcid: "0009-0006-8168-9648"
+    id: "https://github.com/0thernes/right2solve"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original zero-Mathlib, zero-Classical.choice Lean 4.35.0 formalization
+      and accompanying forensic audit platform/preprint (right2solve.com).
+      Independent scientific and forensic audit; not externally peer reviewed.
+
+status:
+  scope: >-
+    Formalizes the complete entity-blind scoring algebra Right2SolveScoring
+    over exact 28-field EntityMetrics records matching data/scorecard.json,
+    universal bounds, monotonicity, baseline >3x dominance, universal
+    simplex dominance for all wC <= 50, LTS ledger conservation (35,558 PRs /
+    954,140 points), non-vacuity witnesses, and honest speed-crossover
+    refutations at wC = 51 and wC = 100. Explicitly NOT formalized in Lean
+    (verified in Python/TypeScript/Playwright): HTTP header capture, live
+    LTS API polling, and AMS-LaTeX rendering. Reports 0 / 2,000 Mega-Atlas
+    grand problems retired.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Right2SolveScoring.Palomar.p01_subindex_and_ormec_bounds"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "Right2SolveScoring.Palomar.p02_monotonicity_laws"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "Right2SolveScoring.Palomar.p03_othernes_exact_and_3x_standard_dominance"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "Right2SolveScoring.Palomar.p04_othernes_dominates_simplex_le50"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "Right2SolveScoring.Palomar.p05_lts_ledger_conservation_and_noise_bounds"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "Right2SolveScoring.Palomar.p06_nonvacuity_and_honest_crossover_boundaries"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      notes: "Alexander Stephen Donahue directed scoring design, entity-blind epistemic rules, Build Standard v1.2.0 / Playbook v1.3 verification gates, and audit review."
+    - method: "agent"
+      models:
+        - "Claude / Gemini (Antigravity)"
+      framework: "Antigravity"
+      notes: >-
+        Assisted with zero-Mathlib zero-Classical.choice Lean 4.35.0 proof
+        engineering, Python Fractions oracle, and CI multi-kernel scripts
+        under human direction.
+
+fidelity:
+  divergences: >-
+    None on scoring arithmetic or ledger accounting: Lean 4.35.0, Python
+    fractions.Fraction (scripts/verify_scoring_oracle.py), and TypeScript
+    (web/src/lib/scoring.ts) all compute identical exact integer tenths and
+    Nat.log2 values. See lean/STATEMENT_FIDELITY.md for the full 1-to-1 map.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Independent scientific and forensic audit; not externally peer reviewed.
+    Verified across local Lean 4.35.0 reference kernel, leanchecker --fresh,
+    leanchecker-paranoid --fresh, independent Rust kernels (con-leche, con-ron,
+    nanoda_bin), live negative tamper gates, and Ubuntu Linux bubblewrap CI
+    (lake check --paranoid and lake comparator --config comparator.json --paranoid).

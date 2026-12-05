@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Right2SolveScoring.Palomar.p01_subindex_and_ormec_bounds",
+    "Right2SolveScoring.Palomar.p02_monotonicity_laws",
+    "Right2SolveScoring.Palomar.p03_othernes_exact_and_3x_standard_dominance",
+    "Right2SolveScoring.Palomar.p04_othernes_dominates_simplex_le50",
+    "Right2SolveScoring.Palomar.p05_lts_ledger_conservation_and_noise_bounds",
+    "Right2SolveScoring.Palomar.p06_nonvacuity_and_honest_crossover_boundaries"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

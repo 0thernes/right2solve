@@ -523,3 +523,251 @@ def test_verify_only_clean_clone_mode(tmp_path: Path) -> None:
         text=True,
     )
     assert tamper_res.returncode != 0
+
+
+LEAN_TO_JSON_FIELD = {
+    "id": "id",
+    "name": "name",
+    "role": "role",
+    "frozenPdfs": "frozen_pdfs",
+    "dois": "dois",
+    "swhids": "swhids",
+    "hasOrcid": "has_orcid",
+    "confirmedResearch": "confirmed_research",
+    "reviewedTotal": "reviewed_total",
+    "flaggedBogus": "flagged_bogus",
+    "independentKernels": "independent_kernels",
+    "zeroMathlibPct": "zero_mathlib_pct",
+    "choiceFreePct": "choice_free_pct",
+    "provedTheorems": "proved_theorems",
+    "hasPalomarTamper": "has_palomar_tamper",
+    "hasNonvacuityAdversarial": "has_nonvacuity_adversarial",
+    "zeroNativeCustomAx": "zero_native_custom_ax",
+    "autoImplicitFalse": "auto_implicit_false",
+    "oracleLanguages": "oracle_languages",
+    "hasSlsa": "has_slsa",
+    "hasRfc3161": "has_rfc3161",
+    "hasOts": "has_ots",
+    "fair4rsPassed": "fair4rs_passed",
+    "hasClaimsLedger": "has_claims_ledger",
+    "hasPreregLimits": "has_prereg_limits",
+    "rawCatalogProofs": "raw_catalog_proofs",
+    "confirmedOeisForum": "confirmed_oeis_forum",
+    "nineDayPrs": "nine_day_prs",
+}
+
+LEAN_ID_TO_DEF = {
+    "othernes": "othernesMetrics",
+    "marcusbuffett": "marcusbuffettMetrics",
+    "jleguina": "jleguinaMetrics",
+    "Genbox": "genboxMetrics",
+    "ivillar": "ivillarMetrics",
+    "xor2k": "xor2kMetrics",
+    "Volkopat": "volkopatMetrics",
+    "dogaozden": "dogaozdenMetrics",
+    "Mapika": "mapikaMetrics",
+    "coracle-us": "coracleUsMetrics",
+    "tatashbar": "tatashbarMetrics",
+    "connoranderson": "connorandersonMetrics",
+    "Solfanbtc": "solfanbtcMetrics",
+    "max-otc": "maxOtcMetrics",
+    "AndrewG179": "andrewG179Metrics",
+}
+
+
+def _parse_lean_value(raw: str) -> object:
+    raw = raw.strip()
+    if raw == "true":
+        return True
+    if raw == "false":
+        return False
+    if raw.startswith('"') and raw.endswith('"'):
+        return json.loads(raw)
+    return int(raw)
+
+
+def test_lean_definitions_and_scores_parity_with_json() -> None:
+    lean_dir = REPO_ROOT / "lean"
+    defs_path = lean_dir / "Right2SolveScoring" / "Definitions.lean"
+    dom_path = lean_dir / "Right2SolveScoring" / "Dominance.lean"
+    assert defs_path.is_file() and dom_path.is_file()
+
+    scorecard = json.loads((DATA_DIR / "scorecard.json").read_text(encoding="utf-8"))
+    defs_txt = defs_path.read_text(encoding="utf-8")
+    dom_txt = dom_path.read_text(encoding="utf-8")
+
+    # 1. Every entity raw field in Definitions.lean must match data/scorecard.json verbatim
+    block_pat = re.compile(
+        r"def\s+([A-Za-z0-9_]+)\s*:\s*EntityMetrics\s+where\s*\n((?:\s+[A-Za-z0-9_]+\s*:=\s*.*\n)+)",
+        re.M,
+    )
+    parsed_entities: dict[str, dict[str, object]] = {}
+    for m in block_pat.finditer(defs_txt):
+        def_name = m.group(1)
+        body = m.group(2)
+        fields: dict[str, object] = {}
+        for ln in body.splitlines():
+            ln = ln.strip()
+            if not ln:
+                continue
+            k, v = [p.strip() for p in ln.split(":=", 1)]
+            fields[LEAN_TO_JSON_FIELD[k]] = _parse_lean_value(v)
+        parsed_entities[def_name] = fields
+
+    assert len(parsed_entities) == 15
+    for ent in scorecard["entities"]:
+        def_name = LEAN_ID_TO_DEF[ent["id"]]
+        assert def_name in parsed_entities, f"Missing {def_name} in Definitions.lean"
+        assert parsed_entities[def_name] == ent, f"Field drift on {ent['id']}"
+
+    # 2. Every LTS ledger constant in Definitions.lean must match scorecard.json["lts_ledger"]
+    nat_defs = {
+        m.group(1): int(m.group(2))
+        for m in re.finditer(r"^def\s+([A-Za-z0-9_]+)\s*:\s*Nat\s*:=\s*(\d+)\s*$", defs_txt, re.M)
+    }
+    lts = scorecard["lts_ledger"]
+    out = lts["outcomes"]
+    pfx = {r["prefix"]: r for r in lts["open_review_by_prefix"]}
+    comm = lts["community_review"]
+    pol = lts["polarity"]
+    expected_ledger_nats = {
+        "ltsTotalProofs": lts["total_proofs"],
+        "ltsTotalPoints": lts["total_points"],
+        "ltsUniqueSolvers": lts["unique_solvers"],
+        "ltsContributorsJoined": lts["contributors_joined"],
+        "ltsHandedBackTotal": lts["handed_back_total"],
+        "ltsCountPending": out["pending"]["count"],
+        "ltsCountKnown": out["known"]["count"],
+        "ltsCountOpen": out["open"]["count"],
+        "ltsCountMisstated": out["misstated"]["count"],
+        "ltsCountStep": out["step"]["count"],
+        "ltsCountWarmup": out["warmup"]["count"],
+        "ltsPtsPending": out["pending"]["points"],
+        "ltsPtsKnown": out["known"]["points"],
+        "ltsPtsOpen": out["open"]["points"],
+        "ltsPtsMisstated": out["misstated"]["points"],
+        "ltsPtsStep": out["step"]["points"],
+        "ltsPtsWarmup": out["warmup"]["points"],
+        "ltsOpenReviewConfirmed": sum(r["confirmed"] for r in lts["open_review_by_prefix"]),
+        "ltsOpenReviewKnown": sum(r["known"] for r in lts["open_review_by_prefix"]),
+        "ltsOpenReviewFlagged": sum(r["flagged"] for r in lts["open_review_by_prefix"]),
+        "ltsOpenReviewTotal": sum(r["total"] for r in lts["open_review_by_prefix"]),
+        "ltsArxivTotal": pfx["arxiv-*"]["total"],
+        "ltsArxivConfirmed": pfx["arxiv-*"]["confirmed"],
+        "ltsArxivKnown": pfx["arxiv-*"]["known"],
+        "ltsArxivFlagged": pfx["arxiv-*"]["flagged"],
+        "ltsWpTotal": pfx["wp-*"]["total"],
+        "ltsWpConfirmed": pfx["wp-*"]["confirmed"],
+        "ltsWpKnown": pfx["wp-*"]["known"],
+        "ltsWpFlagged": pfx["wp-*"]["flagged"],
+        "ltsCommFlagged": comm["flagged"],
+        "ltsCommKnown": comm["known"],
+        "ltsCommChecked": comm["checked"],
+        "ltsCommTotal": comm["total"],
+        "ltsPolarityAllDisproof": pol["all"]["disproof"],
+        "ltsPolarityAllProof": pol["all"]["proof"],
+        "ltsPolarityNonOeisProof": pol["confirmed_non_oeis"]["proof"],
+        "ltsPolarityNonOeisDisproof": pol["confirmed_non_oeis"]["disproof"],
+    }
+    for k, expected_v in expected_ledger_nats.items():
+        assert nat_defs[k] == expected_v, f"Ledger constant drift on {k}: {nat_defs.get(k)} != {expected_v}"
+
+    vel_m = re.search(r"def\s+ltsDailyVelocityCounts\s*:\s*List\s+Nat\s*:=\s*\[([^\]]+)\]", defs_txt)
+    assert vel_m is not None
+    lean_vel = [int(x.strip()) for x in vel_m.group(1).split(",")]
+    assert lean_vel == [r["count"] for r in lts["daily_velocity"]]
+
+    # 3. Every expected score equality in Dominance.lean must match scorecard.json["scores"]
+    scores_by_id = {s["entity_id"]: s for s in scorecard["scores"]}
+    def_to_id = {v: k for k, v in LEAN_ID_TO_DEF.items()}
+    assert re.search(
+        r"asoi\s+othernesMetrics\s*=\s*1000\s*∧\s*fvtai\s+othernesMetrics\s*=\s*939\s*∧\s*"
+        r"rsei\s+othernesMetrics\s*=\s*984\s*∧\s*rcti\s+othernesMetrics\s*=\s*37\s*∧\s*"
+        r"ormec1000\s+othernesMetrics\s+stdWA\s+stdWF\s+stdWR\s+stdWC\s*=\s*83325",
+        dom_txt,
+    )
+    oth_sc = scores_by_id["othernes"]
+    assert (oth_sc["asoi"], oth_sc["fvtai"], oth_sc["rsei"], oth_sc["rcti"], oth_sc["ormec1000"]) == (
+        1000,
+        939,
+        984,
+        37,
+        83325,
+    )
+
+    lts_score_pat = re.compile(
+        r"\(asoi\s+([A-Za-z0-9_]+)\s*=\s*(\d+)\s*∧\s*fvtai\s+\1\s*=\s*(\d+)\s*∧\s*rsei\s+\1\s*=\s*(\d+)\s*∧\s*"
+        r"rcti\s+\1\s*=\s*(\d+)\s*∧\s*ormec1000\s+\1\s+30\s+30\s+25\s+15\s*=\s*(\d+)\)"
+    )
+    seen_lts_defs: set[str] = set()
+    for m in lts_score_pat.finditer(dom_txt):
+        dname = m.group(1)
+        seen_lts_defs.add(dname)
+        eid = def_to_id[dname]
+        st = scores_by_id[eid]
+        assert (int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5)), int(m.group(6))) == (
+            st["asoi"],
+            st["fvtai"],
+            st["rsei"],
+            st["rcti"],
+            st["ormec1000"],
+        ), f"Score drift in Dominance.lean for {eid}"
+    assert len(seen_lts_defs) == 14
+
+
+def test_lean_trust_base_and_axioms_verbatim() -> None:
+    lean_dir = REPO_ROOT / "lean"
+    lakefile = (lean_dir / "lakefile.toml").read_text(encoding="utf-8")
+    assert (lean_dir / "lean-toolchain").read_text(encoding="utf-8").strip() == "leanprover/lean4:v4.35.0"
+    assert "autoImplicit = false" in lakefile
+    assert "relaxedAutoImplicit = false" in lakefile
+    assert "require " not in lakefile.lower()
+    dt_m = re.search(r"defaultTargets\s*=\s*\[([^\]]+)\]", lakefile)
+    assert dt_m is not None
+    assert "Challenge" not in dt_m.group(1)
+
+    chal_path = lean_dir / "Challenge.lean"
+    chal_txt = chal_path.read_text(encoding="utf-8")
+    assert len(chal_txt.splitlines()) <= 1000
+    assert chal_path.stat().st_size <= 100 * 1024
+    assert "public import Right2SolveScoring.Definitions" in chal_txt
+    assert "Right2SolveScoring.Dominance" not in chal_txt
+
+    comp = json.loads((lean_dir / "comparator.json").read_text(encoding="utf-8"))
+    assert comp["challenge_module"] == "Challenge"
+    assert comp["solution_module"] == "Solution"
+    assert comp["permitted_axioms"] == ["propext", "Quot.sound"]
+    assert len(comp["theorem_names"]) == 6
+
+    for lf in sorted(lean_dir.rglob("*.lean")):
+        if ".lake" in lf.parts:
+            continue
+        raw = lf.read_bytes()
+        assert b"\r\n" not in raw, f"CRLF detected in {lf}"
+        txt = raw.decode("utf-8")
+        assert not re.search(r"0thernes\s+LLC", txt), f"Forbidden LLC string in {lf}"
+        assert txt.splitlines()[0].strip() == "module", f"{lf} missing `module` on line 1"
+        if lf.name in ("Challenge.lean", "VerifyAxioms.lean"):
+            continue
+        code = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+        code = re.sub(r"--[^\n]*", "", code)
+        for pat in (
+            r"\bsorry\b",
+            r"\badmit\b",
+            r"\bnative_decide\b",
+            r"\bunsafe\b",
+            r"\bpartial\b",
+            r"@\[extern",
+            r"@\[implemented_by",
+            r"^\s*axiom\s+",
+        ):
+            assert not re.search(pat, code, re.M), f"Forbidden trust-base token {pat} in {lf}"
+
+    ax_res = subprocess.run(
+        [sys.executable, str(SCRIPTS_DIR / "check_readme_axioms.py")],
+        cwd=str(REPO_ROOT),
+        env={**os.environ, "RIGHT2SOLVE_SKIP_LIVE_LEAN": "1"},
+        capture_output=True,
+        text=True,
+    )
+    assert ax_res.returncode == 0, f"check_readme_axioms.py failed: {ax_res.stdout}\n{ax_res.stderr}"
