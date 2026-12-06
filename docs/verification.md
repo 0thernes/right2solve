@@ -10,7 +10,7 @@ Maps every Build Standard v1.2.0 `B01`–`B45` verification item (`P7.01`) to it
 | **B04** | `CLAIMS.md` ledger | Applicable | [`CLAIMS.md`](../CLAIMS.md) (`C01`–`C12` closed for local verification; external public-release origins explicitly qualified) | **done** |
 | **B05** | Falsifiable tests per claim | Applicable | `tests/test_datasets_and_oracle.py` (`8/8`), `lean/` (`48/48`), `web/tests/*.test.ts` (`19/19`), `web/tests/e2e.spec.ts` (`5/5`) | **done** |
 | **B06** | Negative tests | Applicable | HTTP `400` zero-reflection Zod rejections, Python oracle `ValueError` bounds checks, `--verify-only` byte-tamper test, live Lean `sorry`/custom-axiom/false-theorem tamper tests | **done** |
-| **B07** | Regression test per fixed bug | Applicable | Regression tests added for every fix round across Tasks 2–7 (CRLF/tracking, Palomar fragment, `normalizeWeights` overflow/tie, stream cancel, symmetric alias check, simplex `154,751`, scorecard SSR & OG/PDF E2E) | **done** |
+| **B07** | Regression test per fixed bug | Applicable | Regression tests added for every fix round across the dataset, formal verification, web, and manuscript pipelines (CRLF/tracking, Palomar fragment, `normalizeWeights` overflow/tie, stream cancel, symmetric alias check, simplex `154,751`, scorecard SSR & OG/PDF E2E) | **done** |
 | **B08** | Golden and snapshot tests | Applicable | `data/MANIFEST.sha256`, `CHECKSUMS.sha256`, `lean/AXIOMS_VERBATIM.txt` byte-parity guard, Playwright visual screenshot inspections | **done** |
 | **B09** | Contract and API tests | Applicable (`api: true`) | [`api/openapi.yaml`](../api/openapi.yaml), `web/public/openapi.json`, strict Zod v4 schemas (`web/src/lib/schemas.ts`), `web/tests/api.test.ts` | **done** |
 | **B10** | Property-based tests | Applicable | Exhaustive `154,751`-vector simplex check (`scripts/verify_scoring_oracle.py`) + 500-vector seeded property tests (`web/tests/scoring.test.ts`) | **done** |
@@ -41,7 +41,7 @@ Maps every Build Standard v1.2.0 `B01`–`B45` verification item (`P7.01`) to it
 | **B35** | Security scanning (report-only) | Applicable | `.gitleaks.toml` + report-only `npm audit` and secret/zero-LLC scan in `.github/workflows/ci.yml` | **done** |
 | **B36** | Threat model | Applicable | [`docs/threat-model.md`](threat-model.md) | **done** |
 | **B37** | Release hashes & checksums | Applicable | `CHECKSUMS.sha256` == `MANIFEST.sha256` (18 frozen artifacts) + `SHA256SUMS` verification in `.github/workflows/ci.yml` | **done** |
-| **B38** | Build provenance & attestations | Applicable | DigiCert RFC 3161 TSA timestamp (`MANIFEST.sha256.tsr`) verified locally + `actions/attest-build-provenance@v2` wired in `.github/workflows/ci.yml`; online SLSA runs on push; `ots` CLI not installed locally (`MANIFEST.sha256.ots` not generated) | `partial` |
+| **B38** | Build provenance & attestations | Applicable | DigiCert RFC 3161 TSA timestamp (`MANIFEST.sha256.tsr`) cryptographically verified locally via `openssl ts -verify` (`Verification: OK`) + `actions/attest-build-provenance@v2` wired in `.github/workflows/ci.yml`; online SLSA runs on push; `ots` CLI not installed locally (`MANIFEST.sha256.ots` not generated) | `partial` |
 | **B39** | Data checksums & versioning | Applicable | `data/MANIFEST.sha256` & `data/RAW_EVIDENCE_MANIFEST.sha256` | **done** |
 | **B40** | Audit trail | Applicable | `CLAIMS.md` receipts and `main` commit history; live GitHub Actions logs begin on push | `partial` |
 | **B41** | Limitations & real-vs-metaphor | Applicable | [`LIMITATIONS.md`](../LIMITATIONS.md) | **done** |

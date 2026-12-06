@@ -73,7 +73,7 @@ On Windows PowerShell 7, run `pwsh -File scripts/Audit-Repo.ps1` (and set `$env:
 - **Interactive web showcase (local):** `cd web && npm run dev` (or `LTS_PROBE_DISABLED=1 npm run build && npm run start`) and open `http://localhost:3000` (switch voice modes with `?mode=arena` or `?mode=referee`).
 - **One-word task runner (`just`):** `just data`, `just lean`, `just test`, `just lint`, `just build`, `just paper`, `just checksums`, `just reproduce`, `just audit`, `just deploy`, `just rollback` (see [`justfile`](justfile)).
 - **Full 6-kernel Linux verification:** `bash scripts/verify_lean_six_kernels.sh` (runs `lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`, `bwrap` `lake check --paranoid` / `lake comparator --config comparator.json --paranoid`, and live `sorry`/axiom/false-theorem negative tamper gates).
-- **Compile white paper from source:** `tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs`.
+- **Compile white paper from source:** `mkdir -p paper/build && tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs`.
 - **Failure path:** Query parameter validation for `/api/solvers`, `/api/audit`, `/api/scorecard`, and `/api/explorer` rejects out-of-range pagination (`limit > 100`, `page < 1`), conflicting class aliases, path traversal (`..`), and HTML/SQL metacharacters with HTTP `400` zero-reflection `ErrorResponse` JSON (`api/openapi.yaml`). Under upstream timeouts, HTTP `500`, or Cloudflare `403`, `/api/live-delta` resolves within `6,000 ms` with HTTP `200` and `freshness: "pinned_baseline"`.
 
 ## Verbatim Lean 4.35.0 `#print axioms` Receipt (`48 / 48`, Zero `Classical.choice`)

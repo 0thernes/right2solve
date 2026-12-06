@@ -262,6 +262,7 @@ jobs:
 
       - name: Compile paper/main.tex and audit log for 0 warnings/hboxes
         run: |
+          mkdir -p paper/build
           tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs
           python3 - <<'PYEOF'
           import pathlib, re, sys
@@ -348,8 +349,9 @@ jobs:
           cp CHECKSUMS.sha256 SHA256SUMS
           sha256sum -c SHA256SUMS
 
-      - name: Verify DigiCert RFC 3161 timestamp digest matches MANIFEST.sha256
+      - name: Verify DigiCert RFC 3161 TSA signature chain and digest against MANIFEST.sha256
         run: |
+          openssl ts -verify -data MANIFEST.sha256 -in MANIFEST.sha256.tsr -CAfile /etc/ssl/certs/ca-certificates.crt
           python3 - <<'PYEOF'
           import hashlib, pathlib, re, subprocess
           expected = hashlib.sha256(pathlib.Path("MANIFEST.sha256").read_bytes()).hexdigest()

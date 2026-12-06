@@ -43,6 +43,7 @@ build:
 
 # Compile publication-grade AMS-LaTeX white paper via Tectonic
 paper:
+    mkdir -p paper/build
     tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs
 
 # Verify SHA-256 checksums and manifest parity

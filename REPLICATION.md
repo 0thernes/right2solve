@@ -47,6 +47,7 @@ cd ..
 
 ### Step 4 — Tectonic AMS-LaTeX White Paper & Clean-Room arXiv Bundle
 ```bash
+mkdir -p paper/build
 tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs
 
 # Verify byte-identical PDF parity (dist/ vs web/public/paper/):
@@ -63,6 +64,9 @@ tar -xzf dist/arxiv_submission.tar.gz -C /tmp/r2s_arxiv
 cmp -s CHECKSUMS.sha256 MANIFEST.sha256
 sha256sum -c CHECKSUMS.sha256
 (cd data && sha256sum -c MANIFEST.sha256)
+# Cryptographically verify DigiCert TSA signature chain (on Windows Git Bash use:
+#   -CAfile "C:/Program Files/Git/usr/ssl/certs/ca-bundle.crt"):
+openssl ts -verify -data MANIFEST.sha256 -in MANIFEST.sha256.tsr -CAfile /etc/ssl/certs/ca-certificates.crt
 openssl ts -reply -in MANIFEST.sha256.tsr -text
 
 # Report-only Build Standard v1.2.0 score:
