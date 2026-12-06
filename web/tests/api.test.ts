@@ -156,6 +156,18 @@ describe("Backend API Contracts, Byte Budgets, Failure Injection & Security Hard
     const conflictRes = await getAudit(makeRequest("/api/audit?class=bug&r7_class=hole"));
     expect(conflictRes.status).toBe(400);
 
+    const asymConflict1 = await getAudit(makeRequest("/api/audit?class=bug&r7_class=all"));
+    expect(asymConflict1.status).toBe(400);
+    expect(ErrorResponseSchema.parse(await asymConflict1.json()).code).toBe("BAD_QUERY_PARAM");
+
+    const asymConflict2 = await getAudit(makeRequest("/api/audit?class=all&r7_class=bug"));
+    expect(asymConflict2.status).toBe(400);
+    expect(ErrorResponseSchema.parse(await asymConflict2.json()).code).toBe("BAD_QUERY_PARAM");
+
+    const matchingBoth = await getAudit(makeRequest("/api/audit?class=bug&r7_class=bug"));
+    expect(matchingBoth.status).toBe(200);
+    expect(AuditResponseSchema.parse(await matchingBoth.json()).total).toBe(5);
+
     const sevRes = await getAudit(makeRequest("/api/audit?severity=critical"));
     expect(sevRes.status).toBe(200);
     const sev = AuditResponseSchema.parse(await sevRes.json());
@@ -421,5 +433,71 @@ describe("Backend API Contracts, Byte Budgets, Failure Injection & Security Hard
     expect(VOICE_COPY.arena.honestBoundaries.ltsWins).toEqual(
       VOICE_COPY.referee.honestBoundaries.ltsWins,
     );
+
+    // Verified simplex vector count (154,751, never stale 104,091)
+    const arenaBlob = JSON.stringify(VOICE_COPY.arena);
+    const refereeBlob = JSON.stringify(VOICE_COPY.referee);
+    const llmsFullPath = resolve(import.meta.dirname, "../public/llms-full.txt");
+    const llmsFullText = readFileSync(llmsFullPath, "utf8");
+    for (const text of [arenaBlob, refereeBlob, llmsFullText]) {
+      expect(text).toContain("154,751");
+      expect(text).not.toContain("104,091");
+    }
+  });
+
+  it("cancels multi-chunk response streams cleanly when reaching exact maxBytes boundary", async () => {
+    const cancelSpy = vi.fn();
+    let homeChunksPulled = 0;
+
+    const makeExactBoundaryStream = (totalChunks: number) =>
+      new ReadableStream<Uint8Array>(
+        {
+          pull(controller) {
+            if (homeChunksPulled >= totalChunks) {
+              controller.close();
+              return;
+            }
+            homeChunksPulled += 1;
+            const chunk = new Uint8Array(16 * 1024).fill(0x61); // 16 KB of 'a'
+            if (homeChunksPulled === 1) {
+              const prefix = new TextEncoder().encode(
+                "<!doctype html><html><head><title>Left to Solve: 42,672 open math problems</title></head><body>",
+              );
+              chunk.set(prefix, 0);
+            }
+            controller.enqueue(chunk);
+          },
+          cancel() {
+            cancelSpy();
+          },
+        },
+        { highWaterMark: 0 },
+      );
+
+    const streamMock = vi.fn(async (input: string | URL | Request) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url === "https://lefttosolve.com/") {
+        // 10 x 16 KB = 160 KB; loop hits exact 4 x 16 KB = 64 KB boundary without reading chunk 5
+        return new Response(makeExactBoundaryStream(10), {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      }
+      if (url === "https://lefttosolve.com/countries") {
+        return new Response(
+          "<html><head><title>Left to Solve: 54,351 open math problems</title></head></html>",
+          { status: 404, headers: { "content-type": "text/html; charset=utf-8" } },
+        );
+      }
+      return new Response(JSON.stringify(Array.from({ length: 40 }, (_, i) => ({ id: i }))), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }) as unknown as typeof fetch;
+
+    const delta = LiveDeltaResponseSchema.parse(await pollLiveDelta(streamMock));
+    expect(delta.freshness).toBe("live");
+    expect(homeChunksPulled).toBe(4);
+    expect(cancelSpy).toHaveBeenCalledTimes(1);
   });
 });

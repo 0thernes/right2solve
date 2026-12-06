@@ -342,10 +342,8 @@ export const AuditQuerySchema = z
   .refine(
     (data) =>
       !(
-        data.class &&
-        data.r7_class &&
-        data.class !== "all" &&
-        data.r7_class !== "all" &&
+        data.class !== undefined &&
+        data.r7_class !== undefined &&
         data.class !== data.r7_class
       ),
     { message: "Conflicting class and r7_class filters", path: ["r7_class"] },

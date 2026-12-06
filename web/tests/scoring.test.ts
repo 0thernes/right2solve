@@ -184,6 +184,35 @@ describe("Right2SolveScoring TypeScript Engine (Lean 4.35.0 & Python Parity)", (
     expect(thirds.wA + thirds.wF + thirds.wR + thirds.wC).toBe(100);
     expect(thirds.wC).toBe(0);
 
+    // Exact pure-integer tie resolution (no IEEE-754 drift on 4/6 remainders)
+    expect(normalizeWeights({ wA: 1, wF: 1, wR: 4, wC: 0 })).toEqual({
+      wA: 17,
+      wF: 17,
+      wR: 66,
+      wC: 0,
+    });
+
+    // Extreme finite floats must terminate cleanly without Infinity overflow
+    expect(normalizeWeights({ wA: 1e307, wF: 1e307, wR: 0, wC: 0 })).toEqual({
+      wA: 50,
+      wF: 50,
+      wR: 0,
+      wC: 0,
+    });
+    expect(
+      normalizeWeights({
+        wA: Number.MAX_VALUE,
+        wF: Number.MAX_VALUE,
+        wR: 0,
+        wC: 0,
+      }),
+    ).toEqual({
+      wA: 50,
+      wF: 50,
+      wR: 0,
+      wC: 0,
+    });
+
     const rng = mulberry32(777);
     for (let i = 0; i < 500; i += 1) {
       const raw: WeightVector = {

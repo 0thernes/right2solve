@@ -75,22 +75,28 @@ async function readBoundedText(response: Response, maxBytes: number): Promise<st
   const reader = response.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
+  let reachedEof = false;
 
   try {
     while (total < maxBytes) {
       const { done, value } = await reader.read();
-      if (done || !value) break;
+      if (done || !value) {
+        reachedEof = true;
+        break;
+      }
       const remaining = maxBytes - total;
       if (value.byteLength > remaining) {
         chunks.push(value.subarray(0, remaining));
         total += remaining;
-        await reader.cancel().catch(() => undefined);
         break;
       }
       chunks.push(value);
       total += value.byteLength;
     }
   } finally {
+    if (!reachedEof) {
+      await reader.cancel().catch(() => undefined);
+    }
     reader.releaseLock();
   }
 

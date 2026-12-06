@@ -152,7 +152,7 @@ export const VOICE_COPY: Readonly<Record<VoiceMode, VoiceCopyDeck>> = Object.fre
     ormecSimulator: {
       title: "Kernel-Proved ORMEC Dominance Simulator",
       subtitle:
-        "Drag all four weight sliders freely. Lean 4.35.0 proves 0thernes beats every LTS leader across all 104,091 integer weight vectors with wC <= 50 — and hands the crown to jleguina at wC = 100.",
+        "Drag all four weight sliders freely. Lean 4.35.0 proves 0thernes beats every LTS leader across all 154,751 integer weight vectors with wC <= 50 — and hands the crown to jleguina at wC = 100.",
       dominanceBadge: "wC <= 50% -> KERNEL-PROVED 0THERNES DOMINANCE",
       honestSpeedBadge: "wC > 50% -> HONEST SPEED-MILL REGIME",
       formulaNote:
@@ -232,7 +232,7 @@ export const VOICE_COPY: Readonly<Record<VoiceMode, VoiceCopyDeck>> = Object.fre
     ormecSimulator: {
       title: "Entity-Blind ORMEC Sensitivity Simplex",
       subtitle:
-        "Interactive weight explorer backed by a constructive Lean 4.35.0 dominance proof over all 104,091 integer simplex vectors with wC <= 50 and an explicit boundary theorem at wC = 100.",
+        "Interactive weight explorer backed by a constructive Lean 4.35.0 dominance proof over all 154,751 integer simplex vectors with wC <= 50 and an explicit boundary theorem at wC = 100.",
       dominanceBadge: "wC <= 50%: Formally Proved Dominance Region",
       honestSpeedBadge: "wC > 50%: Catalog-Throughput-Dominated Regime",
       formulaNote:

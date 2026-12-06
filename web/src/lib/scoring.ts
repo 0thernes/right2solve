@@ -216,7 +216,13 @@ export function computeOrmec1000(
 /**
  * Deterministically normalizes arbitrary/degenerate raw weight inputs to 4 non-negative
  * integers summing strictly to 100 via largest-remainder (Hamilton) apportionment.
- * Falls back to `STANDARD_WEIGHTS` (30, 30, 25, 15) when all cleaned inputs are <= 0.
+ *
+ * - Uses exact pure-integer arithmetic (`Math.floor((v * 100) / total)` and `(v * 100) % total`)
+ *   whenever all cleaned inputs are safe integers with `total <= floor(MAX_SAFE_INTEGER / 100)`,
+ *   eliminating IEEE-754 remainder drift on exact rational ties.
+ * - Pre-scales huge or non-integer finite inputs by `maxVal` into `[0, 1]` before scaling to `100`
+ *   so `Infinity` overflow is mathematically impossible.
+ * - Falls back to `STANDARD_WEIGHTS` (30, 30, 25, 15) when all cleaned inputs are <= 0.
  */
 export function normalizeWeights(raw: WeightVector): WeightVector {
   const keys = ["wA", "wF", "wR", "wC"] as const;
@@ -228,17 +234,39 @@ export function normalizeWeights(raw: WeightVector): WeightVector {
     return val;
   });
 
-  const total = cleaned[0]! + cleaned[1]! + cleaned[2]! + cleaned[3]!;
-  if (!Number.isFinite(total) || total <= 0) {
+  const maxVal = Math.max(cleaned[0]!, cleaned[1]!, cleaned[2]!, cleaned[3]!);
+  if (!Number.isFinite(maxVal) || maxVal <= 0) {
     return { ...STANDARD_WEIGHTS };
   }
 
-  const exact = cleaned.map((v) => (v * 100) / total);
-  const floors = exact.map((q) => Math.floor(q));
-  const remainders = exact.map((q, idx) => ({
-    idx,
-    rem: q - floors[idx]!,
-  }));
+  const allSafeInts = cleaned.every((v) => Number.isSafeInteger(v));
+  const rawSum = cleaned[0]! + cleaned[1]! + cleaned[2]! + cleaned[3]!;
+  const maxExactIntTotal = Math.floor(Number.MAX_SAFE_INTEGER / 100);
+
+  let floors: number[];
+  let remainders: Array<{ idx: number; rem: number }>;
+
+  if (allSafeInts && rawSum > 0 && rawSum <= maxExactIntTotal) {
+    // Pure integer Hamilton apportionment — zero floating-point remainder drift
+    floors = cleaned.map((v) => Math.floor((v * 100) / rawSum));
+    remainders = cleaned.map((v, idx) => ({
+      idx,
+      rem: (v * 100) % rawSum,
+    }));
+  } else {
+    // Pre-scale into [0, 1] by maxVal so scaledTotal is in [1, 4] and overflow is impossible
+    const scaled = cleaned.map((v) => v / maxVal);
+    const scaledTotal = scaled[0]! + scaled[1]! + scaled[2]! + scaled[3]!;
+    if (!Number.isFinite(scaledTotal) || scaledTotal <= 0) {
+      return { ...STANDARD_WEIGHTS };
+    }
+    const exact = scaled.map((v) => (v * 100) / scaledTotal);
+    floors = exact.map((q) => Math.floor(q));
+    remainders = exact.map((q, idx) => ({
+      idx,
+      rem: q - floors[idx]!,
+    }));
+  }
 
   const deficit = 100 - (floors[0]! + floors[1]! + floors[2]! + floors[3]!);
   remainders.sort((a, b) => {
@@ -251,22 +279,6 @@ export function normalizeWeights(raw: WeightVector): WeightVector {
   for (let i = 0; i < deficit && i < remainders.length; i += 1) {
     const target = remainders[i]!;
     floors[target.idx] = floors[target.idx]! + 1;
-  }
-
-  // Clamp safeguard in case floating sum exceeded 100 due to extreme magnitudes
-  let sum = floors[0]! + floors[1]! + floors[2]! + floors[3]!;
-  while (sum > 100) {
-    const maxIdx = floors.indexOf(Math.max(...floors));
-    if (maxIdx >= 0 && floors[maxIdx]! > 0) {
-      floors[maxIdx] = floors[maxIdx]! - 1;
-      sum -= 1;
-    } else {
-      break;
-    }
-  }
-  while (sum < 100) {
-    floors[0] = floors[0]! + 1;
-    sum += 1;
   }
 
   return {

@@ -39,7 +39,7 @@ Evaluated identically across all 15 entities (`0thernes` + 14 LTS benchmark lead
 - `0thernes`: `ASOI=1000`, `FVTAI=939`, `RSEI=984`, `RCTI=37` -> `ORMEC_1000 = 83,325` (`83.325 / 100`)
 - `marcusbuffett` (LTS #1 Points): `ASOI=238`, `FVTAI=247`, `RSEI=62`, `RCTI=716` -> `ORMEC_1000 = 26,840` (`26.840 / 100`)
 - `jleguina` (LTS #3 Points / #1 Wiki): `ASOI=198`, `FVTAI=247`, `RSEI=62`, `RCTI=719` -> `ORMEC_1000 = 25,685` (`25.685 / 100`)
-- **Kernel-Proved Simplex Dominance:** For EVERY integer weight vector with `wA + wF + wR + wC = 100` and `wC <= 50` (104,091 integer vectors), `0thernes` strictly beats every benchmark LTS leader.
+- **Kernel-Proved Simplex Dominance:** For EVERY integer weight vector with `wA + wF + wR + wC = 100` and `wC <= 50` (154,751 integer vectors), `0thernes` strictly beats every benchmark LTS leader.
 - **Kernel-Proved Honest Loss Boundary:** At `wC = 100` (`(0, 0, 0, 100)` pure raw catalog throughput), `jleguina` (`71,900`) and `marcusbuffett` (`71,600`) strictly beat `0thernes` (`3,700`).
 
 ## 3. Dual 10-Class Rule R7 Forensic Audit (`52` Unique Findings)
