@@ -144,7 +144,7 @@ export const VOICE_COPY: Readonly<Record<VoiceMode, VoiceCopyDeck>> = Object.fre
       eyebrow: "32-BENCHMARK ARENA MATRIX",
       title: "Head-to-Head Forensic Scorecard",
       subtitle:
-        "Zero qualitative estimates: 27 decisive wins, 2 explicit parities, and 3 honest speed-mill losses scored by one entity-blind pure-integer rubric.",
+        "Zero qualitative estimates: 25 decisive wins, 3 explicit parities, and 4 honest losses scored by one entity-blind pure-integer rubric.",
       winTag: "DOMINANT WIN",
       parityTag: "HONEST PARITY",
       honestLossTag: "HONEST LOSS (LTS WINS)",
@@ -224,7 +224,7 @@ export const VOICE_COPY: Readonly<Record<VoiceMode, VoiceCopyDeck>> = Object.fre
       eyebrow: "32-METRIC COMPARATIVE BENCHMARK MATRIX",
       title: "Structured Evaluation Across Formal, Provenance & Throughput Axes",
       subtitle:
-        "Auditable binary checklists and primary ledger counts separating scholarly provenance, TCB assurance, and raw external catalog throughput (27 wins, 2 parities, 3 explicit losses).",
+        "Auditable binary checklists and primary ledger counts separating scholarly provenance, TCB assurance, and raw external catalog throughput (25 wins, 3 parities, 4 explicit losses).",
       winTag: "ADVANTAGE",
       parityTag: "PARITY",
       honestLossTag: "LOWER THROUGHPUT (LTS LEADS)",

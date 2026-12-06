@@ -99,7 +99,7 @@ export function CitationCopyBox({
                 }}
                 className={`rounded px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
                   format === tab.id
-                    ? "bg-[#dc143c] text-[#f5f2f0]"
+                    ? "bg-[#dc143c] text-[#ffffff]"
                     : "border border-[#94a3b8]/25 bg-[#12121a] text-[#94a3b8] hover:text-[#f5f2f0]"
                 }`}
               >

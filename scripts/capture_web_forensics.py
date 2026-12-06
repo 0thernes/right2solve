@@ -15,6 +15,7 @@ import socket
 import ssl
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,10 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = REPO_ROOT / "data" / "web_forensics_baseline.json"
+
+MAX_CAPTURE_BYTES = 16 * 1024 * 1024  # 16 MiB bounded capture cap (SECURITY.md)
+_READ_CHUNK_BYTES = 64 * 1024
+ALLOWED_HOSTS = frozenset({"lefttosolve.com", "wiki.lefttosolve.com"})
 
 USER_AGENT = (
     "Mozilla/5.0 (compatible; right2solve-passive-audit/1.0; "
@@ -74,8 +79,60 @@ def inspect_tls(hostname: str, port: int = 443, timeout: float = 10.0) -> dict[s
         return {"tls_protocol": None, "tls_cipher": f"error: {type(exc).__name__}"}
 
 
+def _validate_https_allowlist(url: str) -> None:
+    """Enforce HTTPS-only and hardcoded host allowlist (lefttosolve.com / wiki.lefttosolve.com)."""
+    parsed = urllib.parse.urlsplit(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or host not in ALLOWED_HOSTS:
+        raise urllib.error.URLError(
+            f"Blocked URL outside HTTPS host allowlist: {url!r}"
+        )
+
+
+class _AllowlistedRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Reject any HTTP redirect whose resolved target leaves HTTPS or the allowlisted hosts."""
+
+    def redirect_request(  # type: ignore[override]
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        resolved = urllib.parse.urljoin(req.full_url, newurl)
+        _validate_https_allowlist(resolved)
+        return super().redirect_request(req, fp, code, msg, headers, resolved)
+
+
+_PASSIVE_OPENER = urllib.request.build_opener(_AllowlistedRedirectHandler())
+
+
+def _read_bounded(stream: Any, max_bytes: int = MAX_CAPTURE_BYTES) -> tuple[bytes, bool]:
+    """Read up to max_bytes in fixed chunks; return (payload, truncated)."""
+    chunks: list[bytes] = []
+    total = 0
+    truncated = False
+    while True:
+        remaining = max_bytes - total
+        to_read = min(_READ_CHUNK_BYTES, remaining + 1)
+        chunk = stream.read(to_read)
+        if not chunk:
+            break
+        if total + len(chunk) > max_bytes:
+            chunks.append(chunk[:remaining])
+            total += remaining
+            truncated = True
+            break
+        chunks.append(chunk)
+        total += len(chunk)
+    return b"".join(chunks), truncated
+
+
 def passive_get(url: str, timeout: float = 25.0) -> dict[str, Any]:
     """Execute one passive HTTP GET and return measured status, TTFB ms, bytes, and headers."""
+    _validate_https_allowlist(url)
     req = urllib.request.Request(
         url,
         method="GET",
@@ -88,20 +145,22 @@ def passive_get(url: str, timeout: float = 25.0) -> dict[str, Any]:
     status = -1
     raw_headers: dict[str, str] = {}
     body = b""
+    truncated = False
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with _PASSIVE_OPENER.open(req, timeout=timeout) as resp:
             status = int(resp.status)
             ttfb_ms = int(round((time.perf_counter() - t0) * 1000))
             raw_headers = {k.lower(): v for k, v in resp.headers.items()}
-            body = resp.read()
+            body, truncated = _read_bounded(resp, MAX_CAPTURE_BYTES)
     except urllib.error.HTTPError as err:
         status = int(err.code)
         ttfb_ms = int(round((time.perf_counter() - t0) * 1000))
         raw_headers = {k.lower(): v for k, v in err.headers.items()} if err.headers else {}
         try:
-            body = err.read()
+            body, truncated = _read_bounded(err, MAX_CAPTURE_BYTES)
         except Exception:
             body = b""
+            truncated = False
     except Exception as exc:
         ttfb_ms = int(round((time.perf_counter() - t0) * 1000))
         return {
@@ -123,6 +182,7 @@ def passive_get(url: str, timeout: float = 25.0) -> dict[str, Any]:
         "ttfb_ms": ttfb_ms,
         "total_ms": total_ms,
         "payload_bytes": len(body),
+        "truncated": truncated,
         "content_type": raw_headers.get("content-type"),
         "headers": headers,
     }

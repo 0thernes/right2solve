@@ -141,7 +141,7 @@ export function VoicePageHeader({
             <>
               <Link
                 href="/scorecard"
-                className="inline-flex items-center gap-2 rounded border border-[#ff4d6d] bg-[#dc143c] px-4 py-2.5 font-mono text-xs font-bold tracking-wider text-[#f5f2f0] shadow-[0_0_20px_rgba(255,30,56,0.35)] transition-colors hover:bg-[#ff1e38]"
+                className="inline-flex items-center gap-2 rounded border border-[#ff4d6d] bg-[#dc143c] px-4 py-2.5 font-mono text-xs font-bold tracking-wider text-[#ffffff] shadow-[0_0_20px_rgba(255,30,56,0.35)] transition-colors hover:bg-[#ff1e38]"
               >
                 <span>{copy.hero.primaryCta}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

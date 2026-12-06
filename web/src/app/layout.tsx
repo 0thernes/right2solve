@@ -62,7 +62,7 @@ const jetbrainsMonoExt = localFont({
   preload: false,
 });
 
-const SITE_URL = process.env.SITE_URL ?? "https://right2solve.com";
+const SITE_URL = (process.env.SITE_URL ?? "https://right2solve.com").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -152,7 +152,7 @@ export function RuleR7WarRoom({
                 aria-pressed={domain === tab.id}
                 className={`rounded px-3 py-1.5 font-mono text-xs font-bold tracking-wider transition-colors ${
                   domain === tab.id
-                    ? "bg-[#dc143c] text-[#f5f2f0] shadow-[0_0_12px_rgba(255,30,56,0.4)]"
+                    ? "bg-[#dc143c] text-[#ffffff] shadow-[0_0_12px_rgba(255,30,56,0.4)]"
                     : "border border-[#94a3b8]/25 bg-[#0b0b10] text-[#94a3b8] hover:border-[#ff4d6d]/50 hover:text-[#f5f2f0]"
                 }`}
               >
@@ -201,7 +201,7 @@ export function RuleR7WarRoom({
               aria-pressed={r7Class === "all"}
               className={`rounded border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
                 r7Class === "all"
-                  ? "border-[#ff4d6d] bg-[#dc143c] text-[#f5f2f0]"
+                  ? "border-[#ff4d6d] bg-[#dc143c] text-[#ffffff]"
                   : "border-[#94a3b8]/25 bg-[#0b0b10] text-[#94a3b8] hover:text-[#f5f2f0]"
               }`}
             >
@@ -218,7 +218,7 @@ export function RuleR7WarRoom({
                   aria-pressed={active}
                   className={`rounded border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
                     active
-                      ? "border-[#f5f2f0] bg-[#dc143c] text-[#f5f2f0]"
+                      ? "border-[#ffffff] bg-[#dc143c] text-[#ffffff]"
                       : `${R7_PILL_COLOR[cls]} opacity-85 hover:opacity-100`
                   }`}
                 >
@@ -243,7 +243,7 @@ export function RuleR7WarRoom({
               onChange={(ev) => setQuery(ev.target.value)}
               placeholder="Search 52 findings (e.g. CSP, /countries, autoImplicit, MF-01, CW-17)..."
               aria-label="Search Rule R7 forensic findings"
-              className="w-full rounded border border-[#94a3b8]/30 bg-[#050507] py-1.5 pr-3 pl-9 font-mono text-xs text-[#f5f2f0] placeholder:text-[#64748b] focus:border-[#ff4d6d]"
+              className="w-full rounded border border-[#94a3b8]/30 bg-[#050507] py-1.5 pr-3 pl-9 font-mono text-xs text-[#f5f2f0] placeholder:text-[#94a3b8] focus:border-[#ff4d6d]"
             />
           </div>
 

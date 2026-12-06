@@ -90,6 +90,7 @@ export function CorpusExplorerClient({
   const [filter, setFilter] = useState<CorpusFilter>("all");
   const [sortBy, setSortBy] = useState<CorpusSort>("id");
   const [query, setQuery] = useState("");
+  const [showAllMobile, setShowAllMobile] = useState(false);
 
   const palomarUrlByArchiveId = useMemo(() => {
     const map = new Map<string, PalomarLiveEntry>();
@@ -172,7 +173,7 @@ export function CorpusExplorerClient({
                   aria-pressed={filter === tab.id}
                   className={`rounded px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                     filter === tab.id
-                      ? "bg-[#dc143c] text-[#f5f2f0]"
+                      ? "bg-[#dc143c] text-[#ffffff]"
                       : "border border-[#94a3b8]/25 bg-[#12121a] text-[#94a3b8] hover:text-[#f5f2f0]"
                   }`}
                 >
@@ -193,7 +194,7 @@ export function CorpusExplorerClient({
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search ID, title, DOI, domain..."
                   aria-label="Filter corpus entries"
-                  className="w-full rounded border border-[#94a3b8]/25 bg-[#12121a] py-1.5 pl-8 pr-3 font-mono text-xs text-[#f5f2f0] placeholder:text-[#64748b] focus:border-[#ff4d6d] focus:outline-none"
+                  className="w-full rounded border border-[#94a3b8]/25 bg-[#12121a] py-1.5 pl-8 pr-3 font-mono text-xs text-[#f5f2f0] placeholder:text-[#94a3b8] focus:border-[#ff4d6d] focus:outline-none"
                 />
               </div>
 
@@ -281,7 +282,7 @@ export function CorpusExplorerClient({
                                 ? "border-[#10b981]/45 bg-[#10b981]/15 text-[#34d399]"
                                 : p.kernels >= 1
                                   ? "border-[#94a3b8]/30 bg-[#12121a] text-[#cbd5e1]"
-                                  : "border-[#94a3b8]/20 bg-[#12121a] text-[#64748b]"
+                                  : "border-[#94a3b8]/25 bg-[#12121a] text-[#94a3b8]"
                             }`}
                           >
                             {p.kernels} {p.kernels === 1 ? "kernel" : "kernels"}
@@ -293,7 +294,11 @@ export function CorpusExplorerClient({
                                 : "border-[#f59e0b]/35 bg-[#f59e0b]/10 text-[#fbbf24]"
                             }`}
                           >
-                            {p.zero_mathlib ? "0-Mathlib" : "Mathlib / No-Lean"}
+                            {p.zero_mathlib
+                              ? "0-Mathlib"
+                              : p.kernels === 0 && p.lean_theorems === 0
+                                ? "Non-Lean"
+                                : "Mathlib"}
                           </span>
                         </div>
                       </td>
@@ -343,9 +348,14 @@ export function CorpusExplorerClient({
 
           {/* Mobile Card List (< md) */}
           <div className="grid gap-3 md:hidden">
-            {filteredPapers.slice(0, 20).map((p) => {
+            {(showAllMobile ? filteredPapers : filteredPapers.slice(0, 20)).map((p) => {
               const doiHref = safeDoiHref(p.zenodo_doi);
               const palomarLive = palomarUrlByArchiveId.get(p.id);
+              const tcbLabel = p.zero_mathlib
+                ? "0-Mathlib"
+                : p.kernels === 0 && p.lean_theorems === 0
+                  ? "Non-Lean"
+                  : "Mathlib";
               return (
                 <article
                   key={p.id}
@@ -360,7 +370,7 @@ export function CorpusExplorerClient({
                   <p className="mt-1.5 font-medium leading-snug text-[#f5f2f0]">{p.title}</p>
                   <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-[10px]">
                     <span className="rounded border border-[#94a3b8]/25 bg-[#12121a] px-1.5 py-0.5 text-[#cbd5e1]">
-                      {p.zero_mathlib ? "0-Mathlib" : "Mathlib"}
+                      {tcbLabel}
                     </span>
                     {doiHref && p.zenodo_doi ? (
                       <a
@@ -382,10 +392,21 @@ export function CorpusExplorerClient({
               );
             })}
             {filteredPapers.length > 20 ? (
-              <p className="font-mono text-[11px] text-[#94a3b8]">
-                Showing top 20 matching entries on compact mobile view (use search or filter tabs
-                above to narrow all {filteredPapers.length} entries).
-              </p>
+              <div className="flex flex-col items-start gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowAllMobile((prev) => !prev)}
+                  aria-expanded={showAllMobile}
+                  className="rounded border border-[#ff4d6d]/60 bg-[#dc143c] px-3.5 py-2 font-mono text-xs font-semibold text-[#ffffff] transition-colors hover:bg-[#ff1e38]"
+                >
+                  {showAllMobile ? "Show Top 20" : `Show All ${filteredPapers.length} Entries`}
+                </button>
+                <p className="font-mono text-[11px] text-[#94a3b8]">
+                  {showAllMobile
+                    ? `Showing all ${filteredPapers.length} matching entries.`
+                    : `Showing top 20 of ${filteredPapers.length} matching entries on compact mobile view.`}
+                </p>
+              </div>
             ) : null}
           </div>
         </div>
@@ -547,7 +568,7 @@ export function CorpusExplorerClient({
                   <span>
                     {b.repo}@{b.commit_sha.slice(0, 8)}
                   </span>
-                  <span className="text-[#64748b]">·</span>
+                  <span className="text-[#94a3b8]">·</span>
                   <code className="break-all text-[#cbd5e1]">{b.file}</code>
                 </p>
               </div>

@@ -8,7 +8,7 @@ Maps every Build Standard v1.2.0 `B01`–`B45` verification item (`P7.01`) to it
 | **B02** | Pinned toolchains and lockfiles | Applicable | `lean/lean-toolchain` (`v4.35.0`), `lean/lake-manifest.json`, `web/package-lock.json` | **done** |
 | **B03** | Determinism checks | Applicable | LF-only `data/MANIFEST.sha256`, `CHECKSUMS.sha256`, fixed-seed property tests, byte-identical clean-room Tectonic XDV/PDF | **done** |
 | **B04** | `CLAIMS.md` ledger | Applicable | [`CLAIMS.md`](../CLAIMS.md) (`C01`–`C12` closed for local verification; external public-release origins explicitly qualified) | **done** |
-| **B05** | Falsifiable tests per claim | Applicable | `tests/test_datasets_and_oracle.py` (`8/8`), `lean/` (`48/48`), `web/tests/*.test.ts` (`19/19`), `web/tests/e2e.spec.ts` (`5/5`) | **done** |
+| **B05** | Falsifiable tests per claim | Applicable | `tests/test_datasets_and_oracle.py` (`9/9`), `lean/` (`48/48`), `web/tests/*.test.ts` (`19/19`), `web/tests/e2e.spec.ts` (`5/5`) | **done** |
 | **B06** | Negative tests | Applicable | HTTP `400` zero-reflection Zod rejections, Python oracle `ValueError` bounds checks, `--verify-only` byte-tamper test, live Lean `sorry`/custom-axiom/false-theorem tamper tests | **done** |
 | **B07** | Regression test per fixed bug | Applicable | Regression tests added for every fix round across the dataset, formal verification, web, and manuscript pipelines (CRLF/tracking, Palomar fragment, `normalizeWeights` overflow/tie, stream cancel, symmetric alias check, simplex `154,751`, scorecard SSR & OG/PDF E2E) | **done** |
 | **B08** | Golden and snapshot tests | Applicable | `data/MANIFEST.sha256`, `CHECKSUMS.sha256`, `lean/AXIOMS_VERBATIM.txt` byte-parity guard, Playwright visual screenshot inspections | **done** |

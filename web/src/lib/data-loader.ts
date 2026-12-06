@@ -31,8 +31,8 @@ export const PROCESS_STARTED_AT_MS = Date.now();
  */
 export const EXPECTED_DATASET_SHA256: Readonly<Record<string, string>> = Object.freeze({
   "audit.json": "b06a649d188cee93f7d0d0a887c8e2a1309fadc7d4a8d03aab649a6ca66e0916",
-  "explorer.json": "e9864a526fbeff52e76980d23fed7056ed7eef14e5768501dcfca8b5d660969b",
-  "scorecard.json": "e76c1515eecca5beea85b9fae4f098f8e8a03b4416d9cf33773db51e9a7a300d",
+  "explorer.json": "7d19d75269848100926d186fd6a8751509008e77567a321442443202eb390e09",
+  "scorecard.json": "3ec6987566dd3150fc743919a72dc0aec68ab4c778b330e2a5271dfa570ec7e4",
   "solvers.json": "d1fa6fd2d3f73ba515cae0f333058605b85d91eba6501a33bf9645fb686896a5",
   "web_forensics_baseline.json":
     "f572cf3dfafe5d82026196562015238aae3b9c556f1718283281c102d611438c",
@@ -139,9 +139,9 @@ export function getVerbatimAxiomsText(): string {
 export const WHITE_PAPER_PDF_PUBLIC_PATH = "/paper/Donahue_2026_right2solve_forensic_audit.pdf";
 
 /**
- * Server-side existence check for the frozen AMS-LaTeX PDF (Pre-Flight Ruling).
- * Returns false pre-Task 7 (so `/paper` renders a clean compiling badge with zero 404 links)
- * and automatically flips to true once Task 7 writes `web/public/paper/Donahue_2026_right2solve_forensic_audit.pdf`.
+ * Server-side existence check for the frozen AMS-LaTeX PDF.
+ * Returns false if the PDF artifact is not yet present (avoiding broken 404 download links)
+ * and true when `web/public/paper/Donahue_2026_right2solve_forensic_audit.pdf` exists on disk.
  */
 export function checkWhitePaperPdfExists(): boolean {
   const candidates = [

@@ -23,7 +23,7 @@ Every locally verifiable claim (`C01`–`C12`) is audited in [`CLAIMS.md`](CLAIM
 | **LTS Ledger Conservation** | Exact accounting on `35,558` PRs & `954,140` points (`87.19%` non-confirmed-open points, `23.05%` flagged defect rate, `94.48%` arXiv non-novel rate, `100.0%` Wikipedia zero-confirmed rate) across `1,237` solvers (`Top-25` + Research Top-10 named, rest `solver_#NNNN`) | [`data/scorecard.json`](data/scorecard.json), [`data/solvers.json`](data/solvers.json), [`lean/Right2SolveScoring/LedgerConservation.lean`](lean/Right2SolveScoring/LedgerConservation.lean) |
 | **Dual 10-Class Rule R7 Audit** | `52` strictly unique single-class findings (`32` Math/Formal + `20` Passive Cyber/SRE/Web), every one of the 10 Rule R7 classes populated in both domains | [`data/audit.json`](data/audit.json) |
 | **Hardened Next.js 16 Platform** | All 7 routes (`/`, `/scorecard`, `/audit`, `/explorer`, `/forensics`, `/paper`, `/verify`) + 7 `/api/*` endpoints + machine discovery verified locally via `next build` + Playwright E2E (`0` broken links, `0` console/CSP errors, Grade A+ headers, `375px` mobile zero-overflow, Dual-Voice parity) | [`web/`](web/), [`api/openapi.yaml`](api/openapi.yaml), [`web/tests/e2e.spec.ts`](web/tests/e2e.spec.ts) |
-| **23-Page AMS-LaTeX Monograph** | Frozen PDF (`726,699 B`, 23 pages, `0` undefined refs/citations, `0.00 pt` overfull/underfull hboxes), SHA-256 `b8e77459ae21dc0ef1e9a6d7dd785b7b42dffb27d92fa40fe87368805fbb75e2` (byte-identical in `dist/` and `web/public/paper/`); clean-room `arxiv_submission.tar.gz` (`489,512 B`, SHA-256 `3cd2a0f132e88f232e63ad8fc52f5f013e367ac87f089fb729ea9de246bad534`) | [`dist/Donahue_2026_right2solve_forensic_audit.pdf`](dist/Donahue_2026_right2solve_forensic_audit.pdf), [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz) |
+| **23-Page AMS-LaTeX Monograph** | Frozen PDF (`726,858 B`, 23 pages, `0` undefined refs/citations, `0.00 pt` overfull/underfull hboxes), SHA-256 `6d81e996973c7681e4ba29cea0bf86e39aa90e0d0d7574a8819d35e6847c732a` (byte-identical in `dist/` and `web/public/paper/`); clean-room `arxiv_submission.tar.gz` (`489,111 B`, SHA-256 `a258b1b6a117581e707a7f3c5355832dca0c28474c4f06c0598bf1f32af80c29`) | [`dist/Donahue_2026_right2solve_forensic_audit.pdf`](dist/Donahue_2026_right2solve_forensic_audit.pdf), [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz) |
 | **Cryptographic Provenance** | Deterministic LF-only `CHECKSUMS.sha256` == `MANIFEST.sha256` (18 frozen artifacts) + DigiCert RFC 3161 TSA timestamp (`MANIFEST.sha256.tsr`) + informational GitHub Actions SLSA `attest-build-provenance@v2` | [`CHECKSUMS.sha256`](CHECKSUMS.sha256), [`MANIFEST.sha256`](MANIFEST.sha256), [`MANIFEST.sha256.tsr`](MANIFEST.sha256.tsr) |
 
 ## Measured `/api/*` Payload Budgets (Table 9 Parity)
@@ -33,11 +33,11 @@ All 7 zero-auth read-only JSON Route Handlers enforce Zod query validation (`400
 | Endpoint | Budget (`A37`) | Measured Payload | Notes |
 |---|---:|---:|---|
 | `GET /api/health` | `< 1 KiB` | `112 B` (`0.1 KiB`) | Live SHA-256 verification of all 5 derived datasets, `Cache-Control: no-store` |
-| `GET /api/scorecard` | `< 45 KiB` | `28,598 B` (`27.9 KiB`) | 32 benchmarks, 15 entities, dynamic Lean-parity `ORMEC` weights |
+| `GET /api/scorecard` | `< 45 KiB` | `28,609 B` (`27.9 KiB`) | 32 benchmarks (`25` strict wins, `3` parities, `4` honest losses), 15 entities, dynamic Lean-parity `ORMEC` weights |
 | `GET /api/solvers?page=1&limit=50` | `< 25 KiB/pg` | `9,658 B` (`9.4 KiB`) | Paginated 1,237 anonymized/named solver telemetry (`limit <= 100`) |
 | `GET /api/solvers?view=scatter` | `< 45 KiB` gz | `13.3 KiB` gzip-9 (`13,571 B`) | Compact scatter array (`14.2 KiB` gzip-6 / `14,571 B`) |
 | `GET /api/audit` | `< 55 KiB` | `28,319 B` (`27.7 KiB`) | All 52 single-class Rule R7 findings (`domain`, `class`/`r7_class`, `severity`, `q`) |
-| `GET /api/explorer` | `< 65 KiB` | `46,995 B` (`45.9 KiB`) | 40 Tier-I papers, 17 Tier-II builds, 120 ledger summary, 4 sovereign LTS bridges |
+| `GET /api/explorer` | `< 65 KiB` | `47,063 B` (`46.0 KiB`) | 40 Tier-I papers, 17 Tier-II builds, 120 ledger summary, 4 sovereign LTS bridges |
 | `GET /api/live-delta` | `< 15 KiB` | `583 B` (`0.6 KiB`) | Hardcoded 3-URL passive allowlist (`64/32/512 KiB` stream caps), deterministic `pinned_baseline` fallback |
 | `GET /api/web-forensics` | `< 25 KiB` | `5,454 B` (`5.3 KiB`) | Compact HTTP JSON merged with `14,217 B` (`13.9 KiB`) pinned TLS/header baseline |
 

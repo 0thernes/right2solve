@@ -172,7 +172,7 @@ export default function ForensicsPage() {
                 /sitemap.xml: 4.21 MiB · /api/stats: 2.34 MiB
               </p>
               <p className="mt-0.5 text-[10px] text-[#94a3b8]">
-                Plus 15.81 MB /api/solved vs right2solve &lt; 25 KB/page pagination
+                Plus 15.81 MiB /api/solved vs right2solve &lt; 25 KiB/page pagination
               </p>
             </div>
 

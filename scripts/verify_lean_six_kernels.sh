@@ -88,6 +88,13 @@ theorem tamper_sorry :
 LEANEOF
 lake env lean "$TMP_DIR/TamperSorry.lean" > "$TMP_DIR/tamper_sorry.out" 2>&1 || true
 grep -q "sorryAx" "$TMP_DIR/tamper_sorry.out"
+! python3 - "$ROOT/scripts" "$TMP_DIR/tamper_sorry.out" <<'PYEOF'
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from check_readme_axioms import verify_axioms_text
+verify_axioms_text(Path(sys.argv[2]).read_text(encoding="utf-8"), expected_count=None)
+PYEOF
 
 cat > "$TMP_DIR/TamperAxiom.lean" <<'LEANEOF'
 import Right2SolveScoring
@@ -100,6 +107,13 @@ theorem tamper_axiom :
 LEANEOF
 lake env lean "$TMP_DIR/TamperAxiom.lean" > "$TMP_DIR/tamper_axiom.out" 2>&1 || true
 grep -q "bogus_tamper_axiom" "$TMP_DIR/tamper_axiom.out"
+! python3 - "$ROOT/scripts" "$TMP_DIR/tamper_axiom.out" <<'PYEOF'
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from check_readme_axioms import verify_axioms_text
+verify_axioms_text(Path(sys.argv[2]).read_text(encoding="utf-8"), expected_count=None)
+PYEOF
 
 cat > "$TMP_DIR/TamperFalse.lean" <<'LEANEOF'
 import Right2SolveScoring

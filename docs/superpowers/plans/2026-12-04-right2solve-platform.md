@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4 + custom `cyber-tokens.css`, Three.js (`@react-three/fiber`, `@react-three/drei`), Apache ECharts (`echarts`), Zod, KaTeX, Vitest, Playwright, Python 3.13 + pytest, Lean 4.35.0 (`leanchecker`, Palomar `comparator.json`), Tectonic AMS-LaTeX, Vercel CLI, GitHub CLI (`gh`).
 
-**Spec:** [2026-12-04-right2solve-platform-design.md](file:///Z:/%5BVibe%20Coded%20(AI)%5D/ANTIGRAVITY/RIGHT%202%20SOLVE%20WEBSITE%20MOGGING/docs/superpowers/specs/2026-12-04-right2solve-platform-design.md)
+**Spec:** [2026-12-04-right2solve-platform-design.md](../specs/2026-12-04-right2solve-platform-design.md)
 
 ## Global Constraints
 

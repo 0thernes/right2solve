@@ -85,7 +85,8 @@ const PALOMAR_COMPARATOR_TARGETS = [
   },
   {
     id: "p03_othernes_exact_and_3x_standard_dominance",
-    scope: "Bit-exact scores for all 15 entities plus strict >3x standard-weight dominance (83,325 > 3 * 26,840).",
+    scope:
+      "Exact othernesMetrics sub-indices (1000/939/984/37; 83,325) & strict >3x standard-weight dominance over all 14 ltsBenchmarks (Dominance.lts_benchmarks_scores_exact certifies all 14 exact benchmark scores).",
     axioms: "[propext, Quot.sound]",
   },
   {

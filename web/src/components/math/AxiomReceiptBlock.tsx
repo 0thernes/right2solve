@@ -179,7 +179,7 @@ export function AxiomReceiptBlock({
             aria-pressed={filter === tab.id}
             className={`rounded px-2.5 py-1 transition-colors ${
               filter === tab.id
-                ? "bg-[#dc143c] font-semibold text-[#f5f2f0]"
+                ? "bg-[#dc143c] font-semibold text-[#ffffff]"
                 : "border border-[#94a3b8]/20 bg-[#12121a] text-[#94a3b8] hover:text-[#f5f2f0]"
             }`}
           >
@@ -198,7 +198,7 @@ export function AxiomReceiptBlock({
 
           return (
             <div key={`${symbol}-${idx}`} className="flex gap-3 whitespace-nowrap">
-              <span className="font-mono-tabular w-7 shrink-0 select-none text-right text-[#64748b]">
+              <span className="font-mono-tabular w-7 shrink-0 select-none text-right text-[#94a3b8]">
                 {String(idx + 1).padStart(2, "0")}
               </span>
               <span>

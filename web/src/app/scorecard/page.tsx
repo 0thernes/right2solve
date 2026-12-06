@@ -24,7 +24,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Head-to-Head Scorecard & 1,237-Solver X-Ray",
   description:
-    "Interactive entity-blind ORMEC dominance simulator, 32-benchmark head-to-head matrix (27 wins, 2 parities, 3 honest losses), 954,140-point inflation waterfall, daily velocity collapse, Top-25 X-ray, and 1,237-solver explorer.",
+    "Interactive entity-blind ORMEC dominance simulator, 32-benchmark head-to-head matrix (25 wins, 3 parities, 4 honest losses), 954,140-point inflation waterfall, daily velocity collapse, Top-25 X-ray, and 1,237-solver explorer.",
   path: "/scorecard",
   ogTitle: "Head-to-Head Scorecard & 1,237-Solver X-Ray | right2solve",
   ogDescription:
@@ -190,7 +190,7 @@ export default function ScorecardPage() {
         id="solvers"
         eyebrow="FULL 1,237-SOLVER TELEMETRY"
         title="1,237-Solver Signal Map & Paginated API Explorer"
-        subtitle="Interactive log-scale scatter backed by paginated GET /api/solvers (< 25 KB/page). Top-25 + Research Top-10 named verbatim; ranks #26–#1,237 anonymized as solver_#NNNN."
+        subtitle="Interactive log-scale scatter backed by paginated GET /api/solvers (< 25 KiB/page). Top-25 + Research Top-10 named verbatim; ranks #26–#1,237 anonymized as solver_#NNNN."
         badge="1,237 SOLVERS"
       >
         <SolverScatterChart initialTablePage={initialTablePage} />

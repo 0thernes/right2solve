@@ -47,9 +47,12 @@ sources:
     author_endorsement: "participated"
     note: >-
       Original zero-Mathlib, zero-Classical.choice Lean 4.35.0 formalization
-      accompanying the planned right2solve.com platform and AMS-LaTeX preprint
-      (web platform and white paper pending Tasks 4-7). Independent scientific
-      and forensic audit; not externally peer reviewed.
+      accompanying the right2solve Next.js 16 web platform (web/) and 23-page
+      AMS-LaTeX preprint (paper/main.tex -> dist/Donahue_2026_right2solve_forensic_audit.pdf),
+      all implemented and verified locally; live public deployment at
+      https://right2solve.com and public GitHub Release v1.0.0 remain
+      pending_public_release. Independent scientific and forensic audit; not
+      externally peer reviewed.
 
 status:
   scope: >-
@@ -58,11 +61,15 @@ status:
     universal bounds, monotonicity, baseline >3x dominance, universal
     simplex dominance for all wC <= 50, LTS ledger conservation (35,558 PRs /
     954,140 points), non-vacuity witnesses, and honest speed-crossover
-    refutations at wC = 51 and wC = 100. Explicitly NOT formalized in Lean:
-    passive HTTP/TLS baseline capture (scripts/capture_web_forensics.py, Task 2),
-    planned TypeScript parity and Playwright UI/security checks (pending Tasks 4-6),
-    live LTS API polling (pending Task 4), and AMS-LaTeX rendering (pending Task 7).
-    Reports 0 / 2,000 Mega-Atlas grand problems retired.
+    refutations at wC = 51 and wC = 100. Explicitly NOT formalized in Lean
+    (verified separately via Python, Vitest, Playwright, and Tectonic): passive
+    HTTP/TLS baseline capture (scripts/capture_web_forensics.py), TypeScript
+    scoring parity (web/src/lib/scoring.ts) and Playwright E2E security checks
+    (web/tests/e2e.spec.ts), passive live LTS polling (/api/live-delta,
+    /api/web-forensics), and the 23-page AMS-LaTeX monograph (paper/main.tex).
+    Live public origin verification and online GitHub Actions Ubuntu bwrap CI
+    execution remain pending_public_release. Reports 0 / 2,000 Mega-Atlas grand
+    problems retired.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -115,22 +122,25 @@ automation:
 
 fidelity:
   divergences: >-
-    None on scoring arithmetic or ledger accounting between Lean 4.35.0 and
-    the verified Python fractions.Fraction oracle (scripts/verify_scoring_oracle.py);
-    bit-exact parity with the planned TypeScript engine (web/src/lib/scoring.ts)
-    is specified in lean/STATEMENT_FIDELITY.md and pending Task 4 implementation
-    and differential tests.
+    None on scoring arithmetic or ledger accounting across Lean 4.35.0
+    (lean/Right2SolveScoring/), the exact Python fractions.Fraction oracle
+    (scripts/verify_scoring_oracle.py), and the strict TypeScript engine
+    (web/src/lib/scoring.ts), all verified bit-exact locally by pytest and
+    Vitest (web/tests/scoring.test.ts) as mapped in lean/STATEMENT_FIDELITY.md.
 
 review:
   status: "self-assessed"
   notes: >-
     Independent scientific and forensic audit; not externally peer reviewed.
-    Verified locally in Task 3 across Lean 4.35.0 (lake build --wfail,
-    lake build Challenge), leanchecker --fresh, leanchecker-paranoid --fresh,
-    independent Rust kernels (con-leche --verified, con-ron --verified,
-    nanoda_bin with permitted_axioms=["propext", "Quot.sound"]), Python
-    fractions.Fraction oracle parity, and local live negative tamper tests.
-    Sandboxed Ubuntu Linux bubblewrap CI (lake check --paranoid and lake
+    Verified locally across Lean 4.35.0 (lake build --wfail, lake build
+    Challenge), leanchecker --fresh, leanchecker-paranoid --fresh, independent
+    Rust kernels (con-leche --verified, con-ron --verified, nanoda_bin with
+    permitted_axioms=["propext", "Quot.sound"]), Python fractions.Fraction
+    oracle parity, TypeScript Vitest and Playwright E2E suites, 23-page
+    Tectonic AMS-LaTeX monograph compilation, and live negative tamper gates.
+    Informational GitHub Actions CI (.github/workflows/ci.yml) configures
+    sandboxed Ubuntu Linux bubblewrap replay (lake check --paranoid and lake
     comparator --config comparator.json --paranoid via
-    scripts/verify_lean_six_kernels.sh) is scripted and pending Task 8
-    GitHub Actions CI.
+    scripts/verify_lean_six_kernels.sh); online Ubuntu bwrap CI execution and
+    live public deployment at https://right2solve.com remain
+    pending_public_release.

@@ -58,15 +58,19 @@ def _normalize_axiom_lines(raw_text: str) -> list[str]:
     return lines
 
 
-def verify_axioms_text(axioms_text: str) -> list[str]:
+def verify_axioms_text(
+    axioms_text: str,
+    *,
+    expected_count: int | None = EXPECTED_DECLARATIONS,
+) -> list[str]:
     for tok in FORBIDDEN_TOKENS:
         if tok in axioms_text:
             raise AssertionError(f"Forbidden axiom/token {tok!r} detected in axiom output")
 
     lines = _normalize_axiom_lines(axioms_text)
-    if len(lines) != EXPECTED_DECLARATIONS:
+    if expected_count is not None and len(lines) != expected_count:
         raise AssertionError(
-            f"Expected {EXPECTED_DECLARATIONS} audited axiom lines, found {len(lines)}"
+            f"Expected {expected_count} audited axiom lines, found {len(lines)}"
         )
 
     for ln in lines:

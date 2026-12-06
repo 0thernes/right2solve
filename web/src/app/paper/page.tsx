@@ -28,7 +28,7 @@ import {
 } from "@/lib/data-loader";
 import { buildPageMetadata } from "@/lib/metadata";
 
-const SITE_URL = process.env.SITE_URL ?? "https://right2solve.com";
+const SITE_URL = (process.env.SITE_URL ?? "https://right2solve.com").replace(/\/+$/, "");
 
 export const metadata: Metadata = buildPageMetadata({
   title: "AMS-LaTeX White Paper Reader & Scholarly Hub",
@@ -175,7 +175,7 @@ export default function PaperPage() {
                     className="inline-flex items-center gap-1 rounded border border-[#f59e0b]/50 bg-[#f59e0b]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#fbbf24]"
                   >
                     <Clock className="h-3 w-3" aria-hidden="true" />
-                    <span>White Paper PDF Compiling in Task 7</span>
+                    <span>PDF Artifact Pending Build</span>
                   </span>
                 )}
               </div>
@@ -189,9 +189,8 @@ export default function PaperPage() {
                     <code className="break-words text-[#f5f2f0]">
                       dist/Donahue_2026_right2solve_forensic_audit.pdf
                     </code>
-                    ) is scheduled for compilation and SHA-256 freezing in Task 7. All mathematical
-                    equations, theorems, datasets, and citation records below are live and
-                    synchronized.
+                    ) is pending PDF build and SHA-256 verification. All mathematical equations,
+                    theorems, datasets, and citation records below are live and synchronized.
                   </>
                 )}
               </p>
@@ -204,7 +203,7 @@ export default function PaperPage() {
                 <a
                   href={WHITE_PAPER_PDF_PUBLIC_PATH}
                   download="Donahue_2026_right2solve_forensic_audit.pdf"
-                  className="inline-flex items-center gap-1.5 rounded border border-[#ff4d6d] bg-[#dc143c] px-4 py-2 font-mono text-xs font-bold text-[#f5f2f0] transition-colors hover:bg-[#ff1e38]"
+                  className="inline-flex items-center gap-1.5 rounded border border-[#ff4d6d] bg-[#dc143c] px-4 py-2 font-mono text-xs font-bold text-[#ffffff] transition-colors hover:bg-[#ff1e38]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Download Frozen PDF</span>
@@ -326,8 +325,9 @@ export default function PaperPage() {
           <div className="space-y-2">
             <KaTeXFormula id="banic_elezovic" />
             <p className="px-1 font-mono text-[11px] text-[#94a3b8]">
-              0TH-2026-006 (DOI 10.5281/zenodo.24618574, PALOMAR-2026-12-03-000002) — proved 11 days
-              prior to LTS merge; bridged definitionally via LTSArxiv261017046Bridge.lean.
+              0TH-2026-006 (DOI 10.5281/zenodo.24618574, PALOMAR-2026-12-03-000002) — proved Nov 20 —
+              12 calendar days prior to LTS Dec 2 merge; bridged definitionally via
+              LTSArxiv261017046Bridge.lean.
             </p>
           </div>
 

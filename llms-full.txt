@@ -56,15 +56,15 @@ Evaluated identically across all 15 entities (`0thernes` + 14 LTS benchmark lead
 
 ## 5. Frozen Monograph, arXiv Tarball & Measured `/api/*` Payload Budgets (Table 9)
 
-- **White Paper PDF (23 pages, `0` undefined refs/citations, `0.00 pt` hboxes):** `dist/Donahue_2026_right2solve_forensic_audit.pdf` and `web/public/paper/Donahue_2026_right2solve_forensic_audit.pdf` (`726,699 B`, SHA-256 `b8e77459ae21dc0ef1e9a6d7dd785b7b42dffb27d92fa40fe87368805fbb75e2`)
-- **Clean-Room arXiv Source Bundle (7 members):** `dist/arxiv_submission.tar.gz` (`489,512 B`, SHA-256 `3cd2a0f132e88f232e63ad8fc52f5f013e367ac87f089fb729ea9de246bad534`)
+- **White Paper PDF (23 pages, `0` undefined refs/citations, `0.00 pt` hboxes):** `dist/Donahue_2026_right2solve_forensic_audit.pdf` and `web/public/paper/Donahue_2026_right2solve_forensic_audit.pdf` (`726,858 B`, SHA-256 `6d81e996973c7681e4ba29cea0bf86e39aa90e0d0d7574a8819d35e6847c732a`)
+- **Clean-Room arXiv Source Bundle (7 members):** `dist/arxiv_submission.tar.gz` (`489,111 B`, SHA-256 `a258b1b6a117581e707a7f3c5355832dca0c28474c4f06c0598bf1f32af80c29`)
 - **Measured `/api/*` Payloads (`next start`, `LTS_PROBE_DISABLED=1`, all Grade A+ headers):**
   - `/api/health`: `112 B` (`0.1 KiB`, budget `< 1 KiB`)
-  - `/api/scorecard`: `28,598 B` (`27.9 KiB`, budget `< 45 KiB`)
+  - `/api/scorecard`: `28,609 B` (`27.9 KiB`, budget `< 45 KiB`; `32` benchmarks: `25` strict wins, `3` parities, `4` honest losses)
   - `/api/solvers?page=1&limit=50`: `9,658 B` (`9.4 KiB`, budget `< 25 KiB/pg`)
   - `/api/solvers?view=scatter`: `13,571 B` (`13.3 KiB` gzip-9 / `14,571 B` = `14.2 KiB` gzip-6, budget `< 45 KiB` gz)
   - `/api/audit`: `28,319 B` (`27.7 KiB`, budget `< 55 KiB`)
-  - `/api/explorer`: `46,995 B` (`45.9 KiB`, budget `< 65 KiB`)
+  - `/api/explorer`: `47,063 B` (`46.0 KiB`, budget `< 65 KiB`)
   - `/api/live-delta`: `583 B` (`0.6 KiB`, pinned baseline; allowlisted stream caps `64/32/512 KiB`, budget `< 15 KiB`)
   - `/api/web-forensics`: `5,454 B` (`5.3 KiB` HTTP JSON; `14,217 B` / `13.9 KiB` on-disk baseline JSON, budget `< 25 KiB`)
 

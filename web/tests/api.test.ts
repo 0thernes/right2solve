@@ -18,6 +18,7 @@ import { EXPECTED_DATASET_SHA256 } from "@/lib/data-loader";
 import { pollLiveDelta, pollWebForensics } from "@/lib/live-poller";
 import {
   AuditResponseSchema,
+  EntityMetricsSchema,
   ErrorResponseSchema,
   ExplorerResponseSchema,
   HealthResponseSchema,
@@ -48,10 +49,14 @@ describe("Backend API Contracts, Byte Budgets, Failure Injection & Security Hard
     expect(res.headers.get("content-type")).toContain("application/json");
     expect(res.headers.get("x-frame-options")).toBe("DENY");
 
+    const rootVersion = readFileSync(
+      resolve(import.meta.dirname, "../../VERSION"),
+      "utf8",
+    ).trim();
     const parsed = HealthResponseSchema.parse(JSON.parse(raw));
     expect(parsed.status).toBe("ok");
     expect(parsed.dataset_sha256_ok).toBe(true);
-    expect(parsed.version).toBe("1.0.0");
+    expect(parsed.version).toBe(rootVersion);
     expect(parsed.uptime_s).toBeGreaterThanOrEqual(0);
 
     // Verify embedded SHA-256 manifest matches repo root data/MANIFEST.sha256 verbatim
@@ -79,6 +84,21 @@ describe("Backend API Contracts, Byte Budgets, Failure Injection & Security Hard
     expect(parsed.scores[0]?.entity_id).toBe("othernes");
     expect(parsed.scores[0]?.ormec1000).toBe(83325);
     expect(parsed.benchmarks).toHaveLength(32);
+    expect(parsed.benchmarks.filter((b) => b.outcome === "win")).toHaveLength(25);
+    expect(parsed.benchmarks.filter((b) => b.outcome === "parity")).toHaveLength(3);
+    expect(parsed.benchmarks.filter((b) => b.outcome === "honest_loss")).toHaveLength(4);
+
+    // Negative EntityMetricsSchema guard: flagged_bogus cannot exceed reviewed_total
+    const invalidMetrics = { ...parsed.entities[0]!, reviewed_total: 5, flagged_bogus: 6 };
+    const invalidResult = EntityMetricsSchema.safeParse(invalidMetrics);
+    expect(invalidResult.success).toBe(false);
+    if (!invalidResult.success) {
+      expect(
+        invalidResult.error.issues.some((i) =>
+          i.message.includes("flagged_bogus cannot exceed reviewed_total"),
+        ),
+      ).toBe(true);
+    }
 
     const pureRctiRes = await getScorecard(
       makeRequest("/api/scorecard?wA=0&wF=0&wR=0&wC=100"),

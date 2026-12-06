@@ -27,7 +27,7 @@ export const FORMULAS = {
   },
   honest_crossover: {
     label: "Honest Pure-Speed Boundary Theorem (wC = 100)",
-    tex: String.raw`\mathrm{ORMEC}_{1000}(\mathrm{jleguina}, (0,0,0,100)) = 71\,900 > 3\,700 = \mathrm{ORMEC}_{1000}(\mathrm{0thernes}, (0,0,0,100))`,
+    tex: String.raw`\begin{aligned}\mathrm{ORMEC}_{1000}(\mathrm{jleguina},\,(0,0,0,100)) &= 71\,900 \\ &> 3\,700 = \mathrm{ORMEC}_{1000}(\mathrm{0thernes},\,(0,0,0,100))\end{aligned}`,
   },
   asoi_def: {
     label: "ASOI — Archival Scholarly Output & Fidelity [0..1000]",

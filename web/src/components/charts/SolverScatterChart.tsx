@@ -339,7 +339,7 @@ export function SolverScatterChart({
               onChange={(ev) => setRawQuery(ev.target.value)}
               placeholder="Search handle (e.g. tatashbar, Genbox, solver_#0042)..."
               aria-label="Search solver handles"
-              className="w-full rounded border border-[#94a3b8]/30 bg-[#050507] py-1.5 pr-3 pl-9 font-mono text-xs text-[#f5f2f0] placeholder:text-[#64748b] focus:border-[#ff4d6d]"
+              className="w-full rounded border border-[#94a3b8]/30 bg-[#050507] py-1.5 pr-3 pl-9 font-mono text-xs text-[#f5f2f0] placeholder:text-[#94a3b8] focus:border-[#ff4d6d]"
             />
           </div>
 
@@ -482,7 +482,7 @@ export function SolverScatterChart({
                           className={
                             row.confirmed_research > 0
                               ? "font-bold text-[#34d399]"
-                              : "text-[#64748b]"
+                              : "text-[#94a3b8]"
                           }
                         >
                           {row.confirmed_research}

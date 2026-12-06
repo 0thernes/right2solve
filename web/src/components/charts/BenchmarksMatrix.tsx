@@ -82,6 +82,14 @@ export function BenchmarksMatrix({ benchmarks, className = "" }: BenchmarksMatri
     return counts;
   }, [benchmarks]);
 
+  const countsByOutcome = useMemo(() => {
+    const counts = { win: 0, parity: 0, honest_loss: 0 };
+    for (const row of benchmarks) {
+      counts[row.outcome] += 1;
+    }
+    return counts;
+  }, [benchmarks]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return benchmarks.filter((row) => {
@@ -93,7 +101,7 @@ export function BenchmarksMatrix({ benchmarks, className = "" }: BenchmarksMatri
       }
       if (q.length > 0) {
         const hay =
-          `${row.id} ${row.domain} ${row.metric} ${row.othernes} ${row.lts_best} ${row.rank}`.toLowerCase();
+          `${row.id} ${row.domain} ${row.metric} ${row.othernes_public} ${row.othernes} ${row.lts_best} ${row.rank}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -114,7 +122,7 @@ export function BenchmarksMatrix({ benchmarks, className = "" }: BenchmarksMatri
               aria-pressed={active}
               className={`rounded px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 active
-                  ? "bg-[#dc143c] text-[#f5f2f0] shadow-[0_0_12px_rgba(255,30,56,0.35)]"
+                  ? "bg-[#dc143c] text-[#ffffff] shadow-[0_0_12px_rgba(255,30,56,0.35)]"
                   : "border border-[#94a3b8]/25 bg-[#0b0b10] text-[#94a3b8] hover:border-[#ff4d6d]/50 hover:text-[#f5f2f0]"
               }`}
             >
@@ -138,7 +146,7 @@ export function BenchmarksMatrix({ benchmarks, className = "" }: BenchmarksMatri
             onChange={(ev) => setQuery(ev.target.value)}
             placeholder="Filter 32 benchmarks (e.g. Palomar, DOIs, OEIS, TCB)..."
             aria-label="Filter 32 benchmarks"
-            className="w-full rounded border border-[#94a3b8]/30 bg-[#0b0b10] py-1.5 pr-3 pl-9 font-mono text-xs text-[#f5f2f0] placeholder:text-[#64748b] focus:border-[#ff4d6d]"
+            className="w-full rounded border border-[#94a3b8]/30 bg-[#0b0b10] py-1.5 pr-3 pl-9 font-mono text-xs text-[#f5f2f0] placeholder:text-[#94a3b8] focus:border-[#ff4d6d]"
           />
         </div>
 
@@ -146,9 +154,9 @@ export function BenchmarksMatrix({ benchmarks, className = "" }: BenchmarksMatri
           {(
             [
               { id: "all", label: "All Outcomes" },
-              { id: "win", label: "Win (27)" },
-              { id: "parity", label: "Parity (2)" },
-              { id: "honest_loss", label: "Honest Loss (3)" },
+              { id: "win", label: `Win (${countsByOutcome.win})` },
+              { id: "parity", label: `Parity (${countsByOutcome.parity})` },
+              { id: "honest_loss", label: `Honest Loss (${countsByOutcome.honest_loss})` },
             ] as const
           ).map((o) => (
             <button

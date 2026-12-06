@@ -267,7 +267,7 @@ export function SecurityHeaderDiffTable({
         category: "RFC 9116",
         r2s: { value: "HTTP 200 (RFC 9116)", grade: "pass" },
         lts: {
-          value: lts?.seo_flags.security_txt ? "Present" : "HTTP 404 (47 KB HTML shell)",
+          value: lts?.seo_flags.security_txt ? "Present" : "HTTP 404 (46.0 KiB HTML shell)",
           grade: lts?.seo_flags.security_txt ? "pass" : "fail",
         },
         wiki: {
@@ -303,7 +303,7 @@ export function SecurityHeaderDiffTable({
         control: "TTFB & Payload Budget",
         category: "Performance",
         r2s: {
-          value: "Paginated < 25 KB /api/solvers",
+          value: "Paginated < 25 KiB /api/solvers",
           detail: "CDN s-maxage + SWR caching",
           grade: "pass",
         },

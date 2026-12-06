@@ -58,6 +58,7 @@ export function LiveDeltaTicker({ initialData }: LiveDeltaTickerProps) {
     try {
       const res = await fetch("/api/live-delta", {
         method: "GET",
+        cache: "no-store",
         headers: { Accept: "application/json" },
       });
       if (!res.ok) return;

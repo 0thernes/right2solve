@@ -4,11 +4,11 @@
 
 > **Independent scientific & forensic audit — not peer reviewed.** `0 / 2,000` Mega-Atlas grand problems retired.
 
-This document establishes a **1-to-1 semantic correspondence** between every formal definition and theorem in the zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 suite (`lean/Right2SolveScoring/*.lean` and `lean/Solution.lean`), the exact integer / `fractions.Fraction` Python oracle (`scripts/verify_scoring_oracle.py`), the compiled dataset (`data/scorecard.json`), the planned strict TypeScript scoring engine (`web/src/lib/scoring.ts`), and the AMS-LaTeX white paper (`paper/main.tex`).
+This document establishes a **1-to-1 semantic correspondence** between every formal definition and theorem in the zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 suite (`lean/Right2SolveScoring/*.lean` and `lean/Solution.lean`), the exact integer / `fractions.Fraction` Python oracle (`scripts/verify_scoring_oracle.py`), the compiled dataset (`data/scorecard.json`), the strict TypeScript scoring engine (`web/src/lib/scoring.ts`), and the 23-page AMS-LaTeX white paper (`paper/main.tex`).
 
 ## 1. Definitional Fidelity (`Definitions.lean` ↔ Python Oracle ↔ TypeScript ↔ Paper)
 
-| Lean 4.35.0 Symbol (`Right2SolveScoring`) | Python (`scripts/verify_scoring_oracle.py`) | Planned TypeScript (`web/src/lib/scoring.ts`) | Mathematical / White Paper Specification |
+| Lean 4.35.0 Symbol (`Right2SolveScoring`) | Python (`scripts/verify_scoring_oracle.py`) | TypeScript (`web/src/lib/scoring.ts`) | Mathematical / White Paper Specification |
 |---|---|---|---|
 | `EntityMetrics` (28 fields) | `data/scorecard.json["entities"][i]` + `_validate_entity_metrics` | `EntityMetrics` interface (Zod-validated) | 28 canonical raw metrics (identity + 7 ASOI + 8 FVTAI + 7 RSEI + 3 RCTI inputs) |
 | `EntityMetrics.validBounds` | `_validate_entity_metrics` (`flagged ≤ reviewed`, `pct ≤ 100`, `fair4rs ≤ 16`) | `validateEntityMetrics` | Admissibility domain preventing division/cap smuggling |
@@ -24,7 +24,7 @@ This document establishes a **1-to-1 semantic correspondence** between every for
 
 ## 2. Theorem Correspondence & Kernel Axiom Footprints (`AXIOMS_VERBATIM.txt`)
 
-Every exported theorem below is verified by `lake build --wfail`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `leanexport` → `con-leche --verified`, `con-ron --verified`, `nanoda_bin`, and `lake env lean VerifyAxioms.lean`. **All 48 audited declarations use ZERO `Classical.choice`, ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, and ZERO custom axioms.**
+Every theorem below is verified by `lake build --wfail`, `leanchecker --fresh` (`Right2SolveScoring` & `Solution`), `leanchecker-paranoid --fresh Solution`, and `lake env lean VerifyAxioms.lean`; additionally, `leanexport Solution` exports the 6 `Solution` Palomar theorem targets (`p01`–`p06`, which bundle the full suite) to `con-leche --verified`, `con-ron --verified`, and `nanoda_bin`. **All 48 audited declarations use ZERO `Classical.choice`, ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, and ZERO custom axioms.**
 
 | White Paper / Claim | Lean Theorem Identifier | Exact Formal Scope Verified | Verified Axioms |
 |---|---|---|---|

@@ -260,10 +260,17 @@ def test_entity_blind_bounds_and_dominance() -> None:
         with pytest.raises(ValueError):
             ormec1000(bad_sc, 30, 30, 25, 15)
 
-    # Zero estimates in 32-benchmark matrix
+    # Zero estimates & strict R6 outcome truthfulness in 32-benchmark matrix (25W / 3P / 4L)
     assert len(scorecard["benchmarks"]) == 32
+    wins = [b for b in scorecard["benchmarks"] if b["outcome"] == "win"]
+    parities = [b for b in scorecard["benchmarks"] if b["outcome"] == "parity"]
     honest_losses = [b for b in scorecard["benchmarks"] if b["outcome"] == "honest_loss"]
-    assert len(honest_losses) >= 3
+    assert len(wins) == 25
+    assert len(parities) == 3
+    assert len(honest_losses) == 4
+    by_bench_id = {b["id"]: b for b in scorecard["benchmarks"]}
+    assert by_bench_id[6]["outcome"] == "honest_loss"
+    assert by_bench_id[14]["outcome"] == "parity"
     for b in scorecard["benchmarks"]:
         assert "~" not in str(b["othernes"])
         assert "~" not in str(b["lts_best"])
@@ -1056,11 +1063,63 @@ def test_formalization_yaml_palomar_v04_and_r6() -> None:
     assert isinstance(review, dict)
     assert isinstance(review.get("status"), str) and review["status"].strip()
 
-    # R6 honesty guard: never claim unimplemented TypeScript/Playwright/Ubuntu bwrap CI as verified
-    assert "verified in Python/TypeScript/Playwright" not in txt
-    assert "TypeScript (web/src/lib/scoring.ts) all compute" not in txt
-    assert "live negative tamper gates, and Ubuntu Linux bubblewrap CI" not in txt
+    # R6 honesty guard: online Ubuntu bwrap CI & live public deployment must stay explicitly qualified,
+    # and zero internal "Task N" build-plan jargon may leak into Palomar metadata.
+    assert not re.search(r"\bTask\s+[1-9]\b", txt, re.I), "Internal Task N jargon in formalization.yaml"
     lowered = txt.lower()
-    assert "pending task 4" in lowered and "web/src/lib/scoring.ts" in txt
-    assert "playwright" in lowered and "pending tasks 4-6" in lowered
-    assert "bubblewrap ci" in lowered and "pending task 8" in lowered
+    assert "web/src/lib/scoring.ts" in txt
+    assert "pending_public_release" in lowered
+    assert "bubblewrap" in lowered and "pending_public_release" in lowered
+    assert "not externally peer reviewed" in lowered
+
+
+def test_capture_hardening_and_axiom_tamper_verifier() -> None:
+    import io
+    import urllib.error
+    import urllib.request
+
+    from scripts.capture_web_forensics import (
+        MAX_CAPTURE_BYTES,
+        _AllowlistedRedirectHandler,
+        _read_bounded,
+        _validate_https_allowlist,
+    )
+    from scripts.check_readme_axioms import verify_axioms_text
+
+    # 1. Bounded read cap (16 MiB) truncates cleanly without unbounded allocation
+    assert MAX_CAPTURE_BYTES == 16 * 1024 * 1024
+    small_data, small_trunc = _read_bounded(io.BytesIO(b"abc"), max_bytes=10)
+    assert small_data == b"abc" and small_trunc is False
+    cap_data, cap_trunc = _read_bounded(io.BytesIO(b"x" * 100), max_bytes=32)
+    assert len(cap_data) == 32 and cap_trunc is True
+
+    # 2. HTTPS & allowlist validation blocks scheme downgrade and off-host redirects
+    _validate_https_allowlist("https://lefttosolve.com/")
+    _validate_https_allowlist("https://wiki.lefttosolve.com/api/info")
+    for bad_url in (
+        "http://lefttosolve.com/",
+        "https://evil.example.com/",
+        "https://127.0.0.1/",
+        "file:///etc/passwd",
+    ):
+        with pytest.raises(urllib.error.URLError):
+            _validate_https_allowlist(bad_url)
+
+    handler = _AllowlistedRedirectHandler()
+    orig_req = urllib.request.Request("https://lefttosolve.com/")
+    with pytest.raises(urllib.error.URLError):
+        handler.redirect_request(orig_req, None, 302, "Found", {}, "https://evil.example.com/steal")
+    with pytest.raises(urllib.error.URLError):
+        handler.redirect_request(orig_req, None, 302, "Found", {}, "http://lefttosolve.com/downgrade")
+
+    # 3. Axiom verifier actively rejects sorryAx and arbitrary custom axioms even on single-theorem output
+    with pytest.raises(AssertionError, match="sorryAx"):
+        verify_axioms_text(
+            "'tamper_sorry' depends on axioms: [propext, sorryAx, Quot.sound]\n",
+            expected_count=None,
+        )
+    with pytest.raises(AssertionError, match="bogus_tamper_axiom"):
+        verify_axioms_text(
+            "'tamper_axiom' depends on axioms: [bogus_tamper_axiom]\n",
+            expected_count=None,
+        )

@@ -198,7 +198,7 @@ export function VerificationLatticeCanvas({
                 aria-pressed={active}
                 className={`rounded px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider transition-colors ${
                   active
-                    ? "bg-[#dc143c] text-[#f5f2f0] shadow-[0_0_12px_rgba(255,30,56,0.45)]"
+                    ? "bg-[#dc143c] text-[#ffffff] shadow-[0_0_12px_rgba(255,30,56,0.45)]"
                     : "border border-[#94a3b8]/25 bg-[#12121a] text-[#94a3b8] hover:border-[#ff4d6d]/50 hover:text-[#f5f2f0]"
                 }`}
               >

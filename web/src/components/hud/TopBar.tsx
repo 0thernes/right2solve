@@ -105,7 +105,7 @@ export function TopBar() {
               aria-pressed={mode === "arena"}
               className={`flex items-center gap-1 rounded-sm px-1.5 py-1 font-mono text-[10px] font-semibold tracking-wide transition-colors sm:px-2 sm:text-[11px] sm:tracking-wider ${
                 mode === "arena"
-                  ? "bg-[#dc143c] text-[#f5f2f0] shadow-[0_0_12px_rgba(255,30,56,0.45)]"
+                  ? "bg-[#dc143c] text-[#ffffff] shadow-[0_0_12px_rgba(255,30,56,0.45)]"
                   : "text-[#94a3b8] hover:text-[#f5f2f0]"
               }`}
             >
@@ -129,7 +129,7 @@ export function TopBar() {
 
           <Link
             href="/paper"
-            className="hidden items-center gap-1.5 rounded border border-[#ff4d6d]/55 bg-[#7f0019]/35 px-3 py-1.5 font-mono text-xs font-semibold tracking-wide text-[#f5f2f0] transition-colors hover:bg-[#dc143c] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded border border-[#ff4d6d]/55 bg-[#7f0019]/35 px-3 py-1.5 font-mono text-xs font-semibold tracking-wide text-[#ffffff] transition-colors hover:bg-[#dc143c] sm:inline-flex"
           >
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>PDF</span>

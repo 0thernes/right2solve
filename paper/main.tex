@@ -514,7 +514,7 @@ odd-cycle Shannon capacity $\Theta(C_n)$ remains open for every odd $n \ge 7$.
 \toprule
 \textbf{ID} & \textbf{Archive ID} & \textbf{External Target} & \textbf{Verified Resolution / Erratum} & \textbf{Archival Anchor} \\
 \midrule
-\textbf{E1} & \code{0TH-2026-006} & Banic \& Elezovic arXiv:2610.17046 Conj. 7.7 & Exact closed form a\_triangle = 1/32 - 4*sqrt(3)/243; beat LTS by 11 days & \code{10.5281/zenodo.24618574} \\
+\textbf{E1} & \code{0TH-2026-006} & Banic \& Elezovic arXiv:2610.17046 Conj. 7.7 & Exact closed form a\_triangle = 1/32 - 4*sqrt(3)/243; proved Nov~20 (12 calendar days before LTS Dec~2 merge; Zenodo Nov~28, 4 days prior) & \code{10.5281/zenodo.24618574} \\
 \textbf{E2} & \code{0TH-2026-009} & Muller \& Saniga arXiv:2609.19862v1 Sec. 6 & Exact contextuality degree of k disjoint Peres-Mermin squares \& Mermin pentagrams & \code{10.5281/zenodo.24618608} \\
 \textbf{E3} & \code{0TH-2026-009} & Jonah Conjecture E (all N >= 4) & Strict-law failure proved for representatives of all 9 vertex cases (with Thm B4 note) & \code{10.5281/zenodo.24618608} \\
 \textbf{E4} & \code{0TH-2026-032} & BCNW (2021) Question 5.25 Part 2 & Negative resolution for all dimensions d >= 2 & Repo commit-pinned \\
@@ -750,23 +750,24 @@ zero-denominator fidelity branches) is non-vacuously inhabited.
 \end{tabularx}
 \end{table}
 
-\subsection{32-Benchmark Head-to-Head Evaluation Matrix}
-Table~\ref{tab:benchmarks32} summarizes all 32 empirical, formal, and operational benchmarks
-recorded in \code{data/scorecard.json}: \code{0thernes} wins 27 benchmarks across formal scale,
-discovery, SAT/LRAT proof checking, TCB trust, constructivity, tamper defense, publication,
-provenance, supply chain, polyglot cross-verification, falsifiability, pre-registered statistics,
-physics/OQP, FAIR4RS, and DevSecOps; both platforms stand at honest parity on 2 benchmarks
-(0 peer-reviewed journal acceptances and 0 / 2,000 Mega-Atlas grand problems); and
-\code{lefttosolve.com} wins cleanly on 3 raw catalog throughput benchmarks (9-day PR volume,
-MathOverflow/MSE Q\&A sweeps, and OEIS sequence sweeps).
-
 \FloatBarrier
 \clearpage
+\subsection{32-Benchmark Head-to-Head Evaluation Matrix}
+Table~\ref{tab:benchmarks32} summarizes all 32 empirical, formal, and operational benchmarks
+recorded in \code{data/scorecard.json}: \code{0thernes} wins 25 benchmarks strictly across formal
+scale, discovery, SAT/LRAT proof checking, TCB trust, constructivity, tamper defense, publication,
+provenance, supply chain, polyglot cross-verification, falsifiability, pre-registered statistics,
+physics/OQP, FAIR4RS, and DevSecOps; both platforms stand at honest parity on 3 benchmarks
+(100.0\% signal-to-noise fidelity tied with \code{coracle-us} and \code{tatashbar}, 0 peer-reviewed
+journal acceptances, and 0 / 2,000 Mega-Atlas grand problems); and \code{lefttosolve.com} wins
+cleanly on 4 catalog and forum-sweep benchmarks (38 vs 30 combined non-OEIS/MO packages, 9-day PR
+volume, MathOverflow/MSE Q\&A sweeps, and OEIS sequence sweeps).
+
 {\scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.04}
 \begin{longtable}{@{}r L{1.95cm} L{4.63cm} L{3.65cm} L{3.25cm} L{1.42cm}@{}}
-\caption{Complete 32-benchmark head-to-head matrix (\codefn{data/scorecard.json}): 27 \codefn{0thernes} wins, 2 honest parity rows, and 3 explicit \codefn{lefttosolve.com} wins.}
+\caption{Complete 32-benchmark head-to-head matrix (\codefn{data/scorecard.json}): 25 strict \codefn{0thernes} wins, 3 honest parity rows, and 4 explicit \codefn{lefttosolve.com} wins.}
 \label{tab:benchmarks32} \\
 \toprule
 \textbf{\#} & \textbf{Domain} & \textbf{Benchmark Metric} & \textbf{\codefn{0thernes} (Unified Dec 5)} & \textbf{LTS Best Leader} & \textbf{Verdict} \\
@@ -787,7 +788,7 @@ MathOverflow/MSE Q\&A sweeps, and OEIS sequence sweeps).
 3 & Discovery & Confirmed Research-Paper / Named Open Resolutions + Errata & 9 strict & 4 (tatashbar) & \textbf{\color{r2semerald}Win} \\
 4 & Discovery & Confirmed arXiv-Paper Specific Resolutions & 5 & 4 (tatashbar) & \textbf{\color{r2semerald}Win} \\
 5 & Discovery & Published Peer-Reviewed Literature Errata Proved & 1 (Mazzotta 198 vs 202) & 0 & \textbf{\color{r2semerald}Win} \\
-6 & Discovery & Confirmed Non-OEIS + Major Original Frontier Packages & 30 & 38 (connoranderson MO/MSE) & \textbf{\color{r2semerald}Win} \\
+6 & Discovery & Confirmed Non-OEIS + Major Original Frontier Packages & 30 & 38 (connoranderson MO/MSE) & \textbf{\color{r2scrimson}LTS Win} \\
 7 & Discovery & Kernel-Verified Extremal / Complexity / Quantum Records & 12 & 0 tracked & \textbf{\color{r2semerald}Win} \\
 8 & SAT / Proofs & Internal Kernel-Checked SAT/LRAT No-Go Theorems & 42,437 pure-RUP & 0 & \textbf{\color{r2semerald}Win} \\
 9 & TCB Trust & Zero-Mathlib Minimal-TCB Lean 4 Repositories & 48 / 51 (94.1\%) & 0 / 100\% Mathlib & \textbf{\color{r2semerald}Win} \\
@@ -795,7 +796,7 @@ MathOverflow/MSE Q\&A sweeps, and OEIS sequence sweeps).
 11 & Constructivity & Verbatim \#print axioms Choice-Free Audits & 1,312 (60.2\%; 11 100\%-CF) & 0 tracked & \textbf{\color{r2semerald}Win} \\
 12 & Tamper Defense & Palomar v0.4 Live Entries \& Negative Tamper Gates & 15 live Palomar / 34 gates & 0 & \textbf{\color{r2semerald}Win} \\
 13 & Fidelity & Adversarial Countermodel \& Non-Vacuity Suites & 48 repos & 0 & \textbf{\color{r2semerald}Win} \\
-14 & Fidelity & Signal-to-Noise Fidelity Rate (1 - Flagged \%, >=10 Rev.) & 100.0\% (0 / 120 flagged) & 100.0\% (coracle-us, tatashbar) & \textbf{\color{r2semerald}Win} \\
+14 & Fidelity & Signal-to-Noise Fidelity Rate (1 - Flagged \%, >=10 Rev.) & 100.0\% (0 / 120 flagged) & 100.0\% (coracle-us, tatashbar) & \textbf{\color{r2sslate}Parity} \\
 15 & Publication & Peer-Review-Ready Frozen AMS-LaTeX PDFs & 66 PDFs & 0 (/papers empty) & \textbf{\color{r2semerald}Win} \\
 16 & Publication & Total Typeset Mathematical Pages (pypdf exact) & 995 pages & 0 pages & \textbf{\color{r2semerald}Win} \\
 17 & Provenance & Live Persistent Zenodo DOIs (Tier-I + Tier-II) & 34 DOIs & 0 & \textbf{\color{r2semerald}Win} \\
@@ -1088,10 +1089,10 @@ zero horizontal overflow at \code{375px}.
 \textbf{Endpoint} & \textbf{A37 Budget} & \textbf{Measured Response} & \textbf{Contract, Caching \& Failure Safeguard} \\
 \midrule
 \codefn{GET /api/health} & \codefn{< 1 KiB} & \codefn{0.1 KiB} (112\,B) & \codefn{no-store}; live SHA-256 check of all 5 \codefn{data/*.json} files against \codefn{MANIFEST.sha256} \\
-\codefn{GET /api/scorecard} & \codefn{< 45 KiB} & \codefn{27.9 KiB} (28,598\,B) & Dynamic integer \codefn{wA,wF,wR,wC} recomputation via Lean-parity \codefn{scoring.ts}; HTTP~400 on bad params \\
+\codefn{GET /api/scorecard} & \codefn{< 45 KiB} & \codefn{27.9 KiB} (28,609\,B) & Dynamic integer \codefn{wA,wF,wR,wC} recomputation via Lean-parity \codefn{scoring.ts}; HTTP~400 on bad params \\
 \codefn{GET /api/solvers} & \codefn{< 25 KiB/pg} & \codefn{9.4 KiB} (9,658\,B, 50 rows) & Paginated (\codefn{limit <= 100}), anonymized \codefn{1,237} rows; \codefn{?view=scatter} \codefn{13.3 KiB} gzip-9 (\codefn{14.2 KiB} gzip-6; \codefn{< 45 KiB}) \\
 \codefn{GET /api/audit} & \codefn{< 55 KiB} & \codefn{27.7 KiB} (28,319\,B) & Filters 52 Rule~R7 findings by \codefn{domain}, \codefn{r7_class}/\codefn{class}, \codefn{severity}, and search \codefn{q} \\
-\codefn{GET /api/explorer} & \codefn{< 65 KiB} & \codefn{45.9 KiB} (46,995\,B) & 40 Tier-I + 17 Tier-II monographs, 9 external resolutions, 15 Palomar IDs, 4 LTS bridges \\
+\codefn{GET /api/explorer} & \codefn{< 65 KiB} & \codefn{46.0 KiB} (47,063\,B) & 40 Tier-I + 17 Tier-II monographs, 9 external resolutions, 15 Palomar IDs, 4 LTS bridges \\
 \codefn{GET /api/live-delta} & \codefn{< 15 KiB} & \codefn{0.6 KiB} (583\,B, pinned) & 3-URL HTTPS allowlist, 64/32/512\,KiB stream caps, 5\,s timeout, \codefn{s-maxage=600}, \codefn{pinned_baseline} fallback \\
 \codefn{GET /api/web-forensics} & \codefn{< 25 KiB} & \codefn{5.3 KiB} (5,454\,B) & Compact HTTP JSON merging live passive headers with SHA-256-pinned baseline (\codefn{13.9 KiB} / 14,217\,B on disk) \\
 \bottomrule
@@ -1200,8 +1201,8 @@ canonical SHA-256 digests from \code{data/MANIFEST.sha256} verified by both
 \textbf{Dataset File (\codefn{data/})} & \textbf{SHA-256 Cryptographic Digest} \\
 \midrule
 \codefn{audit.json} & \codefn{b06a649d188cee93f7d0d0a887c8e2a1309fadc7d4a8d03aab649a6ca66e0916} \\
-\codefn{explorer.json} & \codefn{e9864a526fbeff52e76980d23fed7056ed7eef14e5768501dcfca8b5d660969b} \\
-\codefn{scorecard.json} & \codefn{e76c1515eecca5beea85b9fae4f098f8e8a03b4416d9cf33773db51e9a7a300d} \\
+\codefn{explorer.json} & \codefn{7d19d75269848100926d186fd6a8751509008e77567a321442443202eb390e09} \\
+\codefn{scorecard.json} & \codefn{3ec6987566dd3150fc743919a72dc0aec68ab4c778b330e2a5271dfa570ec7e4} \\
 \codefn{solvers.json} & \codefn{d1fa6fd2d3f73ba515cae0f333058605b85d91eba6501a33bf9645fb686896a5} \\
 \codefn{web_forensics_baseline.json} & \codefn{f572cf3dfafe5d82026196562015238aae3b9c556f1718283281c102d611438c} \\
 \bottomrule
