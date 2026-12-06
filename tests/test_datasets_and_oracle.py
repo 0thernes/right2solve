@@ -771,3 +771,296 @@ def test_lean_trust_base_and_axioms_verbatim() -> None:
         text=True,
     )
     assert ax_res.returncode == 0, f"check_readme_axioms.py failed: {ax_res.stdout}\n{ax_res.stderr}"
+
+
+def _parse_yaml_scalar(raw: str) -> object:
+    val = raw.strip()
+    if val == "[]":
+        return []
+    if val.startswith("[") and val.endswith("]"):
+        inner = val[1:-1].strip()
+        return [_parse_yaml_scalar(part) for part in inner.split(",")] if inner else []
+    if val.startswith('"') and val.endswith('"'):
+        return json.loads(val)
+    if val.startswith("'") and val.endswith("'"):
+        return val[1:-1]
+    if val in ("true", "false"):
+        return val == "true"
+    if re.fullmatch(r"-?\d+", val):
+        return int(val)
+    return val
+
+
+def _parse_minimal_yaml(text: str) -> dict[str, object]:
+    """Pure-Python fallback parser for clean block YAML (mappings, lists, >- folded scalars)."""
+    raw_lines = [ln for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+
+    def _parse_block(idx: int, min_indent: int) -> tuple[object, int]:
+        if idx >= len(raw_lines):
+            return {}, idx
+        indent = len(raw_lines[idx]) - len(raw_lines[idx].lstrip(" "))
+        if raw_lines[idx][indent:].startswith("- "):
+            items: list[object] = []
+            while idx < len(raw_lines):
+                cur_ind = len(raw_lines[idx]) - len(raw_lines[idx].lstrip(" "))
+                if cur_ind < min_indent or cur_ind != indent:
+                    break
+                content = raw_lines[idx][cur_ind:]
+                if not content.startswith("- "):
+                    break
+                rest = content[2:].strip()
+                idx += 1
+                m = re.match(r"^([A-Za-z0-9_]+)\s*:(.*)$", rest)
+                if m and not (rest.startswith('"') or rest.startswith("'")):
+                    item_dict: dict[str, object] = {}
+                    k, v_str = m.group(1), m.group(2).strip()
+                    if v_str in (">-", ">", "|-", "|"):
+                        parts: list[str] = []
+                        while idx < len(raw_lines) and (len(raw_lines[idx]) - len(raw_lines[idx].lstrip(" "))) > cur_ind + 2:
+                            parts.append(raw_lines[idx].strip())
+                            idx += 1
+                        item_dict[k] = " ".join(parts)
+                    elif v_str:
+                        item_dict[k] = _parse_yaml_scalar(v_str)
+                    else:
+                        child, idx = _parse_block(idx, cur_ind + 3)
+                        item_dict[k] = child
+                    while idx < len(raw_lines):
+                        sub_ind = len(raw_lines[idx]) - len(raw_lines[idx].lstrip(" "))
+                        if sub_ind < cur_ind + 2:
+                            break
+                        sub_content = raw_lines[idx][sub_ind:]
+                        if sub_content.startswith("- "):
+                            break
+                        sk, sv_str = sub_content.split(":", 1)
+                        sk, sv_str = sk.strip(), sv_str.strip()
+                        idx += 1
+                        if sv_str in (">-", ">", "|-", "|"):
+                            parts = []
+                            while idx < len(raw_lines) and (len(raw_lines[idx]) - len(raw_lines[idx].lstrip(" "))) > sub_ind:
+                                parts.append(raw_lines[idx].strip())
+                                idx += 1
+                            item_dict[sk] = " ".join(parts)
+                        elif sv_str:
+                            item_dict[sk] = _parse_yaml_scalar(sv_str)
+                        else:
+                            child, idx = _parse_block(idx, sub_ind + 1)
+                            item_dict[sk] = child
+                    items.append(item_dict)
+                else:
+                    items.append(_parse_yaml_scalar(rest))
+            return items, idx
+
+        mapping: dict[str, object] = {}
+        while idx < len(raw_lines):
+            cur_ind = len(raw_lines[idx]) - len(raw_lines[idx].lstrip(" "))
+            if cur_ind < min_indent or cur_ind != indent:
+                break
+            content = raw_lines[idx][cur_ind:]
+            if content.startswith("- "):
+                break
+            k, v_str = content.split(":", 1)
+            k, v_str = k.strip(), v_str.strip()
+            idx += 1
+            if v_str in (">-", ">", "|-", "|"):
+                parts = []
+                while idx < len(raw_lines) and (len(raw_lines[idx]) - len(raw_lines[idx].lstrip(" "))) > cur_ind:
+                    parts.append(raw_lines[idx].strip())
+                    idx += 1
+                mapping[k] = " ".join(parts)
+            elif v_str:
+                mapping[k] = _parse_yaml_scalar(v_str)
+            else:
+                child, idx = _parse_block(idx, cur_ind + 1)
+                mapping[k] = child
+        return mapping, idx
+
+    parsed, _ = _parse_block(0, 0)
+    assert isinstance(parsed, dict)
+    return parsed
+
+
+def _load_formalization_yaml(path: Path) -> dict[str, object]:
+    """Load lean/formalization.yaml via PyYAML (direct or system Python) with stdlib fallback."""
+    text = path.read_text(encoding="utf-8")
+    try:
+        import yaml  # type: ignore[import-untyped]
+
+        loaded = yaml.safe_load(text)
+        assert isinstance(loaded, dict)
+        return dict(loaded)
+    except ModuleNotFoundError:
+        pass
+
+    candidates: list[list[str]] = []
+    for exe_name in ("python3", "python"):
+        hit = shutil.which(exe_name)
+        if hit and Path(hit).resolve() != Path(sys.executable).resolve():
+            candidates.append([hit])
+    if os.name == "nt":
+        py_root = Path.home() / "AppData" / "Local" / "Programs" / "Python"
+        if py_root.is_dir():
+            for py_exe in sorted(py_root.glob("Python*/python.exe"), reverse=True):
+                candidates.append([str(py_exe)])
+
+    for cmd in candidates:
+        proc = subprocess.run(
+            [
+                *cmd,
+                "-c",
+                "import json, sys, yaml; print(json.dumps(yaml.safe_load(open(sys.argv[1], encoding='utf-8'))))",
+                str(path),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            loaded = json.loads(proc.stdout)
+            assert isinstance(loaded, dict)
+            return dict(loaded)
+
+    return _parse_minimal_yaml(text)
+
+
+def _find_template_sentinels(obj: object, path: str = "$") -> list[str]:
+    hits: list[str] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            hits.extend(_find_template_sentinels(v, f"{path}.{k}"))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            hits.extend(_find_template_sentinels(v, f"{path}[{i}]"))
+    elif isinstance(obj, str) and obj.lstrip().startswith("TEMPLATE"):
+        hits.append(path)
+    return hits
+
+
+def test_formalization_yaml_palomar_v04_and_r6() -> None:
+    form_path = REPO_ROOT / "lean" / "formalization.yaml"
+    assert form_path.is_file()
+    raw_bytes = form_path.read_bytes()
+    assert b"\r\n" not in raw_bytes, "CRLF detected in lean/formalization.yaml"
+    txt = raw_bytes.decode("utf-8")
+    assert not re.search(r"0thernes\s+LLC", txt), "Forbidden LLC string in formalization.yaml"
+
+    data = _load_formalization_yaml(form_path)
+    # Also ensure our pure-Python fallback parses identically to PyYAML
+    assert _parse_minimal_yaml(txt) == data
+
+    # Palomar v0.4 required top-level fields & zero TEMPLATE sentinels
+    assert data.get("version") == "v0.4"
+    for req_top in ("project", "sources", "automation", "review"):
+        assert req_top in data, f"Missing required Palomar v0.4 top-level key: {req_top}"
+    assert _find_template_sentinels(data) == []
+
+    # project: name, license, authors (list[str]), responsible_maintainers (list[str])
+    project = data["project"]
+    assert isinstance(project, dict)
+    assert isinstance(project.get("name"), str) and project["name"].strip()
+    assert project.get("license") == "Apache-2.0"
+    for key in ("authors", "responsible_maintainers"):
+        items = project.get(key)
+        assert isinstance(items, list) and len(items) >= 1, f"project.{key} must be a non-empty list"
+        assert all(isinstance(item, str) and item.strip() for item in items), (
+            f"Palomar v0.4 requires project.{key} items to be plain non-empty strings, got {items!r}"
+        )
+
+    # repository: substantive-development must not include substantive_formalization
+    repo_meta = data.get("repository")
+    assert isinstance(repo_meta, dict)
+    assert repo_meta.get("role") == "substantive-development"
+    assert "substantive_formalization" not in repo_meta
+
+    # classification: non-empty lists of non-empty strings
+    classification = data.get("classification")
+    assert isinstance(classification, dict)
+    for ckey in ("arxiv", "msc2020"):
+        citems = classification.get(ckey)
+        assert isinstance(citems, list) and len(citems) >= 1
+        assert all(isinstance(x, str) and x.strip() for x in citems)
+
+    # sources: list of dicts with plain-string authors and relationship: other
+    sources = data["sources"]
+    assert isinstance(sources, list) and len(sources) >= 1
+    assert sources[0].get("relationship") == "other"
+    for idx, src in enumerate(sources):
+        assert isinstance(src, dict)
+        assert isinstance(src.get("title"), str) and src["title"].strip()
+        assert src.get("relationship") in {
+            "",
+            "formalizes",
+            "adapts",
+            "independently-proves",
+            "background",
+            "other",
+        }
+        assert src.get("author_endorsement") in {
+            "",
+            "participated",
+            "endorsed",
+            "no-response",
+            "not-contacted",
+            "declined",
+            "n/a",
+            "other",
+        }
+        src_authors = src.get("authors")
+        assert isinstance(src_authors, list) and len(src_authors) >= 1, (
+            f"sources[{idx}].authors must be a non-empty list"
+        )
+        assert all(isinstance(a, str) and a.strip() for a in src_authors), (
+            f"Palomar v0.4 requires sources[{idx}].authors items to be plain non-empty strings, got {src_authors!r}"
+        )
+
+    # status + main_results exact parity with comparator.json & AXIOMS_VERBATIM.txt
+    status = data["status"]
+    assert isinstance(status, dict)
+    assert status.get("sorry_count") == 0
+    assert status.get("sorry_in_definitions") == 0
+    assert status.get("axioms") == ["propext", "Quot.sound"]
+
+    comp = json.loads((REPO_ROOT / "lean" / "comparator.json").read_text(encoding="utf-8"))
+    axioms_txt = (REPO_ROOT / "lean" / "AXIOMS_VERBATIM.txt").read_text(encoding="utf-8")
+    main_results = status.get("main_results")
+    assert isinstance(main_results, list) and len(main_results) == len(comp["theorem_names"])
+    assert [r["declaration"] for r in main_results] == comp["theorem_names"]
+    for res in main_results:
+        assert isinstance(res, dict)
+        assert res.get("file") == "lean/Solution.lean"
+        assert res.get("sorry_count") == 0
+        assert res.get("comparator_config") == "lean/comparator.json"
+        decl = res["declaration"]
+        res_axioms = res.get("axioms")
+        assert isinstance(res_axioms, list)
+        assert "Classical.choice" not in res_axioms
+        if f"'{decl}' does not depend on any axioms" in axioms_txt:
+            assert res_axioms == [], f"{decl} uses zero axioms in AXIOMS_VERBATIM.txt"
+        else:
+            assert f"'{decl}' depends on axioms: [propext, Quot.sound]" in axioms_txt
+            assert res_axioms == ["propext", "Quot.sound"]
+
+    # automation & review
+    automation = data["automation"]
+    assert isinstance(automation, dict)
+    methods = automation.get("methods")
+    assert isinstance(methods, list) and len(methods) >= 1
+    for m in methods:
+        assert isinstance(m, dict)
+        assert m.get("method") in {"manual", "copilot", "agent", "autonomous", "other"}
+        if "models" in m:
+            assert isinstance(m["models"], list) and all(isinstance(x, str) for x in m["models"])
+        if "prompting_notes" in m:
+            assert isinstance(m["prompting_notes"], str)
+
+    review = data["review"]
+    assert isinstance(review, dict)
+    assert isinstance(review.get("status"), str) and review["status"].strip()
+
+    # R6 honesty guard: never claim unimplemented TypeScript/Playwright/Ubuntu bwrap CI as verified
+    assert "verified in Python/TypeScript/Playwright" not in txt
+    assert "TypeScript (web/src/lib/scoring.ts) all compute" not in txt
+    assert "live negative tamper gates, and Ubuntu Linux bubblewrap CI" not in txt
+    lowered = txt.lower()
+    assert "pending task 4" in lowered and "web/src/lib/scoring.ts" in txt
+    assert "playwright" in lowered and "pending tasks 4-6" in lowered
+    assert "bubblewrap ci" in lowered and "pending task 8" in lowered

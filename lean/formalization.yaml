@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
 version: "v0.4"
@@ -19,13 +19,9 @@ project:
     LTS ledger, constructive non-vacuity witnesses, and sharp honest-loss
     adversarial crossover refutations at wC = 51 and wC = 100.
   authors:
-    - name: "Alexander Stephen Donahue"
-      github: "0thernes"
-      orcid: "0009-0006-8168-9648"
+    - "Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, GitHub: 0thernes)"
   responsible_maintainers:
-    - name: "Alexander Stephen Donahue"
-      github: "0thernes"
-      orcid: "0009-0006-8168-9648"
+    - "Alexander Stephen Donahue (0_0@0thernes.art, GitHub: 0thernes, ORCID: 0009-0006-8168-9648)"
   license: "Apache-2.0"
 
 repository:
@@ -44,17 +40,16 @@ classification:
 sources:
   - title: "Right2Solve: Forensic & Formal Verification Audit of Single-Kernel Automated Proof Mills"
     authors:
-      - name: "Alexander Stephen Donahue"
-        github: "0thernes"
-        orcid: "0009-0006-8168-9648"
+      - "Alexander Stephen Donahue"
     id: "https://github.com/0thernes/right2solve"
     type: "original-proof"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
       Original zero-Mathlib, zero-Classical.choice Lean 4.35.0 formalization
-      and accompanying forensic audit platform/preprint (right2solve.com).
-      Independent scientific and forensic audit; not externally peer reviewed.
+      accompanying the planned right2solve.com platform and AMS-LaTeX preprint
+      (web platform and white paper pending Tasks 4-7). Independent scientific
+      and forensic audit; not externally peer reviewed.
 
 status:
   scope: >-
@@ -63,10 +58,11 @@ status:
     universal bounds, monotonicity, baseline >3x dominance, universal
     simplex dominance for all wC <= 50, LTS ledger conservation (35,558 PRs /
     954,140 points), non-vacuity witnesses, and honest speed-crossover
-    refutations at wC = 51 and wC = 100. Explicitly NOT formalized in Lean
-    (verified in Python/TypeScript/Playwright): HTTP header capture, live
-    LTS API polling, and AMS-LaTeX rendering. Reports 0 / 2,000 Mega-Atlas
-    grand problems retired.
+    refutations at wC = 51 and wC = 100. Explicitly NOT formalized in Lean:
+    passive HTTP/TLS baseline capture (scripts/capture_web_forensics.py, Task 2),
+    planned TypeScript parity and Playwright UI/security checks (pending Tasks 4-6),
+    live LTS API polling (pending Task 4), and AMS-LaTeX rendering (pending Task 7).
+    Reports 0 / 2,000 Mega-Atlas grand problems retired.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -96,7 +92,7 @@ status:
     - declaration: "Right2SolveScoring.Palomar.p05_lts_ledger_conservation_and_noise_bounds"
       file: "lean/Solution.lean"
       sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
+      axioms: []
       comparator_config: "lean/comparator.json"
     - declaration: "Right2SolveScoring.Palomar.p06_nonvacuity_and_honest_crossover_boundaries"
       file: "lean/Solution.lean"
@@ -107,28 +103,34 @@ status:
 automation:
   methods:
     - method: "manual"
-      notes: "Alexander Stephen Donahue directed scoring design, entity-blind epistemic rules, Build Standard v1.2.0 / Playbook v1.3 verification gates, and audit review."
+      prompting_notes: "Alexander Stephen Donahue directed scoring design, entity-blind epistemic rules, Build Standard v1.2.0 / Playbook v1.3 verification gates, and audit review."
     - method: "agent"
       models:
         - "Claude / Gemini (Antigravity)"
       framework: "Antigravity"
-      notes: >-
+      prompting_notes: >-
         Assisted with zero-Mathlib zero-Classical.choice Lean 4.35.0 proof
         engineering, Python Fractions oracle, and CI multi-kernel scripts
         under human direction.
 
 fidelity:
   divergences: >-
-    None on scoring arithmetic or ledger accounting: Lean 4.35.0, Python
-    fractions.Fraction (scripts/verify_scoring_oracle.py), and TypeScript
-    (web/src/lib/scoring.ts) all compute identical exact integer tenths and
-    Nat.log2 values. See lean/STATEMENT_FIDELITY.md for the full 1-to-1 map.
+    None on scoring arithmetic or ledger accounting between Lean 4.35.0 and
+    the verified Python fractions.Fraction oracle (scripts/verify_scoring_oracle.py);
+    bit-exact parity with the planned TypeScript engine (web/src/lib/scoring.ts)
+    is specified in lean/STATEMENT_FIDELITY.md and pending Task 4 implementation
+    and differential tests.
 
 review:
   status: "self-assessed"
   notes: >-
     Independent scientific and forensic audit; not externally peer reviewed.
-    Verified across local Lean 4.35.0 reference kernel, leanchecker --fresh,
-    leanchecker-paranoid --fresh, independent Rust kernels (con-leche, con-ron,
-    nanoda_bin), live negative tamper gates, and Ubuntu Linux bubblewrap CI
-    (lake check --paranoid and lake comparator --config comparator.json --paranoid).
+    Verified locally in Task 3 across Lean 4.35.0 (lake build --wfail,
+    lake build Challenge), leanchecker --fresh, leanchecker-paranoid --fresh,
+    independent Rust kernels (con-leche --verified, con-ron --verified,
+    nanoda_bin with permitted_axioms=["propext", "Quot.sound"]), Python
+    fractions.Fraction oracle parity, and local live negative tamper tests.
+    Sandboxed Ubuntu Linux bubblewrap CI (lake check --paranoid and lake
+    comparator --config comparator.json --paranoid via
+    scripts/verify_lean_six_kernels.sh) is scripted and pending Task 8
+    GitHub Actions CI.
