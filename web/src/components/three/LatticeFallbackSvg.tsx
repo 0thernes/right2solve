@@ -3,6 +3,7 @@
 
 "use client";
 
+import { useState } from "react";
 import type { PaperRecord } from "@/lib/schemas";
 
 export type CameraPreset = "fortress_vs_swarm" | "six_kernel_shells" | "signal_decay";
@@ -11,12 +12,12 @@ export interface LatticePaperNode {
   readonly id: string;
   readonly slug: string;
   readonly title: string;
-  readonly lean_theorems: number;
-  readonly kernels: number;
+  readonly lean_theorems: number | null;
+  readonly kernels: number | null;
   readonly zero_mathlib: boolean;
   readonly zenodo_doi: string | null;
   readonly swhid: string | null;
-  readonly repo_url: string;
+  readonly repo_url: string | null;
 }
 
 export const SIX_KERNELS = [
@@ -49,23 +50,24 @@ export function buildDefaultLatticeNodes(papers?: readonly PaperRecord[]): Latti
         zero_mathlib: p.zero_mathlib,
         zenodo_doi: p.zenodo_doi,
         swhid: p.swhid,
-        repo_url: p.repo_url ?? `https://github.com/0thernes/${p.slug}`,
+        repo_url: p.repo_url && p.repo_url.startsWith("https://") ? p.repo_url : null,
       }));
     }
   }
 
+  // Zero fabricated DOIs, SWHIDs, or theorem counts when `papers` is omitted (Rule R6)
   return Array.from({ length: 40 }, (_, i) => {
     const num = String(i + 1).padStart(3, "0");
     return {
-      id: `0TH-2026-${num}`,
-      slug: `tier1-paper-${num}`,
-      title: `0thernes Tier-I Formal Verification Paper 0TH-2026-${num}`,
-      lean_theorems: 120 + ((i * 733) % 5000),
-      kernels: 6,
-      zero_mathlib: i >= 4,
-      zenodo_doi: i < 33 ? `10.5281/zenodo.24618${String(540 + i).padStart(3, "0")}` : null,
-      swhid: `swh:1:snp:0thernes-tier1-${num}`,
-      repo_url: "https://github.com/0thernes/0thernes-research-archive",
+      id: `NODE-${num}`,
+      slug: `tier1-slot-${num}`,
+      title: `Tier-I verification node ${num} (pass explorer.json papers to inspect pinned metadata)`,
+      lean_theorems: null,
+      kernels: null,
+      zero_mathlib: true,
+      zenodo_doi: null,
+      swhid: null,
+      repo_url: null,
     };
   });
 }
@@ -151,6 +153,7 @@ export function LatticeFallbackSvg({
   preset,
   reducedMotion = false,
 }: LatticeFallbackSvgProps) {
+  const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
   const cx = 360;
   const cy = 220;
 
@@ -256,22 +259,38 @@ export function LatticeFallbackSvg({
             const x = cx + Math.cos(angle) * r;
             const y = cy + Math.sin(angle) * r;
             const isSelected = selectedNodeId === node.id;
+            const isFocused = focusedNodeId === node.id;
+            const theoremSuffix =
+              node.lean_theorems !== null ? ` (${node.lean_theorems} theorems)` : "";
 
             return (
               <g
                 key={node.id}
                 role="button"
                 tabIndex={0}
-                aria-label={`Inspect ${node.id} ${node.slug} (${node.lean_theorems} theorems)`}
+                aria-label={`Inspect ${node.id} ${node.slug}${theoremSuffix}`}
                 onClick={() => onSelectNode(node)}
+                onFocus={() => setFocusedNodeId(node.id)}
+                onBlur={() => setFocusedNodeId((prev) => (prev === node.id ? null : prev))}
                 onKeyDown={(ev) => {
                   if (ev.key === "Enter" || ev.key === " ") {
                     ev.preventDefault();
                     onSelectNode(node);
                   }
                 }}
-                className="cursor-pointer outline-none"
+                className="r2s-svg-node cursor-pointer"
               >
+                {isFocused ? (
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r="11.5"
+                    fill="none"
+                    stroke="#f5f2f0"
+                    strokeWidth="2"
+                    strokeDasharray="3 2"
+                  />
+                ) : null}
                 {isSelected ? (
                   <circle
                     cx={x}
@@ -288,7 +307,7 @@ export function LatticeFallbackSvg({
                   r={isSelected ? 5.2 : 3.8}
                   fill={node.zero_mathlib ? "#ff4d6d" : "#fbbf24"}
                   stroke="#f5f2f0"
-                  strokeWidth={isSelected ? 1.5 : 0.8}
+                  strokeWidth={isSelected || isFocused ? 1.5 : 0.8}
                 />
               </g>
             );

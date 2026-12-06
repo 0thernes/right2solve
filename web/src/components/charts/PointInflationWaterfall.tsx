@@ -121,10 +121,21 @@ export function PointInflationWaterfall({
     const pfChart = echarts.init(pfEl, undefined, { renderer: "canvas" });
 
     const { totalPoints, outcomes } = parsed;
+    const stepAndWarmupPoints = outcomes.step.points + outcomes.warmup.points;
+    const stepAndWarmupCount = outcomes.step.count + outcomes.warmup.count;
     const afterPending = totalPoints - outcomes.pending.points;
     const afterKnown = afterPending - outcomes.known.points;
     const afterMisstated = afterKnown - outcomes.misstated.points;
-    const afterStep = afterMisstated - outcomes.step.points;
+    const afterStepAndWarmup = afterMisstated - stepAndWarmupPoints;
+
+    const waterfallMeta = [
+      { label: "Official Awarded Total", pts: totalPoints, count: null as number | null },
+      { label: "Pending Backlog (Unreviewed)", pts: outcomes.pending.points, count: outcomes.pending.count },
+      { label: "Already Known (Duplicate)", pts: outcomes.known.points, count: outcomes.known.count },
+      { label: "Misstated / Bogus Proofs", pts: outcomes.misstated.points, count: outcomes.misstated.count },
+      { label: "Partial Step Leaves + Warmup", pts: stepAndWarmupPoints, count: stepAndWarmupCount },
+      { label: "Confirmed Open Core", pts: outcomes.open.points, count: outcomes.open.count },
+    ] as const;
 
     wfChart.setOption({
       animationDuration: 320,
@@ -135,12 +146,40 @@ export function PointInflationWaterfall({
         backgroundColor: "#0b0b10",
         borderColor: "rgba(255,77,109,0.45)",
         textStyle: { color: "#f5f2f0", fontFamily: "JetBrains Mono, monospace", fontSize: 11 },
+        formatter: (params: unknown) => {
+          const list = Array.isArray(params) ? params : [params];
+          const pointsEntry = list.find(
+            (item) =>
+              Boolean(item && typeof item === "object") &&
+              (item as { seriesName?: string }).seriesName === "Points",
+          ) as { dataIndex?: number } | undefined;
+          const idx = typeof pointsEntry?.dataIndex === "number" ? pointsEntry.dataIndex : -1;
+          const row = waterfallMeta[idx];
+          if (!row) return "";
+          const pct = totalPoints > 0 ? ((row.pts / totalPoints) * 100).toFixed(2) : "0.00";
+          const countLine =
+            row.count !== null
+              ? `<div style="color:#94a3b8">Proofs: ${row.count.toLocaleString("en-US")}</div>`
+              : "";
+          return [
+            `<div style="font-weight:700;color:#ff4d6d;margin-bottom:3px">${row.label}</div>`,
+            `<div>Points: <b>${row.pts.toLocaleString("en-US")}</b> (${pct}%)</div>`,
+            countLine,
+          ].join("");
+        },
       },
-      grid: { left: 66, right: 16, top: 26, bottom: 48 },
+      grid: { left: 66, right: 16, top: 26, bottom: 52 },
       xAxis: {
         type: "category",
-        data: ["Official\nTotal", "-Pending\n(38.9%)", "-Known\n(29.9%)", "-Misstated\n(9.8%)", "-Steps\n(8.6%)", "Confirmed\nOpen"],
-        axisLabel: { color: "#cbd5e1", fontFamily: "JetBrains Mono, monospace", fontSize: 10, interval: 0 },
+        data: [
+          "Official\nTotal",
+          "-Pending\n(38.9%)",
+          "-Known\n(29.9%)",
+          "-Misstated\n(9.8%)",
+          "-Steps+Warm\n(8.6%)",
+          "Confirmed\nOpen",
+        ],
+        axisLabel: { color: "#cbd5e1", fontFamily: "JetBrains Mono, monospace", fontSize: 9.5, interval: 0 },
         axisLine: { lineStyle: { color: "rgba(148,163,184,0.22)" } },
       },
       yAxis: {
@@ -160,9 +199,10 @@ export function PointInflationWaterfall({
           type: "bar",
           stack: "wf",
           silent: true,
+          tooltip: { show: false },
           itemStyle: { color: "transparent" },
           emphasis: { itemStyle: { color: "transparent" } },
-          data: [0, afterPending, afterKnown, afterMisstated, afterStep, 0],
+          data: [0, afterPending, afterKnown, afterMisstated, afterStepAndWarmup, 0],
         },
         {
           name: "Points",
@@ -174,7 +214,7 @@ export function PointInflationWaterfall({
             { value: outcomes.pending.points, itemStyle: { color: "#f59e0b" } },
             { value: outcomes.known.points, itemStyle: { color: "#64748b" } },
             { value: outcomes.misstated.points, itemStyle: { color: "#ff1e38" } },
-            { value: outcomes.step.points + outcomes.warmup.points, itemStyle: { color: "#475569" } },
+            { value: stepAndWarmupPoints, itemStyle: { color: "#475569" } },
             { value: outcomes.open.points, itemStyle: { color: "#10b981", borderRadius: [3, 3, 0, 0] } },
           ],
           label: {
@@ -279,7 +319,7 @@ export function PointInflationWaterfall({
             </h3>
             <p className="mt-0.5 text-xs text-[#94a3b8]">
               954,140 awarded points collapse to 122,251 confirmed open points once pending, known,
-              misstated, and step leaves are stripped.
+              misstated, step leaves, and warmup points are stripped.
             </p>
           </div>
           <span className="font-mono-tabular rounded border border-[#ff4d6d]/40 bg-[#7f0019]/35 px-2 py-0.5 font-mono text-[10px] font-bold text-[#ff4d6d]">

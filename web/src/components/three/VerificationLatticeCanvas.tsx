@@ -129,6 +129,7 @@ export function VerificationLatticeCanvas({
   const containerRef = useRef<HTMLDivElement>(null);
   const [preset, setPreset] = useState<CameraPreset>("fortress_vs_swarm");
   const [renderModeOverride, setRenderModeOverride] = useState<"2d" | "3d" | null>(null);
+  const [contextLost, setContextLost] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [selectedNode, setSelectedNode] = useState<LatticePaperNode | null>(null);
 
@@ -161,8 +162,10 @@ export function VerificationLatticeCanvas({
     return () => observer.disconnect();
   }, []);
 
+  const canUse3d = webglSupported && !contextLost;
+
   const effectiveMode: "2d" | "3d" = (() => {
-    if (!webglSupported) return "2d";
+    if (!canUse3d) return "2d";
     if (renderModeOverride !== null) return renderModeOverride;
     return reducedMotion ? "2d" : "3d";
   })();
@@ -215,9 +218,9 @@ export function VerificationLatticeCanvas({
             onClick={() =>
               setRenderModeOverride(effectiveMode === "3d" ? "2d" : "3d")
             }
-            disabled={!webglSupported}
+            disabled={!canUse3d}
             aria-label={
-              webglSupported
+              canUse3d
                 ? `Switch verification lattice to ${effectiveMode === "3d" ? "2D SVG" : "3D WebGL"} mode`
                 : "WebGL unavailable; displaying 2D SVG lattice"
             }
@@ -231,7 +234,7 @@ export function VerificationLatticeCanvas({
             ) : (
               <>
                 <Box className="h-3.5 w-3.5 text-[#ff4d6d]" aria-hidden="true" />
-                <span>{webglSupported ? "3D WebGL" : "2D ONLY"}</span>
+                <span>{canUse3d ? "3D WebGL" : "2D ONLY"}</span>
               </>
             )}
           </button>
@@ -248,6 +251,7 @@ export function VerificationLatticeCanvas({
               onSelectNode={setSelectedNode}
               preset={preset}
               paused={!isVisible}
+              onContextLost={() => setContextLost(true)}
             />
           </WebGLErrorBoundary>
         ) : (
@@ -255,61 +259,80 @@ export function VerificationLatticeCanvas({
         )}
 
         {/* Selected Node Inspector Overlay */}
-        {selectedNode ? (
-          <div
-            role="dialog"
-            aria-label={`Tier-I paper details for ${selectedNode.id}`}
-            className="absolute right-3 bottom-3 left-3 z-20 max-w-md rounded-md border border-[#ff4d6d]/55 bg-[#0b0b10]/95 p-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.85)] backdrop-blur-md sm:left-auto"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2 font-mono text-[11px]">
-                <Sparkles className="h-3.5 w-3.5 text-[#ff4d6d]" aria-hidden="true" />
-                <span className="font-bold text-[#ff4d6d]">{selectedNode.id}</span>
-                <span className="rounded bg-[#12121a] px-1.5 py-0.5 text-[10px] text-[#34d399]">
-                  {selectedNode.zero_mathlib ? "0-Mathlib" : "Mathlib"} · {selectedNode.kernels}K
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedNode(null)}
-                aria-label="Close paper node inspector"
-                className="rounded p-0.5 text-[#94a3b8] hover:text-[#f5f2f0]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-            <p className="mt-1.5 line-clamp-2 text-xs font-medium leading-snug text-[#f5f2f0]">
-              {selectedNode.title}
-            </p>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-[#94a3b8]">
-              <span className="font-mono-tabular text-[#f5f2f0]">
-                {selectedNode.lean_theorems.toLocaleString("en-US")} Lean theorems
-              </span>
-              {selectedNode.zenodo_doi ? (
-                <a
-                  href={`https://doi.org/${selectedNode.zenodo_doi}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[#ff4d6d] hover:underline"
+        {selectedNode ? (() => {
+          const safeDoiHref =
+            selectedNode.zenodo_doi && /^10\.\d{4,9}\/[^\s<>"]+$/.test(selectedNode.zenodo_doi)
+              ? `https://doi.org/${selectedNode.zenodo_doi}`
+              : null;
+          const safeRepoHref =
+            selectedNode.repo_url && selectedNode.repo_url.startsWith("https://")
+              ? selectedNode.repo_url
+              : null;
+
+          return (
+            <div
+              role="dialog"
+              aria-label={`Tier-I paper details for ${selectedNode.id}`}
+              className="absolute right-3 bottom-3 left-3 z-20 max-w-md rounded-md border border-[#ff4d6d]/55 bg-[#0b0b10]/95 p-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.85)] backdrop-blur-md sm:left-auto"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono text-[11px]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#ff4d6d]" aria-hidden="true" />
+                  <span className="font-bold text-[#ff4d6d]">{selectedNode.id}</span>
+                  {selectedNode.kernels !== null ? (
+                    <span className="rounded bg-[#12121a] px-1.5 py-0.5 text-[10px] text-[#34d399]">
+                      {selectedNode.zero_mathlib ? "0-Mathlib" : "Mathlib"} · {selectedNode.kernels}K
+                    </span>
+                  ) : null}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedNode(null)}
+                  aria-label="Close paper node inspector"
+                  className="rounded p-0.5 text-[#94a3b8] hover:text-[#f5f2f0]"
                 >
-                  <span>DOI: {selectedNode.zenodo_doi}</span>
-                  <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <span>DOI: Archive pin</span>
-              )}
-              <a
-                href={selectedNode.repo_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-[#f5f2f0] hover:text-[#ff4d6d]"
-              >
-                <span>Repo</span>
-                <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-              </a>
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+              <p className="mt-1.5 line-clamp-2 text-xs font-medium leading-snug text-[#f5f2f0]">
+                {selectedNode.title}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-[#94a3b8]">
+                {selectedNode.lean_theorems !== null ? (
+                  <span className="font-mono-tabular text-[#f5f2f0]">
+                    {selectedNode.lean_theorems.toLocaleString("en-US")} Lean theorems
+                  </span>
+                ) : null}
+                {safeDoiHref && selectedNode.zenodo_doi ? (
+                  <a
+                    href={safeDoiHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 text-[#ff4d6d] hover:underline"
+                  >
+                    <span>DOI: {selectedNode.zenodo_doi}</span>
+                    <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                  </a>
+                ) : selectedNode.swhid ? (
+                  <span>DOI: Archive pin</span>
+                ) : (
+                  <span>Metadata unloaded</span>
+                )}
+                {safeRepoHref ? (
+                  <a
+                    href={safeRepoHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 text-[#f5f2f0] hover:text-[#ff4d6d]"
+                  >
+                    <span>Repo</span>
+                    <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
             </div>
-          </div>
-        ) : (
+          );
+        })() : (
           <div className="pointer-events-none absolute right-3 bottom-3 rounded border border-[#94a3b8]/25 bg-[#0b0b10]/85 px-2.5 py-1 font-mono text-[10px] text-[#94a3b8]">
             Click any of the 40 Tier-I nodes to inspect DOI &amp; repo
           </div>

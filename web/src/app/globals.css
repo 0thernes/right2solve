@@ -124,10 +124,15 @@ html[data-voice="referee"] .hud-scanlines {
   outline-offset: 2px;
 }
 
-/* Focus rings */
+/* Focus rings (WCAG 2.4.7 visible keyboard focus) */
 :where(a, button, input, select, summary, [tabindex]):focus-visible {
   outline: 2px solid #ff4d6d;
   outline-offset: 2px;
+}
+
+.r2s-svg-node:focus-visible {
+  outline: 2px solid #ff4d6d;
+  outline-offset: 3px;
 }
 
 /* Razor-thin specular HUD panels */
@@ -199,8 +204,12 @@ html[data-voice="referee"] .hud-glow-text {
   height: 6px;
   border-radius: 9999px;
   background: rgba(148, 163, 184, 0.18);
-  outline: none;
   cursor: pointer;
+}
+
+.r2s-slider:focus-visible {
+  outline: 2px solid #ff4d6d;
+  outline-offset: 4px;
 }
 
 .r2s-slider::-webkit-slider-thumb {

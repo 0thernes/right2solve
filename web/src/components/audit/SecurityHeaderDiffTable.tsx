@@ -55,20 +55,54 @@ function headerStr(snap: WebForensicsSnapshot | undefined, key: string): string 
 
 function summarizeCsp(csp: string | null): DiffCell {
   if (!csp) return { value: "MISSING", grade: "fail" };
-  const lower = csp.toLowerCase();
-  const hasCore = lower.includes("default-src") && lower.includes("script-src");
-  const hasEval = lower.includes("unsafe-eval");
-  if (hasCore && !hasEval) {
-    const directives = csp.split(";").filter((s) => s.trim().length > 0).length;
+  const directives = new Map<string, string>();
+  for (const rawPart of csp.split(";")) {
+    const trimmed = rawPart.trim();
+    if (!trimmed) continue;
+    const spaceIdx = trimmed.search(/\s/);
+    if (spaceIdx === -1) {
+      directives.set(trimmed.toLowerCase(), "");
+    } else {
+      const name = trimmed.slice(0, spaceIdx).toLowerCase();
+      const val = trimmed.slice(spaceIdx + 1).trim();
+      directives.set(name, val);
+    }
+  }
+
+  const hasDefault = directives.has("default-src");
+  const hasScript = directives.has("script-src");
+  const hasEval = csp.toLowerCase().includes("unsafe-eval");
+  const hasObjectNone = (directives.get("object-src") ?? "").toLowerCase().includes("'none'");
+  const hasFrameNone = (directives.get("frame-ancestors") ?? "").toLowerCase().includes("'none'");
+  const hasBaseUri = directives.has("base-uri");
+  const hasFormAction = directives.has("form-action");
+
+  if (hasDefault && hasScript && !hasEval) {
+    const observedFlags: string[] = [];
+    if (hasObjectNone) observedFlags.push("object-src 'none'");
+    if (hasFrameNone) observedFlags.push("frame-ancestors 'none'");
+    if (hasBaseUri) observedFlags.push(`base-uri ${directives.get("base-uri") ?? ""}`.trim());
+    observedFlags.push("0 unsafe-eval");
+
+    const fullyHardened = hasObjectNone && hasFrameNone;
     return {
-      value: `${directives}-directive strict CSP`,
-      detail: "object-src 'none' · frame-ancestors 'none' · 0 unsafe-eval",
-      grade: "pass",
+      value: `${directives.size}-directive ${fullyHardened ? "strict CSP" : "CSP"}`,
+      detail: observedFlags.join(" · "),
+      grade: fullyHardened ? "pass" : "warn",
     };
   }
+
+  const missing: string[] = [];
+  if (!hasDefault) missing.push("default-src");
+  if (!hasScript) missing.push("script-src");
+  if (!hasObjectNone) missing.push("object-src 'none'");
+  if (!hasBaseUri) missing.push("base-uri");
+  if (!hasFormAction) missing.push("form-action");
+  if (hasEval) missing.push("allows unsafe-eval");
+
   return {
     value: csp,
-    detail: "Omits default-src, script-src, object-src 'none', base-uri, form-action",
+    detail: missing.length > 0 ? `Weaknesses: ${missing.join(", ")}` : undefined,
     grade: "fail",
   };
 }
@@ -201,22 +235,33 @@ export function SecurityHeaderDiffTable({
       {
         control: "X-Frame-Options",
         category: "Clickjacking",
-        r2s: { value: headerStr(r2s, "x-frame-options") ?? "DENY", grade: "pass" },
+        r2s: (() => {
+          const r2sXfo = headerStr(r2s, "x-frame-options");
+          return {
+            value: r2sXfo ?? "MISSING",
+            grade: r2sXfo === "DENY" ? "pass" : "fail",
+          };
+        })(),
         lts: {
           value: ltsXfo ?? "MISSING",
           detail: ltsXfo === "SAMEORIGIN" ? "Weaker than wiki DENY" : undefined,
-          grade: ltsXfo === "DENY" ? "pass" : "warn",
+          grade: ltsXfo === "DENY" ? "pass" : ltsXfo === "SAMEORIGIN" ? "warn" : "fail",
         },
         wiki: {
-          value: wikiXfo ?? "DENY",
-          detail: "Clean framing lock",
-          grade: wikiXfo === "DENY" ? "pass" : "warn",
+          value: wikiXfo ?? "Unavailable / Missing",
+          detail:
+            wikiXfo === "DENY"
+              ? "Clean framing lock"
+              : wikiXfo
+                ? "Observed framing header"
+                : "Header absent in snapshot",
+          grade: wikiXfo === "DENY" ? "pass" : wikiXfo === "SAMEORIGIN" ? "warn" : "fail",
         },
       },
       {
         control: "/.well-known/security.txt",
         category: "RFC 9116",
-        r2s: { value: "HTTP 200 (Signed Metadata)", grade: "pass" },
+        r2s: { value: "HTTP 200 (RFC 9116)", grade: "pass" },
         lts: {
           value: lts?.seo_flags.security_txt ? "Present" : "HTTP 404 (47 KB HTML shell)",
           grade: lts?.seo_flags.security_txt ? "pass" : "fail",

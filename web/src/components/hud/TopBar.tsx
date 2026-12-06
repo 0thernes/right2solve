@@ -35,18 +35,18 @@ export function TopBar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#ff4d6d]/25 bg-[#050507]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
         {/* Brand Emblem */}
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-2.5 text-[#f5f2f0] no-underline"
+          className="group flex shrink-0 items-center gap-2 text-[#f5f2f0] no-underline sm:gap-2.5"
           onClick={() => setMobileOpen(false)}
         >
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded border border-[#ff4d6d]/60 bg-[#7f0019]/35 shadow-[0_0_16px_rgba(255,30,56,0.35)] transition-colors group-hover:border-[#ff1e38] group-hover:bg-[#dc143c]/40"
+            className="flex h-7 w-7 items-center justify-center rounded border border-[#ff4d6d]/60 bg-[#7f0019]/35 shadow-[0_0_16px_rgba(255,30,56,0.35)] transition-colors group-hover:border-[#ff1e38] group-hover:bg-[#dc143c]/40 sm:h-8 sm:w-8"
           >
-            <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-4.5 sm:w-4.5" fill="none">
               <polygon
                 points="12,2 21,7 21,17 12,22 3,17 3,7"
                 stroke="#ff4d6d"
@@ -62,10 +62,10 @@ export function TopBar() {
             </svg>
           </span>
           <div className="flex flex-col leading-none">
-            <span className="font-display text-sm font-bold tracking-[0.14em] text-[#f5f2f0] sm:text-base">
+            <span className="font-display text-xs font-bold tracking-[0.1em] text-[#f5f2f0] sm:text-base sm:tracking-[0.14em]">
               RIGHT2SOLVE
             </span>
-            <span className="mt-0.5 font-mono text-[10px] tracking-[0.16em] text-[#ff4d6d]">
+            <span className="mt-0.5 hidden font-mono text-[10px] tracking-[0.16em] text-[#ff4d6d] sm:block">
               0THERNES · 6-KERNEL
             </span>
           </div>
@@ -93,7 +93,7 @@ export function TopBar() {
         </nav>
 
         {/* Controls: Dual-Voice Switcher + PDF CTA + Mobile Menu Button */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div
             role="group"
             aria-label="Epistemic voice register"
@@ -103,26 +103,26 @@ export function TopBar() {
               type="button"
               onClick={() => setMode("arena")}
               aria-pressed={mode === "arena"}
-              className={`flex items-center gap-1 rounded-sm px-2 py-1 font-mono text-[11px] font-semibold tracking-wider transition-colors ${
+              className={`flex items-center gap-1 rounded-sm px-1.5 py-1 font-mono text-[10px] font-semibold tracking-wide transition-colors sm:px-2 sm:text-[11px] sm:tracking-wider ${
                 mode === "arena"
                   ? "bg-[#dc143c] text-[#f5f2f0] shadow-[0_0_12px_rgba(255,30,56,0.45)]"
                   : "text-[#94a3b8] hover:text-[#f5f2f0]"
               }`}
             >
-              <Flame className="h-3 w-3" aria-hidden="true" />
+              <Flame className="hidden h-3 w-3 sm:inline" aria-hidden="true" />
               <span>ARENA</span>
             </button>
             <button
               type="button"
               onClick={() => setMode("referee")}
               aria-pressed={mode === "referee"}
-              className={`flex items-center gap-1 rounded-sm px-2 py-1 font-mono text-[11px] font-semibold tracking-wider transition-colors ${
+              className={`flex items-center gap-1 rounded-sm px-1.5 py-1 font-mono text-[10px] font-semibold tracking-wide transition-colors sm:px-2 sm:text-[11px] sm:tracking-wider ${
                 mode === "referee"
                   ? "bg-[#1e293b] text-[#f5f2f0] ring-1 ring-[#94a3b8]/45"
                   : "text-[#94a3b8] hover:text-[#f5f2f0]"
               }`}
             >
-              <Scale className="h-3 w-3" aria-hidden="true" />
+              <Scale className="hidden h-3 w-3 sm:inline" aria-hidden="true" />
               <span>REFEREE</span>
             </button>
           </div>
@@ -141,7 +141,7 @@ export function TopBar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded border border-[#94a3b8]/30 bg-[#0b0b10] text-[#f5f2f0] hover:border-[#ff4d6d]/60 lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#94a3b8]/30 bg-[#0b0b10] text-[#f5f2f0] hover:border-[#ff4d6d]/60 sm:h-9 sm:w-9 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-4.5 w-4.5" aria-hidden="true" />

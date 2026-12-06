@@ -70,15 +70,22 @@ export function SolverScatterChart({
 
   const scatterElRef = useRef<HTMLDivElement>(null);
   const scatterChartRef = useRef<echarts.ECharts | null>(null);
+  const initialTablePageNum = initialTablePage?.page ?? 1;
+  const skipInitialTableFetchRef = useRef(
+    Boolean(initialTablePage && initialTablePage.rows.length > 0),
+  );
 
-  // Debounce search input cleanly
+  // Debounce search input cleanly; only reset page when sanitized query actually changes
   useEffect(() => {
+    const nextQ = sanitizeSafeQuery(rawQuery.trim());
+    if (nextQ === debouncedQuery) return;
     const timer = window.setTimeout(() => {
-      setDebouncedQuery(sanitizeSafeQuery(rawQuery.trim()));
+      setDebouncedQuery(nextQ);
       setPage(1);
+      setTableLoading(true);
     }, 220);
     return () => window.clearTimeout(timer);
-  }, [rawQuery]);
+  }, [rawQuery, debouncedQuery]);
 
   // Fetch all 1,237 scatter points once if not pre-supplied via SSR props
   useEffect(() => {
@@ -87,17 +94,33 @@ export function SolverScatterChart({
     fetch("/api/solvers?view=scatter", { signal: controller.signal })
       .then((res) => (res.ok ? (res.json() as Promise<SolversResponse>) : null))
       .then((json) => {
-        if (json && Array.isArray(json.rows)) {
+        if (!controller.signal.aborted && json && Array.isArray(json.rows)) {
           setScatterRows(json.rows);
         }
       })
       .catch(() => undefined)
-      .finally(() => setScatterLoading(false));
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setScatterLoading(false);
+        }
+      });
     return () => controller.abort();
   }, [initialScatterRows]);
 
-  // Fetch paginated table slice from /api/solvers
+  // Fetch paginated table slice from /api/solvers (skip initial mount when SSR page matches)
   useEffect(() => {
+    if (
+      skipInitialTableFetchRef.current &&
+      page === initialTablePageNum &&
+      sort === "rank" &&
+      order === "asc" &&
+      debouncedQuery === ""
+    ) {
+      skipInitialTableFetchRef.current = false;
+      return;
+    }
+    skipInitialTableFetchRef.current = false;
+
     const controller = new AbortController();
     const params = new URLSearchParams({
       view: "table",
@@ -113,15 +136,19 @@ export function SolverScatterChart({
     fetch(`/api/solvers?${params.toString()}`, { signal: controller.signal })
       .then((res) => (res.ok ? (res.json() as Promise<SolversResponse>) : null))
       .then((json) => {
-        if (json && Array.isArray(json.rows)) {
+        if (!controller.signal.aborted && json && Array.isArray(json.rows)) {
           setTableData(json);
         }
       })
       .catch(() => undefined)
-      .finally(() => setTableLoading(false));
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setTableLoading(false);
+        }
+      });
 
     return () => controller.abort();
-  }, [page, sort, order, debouncedQuery]);
+  }, [page, sort, order, debouncedQuery, initialTablePageNum]);
 
   // Partition scatter points into semantic cohorts
   const scatterSeries = useMemo(() => {

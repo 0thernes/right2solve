@@ -77,6 +77,11 @@ function subscribeVoiceStore(listener: Listener): () => void {
     const fromUrl = params.get("mode");
     if (isVoiceMode(fromUrl)) {
       memoryVoiceMode = fromUrl;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, fromUrl);
+      } catch {
+        // Ignore storage restrictions
+      }
       emitVoiceChange();
     }
   };
@@ -134,7 +139,13 @@ function VoiceSearchParamSync() {
   const modeParam = searchParams.get("mode");
 
   useEffect(() => {
-    if (isVoiceMode(modeParam) && modeParam !== memoryVoiceMode) {
+    if (!isVoiceMode(modeParam)) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, modeParam);
+    } catch {
+      // Ignore storage restrictions
+    }
+    if (modeParam !== memoryVoiceMode) {
       applyVoiceMode(modeParam, false);
     }
   }, [modeParam]);

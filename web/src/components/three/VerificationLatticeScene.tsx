@@ -20,6 +20,7 @@ export interface VerificationLatticeSceneProps {
   readonly onSelectNode: (node: LatticePaperNode) => void;
   readonly preset: CameraPreset;
   readonly paused: boolean;
+  readonly onContextLost?: (() => void) | undefined;
 }
 
 const CAMERA_PRESETS: Readonly<
@@ -115,6 +116,12 @@ function KernelFortress({
   const groupRef = useRef<THREE.Group>(null);
   const nodePositions = useMemo(() => fibonacciSpherePositions(nodes.length, 2.55), [nodes.length]);
 
+  useEffect(() => {
+    return () => {
+      document.body.style.cursor = "auto";
+    };
+  }, []);
+
   useFrame((_, delta) => {
     if (paused || !groupRef.current) return;
     groupRef.current.rotation.y += delta * 0.14;
@@ -171,7 +178,7 @@ function KernelFortress({
               document.body.style.cursor = "pointer";
             }}
             onPointerOut={() => {
-              document.body.style.cursor = "default";
+              document.body.style.cursor = "auto";
             }}
           >
             <octahedronGeometry args={[0.11, 0]} />
@@ -198,11 +205,11 @@ function LtsDebrisCloud({
 }) {
   const cloudRef = useRef<THREE.Points>(null);
 
-  const geometry = useMemo(() => {
+  const { positions, colors } = useMemo(() => {
     const rand = createSeededRandom(20261205);
     const total = 1400;
-    const positions = new Float32Array(total * 3);
-    const colors = new Float32Array(total * 3);
+    const posArr = new Float32Array(total * 3);
+    const colArr = new Float32Array(total * 3);
     const colorTmp = new THREE.Color();
 
     for (let i = 0; i < total; i += 1) {
@@ -222,27 +229,18 @@ function LtsDebrisCloud({
       const isConfirmed = seg.key === "confirmed";
       const radius = isConfirmed ? 3.15 + rand() * 0.55 : 3.85 + rand() * 2.85;
 
-      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = radius * Math.cos(phi) * (isConfirmed ? 0.85 : 0.62);
-      positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+      posArr[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+      posArr[i * 3 + 1] = radius * Math.cos(phi) * (isConfirmed ? 0.85 : 0.62);
+      posArr[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
 
       colorTmp.set(seg.color);
-      colors[i * 3] = colorTmp.r;
-      colors[i * 3 + 1] = colorTmp.g;
-      colors[i * 3 + 2] = colorTmp.b;
+      colArr[i * 3] = colorTmp.r;
+      colArr[i * 3 + 1] = colorTmp.g;
+      colArr[i * 3 + 2] = colorTmp.b;
     }
 
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    return geo;
+    return { positions: posArr, colors: colArr };
   }, []);
-
-  useEffect(() => {
-    return () => {
-      geometry.dispose();
-    };
-  }, [geometry]);
 
   useFrame((state, delta) => {
     if (paused || !cloudRef.current) return;
@@ -254,7 +252,11 @@ function LtsDebrisCloud({
   });
 
   return (
-    <points ref={cloudRef} geometry={geometry}>
+    <points ref={cloudRef}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-color" args={[colors, 3]} />
+      </bufferGeometry>
       <pointsMaterial
         size={0.095}
         vertexColors
@@ -265,6 +267,28 @@ function LtsDebrisCloud({
       />
     </points>
   );
+}
+
+function WebGLContextGuard({
+  onContextLost,
+}: {
+  readonly onContextLost?: (() => void) | undefined;
+}) {
+  const { gl } = useThree();
+
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const handleContextLost = (ev: Event) => {
+      ev.preventDefault();
+      onContextLost?.();
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    return () => {
+      canvas.removeEventListener("webglcontextlost", handleContextLost, false);
+    };
+  }, [gl, onContextLost]);
+
+  return null;
 }
 
 export default function VerificationLatticeScene(props: VerificationLatticeSceneProps) {
@@ -280,6 +304,7 @@ export default function VerificationLatticeScene(props: VerificationLatticeScene
       <ambientLight intensity={0.45} />
       <pointLight position={[6, 6, 6]} intensity={2.4} color="#ff4d6d" />
       <pointLight position={[-6, -4, -5]} intensity={1.1} color="#f59e0b" />
+      <WebGLContextGuard onContextLost={props.onContextLost} />
       <KernelFortress {...props} />
       <LtsDebrisCloud preset={props.preset} paused={props.paused} />
       <CameraRig preset={props.preset} paused={props.paused} />
