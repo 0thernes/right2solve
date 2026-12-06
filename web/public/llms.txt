@@ -1,0 +1,29 @@
+# right2solve.com
+
+> Entity-blind formal verification benchmark, zero-Mathlib Lean 4.35.0 proof suite, passive web/SRE forensic audit of `lefttosolve.com`, and reference Next.js 16 counter-architecture maintained by Alexander Stephen Donahue (`0thernes`, Independent Researcher, Spokane, WA, USA · ORCID `0009-0006-8168-9648`).
+
+- Epistemic Notice: Independent scientific & forensic audit — not peer reviewed (`0 / 2,000` Mega-Atlas grand problems retired).
+- Source Repository: https://github.com/0thernes/right2solve
+- Full Technical Index: https://right2solve.com/llms-full.txt
+- OpenAPI 3.1.0 Contract: https://right2solve.com/openapi.json
+- Security Policy (RFC 9116): https://right2solve.com/.well-known/security.txt
+
+## Application Routes
+
+- `/` — Executive Command Deck, 3D Verification Lattice, Headline KPI Strip, Live Delta, Quick ORMEC Simulator
+- `/scorecard` — 32-Benchmark Matrix, Interactive Lean-Parity ORMEC Simulator, Top-25 X-Ray, 1,237-Solver Scatter & Paginated Table
+- `/audit` — Dual 10-Class Rule R7 War Room (32 Math/Formal + 20 Cyber/SRE/Web = 52 unique findings)
+- `/explorer` — Corpus Explorer (40 Tier-I Papers, 17 Tier-II Builds, 120 Ledger Results, 9 External Resolutions, 4 Sovereign LTS Bridges)
+- `/forensics` — Passive Cyber, SRE & SEO Header Diff (`right2solve.com` vs `lefttosolve.com` vs `wiki.lefttosolve.com`)
+- `/paper` — Publication-Grade AMS-LaTeX White Paper Reader, PDF Download, BibTeX & CFF Citation
+- `/verify` — Verbatim Lean 4.35.0 `#print axioms` (`[propext, Quot.sound]`), 6-Kernel Replay, SHA-256 Receipts, Clean-Clone Protocol
+
+## Read-Only JSON APIs (Zero Auth, Zod-Validated, A37 Budgeted)
+
+- `GET /api/health` (< 1 KB): Liveness, `VERSION`, and SHA-256 dataset integrity check
+- `GET /api/scorecard` (< 45 KB): Unified Dec 5 scorecard, 32 benchmarks, 15 entities, dynamic ORMEC weights (`wA`, `wF`, `wR`, `wC`)
+- `GET /api/solvers` (< 25 KB/page, `?view=scatter` < 45 KB gzipped): Paginated 1,237 anonymized/named solver telemetry
+- `GET /api/audit` (< 55 KB): Filterable 52 single-class Rule R7 findings (`domain`, `class`/`r7_class`, `severity`, `q`)
+- `GET /api/explorer` (< 65 KB): Filterable 40 Tier-I + 17 Tier-II corpus metadata & 4 sovereign LTS bridges (`tier`, `q`)
+- `GET /api/live-delta` (< 15 KB): Hybrid passive allowlisted live probes with deterministic `pinned_baseline` fallback
+- `GET /api/web-forensics` (< 25 KB): Passive header/latency/payload/SEO comparison merged with pinned TLS snapshot

@@ -1,0 +1,1173 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "right2solve Forensic Benchmark & Counter-Architecture API",
+    "version": "1.0.0",
+    "summary": "Read-only, zero-auth API serving Lean-parity ORMEC scoring, anonymized solver telemetry, 52 Rule R7 findings, corpus metadata, health, and passive live forensics.",
+    "description": "Contract for all 7 Route Handlers under `/api/*` (`web/src/app/api/*/route.ts`).\nEvery endpoint enforces Zod query validation (`400` JSON on invalid input), strict A+ security headers,\nhardcoded passive-probe allowlists (zero SSRF), and Build Standard A37 payload byte budgets.\n",
+    "contact": {
+      "name": "Alexander Stephen Donahue",
+      "email": "0_0@0thernes.art",
+      "url": "https://right2solve.com"
+    },
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://right2solve.com",
+      "description": "Production (Vercel)"
+    },
+    {
+      "url": "http://localhost:3000",
+      "description": "Local Next.js server"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Liveness and SHA-256 dataset integrity check (A34, < 1 KB)",
+        "description": "Budget < 1 KB. Cache-Control no-store.",
+        "responses": {
+          "200": {
+            "description": "Service healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scorecard": {
+      "get": {
+        "operationId": "getScorecard",
+        "summary": "Unified Dec 5 scorecard, 32-benchmark matrix, 15 entity metrics, and LTS ledger breakdown (< 45 KB)",
+        "description": "Budget < 45 KB. Computes entity-blind ASOI/FVTAI/RSEI/RCTI/ORMEC parity.",
+        "parameters": [
+          {
+            "name": "wA",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "name": "wF",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 30
+            }
+          },
+          {
+            "name": "wR",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "wC",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scorecard dataset and computed rankings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScorecardResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid weight query parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/solvers": {
+      "get": {
+        "operationId": "getSolvers",
+        "summary": "Paginated 1,237 solver table (< 25 KB/page) or compact scatter view (< 45 KB gzipped)",
+        "description": "Budget < 25 KB/page (table, limit <= 100) or < 45 KB gzipped (?view=scatter).",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "table",
+                "scatter"
+              ],
+              "default": "table"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "rank",
+                "official_points",
+                "confirmed_research",
+                "flagged_rate_bps",
+                "total_prs"
+              ],
+              "default": "rank"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "asc"
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Optional alias for `order` (`asc` or `desc`).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Case-insensitive handle substring filter (spaces allowed; `..` and HTML/SQL/path metacharacters rejected with HTTP 400).",
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_#.: -]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated solver rows or scatter array",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolversResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter (negative page, limit > 100, bad enum, or disallowed pattern)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit": {
+      "get": {
+        "operationId": "getAudit",
+        "summary": "Dual 10-Class Rule R7 audit findings (32 Math/Formal + 20 Cyber/SRE/Web, < 55 KB)",
+        "description": "Budget < 55 KB. Each finding carries exactly one canonical Rule R7 class.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "math_formal",
+                "cyber_web"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "class",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "bug",
+                "error",
+                "issue",
+                "problem",
+                "concern",
+                "dilemma",
+                "conflict",
+                "gap",
+                "hole",
+                "blindspot"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "r7_class",
+            "in": "query",
+            "description": "Canonical alias for `class` (Rule R7 single-class filter).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "bug",
+                "error",
+                "issue",
+                "problem",
+                "concern",
+                "dilemma",
+                "conflict",
+                "gap",
+                "hole",
+                "blindspot"
+              ]
+            }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "critical",
+                "high",
+                "medium"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Case-insensitive search query (spaces allowed; `..` and HTML/SQL/path metacharacters rejected with HTTP 400).",
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_#.: -]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered Rule R7 findings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid domain, class, or search query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/explorer": {
+      "get": {
+        "operationId": "getExplorer",
+        "summary": "Corpus explorer covering 40 Tier-I papers, 17 Tier-II builds, 120 ledger entries, and 4 sovereign bridges (< 65 KB)",
+        "description": "Budget < 65 KB.",
+        "parameters": [
+          {
+            "name": "tier",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "tier1",
+                "tier2",
+                "bridges"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Case-insensitive corpus search query (spaces allowed; `..` and HTML/SQL/path metacharacters rejected with HTTP 400).",
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_#.: -]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Projected corpus explorer payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplorerResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/live-delta": {
+      "get": {
+        "operationId": "getLiveDelta",
+        "summary": "Hybrid lightweight live passive probes with deterministic pinned baseline fallback (< 15 KB)",
+        "description": "Budget < 15 KB. Resolves <= 6,000 ms with HTTP 200 and freshness pinned_baseline if upstream stalls or returns 403/500.",
+        "responses": {
+          "200": {
+            "description": "Live or pinned baseline probe telemetry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveDeltaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/web-forensics": {
+      "get": {
+        "operationId": "getWebForensics",
+        "summary": "Passive Cyber, SRE & SEO header/latency/payload comparison merged with pinned snapshot (< 25 KB)",
+        "description": "Budget < 25 KB.",
+        "responses": {
+          "200": {
+            "description": "Web forensics comparison matrix",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebForensicsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error",
+          "code"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "BAD_QUERY_PARAM"
+            ]
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "version",
+          "dataset_sha256_ok",
+          "uptime_s",
+          "checked_utc"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "dataset_sha256_ok": {
+            "type": "boolean"
+          },
+          "uptime_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "checked_utc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "EntityMetrics": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "role",
+          "frozen_pdfs",
+          "dois",
+          "swhids",
+          "has_orcid",
+          "confirmed_research",
+          "reviewed_total",
+          "flagged_bogus",
+          "independent_kernels",
+          "zero_mathlib_pct",
+          "choice_free_pct",
+          "proved_theorems",
+          "has_palomar_tamper",
+          "has_nonvacuity_adversarial",
+          "zero_native_custom_ax",
+          "auto_implicit_false",
+          "oracle_languages",
+          "has_slsa",
+          "has_rfc3161",
+          "has_ots",
+          "fair4rs_passed",
+          "has_claims_ledger",
+          "has_prereg_limits",
+          "raw_catalog_proofs",
+          "confirmed_oeis_forum",
+          "nine_day_prs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "frozen_pdfs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dois": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "swhids": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "has_orcid": {
+            "type": "boolean"
+          },
+          "confirmed_research": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reviewed_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "flagged_bogus": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "independent_kernels": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "zero_mathlib_pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "choice_free_pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "proved_theorems": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "has_palomar_tamper": {
+            "type": "boolean"
+          },
+          "has_nonvacuity_adversarial": {
+            "type": "boolean"
+          },
+          "zero_native_custom_ax": {
+            "type": "boolean"
+          },
+          "auto_implicit_false": {
+            "type": "boolean"
+          },
+          "oracle_languages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "has_slsa": {
+            "type": "boolean"
+          },
+          "has_rfc3161": {
+            "type": "boolean"
+          },
+          "has_ots": {
+            "type": "boolean"
+          },
+          "fair4rs_passed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
+          },
+          "has_claims_ledger": {
+            "type": "boolean"
+          },
+          "has_prereg_limits": {
+            "type": "boolean"
+          },
+          "raw_catalog_proofs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confirmed_oeis_forum": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "nine_day_prs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "ScoreBreakdown": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "asoi",
+          "fvtai",
+          "rsei",
+          "rcti",
+          "ormec1000"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "string"
+          },
+          "asoi": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "fvtai": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "rsei": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "rcti": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "ormec1000": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        }
+      },
+      "ScorecardResponse": {
+        "type": "object",
+        "required": [
+          "snapshot_utc",
+          "weights",
+          "entities",
+          "scores",
+          "benchmarks",
+          "lts_ledger"
+        ],
+        "properties": {
+          "snapshot_utc": {
+            "type": "string"
+          },
+          "weights": {
+            "type": "object",
+            "required": [
+              "wA",
+              "wF",
+              "wR",
+              "wC"
+            ],
+            "properties": {
+              "wA": {
+                "type": "integer"
+              },
+              "wF": {
+                "type": "integer"
+              },
+              "wR": {
+                "type": "integer"
+              },
+              "wC": {
+                "type": "integer"
+              }
+            }
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityMetrics"
+            }
+          },
+          "scores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScoreBreakdown"
+            }
+          },
+          "benchmarks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "lts_ledger": {
+            "type": "object"
+          }
+        }
+      },
+      "SolverRecord": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rank",
+          "handle",
+          "is_named",
+          "official_points",
+          "total_prs",
+          "confirmed_open",
+          "confirmed_research",
+          "flagged_bogus",
+          "flagged_rate_bps",
+          "pending_prs"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "handle": {
+            "type": "string"
+          },
+          "is_named": {
+            "type": "boolean"
+          },
+          "official_points": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total_prs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confirmed_open": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confirmed_research": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "flagged_bogus": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "flagged_rate_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "pending_prs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "SolversResponse": {
+        "type": "object",
+        "required": [
+          "view",
+          "total",
+          "page",
+          "limit",
+          "rows"
+        ],
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "table",
+              "scatter"
+            ]
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SolverRecord"
+            }
+          }
+        }
+      },
+      "AuditFinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "domain",
+          "r7_class",
+          "severity",
+          "title",
+          "evidence_summary",
+          "source_anchor",
+          "r2s_defense"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "math_formal",
+              "cyber_web"
+            ]
+          },
+          "r7_class": {
+            "type": "string",
+            "enum": [
+              "bug",
+              "error",
+              "issue",
+              "problem",
+              "concern",
+              "dilemma",
+              "conflict",
+              "gap",
+              "hole",
+              "blindspot"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "evidence_summary": {
+            "type": "string"
+          },
+          "source_anchor": {
+            "type": "string"
+          },
+          "r2s_defense": {
+            "type": "string"
+          }
+        }
+      },
+      "AuditResponse": {
+        "type": "object",
+        "required": [
+          "total",
+          "counts_by_class",
+          "findings"
+        ],
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "counts_by_class": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "counts_by_domain": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditFinding"
+            }
+          }
+        }
+      },
+      "PaperRecord": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "version",
+          "commit_sha",
+          "lean_theorems",
+          "zero_mathlib",
+          "kernels",
+          "tier"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "commit_sha": {
+            "type": "string"
+          },
+          "lean_theorems": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "zero_mathlib": {
+            "type": "boolean"
+          },
+          "kernels": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "zenodo_doi": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "swhid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "tier1",
+              "tier2"
+            ]
+          }
+        }
+      },
+      "ExplorerResponse": {
+        "type": "object",
+        "required": [
+          "summary",
+          "papers",
+          "bridges"
+        ],
+        "properties": {
+          "summary": {
+            "type": "object"
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaperRecord"
+            }
+          },
+          "bridges": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "LiveDeltaResponse": {
+        "type": "object",
+        "required": [
+          "checked_utc",
+          "freshness",
+          "probes"
+        ],
+        "properties": {
+          "checked_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "freshness": {
+            "type": "string",
+            "enum": [
+              "live",
+              "pinned_baseline"
+            ]
+          },
+          "probes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "target",
+                "freshness",
+                "http_status",
+                "ttfb_ms"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string"
+                },
+                "freshness": {
+                  "type": "string",
+                  "enum": [
+                    "live",
+                    "pinned_baseline"
+                  ]
+                },
+                "http_status": {
+                  "type": "integer"
+                },
+                "ttfb_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "observed_title_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "paper_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "WebForensicsSnapshot": {
+        "type": "object",
+        "required": [
+          "target_origin",
+          "checked_utc",
+          "freshness",
+          "http_status",
+          "ttfb_ms",
+          "headers",
+          "seo_flags",
+          "countries_status"
+        ],
+        "properties": {
+          "target_origin": {
+            "type": "string"
+          },
+          "checked_utc": {
+            "type": "string"
+          },
+          "freshness": {
+            "type": "string",
+            "enum": [
+              "live",
+              "pinned_baseline",
+              "pinned_snapshot"
+            ]
+          },
+          "http_status": {
+            "type": "integer"
+          },
+          "ttfb_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tls_cipher": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payload_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "seo_flags": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          },
+          "countries_status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "WebForensicsResponse": {
+        "type": "object",
+        "required": [
+          "checked_utc",
+          "freshness",
+          "origins"
+        ],
+        "properties": {
+          "checked_utc": {
+            "type": "string"
+          },
+          "freshness": {
+            "type": "string",
+            "enum": [
+              "live",
+              "pinned_baseline"
+            ]
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebForensicsSnapshot"
+            }
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

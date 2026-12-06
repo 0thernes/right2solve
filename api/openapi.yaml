@@ -87,9 +87,14 @@ paths:
         - name: order
           in: query
           schema: { type: string, enum: [asc, desc], default: asc }
+        - name: dir
+          in: query
+          description: Optional alias for `order` (`asc` or `desc`).
+          schema: { type: string, enum: [asc, desc] }
         - name: q
           in: query
-          schema: { type: string, maxLength: 64, pattern: "^[A-Za-z0-9_#.-]*$" }
+          description: Case-insensitive handle substring filter (spaces allowed; `..` and HTML/SQL/path metacharacters rejected with HTTP 400).
+          schema: { type: string, maxLength: 64, pattern: "^[A-Za-z0-9_#.: -]*$" }
       responses:
         "200":
           description: Paginated solver rows or scatter array
@@ -118,9 +123,22 @@ paths:
             type: string
             enum: [all, bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot]
             default: all
+        - name: r7_class
+          in: query
+          description: Canonical alias for `class` (Rule R7 single-class filter).
+          schema:
+            type: string
+            enum: [all, bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot]
+        - name: severity
+          in: query
+          schema:
+            type: string
+            enum: [all, critical, high, medium]
+            default: all
         - name: q
           in: query
-          schema: { type: string, maxLength: 64, pattern: "^[A-Za-z0-9_./:-]*$" }
+          description: Case-insensitive search query (spaces allowed; `..` and HTML/SQL/path metacharacters rejected with HTTP 400).
+          schema: { type: string, maxLength: 64, pattern: "^[A-Za-z0-9_#.: -]*$" }
       responses:
         "200":
           description: Filtered Rule R7 findings
@@ -145,7 +163,8 @@ paths:
           schema: { type: string, enum: [all, tier1, tier2, bridges], default: all }
         - name: q
           in: query
-          schema: { type: string, maxLength: 64, pattern: "^[A-Za-z0-9_.-]*$" }
+          description: Case-insensitive corpus search query (spaces allowed; `..` and HTML/SQL/path metacharacters rejected with HTTP 400).
+          schema: { type: string, maxLength: 64, pattern: "^[A-Za-z0-9_#.: -]*$" }
       responses:
         "200":
           description: Projected corpus explorer payload
@@ -361,6 +380,9 @@ components:
         counts_by_class:
           type: object
           additionalProperties: { type: integer }
+        counts_by_domain:
+          type: object
+          additionalProperties: { type: integer }
         findings:
           type: array
           items: { $ref: "#/components/schemas/AuditFinding" }
@@ -428,9 +450,13 @@ components:
         countries_status: { type: ["integer", "null"] }
     WebForensicsResponse:
       type: object
-      required: [checked_utc, origins]
+      required: [checked_utc, freshness, origins]
       properties:
         checked_utc: { type: string }
+        freshness: { type: string, enum: [live, pinned_baseline] }
         origins:
           type: array
           items: { $ref: "#/components/schemas/WebForensicsSnapshot" }
+        routes:
+          type: array
+          items: { type: object }

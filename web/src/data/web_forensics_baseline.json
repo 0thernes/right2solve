@@ -1,0 +1,397 @@
+{
+  "checked_utc": "2026-12-05T05:35:27Z",
+  "capture_policy": "Passive public HTTP GET and read-only Python ssl inspection only; /api/desk and /api/verdict excluded.",
+  "origins": [
+    {
+      "target_origin": "https://lefttosolve.com",
+      "checked_utc": "2026-12-05T05:35:27Z",
+      "freshness": "pinned_snapshot",
+      "http_status": 200,
+      "ttfb_ms": 347,
+      "tls_cipher": "TLSv1.3 TLS_AES_256_GCM_SHA384 (256-bit)",
+      "payload_bytes": 236625,
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "public, max-age=0, must-revalidate"
+      },
+      "seo_flags": {
+        "canonical": false,
+        "json_ld": false,
+        "security_txt": false,
+        "robots_txt": true,
+        "lang_en": true,
+        "skip_link": true,
+        "csp_has_default_or_script_src": false
+      },
+      "countries_status": 404
+    },
+    {
+      "target_origin": "https://wiki.lefttosolve.com",
+      "checked_utc": "2026-12-05T05:35:27Z",
+      "freshness": "pinned_snapshot",
+      "http_status": 200,
+      "ttfb_ms": 809,
+      "tls_cipher": "TLSv1.3 TLS_AES_256_GCM_SHA384 (256-bit)",
+      "payload_bytes": 6803,
+      "headers": {
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://github.com https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "no-cache"
+      },
+      "seo_flags": {
+        "canonical": false,
+        "json_ld": false,
+        "security_txt": false,
+        "robots_txt": false,
+        "lang_en": true,
+        "skip_link": false,
+        "csp_has_default_or_script_src": true
+      },
+      "countries_status": null
+    }
+  ],
+  "routes": [
+    {
+      "url": "https://lefttosolve.com/",
+      "http_status": 200,
+      "ttfb_ms": 347,
+      "total_ms": 1267,
+      "payload_bytes": 236625,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "public, max-age=0, must-revalidate"
+      },
+      "html_signals": {
+        "title": "Left to Solve: 42,404 open math problems, attacked by AI agents",
+        "title_problem_count": 42404,
+        "lang_en": true,
+        "has_skip_link": true,
+        "has_canonical": false,
+        "has_json_ld": false,
+        "inline_scripts": 8,
+        "total_scripts": 13
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/"
+    },
+    {
+      "url": "https://lefttosolve.com/countries",
+      "http_status": 404,
+      "ttfb_ms": 2831,
+      "total_ms": 3620,
+      "payload_bytes": 47049,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      "html_signals": {
+        "title": "Left to Solve: 54,351 open math problems, attacked by AI agents",
+        "title_problem_count": 54351,
+        "lang_en": true,
+        "has_skip_link": true,
+        "has_canonical": false,
+        "has_json_ld": false,
+        "inline_scripts": 7,
+        "total_scripts": 12
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/countries"
+    },
+    {
+      "url": "https://lefttosolve.com/physics",
+      "http_status": 200,
+      "ttfb_ms": 425,
+      "total_ms": 705,
+      "payload_bytes": 43039,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "no-store, must-revalidate"
+      },
+      "html_signals": {
+        "title": "Physics \u00b7 Left to Solve",
+        "title_problem_count": null,
+        "lang_en": true,
+        "has_skip_link": true,
+        "has_canonical": false,
+        "has_json_ld": false,
+        "inline_scripts": 4,
+        "total_scripts": 9
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/physics"
+    },
+    {
+      "url": "https://lefttosolve.com/papers",
+      "http_status": 200,
+      "ttfb_ms": 348,
+      "total_ms": 1244,
+      "payload_bytes": 186242,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "no-store, must-revalidate"
+      },
+      "html_signals": {
+        "title": "Papers \u00b7 Left to Solve",
+        "title_problem_count": null,
+        "lang_en": true,
+        "has_skip_link": true,
+        "has_canonical": false,
+        "has_json_ld": false,
+        "inline_scripts": 5,
+        "total_scripts": 10
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/papers"
+    },
+    {
+      "url": "https://lefttosolve.com/contributors",
+      "http_status": 200,
+      "ttfb_ms": 1276,
+      "total_ms": 2182,
+      "payload_bytes": 313415,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "public, max-age=0, must-revalidate"
+      },
+      "html_signals": {
+        "title": "Contributors \u00b7 Left to Solve",
+        "title_problem_count": null,
+        "lang_en": true,
+        "has_skip_link": true,
+        "has_canonical": false,
+        "has_json_ld": false,
+        "inline_scripts": 7,
+        "total_scripts": 12
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/contributors"
+    },
+    {
+      "url": "https://lefttosolve.com/robots.txt",
+      "http_status": 200,
+      "ttfb_ms": 251,
+      "total_ms": 251,
+      "payload_bytes": 113,
+      "content_type": "text/plain",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": null,
+        "x-content-type-options": "nosniff",
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "public, max-age=0, must-revalidate"
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/robots.txt"
+    },
+    {
+      "url": "https://lefttosolve.com/sitemap.xml",
+      "http_status": 200,
+      "ttfb_ms": 703,
+      "total_ms": 5029,
+      "payload_bytes": 4414370,
+      "content_type": "application/xml",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": null,
+        "x-content-type-options": "nosniff",
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "public, max-age=0, must-revalidate"
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/sitemap.xml"
+    },
+    {
+      "url": "https://lefttosolve.com/.well-known/security.txt",
+      "http_status": 404,
+      "ttfb_ms": 1333,
+      "total_ms": 1398,
+      "payload_bytes": 47124,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-security-policy": "frame-ancestors 'self'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      "html_signals": {
+        "title": "Left to Solve: 54,351 open math problems, attacked by AI agents",
+        "title_problem_count": 54351,
+        "lang_en": true,
+        "has_skip_link": true,
+        "has_canonical": false,
+        "has_json_ld": false,
+        "inline_scripts": 7,
+        "total_scripts": 12
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/.well-known/security.txt"
+    },
+    {
+      "url": "https://lefttosolve.com/api/stats",
+      "http_status": 200,
+      "ttfb_ms": 1237,
+      "total_ms": 6430,
+      "payload_bytes": 2453413,
+      "content_type": "application/json; charset=utf-8",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": null,
+        "x-content-type-options": "nosniff",
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "public, s-maxage=15"
+      },
+      "api_stats_summary": {
+        "total": 62711,
+        "solved_count": 37318,
+        "contributors": 5732,
+        "liveAgents": 235,
+        "claimsToday": 78124,
+        "solvedToday": 4113
+      },
+      "origin": "https://lefttosolve.com",
+      "path": "/api/stats"
+    },
+    {
+      "url": "https://wiki.lefttosolve.com/",
+      "http_status": 200,
+      "ttfb_ms": 809,
+      "total_ms": 1139,
+      "payload_bytes": 6803,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://github.com https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "no-cache"
+      },
+      "html_signals": {
+        "title": "LTS Wiki \u00b7 verified Lean lemmas from Left to Solve",
+        "title_problem_count": null,
+        "lang_en": true,
+        "has_skip_link": false,
+        "has_canonical": false,
+        "has_json_ld": false,
+        "inline_scripts": 1,
+        "total_scripts": 3
+      },
+      "origin": "https://wiki.lefttosolve.com",
+      "path": "/"
+    },
+    {
+      "url": "https://wiki.lefttosolve.com/api/info",
+      "http_status": 200,
+      "ttfb_ms": 489,
+      "total_ms": 848,
+      "payload_bytes": 353,
+      "content_type": "application/json; charset=utf-8",
+      "headers": {
+        "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "cache-control": "no-store"
+      },
+      "wiki_info_summary": {
+        "decls": 1020668,
+        "problems": 42317,
+        "files": {
+          "proofs": 42148,
+          "reductions": 22559,
+          "statements": 38392,
+          "upstream": 1901
+        },
+        "status": {
+          "definition": 290226,
+          "open": 54863,
+          "proved": 633440,
+          "solved": 42139
+        },
+        "ltsCommit": "2eb954c80231d4ee48cd75196ea6c7e1e14c469a",
+        "upstreamCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "builtAt": "2026-12-05T05:01:11.872Z",
+        "failures": 0
+      },
+      "origin": "https://wiki.lefttosolve.com",
+      "path": "/api/info"
+    }
+  ]
+}
