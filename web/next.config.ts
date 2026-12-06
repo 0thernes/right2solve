@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   outputFileTracingIncludes: {
     "/api/**": ["./src/data/*.json"],
+    "/verify": ["./src/data/axioms-verbatim.txt"],
+    "/paper": ["./public/paper/*.pdf"],
   },
   async headers() {
     return [

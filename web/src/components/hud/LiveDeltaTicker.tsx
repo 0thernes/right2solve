@@ -100,8 +100,8 @@ export function LiveDeltaTicker({ initialData }: LiveDeltaTickerProps) {
       aria-label="Passive live telemetry ticker"
       className="border-b border-[#94a3b8]/15 bg-[#0b0b10]/95"
     >
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-1.5 font-mono text-[11px] sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-1.5 font-mono text-[11px] sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {/* Freshness Badge */}
           <span
             className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 font-semibold tracking-wider ${
@@ -144,19 +144,19 @@ export function LiveDeltaTicker({ initialData }: LiveDeltaTickerProps) {
               HTTP {countriesProbe?.http_status ?? 404}
             </span>
             {countriesProbe?.observed_title_count ? (
-              <span className="hidden text-[#94a3b8] md:inline">
-                (shell title: {countriesProbe.observed_title_count.toLocaleString("en-US")})
+              <span className="hidden text-[#94a3b8] xl:inline">
+                (shell: {countriesProbe.observed_title_count.toLocaleString("en-US")})
               </span>
             ) : null}
           </span>
 
           {/* 0thernes Archive Papers */}
-          <span className="hidden items-center gap-1.5 text-[#94a3b8] sm:inline-flex">
-            <span>0thernes Archive:</span>
+          <span className="hidden items-center gap-1.5 text-[#94a3b8] lg:inline-flex">
+            <span>0thernes:</span>
             <span className="font-mono-tabular font-semibold text-[#34d399]">
               {archiveProbe?.paper_count ?? 40} Tier-I Papers
             </span>
-            <span className="text-[#94a3b8]">(LTS /papers: 0)</span>
+            <span className="hidden text-[#94a3b8] xl:inline">(LTS /papers: 0)</span>
           </span>
         </div>
 

@@ -228,7 +228,11 @@ export function SecurityHeaderDiffTable({
       {
         control: "Permissions-Policy",
         category: "Browser APIs",
-        r2s: summarizePresence(headerStr(r2s, "permissions-policy"), "11 APIs locked ()"),
+        r2s: (() => {
+          const pp = headerStr(r2s, "permissions-policy");
+          const count = pp ? pp.split(",").filter((s) => s.trim().length > 0).length : 0;
+          return summarizePresence(pp, count > 0 ? `${count} APIs locked ()` : undefined);
+        })(),
         lts: summarizePresence(headerStr(lts, "permissions-policy")),
         wiki: summarizePresence(headerStr(wiki, "permissions-policy")),
       },

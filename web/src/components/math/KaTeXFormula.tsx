@@ -53,6 +53,14 @@ export const FORMULAS = {
     label: "Banic & Elezovic Conj. 7.7 Exact Closed Form",
     tex: String.raw`a_{\triangle} = \frac{1}{32} - \frac{4\sqrt{3}}{243}`,
   },
+  shannon_c25: {
+    label: "Odd-Cycle Zero-Error Shannon Capacity Lower Bound (0TH-2026-016)",
+    tex: String.raw`\Theta(C_{25}) \ge 12.344196091426841 > 23125^{1/4} \approx 12.3316`,
+  },
+  ame_4_4_cnot: {
+    label: "Global 7-CNOT Optimality & SL_4(Z) Perfect-Tensor Family (0TH-2026-034)",
+    tex: String.raw`\min_{U \in \mathrm{GL}_4(\mathbb{F}_2)} \mathrm{CNOT}\!\left(\mathrm{AME}(4,4)\right) = 7,\quad M_{\mathbb{Z}} \in \mathrm{SL}_4(\mathbb{Z}) \implies \mathrm{AME}(4, n^2)\;\forall\, n \ge 1`,
+  },
   mazzotta_erratum: {
     label: "Mazzotta (2020/2025) Published Erratum",
     tex: String.raw`\left|\mathrm{Pentagon}(3)\right| = 198 \neq 202 \quad (1\,115\text{ labeled solutions})`,
@@ -99,7 +107,7 @@ export function KaTeXFormula({
 
   return (
     <figure
-      className={`r2s-katex rounded-md border border-[#94a3b8]/20 bg-[#0b0b10] px-4 py-3 ${className}`}
+      className={`r2s-katex min-w-0 max-w-full overflow-hidden rounded-md border border-[#94a3b8]/20 bg-[#0b0b10] px-4 py-3 ${className}`}
     >
       {showLabel ? (
         <figcaption className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ff4d6d]">
@@ -107,7 +115,7 @@ export function KaTeXFormula({
         </figcaption>
       ) : null}
       <div
-        className="overflow-x-auto py-1"
+        className="min-w-0 max-w-full overflow-x-auto py-1"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </figure>

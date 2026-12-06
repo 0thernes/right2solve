@@ -1,0 +1,48 @@
+'Right2SolveScoring.fidelityPts_le_200' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.asoi_le_1000' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.fvtai_le_1000' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.rsei_le_1000' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.rcti_le_1000' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.ormec1000_le_100000' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.nat_log2_mono' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.asoi_mono_pdfs' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.fvtai_mono_kernels' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.fvtai_mono_theorems' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.rsei_mono_oracles' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.rcti_mono_raw' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.othernes_scores_exact' does not depend on any axioms
+'Right2SolveScoring.lts_benchmarks_scores_exact' does not depend on any axioms
+'Right2SolveScoring.othernes_beats_all_standard' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.othernes_gt_3x_all_standard' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.simplex_dominance_sufficient' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.componentwise_strict_dominance' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.othernes_dominates_simplex_le50' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.lts_total_proofs_eq' does not depend on any axioms
+'Right2SolveScoring.lts_total_points_eq' does not depend on any axioms
+'Right2SolveScoring.lts_non_confirmed_points_gt_871_per_mille' does not depend on any axioms
+'Right2SolveScoring.lts_open_review_total_eq' does not depend on any axioms
+'Right2SolveScoring.lts_flagged_gt_230_per_mille' does not depend on any axioms
+'Right2SolveScoring.lts_arxiv_non_novel_gt_944_per_mille' does not depend on any axioms
+'Right2SolveScoring.lts_wikipedia_zero_confirmed' does not depend on any axioms
+'Right2SolveScoring.lts_daily_velocity_conservation' does not depend on any axioms
+'Right2SolveScoring.lts_polarity_and_community_conservation' does not depend on any axioms
+'Right2SolveScoring.NonVacuity.nonvac_standard_weights_admissible' does not depend on any axioms
+'Right2SolveScoring.NonVacuity.nonvac_simplex_corner_weights_admissible' does not depend on any axioms
+'Right2SolveScoring.NonVacuity.nonvac_othernes_valid_and_saturates_asoi' does not depend on any axioms
+'Right2SolveScoring.NonVacuity.nonvac_all_entities_valid' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.NonVacuity.nonvac_lts_benchmarks_nonempty' does not depend on any axioms
+'Right2SolveScoring.NonVacuity.nonvac_fidelity_edge_branches' does not depend on any axioms
+'Right2SolveScoring.NonVacuity.nonvac_dominance_witness' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.AdversarialTests.jleguina_beats_othernes_at_pure_rcti' does not depend on any axioms
+'Right2SolveScoring.AdversarialTests.marcusbuffett_beats_othernes_at_pure_rcti' does not depend on any axioms
+'Right2SolveScoring.AdversarialTests.not_simplex_dominance_at_wC_100' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.AdversarialTests.not_simplex_dominance_at_wC_51' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.AdversarialTests.refute_asoi_tighter_cap_999' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.AdversarialTests.refute_ormec_tighter_cap_99999' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.AdversarialTests.refute_lts_all_positive_fidelity' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.Palomar.p01_subindex_and_ormec_bounds' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.Palomar.p02_monotonicity_laws' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.Palomar.p03_othernes_exact_and_3x_standard_dominance' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.Palomar.p04_othernes_dominates_simplex_le50' depends on axioms: [propext, Quot.sound]
+'Right2SolveScoring.Palomar.p05_lts_ledger_conservation_and_noise_bounds' does not depend on any axioms
+'Right2SolveScoring.Palomar.p06_nonvacuity_and_honest_crossover_boundaries' depends on axioms: [propext, Quot.sound]

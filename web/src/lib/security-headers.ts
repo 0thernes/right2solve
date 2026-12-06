@@ -43,7 +43,6 @@ export const PERMISSIONS_POLICY = [
   "microphone=()",
   "payment=()",
   "usb=()",
-  "interest-cohort=()",
 ].join(", ");
 
 export interface SecurityHeaderEntry {

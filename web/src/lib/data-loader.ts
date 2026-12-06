@@ -116,3 +116,37 @@ export function verifyDatasetsSha256(): boolean {
 export function getUptimeSeconds(): number {
   return Math.max(0, Math.round((Date.now() - PROCESS_STARTED_AT_MS) / 100) / 10);
 }
+
+/**
+ * Reads the verbatim 48-line Lean 4.35.0 `#print axioms` output from
+ * `web/src/data/axioms-verbatim.txt` (byte-identical mirror of `lean/AXIOMS_VERBATIM.txt`
+ * so Vercel deploys with `Root Directory = web` never read outside `web/`).
+ */
+export function getVerbatimAxiomsText(): string {
+  const candidates = [
+    join(process.cwd(), "src", "data", "axioms-verbatim.txt"),
+    join(process.cwd(), "web", "src", "data", "axioms-verbatim.txt"),
+    join(process.cwd(), "lean", "AXIOMS_VERBATIM.txt"),
+  ];
+  for (const candidate of candidates) {
+    if (existsSync(/*turbopackIgnore: true*/ candidate)) {
+      return readFileSync(/*turbopackIgnore: true*/ candidate, "utf8").trimEnd();
+    }
+  }
+  throw new Error("axioms-verbatim.txt missing from web/src/data/");
+}
+
+export const WHITE_PAPER_PDF_PUBLIC_PATH = "/paper/Donahue_2026_right2solve_forensic_audit.pdf";
+
+/**
+ * Server-side existence check for the frozen AMS-LaTeX PDF (Pre-Flight Ruling).
+ * Returns false pre-Task 7 (so `/paper` renders a clean compiling badge with zero 404 links)
+ * and automatically flips to true once Task 7 writes `web/public/paper/Donahue_2026_right2solve_forensic_audit.pdf`.
+ */
+export function checkWhitePaperPdfExists(): boolean {
+  const candidates = [
+    join(process.cwd(), "public", "paper", "Donahue_2026_right2solve_forensic_audit.pdf"),
+    join(process.cwd(), "web", "public", "paper", "Donahue_2026_right2solve_forensic_audit.pdf"),
+  ];
+  return candidates.some((candidate) => existsSync(/*turbopackIgnore: true*/ candidate));
+}

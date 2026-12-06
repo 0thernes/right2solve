@@ -418,9 +418,26 @@ describe("Backend API Contracts, Byte Budgets, Failure Injection & Security Hard
     expect(byKey.get("permissions-policy")).toContain("camera=()");
     expect(byKey.get("permissions-policy")).toContain("microphone=()");
     expect(byKey.get("permissions-policy")).toContain("geolocation=()");
+    expect(byKey.get("permissions-policy")).not.toContain("interest-cohort");
+    expect(byKey.get("permissions-policy")).not.toContain("browsing-topics");
     expect(byKey.get("cross-origin-opener-policy")).toBe("same-origin");
     expect(byKey.get("cross-origin-resource-policy")).toBe("same-origin");
     expect(byKey.get("x-dns-prefetch-control")).toBe("off");
+  });
+
+  it("keeps web/src/data/axioms-verbatim.txt byte-identical to lean/AXIOMS_VERBATIM.txt with zero Classical.choice", () => {
+    const leanAxiomsPath = resolve(import.meta.dirname, "../../lean/AXIOMS_VERBATIM.txt");
+    const webAxiomsPath = resolve(import.meta.dirname, "../src/data/axioms-verbatim.txt");
+    const leanRaw = readFileSync(leanAxiomsPath, "utf8");
+    const webRaw = readFileSync(webAxiomsPath, "utf8");
+    expect(webRaw).toBe(leanRaw);
+    const lines = webRaw
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    expect(lines).toHaveLength(48);
+    expect(webRaw).not.toContain("Classical.choice");
+    expect(webRaw).not.toContain("sorryAx");
   });
 
   it("keeps Dual-Voice copy registers distinct while preserving identical epistemic boundaries", () => {

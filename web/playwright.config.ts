@@ -3,7 +3,22 @@
 
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3100";
+
+// Ensure loopback webServer health checks bypass any ambient HTTP(S) proxy
+const existingNoProxy = process.env.NO_PROXY ?? process.env.no_proxy ?? "";
+const loopbackHosts = ["127.0.0.1", "localhost"];
+const mergedNoProxy = Array.from(
+  new Set([
+    ...existingNoProxy
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean),
+    ...loopbackHosts,
+  ]),
+).join(",");
+process.env.NO_PROXY = mergedNoProxy;
+process.env.no_proxy = mergedNoProxy;
 
 export default defineConfig({
   testDir: "./tests",
@@ -30,8 +45,11 @@ export default defineConfig({
     ? {}
     : {
         webServer: {
-          command: "npm run start",
-          url: "http://localhost:3000/api/health",
+          command: "npm run start -- -p 3100 -H 127.0.0.1",
+          url: "http://127.0.0.1:3100/api/health",
+          env: {
+            LTS_PROBE_DISABLED: "1",
+          },
           reuseExistingServer: !process.env.CI,
           timeout: 60_000,
         },
