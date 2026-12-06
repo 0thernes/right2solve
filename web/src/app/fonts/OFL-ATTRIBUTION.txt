@@ -1,0 +1,4 @@
+Self-hosted variable WOFF2 web fonts bundled via next/font/local (zero runtime third-party CDN calls, offline-reproducible builds):
+- Space Grotesk (SIL Open Font License 1.1)
+- Inter (SIL Open Font License 1.1)
+- JetBrains Mono (SIL Open Font License 1.1)
