@@ -11,40 +11,48 @@ default:
 
 # Install pinned toolchains and dependencies
 setup:
-    @if [ -d web ] && [ -f web/package-lock.json ]; then (cd web && npm ci); else echo "web/ not initialized yet (planned Task 4)"; fi
-    @if [ -d lean ]; then (cd lean && lake exe cache get || true); else echo "lean/ not initialized yet (planned Task 3)"; fi
+    cd web && npm ci
+    cd lean && lake build --wfail
 
-# Build derived forensic datasets and verify SHA-256 manifest
+# Verify derived forensic datasets and exact Python rational oracle
 data:
     python3 scripts/build_datasets.py --verify-only
     python3 scripts/verify_scoring_oracle.py
 
-# Build and kernel-verify Lean 4.35.0 formal proofs
+# Build and kernel-verify Lean 4.35.0 formal proofs + README axiom parity
 lean:
     cd lean && lake build --wfail && lake env leanchecker --fresh Right2SolveScoring && lake env lean VerifyAxioms.lean
+    python3 scripts/check_readme_axioms.py
 
-# Run all automated tests (Python oracle/dataset + Lean axioms + Web Vitest + Playwright)
+# Run all automated tests (Python oracle/dataset + Lean axioms + Web Vitest + Playwright E2E)
 test:
-    @if [ -f tests/test_datasets_and_oracle.py ]; then python3 -m pytest tests/ -v; fi
-    @if [ -d lean ]; then (cd lean && lake build --wfail && lake env lean VerifyAxioms.lean); fi
-    @if [ -d web ] && [ -f web/package.json ]; then (cd web && npm test); fi
+    python3 -m pytest tests/test_datasets_and_oracle.py -v
+    cd lean && lake build --wfail && lake env lean VerifyAxioms.lean
+    python3 scripts/check_readme_axioms.py
+    cd web && npm test && npx playwright test
 
-# Run report-only linters and strict typechecks
+# Run report-only linters, strict Next/TS typecheck, and zero-LLC hygiene check
 lint:
-    @if [ -d web ] && [ -f web/package.json ]; then (cd web && npx tsc --noEmit && npm run lint); fi
+    cd web && npm run typecheck && npm run lint
     @echo "Checking zero unformed LLC claims..."
-    @! grep -rnE "0thernes[[:space:]]+LLC" --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=superpowers --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.lake --exclude-dir=.venv --exclude-dir=venv --exclude=justfile .
+    @! grep -rnE "0thernes[[:space:]]+LLC" --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=superpowers --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.lake --exclude-dir=.venv --exclude-dir=venv --exclude=justfile --exclude=ci.yml .
 
-# Build production web application
+# Build production web application (deterministic pinned passive probes)
 build:
-    cd web && npm run build
+    cd web && LTS_PROBE_DISABLED=1 npm run build
 
 # Compile publication-grade AMS-LaTeX white paper via Tectonic
 paper:
-    tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates
+    tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs
 
-# Clean-clone verification from data through formal proofs, web build, and tests
-reproduce: data lean build test
+# Verify SHA-256 checksums and manifest parity
+checksums:
+    cmp -s CHECKSUMS.sha256 MANIFEST.sha256
+    sha256sum -c CHECKSUMS.sha256
+    cd data && sha256sum -c MANIFEST.sha256
+
+# Clean-clone verification from data through formal proofs, web build, tests, and checksums
+reproduce: data lean lint build test checksums
     @echo "Clean-clone reproduction completed."
 
 # Score repository against Build Standard v1.2.0 (report-only)

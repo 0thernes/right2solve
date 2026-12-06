@@ -6,14 +6,16 @@ Start with `AGENTS.md` for canonical rules, identity/licensing constraints, and 
 
 ## Agent instructions
 
-- [AGENTS.md](AGENTS.md): canonical instructions, current phase (`P5`), hard rules (`R1`–`R9`), finding classes, and traps
+- [AGENTS.md](AGENTS.md): canonical instructions, current phase (`P7`), hard rules (`R1`–`R9`), finding classes, and traps
+- [Full technical dossier](llms-full.txt): synchronized machine-readable metrics, formulas, measured API budgets, and clean-clone commands
 - [Architecture](docs/architecture.md): C4 Level 1/2 diagrams, scaling plan, and observability
 - [OpenAPI contract](api/openapi.yaml): OpenAPI 3.1.0 schema and byte budgets for all 7 `/api/*` endpoints
 - [Verification ladder](docs/verification.md): Build Standard `B01`–`B45` status and rationale
 
 ## Project docs
 
-- [README](README.md): purpose, epistemic honesty boundaries, quickstart, architecture, and licensing
-- [Claims ledger](CLAIMS.md): planned claims (`C01`–`C12`), commands, tests, and falsification conditions
+- [README](README.md): verified headline receipts, verbatim Lean `#print axioms`, quickstart, usage, and licensing
+- [Claims ledger](CLAIMS.md): verified claims (`C01`–`C12`), exact commands, exit codes, and falsification conditions
 - [Limitations](LIMITATIONS.md): independent audit scope (`0 / 2,000` grand problems retired), where LTS wins, and real-vs-metaphor
 - [Replication protocol](REPLICATION.md): clean-clone verification commands
+- [Checksums](CHECKSUMS.sha256): deterministic SHA-256 manifest of frozen artifacts (mirrored in `MANIFEST.sha256`, DigiCert RFC 3161 stamped in `MANIFEST.sha256.tsr`)

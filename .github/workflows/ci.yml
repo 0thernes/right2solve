@@ -1,0 +1,382 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+#
+# Strictly informational verification & SLSA build-provenance workflow (Build Standard R1-R3).
+# Never configured as a required status check or branch-protection gate; red runs are findings
+# fixed forward directly on `main`.
+
+name: Verification & Provenance (Informational)
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-data-and-oracle:
+    name: Python Data, Exact Oracle & Governance (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install verification packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pyyaml jsonschema
+
+      - name: Verify derived datasets and SHA-256 manifest (--verify-only)
+        run: python scripts/build_datasets.py --verify-only
+
+      - name: Verify exact Python scoring oracle and 154,751-vector simplex dominance
+        run: python scripts/verify_scoring_oracle.py
+
+      - name: Run pytest suite
+        run: pytest tests/test_datasets_and_oracle.py -v
+
+      - name: Validate repo.yaml (Draft 2020-12), OpenAPI, CITATION.cff, .zenodo.json & formalization.yaml
+        shell: bash
+        run: |
+          python - <<'PYEOF'
+          import json, pathlib, yaml, jsonschema
+          schema = json.loads(pathlib.Path("repo-standard.schema.json").read_text(encoding="utf-8"))
+          manifest = yaml.safe_load(pathlib.Path("repo.yaml").read_text(encoding="utf-8"))
+          jsonschema.Draft202012Validator(schema).validate(manifest)
+          yaml.safe_load(pathlib.Path("api/openapi.yaml").read_text(encoding="utf-8"))
+          yaml.safe_load(pathlib.Path("CITATION.cff").read_text(encoding="utf-8"))
+          yaml.safe_load(pathlib.Path("lean/formalization.yaml").read_text(encoding="utf-8"))
+          json.loads(pathlib.Path(".zenodo.json").read_text(encoding="utf-8"))
+          print("PASS: repo.yaml Draft 2020-12 schema and all YAML/JSON contracts valid.")
+          PYEOF
+
+      - name: Check README verbatim axiom markers (offline parity)
+        env:
+          RIGHT2SOLVE_SKIP_LIVE_LEAN: "1"
+        run: python scripts/check_readme_axioms.py
+
+      - name: Report-only security, secret, zero-LLC & R4 hygiene audit
+        shell: bash
+        run: |
+          python - <<'PYEOF'
+          import pathlib, re, subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          banned_r4 = {
+              ".github/dependabot.yml",
+              ".github/dependabot.yaml",
+              "renovate.json",
+              ".github/renovate.json",
+              ".github/pull_request_template.md",
+              ".github/PULL_REQUEST_TEMPLATE.md",
+              ".github/copilot-instructions.md",
+              ".github/FUNDING.yml",
+              "FUNDING.yml",
+              ".coderabbit.yaml",
+          }
+          secret_re = re.compile(
+              r"AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|"
+              r"ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|"
+              r"sk-[A-Za-z0-9_-]{32,}|xox[baprs]-[A-Za-z0-9-]{10,}|"
+              r"submit\.palomar-registry\.org/s#[0-9a-f]{16,}"
+          )
+          llc_re = re.compile(r"0thernes\s+LLC", re.I)
+          skip_llc = {"justfile", ".github/workflows/ci.yml"}
+          skip_llc_prefixes = ("docs/superpowers/",)
+          skip_secret = {"scripts/audit-repo.sh", "scripts/Audit-Repo.ps1", ".github/workflows/ci.yml"}
+          errors = []
+          for f in files:
+              if f in banned_r4:
+                  errors.append(f"R4 banned file tracked: {f}")
+              if f.startswith(".superpowers/") or f.startswith("paper/build/"):
+                  errors.append(f"Scratch/build path tracked: {f}")
+              p = pathlib.Path(f)
+              if not p.is_file():
+                  continue
+              raw = p.read_bytes()
+              if b"\x00" in raw[:8000]:
+                  continue
+              txt = raw.decode("utf-8", errors="ignore")
+              if f not in skip_llc and not f.startswith(skip_llc_prefixes) and llc_re.search(txt):
+                  errors.append(f"Forbidden unformed LLC assertion in {f}")
+              if f not in skip_secret and secret_re.search(txt):
+                  errors.append(f"Potential secret or private fragment in {f}")
+          if errors:
+              for e in errors:
+                  print("FAIL:", e, file=sys.stderr)
+              sys.exit(1)
+          print(f"PASS: audited {len(files)} tracked files (0 LLC hits, 0 secrets, 0 R4 banned files).")
+          PYEOF
+
+      - name: Run Build Standard v1.2.0 report-only audit (Linux)
+        if: runner.os == 'Linux'
+        run: bash scripts/audit-repo.sh .
+
+      - name: Run Build Standard v1.2.0 report-only audit (Windows)
+        if: runner.os == 'Windows'
+        run: pwsh -File scripts/Audit-Repo.ps1
+
+  lean-six-kernels:
+    name: Lean 4.35.0 Six-Kernel, Palomar Comparator & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install bubblewrap for sandboxed lake check and comparator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Cache elan toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain') }}
+
+      - name: Install elan and pinned Lean 4.35.0 toolchain
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          TOOLCHAIN="$(tr -d '\r\n' < lean/lean-toolchain)"
+          elan toolchain install "$TOOLCHAIN"
+          elan default "$TOOLCHAIN"
+          lean --version
+          lake --version
+
+      - name: Build Lean targets with warnings-as-errors (--wfail)
+        working-directory: lean
+        run: lake build --wfail
+
+      - name: Run full 6-kernel verification, Palomar comparator & live negative tamper gates
+        run: bash scripts/verify_lean_six_kernels.sh
+
+      - name: Verify live VerifyAxioms.lean and README.md verbatim axiom parity
+        run: python3 scripts/check_readme_axioms.py
+
+  web-verify:
+    name: Next.js 16 Typecheck, Lint, Vitest, Build & Playwright E2E
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies (npm ci)
+        run: npm ci
+
+      - name: Strict TypeScript check (next typegen && tsc --noEmit)
+        run: npm run typecheck
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Run Vitest unit, property, contract & failure-injection tests
+        run: npm test
+
+      - name: Build production Next.js bundle (deterministic pinned probes)
+        env:
+          LTS_PROBE_DISABLED: "1"
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E suite (zero-404, A+ headers, CSP, 375px mobile, Dual-Voice)
+        run: npx playwright test
+
+      - name: Report-only dependency security audit (npm audit)
+        run: npm audit --audit-level=high || true
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: web/playwright-report
+          retention-days: 7
+
+  paper-tectonic:
+    name: Tectonic AMS-LaTeX White Paper & Clean-Room arXiv Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Cache Tectonic TeX bundle cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: tectonic-cache-${{ runner.os }}-${{ hashFiles('paper/main.tex', 'paper/references.bib') }}
+          restore-keys: |
+            tectonic-cache-${{ runner.os }}-
+
+      - name: Install Tectonic 0.17.0
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-gnu.tar.gz" -o /tmp/tectonic.tar.gz
+          tar -xzf /tmp/tectonic.tar.gz -C "$HOME/.local/bin"
+          chmod +x "$HOME/.local/bin/tectonic"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/tectonic" --version
+
+      - name: Compile paper/main.tex and audit log for 0 warnings/hboxes
+        run: |
+          tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs
+          python3 - <<'PYEOF'
+          import pathlib, re, sys
+          log = pathlib.Path("paper/build/main.log").read_text(encoding="utf-8", errors="replace")
+          patterns = [
+              r"Overfull \\hbox",
+              r"Underfull \\hbox",
+              r"LaTeX Warning: Reference .* undefined",
+              r"LaTeX Warning: Citation .* undefined",
+              r"There were undefined references",
+              r"There were undefined citations",
+              r"Missing character:",
+          ]
+          bad = [p for p in patterns if re.search(p, log)]
+          if bad:
+              print("FAIL: Tectonic log warnings detected:", bad, file=sys.stderr)
+              sys.exit(1)
+          pdf = pathlib.Path("paper/build/main.pdf")
+          assert pdf.is_file() and pdf.stat().st_size > 100_000 and pdf.read_bytes().startswith(b"%PDF-")
+          print(f"PASS: paper/build/main.pdf compiled cleanly ({pdf.stat().st_size} bytes, 0 warnings/hboxes).")
+          PYEOF
+
+      - name: Assert byte-identical SHA-256 parity between dist/ and web/public/paper/ frozen PDFs
+        run: |
+          python3 - <<'PYEOF'
+          import hashlib, pathlib
+          p1 = pathlib.Path("dist/Donahue_2026_right2solve_forensic_audit.pdf")
+          p2 = pathlib.Path("web/public/paper/Donahue_2026_right2solve_forensic_audit.pdf")
+          h1 = hashlib.sha256(p1.read_bytes()).hexdigest()
+          h2 = hashlib.sha256(p2.read_bytes()).hexdigest()
+          assert h1 == h2, f"Frozen PDF parity mismatch: {h1} != {h2}"
+          print(f"PASS: dist/ and web/public/paper/ PDF SHA-256 identical ({h1}, {p1.stat().st_size} bytes).")
+          PYEOF
+
+      - name: Clean-room compile dist/arxiv_submission.tar.gz in /tmp
+        run: |
+          rm -rf /tmp/arxiv_cleanroom
+          mkdir -p /tmp/arxiv_cleanroom
+          tar -xzf dist/arxiv_submission.tar.gz -C /tmp/arxiv_cleanroom
+          cd /tmp/arxiv_cleanroom
+          tectonic -X compile main.tex --keep-logs
+          python3 - <<'PYEOF'
+          import pathlib, re, sys
+          log = pathlib.Path("main.log").read_text(encoding="utf-8", errors="replace")
+          patterns = [
+              r"Overfull \\hbox",
+              r"Underfull \\hbox",
+              r"LaTeX Warning: Reference .* undefined",
+              r"LaTeX Warning: Citation .* undefined",
+              r"There were undefined references",
+              r"There were undefined citations",
+              r"Missing character:",
+          ]
+          bad = [p for p in patterns if re.search(p, log)]
+          if bad:
+              print("FAIL: Clean-room arXiv Tectonic log warnings detected:", bad, file=sys.stderr)
+              sys.exit(1)
+          pdf = pathlib.Path("main.pdf")
+          assert pdf.is_file() and pdf.read_bytes().startswith(b"%PDF-")
+          print(f"PASS: Clean-room arXiv tarball compiled cleanly ({pdf.stat().st_size} bytes, 0 warnings/hboxes).")
+          PYEOF
+
+  provenance:
+    name: SHA-256 Checksums, RFC 3161 Verification & SLSA Build Provenance
+    runs-on: ubuntu-latest
+    needs:
+      - python-data-and-oracle
+      - lean-six-kernels
+      - web-verify
+      - paper-tectonic
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify CHECKSUMS.sha256, MANIFEST.sha256, data/MANIFEST.sha256 & stage SHA256SUMS
+        run: |
+          cmp -s CHECKSUMS.sha256 MANIFEST.sha256
+          sha256sum -c CHECKSUMS.sha256
+          (cd data && sha256sum -c MANIFEST.sha256)
+          cp CHECKSUMS.sha256 SHA256SUMS
+          sha256sum -c SHA256SUMS
+
+      - name: Verify DigiCert RFC 3161 timestamp digest matches MANIFEST.sha256
+        run: |
+          python3 - <<'PYEOF'
+          import hashlib, pathlib, re, subprocess
+          expected = hashlib.sha256(pathlib.Path("MANIFEST.sha256").read_bytes()).hexdigest()
+          out = subprocess.check_output(
+              ["openssl", "ts", "-reply", "-in", "MANIFEST.sha256.tsr", "-text"],
+              text=True,
+          )
+          print(out)
+          assert "Status: Granted" in out, "RFC 3161 status is not Granted"
+          assert "Hash Algorithm: sha256" in out, "RFC 3161 hash algorithm is not sha256"
+          m = re.search(r"Message data:\s*\n((?:\s+[0-9a-fA-F]{4}\s+-\s+.*\n)+)", out)
+          assert m, "Could not locate Message data block in openssl ts -reply output"
+          hex_bytes = []
+          for ln in m.group(1).splitlines():
+              part = ln.split(" - ", 1)[1][:47]
+              hex_bytes.extend(re.findall(r"[0-9a-fA-F]{2}", part))
+          embedded = "".join(hex_bytes).lower()
+          assert embedded == expected, f"RFC 3161 digest mismatch: {embedded} != {expected}"
+          print(f"PASS: MANIFEST.sha256.tsr Granted & SHA-256 matched ({expected}).")
+          PYEOF
+
+      - name: Attest SLSA build provenance for frozen research & formal artifacts
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/Donahue_2026_right2solve_forensic_audit.pdf
+            dist/arxiv_submission.tar.gz
+            CHECKSUMS.sha256
+            MANIFEST.sha256
+            lean/AXIOMS_VERBATIM.txt

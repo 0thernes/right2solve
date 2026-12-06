@@ -1,0 +1,87 @@
+# right2solve.com — Full Machine-Readable Technical Dossier (`llms-full.txt`)
+
+- **Canonical Origin:** https://right2solve.com (pre-release locally verified; public deployment pending release)
+- **Repository:** https://github.com/0thernes/right2solve
+- **Author & Copyright Holder:** Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
+- **ORCID:** https://orcid.org/0009-0006-8168-9648
+- **Contact:** 0_0@0thernes.art
+- **Dual License:** Apache-2.0 (source code: `web/`, `lean/`, `scripts/`, `.github/`) · CC-BY-4.0 (manuscripts, datasets, docs: `paper/`, `dist/`, `docs/`, `data/`, `README.md`)
+- **Epistemic Status:** Independent scientific & forensic audit — not peer reviewed. Grand Millennium / Mega-Atlas problems retired: `0 / 2,000`.
+
+## 1. Unified Dec 5 Baseline (`2026-12-05T05:35:27Z`)
+
+### 0thernes Sovereign Multi-Kernel Corpus (`0thernes-research-archive@faf49d4`)
+- Tier-I Research Papers: `40` (`33` live Zenodo DOIs, `40/40` SWHIDs)
+- Tier-II Audited Builds: `17` (`1` live Zenodo DOI, `17/17` SWHIDs)
+- Total Persistent Provenance: `34` live Zenodo DOIs, `57/57` SWHIDs, `110` public ORCID works, `66` frozen AMS-LaTeX PDFs (`995` typeset pages)
+- Active Verified Ledger (`RESULTS_LEDGER.json`): `120` entries (`0` Tier-I pending, `0` flagged defects)
+- Lean 4.35.0 Formal Scale: `227,377` proved declarations across `51` active public repos (`48/51` = `94.1%` zero-Mathlib, `6` independent kernels, `60.2%` choice-free audits, `15` live Palomar Registry entries / `212` verified theorems)
+- Polyglot Oracles & Supply Chain: `8` compiled oracle languages, `21` SLSA/Rekor attestations, `21` DigiCert RFC 3161 `.tsr`, `20` OpenTimestamps `.ots`, `15/16` FAIR4RS binary checklist
+- Strict External Open-Problem Resolutions & Errata: `9` (including Banic & Elezovic `arXiv:2610.17046` Conj. 7.7 proved Nov 20 — 12 calendar days prior to LTS Dec 2 merge; minted to Zenodo Nov 28, DOI `10.5281/zenodo.24618574`, 4 days prior — and Mazzotta 2020/2025 order-3 Pentagon erratum `198` vs `202`)
+
+### Pinned `lefttosolve.com` (`open-math-agents`) Ledger Snapshot
+- Total Merged Proofs: `35,558` across `1,237` unique solvers (`5,705` joined contributors, `380,884` handed-back attempts)
+- Official Points (`954,140` total): `pending` `371,102` (8,258 proofs), `known` `284,812` (7,862), `open` `122,251` (2,693), `misstated` `93,682` (1,918), `step` `82,100` (14,745), `warmup` `193` (82)
+- Non-Confirmed-Open Points Share: `87.19%` (`831,889 / 954,140`)
+- Open-Review Defect & Novelty Rates (`9,366` reviewed): `2,699` confirmed (`28.8%`), `4,508` already known (`48.1%`), `2,159` flagged bogus/misstated (`23.1%`); `arxiv-*` `94.5%` non-novel/defective (`28 / 507` confirmed); `wp-*` `100.0%` non-novel/defective (`0 / 56` confirmed)
+
+## 2. Entity-Blind Pure-Integer Scoring Formula (`Right2SolveScoring`)
+
+Evaluated identically across all 15 entities (`0thernes` + 14 LTS benchmark leaders) with bit-exact parity across Lean 4.35.0 (`lean/Right2SolveScoring/Definitions.lean`, `48 / 48` audited theorems, zero-Mathlib, zero-`Classical.choice`, `#print axioms` strictly in `[propext, Quot.sound]`, `6 / 6` local kernels verified), Python exact `fractions.Fraction` (`scripts/verify_scoring_oracle.py`), and TypeScript pure integer arithmetic (`web/src/lib/scoring.ts`):
+
+- `ASOI` (`0..1000`): `min(250, frozen_pdfs*25) + min(100, dois*10) + min(100, swhids*10) + (has_orcid ? 50 : 0) + min(300, confirmed_research*35) + (reviewed_total == 0 ? 0 : floor((reviewed_total - flagged_bogus)*200 / reviewed_total))`
+- `FVTAI` (`0..1000`): `min(250, independent_kernels*42) + floor(zero_mathlib_pct*150/100) + floor(choice_free_pct*100/100) + min(200, floor(natLog2(proved_theorems + 1)*200/18)) + (has_palomar_tamper ? 100 : 0) + (has_nonvacuity_adversarial ? 100 : 0) + (zero_native_custom_ax ? 50 : 0) + (auto_implicit_false ? 50 : 0)`
+- `RSEI` (`0..1000`): `min(250, oracle_languages*32) + (has_slsa ? 100 : 0) + (has_rfc3161 ? 75 : 0) + (has_ots ? 75 : 0) + floor(fair4rs_passed*250/16) + (has_claims_ledger ? 125 : 0) + (has_prereg_limits ? 125 : 0)`
+- `RCTI` (`0..1000`, deliberately favoring LTS throughput): `min(400, floor(raw_catalog_proofs*400/2027)) + min(350, floor(confirmed_oeis_forum*350/586)) + min(250, floor(nine_day_prs*250/2027))`
+- `ORMEC_1000` (`0..100000`, for `wA + wF + wR + wC = 100`): `wA*ASOI + wF*FVTAI + wR*RSEI + wC*RCTI`
+
+### Standard Baseline Results `(30, 30, 25, 15)`
+- `0thernes`: `ASOI=1000`, `FVTAI=939`, `RSEI=984`, `RCTI=37` -> `ORMEC_1000 = 83,325` (`83.325 / 100`)
+- `marcusbuffett` (LTS #1 Points): `ASOI=238`, `FVTAI=247`, `RSEI=62`, `RCTI=716` -> `ORMEC_1000 = 26,840` (`26.840 / 100`)
+- `jleguina` (LTS #3 Points / #1 Wiki): `ASOI=198`, `FVTAI=247`, `RSEI=62`, `RCTI=719` -> `ORMEC_1000 = 25,685` (`25.685 / 100`)
+- **Kernel-Proved Simplex Dominance:** For EVERY integer weight vector with `wA + wF + wR + wC = 100` and `wC <= 50` (154,751 integer vectors, `min_margin = 500`), `0thernes` strictly beats every benchmark LTS leader.
+- **Kernel-Proved Honest Loss Boundary:** At `wC = 100` (`(0, 0, 0, 100)` pure raw catalog throughput), `jleguina` (`71,900`) and `marcusbuffett` (`71,600`) strictly beat `0thernes` (`3,700`); sharp refutation also proved at `wC = 51`.
+
+## 3. Dual 10-Class Rule R7 Forensic Audit (`52` Unique Findings)
+
+- Domain I (`math_formal`, `32` findings): `bug` (3), `error` (1), `issue` (5), `problem` (4), `concern` (3), `dilemma` (3), `conflict` (3), `gap` (5), `hole` (4), `blindspot` (1)
+- Domain II (`cyber_web`, `20` findings): exactly `2` findings in each of the 10 Rule R7 classes (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`)
+
+## 4. Sovereign LTS Lean Bridges (`4`)
+
+1. `OQP35Bridge` (`0TH-2026-034`, `ybe-perfect-tensor-atlas`): Circulant `F_4`-graph `AME(8,4)` & `F_3`-graph `AME(11,3)` no-go with `AME(6,4)` non-vacuity witness (`propext, Quot.sound`)
+2. `SupportMinimalityBridge` (`0TH-2026-015`, `promislow-fracton-amoeba`): `mo-513417` Gardam support-21 minimality in `F_2[P]` reduced to odd supports `{5..19}`
+3. `MO321773Bridge` (`0TH-2026-039`, `self-distributive-equational-frontier`): `mo-321773` Bad Laver equivalence and 2-adic period divisibility
+4. `LTSArxiv261017046Bridge` (`0TH-2026-006`, `multinomial-tv-conjecture`): Definitional bridge proving `OMA.S_arxiv_2610_17046.main` (proved Nov 20, 12 days prior to LTS Dec 2 merge; DOI `10.5281/zenodo.24618574`, Nov 28)
+
+## 5. Frozen Monograph, arXiv Tarball & Measured `/api/*` Payload Budgets (Table 9)
+
+- **White Paper PDF (23 pages, `0` undefined refs/citations, `0.00 pt` hboxes):** `dist/Donahue_2026_right2solve_forensic_audit.pdf` and `web/public/paper/Donahue_2026_right2solve_forensic_audit.pdf` (`726,699 B`, SHA-256 `b8e77459ae21dc0ef1e9a6d7dd785b7b42dffb27d92fa40fe87368805fbb75e2`)
+- **Clean-Room arXiv Source Bundle (7 members):** `dist/arxiv_submission.tar.gz` (`489,512 B`, SHA-256 `3cd2a0f132e88f232e63ad8fc52f5f013e367ac87f089fb729ea9de246bad534`)
+- **Measured `/api/*` Payloads (`next start`, `LTS_PROBE_DISABLED=1`, all Grade A+ headers):**
+  - `/api/health`: `112 B` (`0.1 KiB`, budget `< 1 KiB`)
+  - `/api/scorecard`: `28,598 B` (`27.9 KiB`, budget `< 45 KiB`)
+  - `/api/solvers?page=1&limit=50`: `9,658 B` (`9.4 KiB`, budget `< 25 KiB/pg`)
+  - `/api/solvers?view=scatter`: `13,571 B` (`13.3 KiB` gzip-9 / `14,571 B` = `14.2 KiB` gzip-6, budget `< 45 KiB` gz)
+  - `/api/audit`: `28,319 B` (`27.7 KiB`, budget `< 55 KiB`)
+  - `/api/explorer`: `46,995 B` (`45.9 KiB`, budget `< 65 KiB`)
+  - `/api/live-delta`: `583 B` (`0.6 KiB`, pinned baseline; allowlisted stream caps `64/32/512 KiB`, budget `< 15 KiB`)
+  - `/api/web-forensics`: `5,454 B` (`5.3 KiB` HTTP JSON; `14,217 B` / `13.9 KiB` on-disk baseline JSON, budget `< 25 KiB`)
+
+## 6. Honest Epistemic Boundaries (Identical in Arena & Referee Modes)
+
+- Peer-reviewed journal acceptances: `0` on both sides (`0thernes` preprints; LTS `0` papers)
+- Grand Clay / Mega-Atlas problems retired: `0 / 2,000`
+- Where `lefttosolve.com` wins cleanly: raw 9-day external catalog PR throughput (`2,027` vs `120`), crowd contributor scale (`5,705` joined / `1,237` unique solvers vs solo researcher), OEIS sequence comment sweeps (`586` by `jleguina` vs `0`), MathOverflow/MSE sweeps (`38` by `connoranderson` vs `0`), `11` confirmed Erdős variants, and `wiki.lefttosolve.com`'s strict 10-directive CSP + `X-Frame-Options: DENY` + `6,803 B` (`6.6 KiB`) shell.
+
+## 7. Clean-Clone Verification Commands
+
+```bash
+python3 scripts/build_datasets.py --verify-only
+python3 scripts/verify_scoring_oracle.py
+pytest tests/test_datasets_and_oracle.py -v
+(cd lean && lake build --wfail && lake env leanchecker --fresh Right2SolveScoring && lake env lean VerifyAxioms.lean)
+python3 scripts/check_readme_axioms.py
+(cd web && npm ci && npm run typecheck && npm run lint && npm test && LTS_PROBE_DISABLED=1 npm run build && npx playwright test)
+cmp -s CHECKSUMS.sha256 MANIFEST.sha256 && sha256sum -c CHECKSUMS.sha256
+```

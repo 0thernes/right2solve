@@ -1,43 +1,80 @@
 # Replication Protocol (`REPLICATION.md`)
 
-External researchers can independently verify this repository from a clean clone without access to local author drives or credentials.
+External researchers can independently verify every dataset, Lean 4.35.0 formal proof, TypeScript/Next.js API contract, Playwright E2E check, AMS-LaTeX white paper, and SHA-256 / RFC 3161 cryptographic receipt in this repository from a clean clone without access to local author drives or credentials.
 
-## Current Stage (Task 1 — Repository & Standards Foundation)
+## 1. Prerequisites
 
-Run these commands now on a clean clone of this commit:
+- **Python:** `3.12+` (`3.13` recommended; stdlib only for `build_datasets.py`, `verify_scoring_oracle.py`, and `check_readme_axioms.py`; `pytest`, `pyyaml`, `jsonschema` for test & schema suites)
+- **Lean 4:** `elan` with pinned `leanprover/lean4:v4.35.0` (automatically read from `lean/lean-toolchain`; zero Mathlib download required)
+- **Node.js:** `24.x` (`npm 11.x`; Playwright Chromium installed via `npx playwright install --with-deps chromium`)
+- **LaTeX:** `tectonic 0.17.0` (standalone XeTeX/AMS-LaTeX compiler)
+- **Cryptographic Verification:** `sha256sum` / `openssl` (`3.x`, for RFC 3161 `.tsr` verification)
 
-```powershell
-# 1. Validate repo.yaml strictly against repo-standard.schema.json + YAML/JSON contracts
-python -c "import yaml, json, jsonschema; s=json.load(open('repo-standard.schema.json', encoding='utf-8')); d=yaml.safe_load(open('repo.yaml', encoding='utf-8')); jsonschema.validate(d, s); yaml.safe_load(open('api/openapi.yaml', encoding='utf-8')); yaml.safe_load(open('CITATION.cff', encoding='utf-8')); json.load(open('.zenodo.json', encoding='utf-8')); print('ALL SCHEMAS & CONTRACTS VALID')"
+## 2. Full Clean-Clone Verification Pipeline
 
-# 2. Run the Build Standard v1.2.0 repository audit (Windows PowerShell)
-pwsh -File scripts/Audit-Repo.ps1
-```
+Run these commands from the repository root on Linux/macOS (or use PowerShell equivalents on Windows):
 
-On POSIX shells (`Linux` / `macOS`), run:
-
+### Step 1 — Deterministic Datasets, Exact Python Oracle & Schema Contracts
 ```bash
-bash scripts/audit-repo.sh .
+python3 scripts/build_datasets.py --verify-only
+python3 scripts/verify_scoring_oracle.py
+pytest tests/test_datasets_and_oracle.py -v
+python3 -c "import json, yaml, jsonschema; jsonschema.Draft202012Validator(json.load(open('repo-standard.schema.json', encoding='utf-8'))).validate(yaml.safe_load(open('repo.yaml', encoding='utf-8'))); yaml.safe_load(open('api/openapi.yaml', encoding='utf-8')); yaml.safe_load(open('CITATION.cff', encoding='utf-8')); yaml.safe_load(open('lean/formalization.yaml', encoding='utf-8')); json.load(open('.zenodo.json', encoding='utf-8')); print('ALL SCHEMAS & CONTRACTS VALID')"
 ```
 
-## Full End-to-End Pipeline (Implemented Across Tasks 2–8)
+### Step 2 — Zero-Mathlib Lean 4.35.0 Six-Kernel Verification & Tamper Rejection
+```bash
+# Cross-platform core build, fresh kernel replay & README verbatim axiom parity:
+(cd lean && lake build --wfail && lake env leanchecker --fresh Right2SolveScoring && lake env lean VerifyAxioms.lean)
+python3 scripts/check_readme_axioms.py
 
-Once Tasks 2–8 land, full clean-clone replication runs via:
+# Full 6-kernel Linux replay + bubblewrap Palomar comparator + live negative tamper gates:
+bash scripts/verify_lean_six_kernels.sh
+```
 
-1. **Deterministic Data & Python Exact Oracle (Task 2):**
-   `python scripts/build_datasets.py --verify-only && python scripts/verify_scoring_oracle.py && pytest tests/test_datasets_and_oracle.py -v`
-2. **Zero-Mathlib Lean 4.35.0 Six-Kernel Verification & Tamper Test (Task 3):**
-   `cd lean && lake build --wfail && lake env leanchecker --fresh Right2SolveScoring && lake env lean VerifyAxioms.lean`
-3. **Web Typecheck, Unit/Property/Failure-Injection Tests, Build & Playwright E2E (Tasks 4–6):**
-   `cd web && npm ci && npx tsc --noEmit && npm test && npm run build && npx playwright test`
-4. **Tectonic AMS-LaTeX PDF & Clean-Room arXiv Bundle (Task 7):**
-   `tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates`
+### Step 3 — Next.js 16 Typecheck, Lint, Vitest, Production Build & Playwright E2E
+```bash
+cd web
+npm ci
+npm run typecheck
+npm run lint
+npm test
+LTS_PROBE_DISABLED=1 npm run build
+npx playwright install --with-deps chromium
+npx playwright test
+cd ..
+```
 
-Raw >5 MB primary LTS JSON evidence used to compile the derived datasets in `data/` will be attached as a SHA-256-verified asset to GitHub Release `v1.0.0` (Task 9).
+### Step 4 — Tectonic AMS-LaTeX White Paper & Clean-Room arXiv Bundle
+```bash
+tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs
+
+# Verify byte-identical PDF parity (dist/ vs web/public/paper/):
+cmp -s dist/Donahue_2026_right2solve_forensic_audit.pdf web/public/paper/Donahue_2026_right2solve_forensic_audit.pdf
+
+# Clean-room compile dist/arxiv_submission.tar.gz in /tmp:
+rm -rf /tmp/r2s_arxiv && mkdir -p /tmp/r2s_arxiv
+tar -xzf dist/arxiv_submission.tar.gz -C /tmp/r2s_arxiv
+(cd /tmp/r2s_arxiv && tectonic -X compile main.tex --keep-logs)
+```
+
+### Step 5 — Cryptographic Manifests, RFC 3161 Timestamp & Build Standard Audit
+```bash
+cmp -s CHECKSUMS.sha256 MANIFEST.sha256
+sha256sum -c CHECKSUMS.sha256
+(cd data && sha256sum -c MANIFEST.sha256)
+openssl ts -reply -in MANIFEST.sha256.tsr -text
+
+# Report-only Build Standard v1.2.0 score:
+bash scripts/audit-repo.sh .          # Linux / macOS
+pwsh -File scripts/Audit-Repo.ps1     # Windows PowerShell 7
+```
+
+Raw `> 5 MB` primary LTS JSON evidence used to compile the derived datasets in `data/` is SHA-256-indexed in `data/RAW_EVIDENCE_MANIFEST.sha256` and attached as a verified archive asset on public GitHub Release `v1.0.0`.
 
 ## Replication Log
 
 | Date | Replicator | Environment | Version | Result | Notes |
 |---|---|---|---|---|---|
 
-*No independent third-party or fresh-context external replication runs have been recorded yet (`B44: todo`). Author Task 1 foundation checks are recorded in commit `b49b412`.*
+*No independent third-party external replication runs have been recorded yet (`B44: todo`). Author pre-release local verification receipts are recorded in [`CLAIMS.md`](CLAIMS.md).*

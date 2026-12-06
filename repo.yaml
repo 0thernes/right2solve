@@ -26,92 +26,92 @@ flags:
   formal: true
 items:
   A01: {status: done, evidence: "README.md"}
-  A02: {status: todo, note: "Pending GitHub remote push and live CI badge verification in Tasks 8-9"}
-  A03: {status: partial, evidence: "README.md Quickstart verifies Task 1 contracts; full stack quickstart lands in Tasks 2-7"}
-  A04: {status: partial, evidence: "README.md Usage documents Task 1 checks and API failure path; full examples land in Tasks 2-7"}
-  A05: {status: todo, note: "Playwright screenshots and paper figures generated in Tasks 6-7"}
+  A02: {status: todo, note: "Pending public GitHub remote push and live CI run before adding badges (R6)"}
+  A03: {status: done, evidence: "README.md Quickstart covers clean-clone Python, Lean, Web, Playwright, checksums, and audit"}
+  A04: {status: done, evidence: "README.md Usage covers dev server, justfile, 6-kernel script, Tectonic, and HTTP 400 / pinned_baseline failure paths"}
+  A05: {status: done, evidence: "README.md embeds verified paper/figures/fig1_ormec_composite.png"}
   A06: {status: done, evidence: "LICENSE (Apache-2.0) and LICENSE-DOCS (CC-BY-4.0)"}
   A07: {status: done, evidence: "CHANGELOG.md"}
-  A08: {status: done, evidence: "VERSION (1.0.0) matches CHANGELOG.md and CITATION.cff"}
-  A09: {status: todo, note: "Automated pytest, Lean verify, Vitest, and Playwright suites added in Tasks 2-6"}
-  A10: {status: todo, note: "Informational .github/workflows/ci.yml scheduled in Task 8"}
-  A11: {status: todo, note: "GitHub Release v1.0.0 scheduled in Task 9"}
+  A08: {status: done, evidence: "VERSION (1.0.0) matches CHANGELOG.md, CITATION.cff, .zenodo.json, and web/package.json"}
+  A09: {status: done, evidence: "tests/test_datasets_and_oracle.py (8/8), web/tests/*.test.ts (19/19), web/tests/e2e.spec.ts (5/5), lean/ (48/48)"}
+  A10: {status: done, evidence: ".github/workflows/ci.yml (strictly informational on push to main, v* tags, workflow_dispatch)"}
+  A11: {status: partial, evidence: ".github/workflows/ci.yml triggers on v* tags; public GitHub Release v1.0.0 pending push"}
   A12: {status: done, evidence: ".gitignore"}
   A13: {status: done, evidence: ".gitattributes and .editorconfig"}
   A14: {status: done, evidence: "CONTRIBUTING.md"}
   A15: {status: done, evidence: "CODE_OF_CONDUCT.md"}
-  A16: {status: done, evidence: "SECURITY.md"}
+  A16: {status: done, evidence: "SECURITY.md and web/public/.well-known/security.txt"}
   A17: {status: done, evidence: "SUPPORT.md"}
-  A18: {status: todo, note: "Issue forms scheduled before public launch"}
-  A19: {status: todo, note: "GitHub About description and topics set upon Task 9 repo creation"}
+  A18: {status: todo, note: "Issue forms scheduled before public community launch (zero PR templates per R4)"}
+  A19: {status: todo, note: "GitHub About description and topics set upon public repository creation"}
   A20: {status: done, evidence: "docs/architecture.md, docs/plan/*, docs/*.md, and docs/adr/*"}
   A21: {status: done, evidence: "docs/adr/0001..0004 and docs/adr/README.md"}
-  A22: {status: done, evidence: "CITATION.cff"}
-  A23: {status: done, evidence: "main branch initialized with real author identity"}
-  A24: {status: done, evidence: ".gitignore excludes .superpowers/, caches, .env; .gitleaks.toml configured"}
-  A25: {status: todo, note: "Cross-platform CI matrix scheduled in Task 8"}
-  A26: {status: todo, note: "Social preview image scheduled with web media"}
-  A27: {status: todo, note: "Production deployment on Vercel (right2solve.com) in Task 9"}
-  A28: {status: todo, note: "web/package.json manifest created in Task 4"}
+  A22: {status: done, evidence: "CITATION.cff and .zenodo.json"}
+  A23: {status: done, evidence: "main branch with real author identity (Alexander Stephen Donahue) and zero bot/placeholder emails"}
+  A24: {status: done, evidence: ".gitignore excludes .superpowers/, caches, paper/build/, .env; .gitleaks.toml and CI hygiene scan configured"}
+  A25: {status: done, evidence: ".github/workflows/ci.yml python-data-and-oracle matrix runs on ubuntu-latest and windows-latest"}
+  A26: {status: todo, note: "Social preview image scheduled prior to public launch"}
+  A27: {status: todo, note: "Production deployment on Vercel (https://right2solve.com) pending public release"}
+  A28: {status: n/a, note: "Root has no top-level package manifest; web app manifest lives in web/package.json"}
   A29: {status: done, evidence: "ROADMAP.md"}
-  A30: {status: todo, note: "GitHub Rule R7 labels synced upon Task 9 repo creation"}
+  A30: {status: todo, note: "GitHub Rule R7 labels synced upon public repository creation"}
   A31: {status: done, evidence: "justfile"}
-  A32: {status: done, evidence: "AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt"}
+  A32: {status: done, evidence: "AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, llms-full.txt"}
   A33: {status: done, evidence: ".env.example"}
-  A34: {status: partial, evidence: "Observability design in docs/architecture.md and /api/health contract in api/openapi.yaml; handler implemented in Task 4"}
-  A35: {status: partial, evidence: "Retention and backup model in docs/data-model.md and docs/runbook.md; archive registration in Task 9"}
-  A36: {status: partial, evidence: "justfile deploy/rollback recipes and docs/deploy.md written; live Vercel rollback drill in Task 9"}
-  A37: {status: partial, evidence: "API byte budgets specified in api/openapi.yaml and docs/plan/02-requirements.md; enforced in Tasks 4 & 6"}
-  A38: {status: todo, note: "WCAG AA+ HUD and reduced-motion SVG fallback built and tested in Tasks 5-6"}
-  A39: {status: done, evidence: "THIRD_PARTY_NOTICES.md"}
+  A34: {status: done, evidence: "web/src/app/api/health/route.ts with live SHA-256 dataset verification, docs/architecture.md, and docs/runbook.md"}
+  A35: {status: partial, evidence: "Retention and backup model in docs/data-model.md and docs/runbook.md; offsite archive and SWHID pending public release"}
+  A36: {status: partial, evidence: "justfile deploy/rollback recipes and docs/deploy.md ready; live Vercel rollback drill pending deployment"}
+  A37: {status: done, evidence: "api/openapi.yaml, web/tests/api.test.ts, and tests/test_datasets_and_oracle.py enforce all 7 API and dataset byte budgets"}
+  A38: {status: done, evidence: "WCAG AA+ HUD, skip link, keyboard focus, prefers-reduced-motion LatticeFallbackSvg, and 375px mobile zero-overflow verified by Playwright"}
+  A39: {status: done, evidence: "THIRD_PARTY_NOTICES.md including OFL-1.1 vendored fonts in web/src/app/fonts/"}
   A40: {status: n/a, note: "Platform makes zero runtime AI model calls and ships zero model weights"}
-  A41: {status: todo, note: "Initial 1.0.0 build; upgrade/deprecation policy tracked when v1.x ships"}
+  A41: {status: n/a, note: "Not a published library package; root manifest flag 'package' is off"}
   A42: {status: done, evidence: "README.md Maintenance status line"}
-  A43: {status: todo, note: "examples/ or runnable CLI verification recipes added alongside Tasks 2-4"}
-  A44: {status: todo, note: "docs/faq.md and docs/glossary.md planned alongside web documentation polish"}
+  A43: {status: n/a, note: "Not a library package; runnable verification recipes live in README.md, REPLICATION.md, and justfile"}
+  A44: {status: todo, note: "docs/faq.md and docs/glossary.md optional post-release polish"}
   A45: {status: n/a, note: "Zero user accounts, cookies, analytics, or personal data collected"}
-  B01: {status: todo, note: "Clean-clone reproduce recipe executes end-to-end once Tasks 2-7 land"}
-  B02: {status: todo, note: "Pinned lean-toolchain, package-lock.json, and Python dependency pins land in Tasks 2-4"}
-  B03: {status: todo, note: "Deterministic SHA-256 builds verified in Tasks 2, 7, and 8"}
-  B04: {status: done, evidence: "CLAIMS.md seeded with C01-C12 marked unverified per P2.07 and R6"}
-  B05: {status: todo, note: "Falsifiable tests per claim implemented in Tasks 2-7"}
-  B06: {status: todo, note: "Negative API, Lean tamper, and schema rejection tests in Tasks 2-4"}
-  B07: {status: todo, note: "Regression tests added per bug fix in Tasks 2-8"}
-  B08: {status: todo, note: "SHA-256 dataset and screenshot/snapshot checks in Tasks 2 and 6"}
-  B09: {status: todo, note: "OpenAPI/Zod contract tests implemented in Task 4"}
-  B10: {status: todo, note: "Property-based weight and score tests implemented in Tasks 2 and 4"}
-  B11: {status: todo, note: "Differential Lean vs Python Fraction vs TS tests in Tasks 2-4"}
-  B12: {status: todo, note: "Python exact Fraction oracle (scripts/verify_scoring_oracle.py) in Task 2"}
-  B13: {status: todo, note: "Mutation testing on scoring/verification logic planned in Task 8"}
-  B14: {status: todo, note: "Metamorphic idempotence checks for build_datasets.py in Task 2"}
+  B01: {status: done, evidence: "justfile reproduce recipe and clean-clone --verify-only / Lean / Web / Tectonic checks verified"}
+  B02: {status: done, evidence: "lean/lean-toolchain (v4.35.0), lean/lake-manifest.json, and web/package-lock.json"}
+  B03: {status: done, evidence: "Deterministic LF-only data/MANIFEST.sha256, fixed-seed tests, and clean-room Tectonic XDV/PDF parity"}
+  B04: {status: done, evidence: "CLAIMS.md closed for all locally verifiable claims C01-C12 with external origins honestly qualified"}
+  B05: {status: done, evidence: "tests/test_datasets_and_oracle.py, lean/Right2SolveScoring/*.lean, web/tests/*.test.ts, web/tests/e2e.spec.ts"}
+  B06: {status: done, evidence: "HTTP 400 zero-reflection Zod rejections, Python oracle ValueError checks, --verify-only tamper test, and live Lean sorry/axiom/false tamper tests"}
+  B07: {status: done, evidence: "Dedicated regression tests committed for every review fix round across datasets, Lean formalization.yaml, API routes, UI, and E2E"}
+  B08: {status: done, evidence: "data/MANIFEST.sha256, CHECKSUMS.sha256, lean/AXIOMS_VERBATIM.txt byte parity, and Playwright visual inspections"}
+  B09: {status: done, evidence: "api/openapi.yaml, web/public/openapi.json, Zod v4 schemas in web/src/lib/schemas.ts, and web/tests/api.test.ts"}
+  B10: {status: done, evidence: "Exhaustive 154,751-vector simplex verification plus 500-vector seeded property tests in web/tests/scoring.test.ts"}
+  B11: {status: done, evidence: "Bit-exact differential parity across Lean 4.35.0, Python fractions.Fraction oracle, and TypeScript scoring.ts on all 15 entities"}
+  B12: {status: done, evidence: "scripts/verify_scoring_oracle.py exact fractions.Fraction reference oracle"}
+  B13: {status: partial, evidence: "Live Lean tamper/mutation checks and --verify-only byte-tamper checks; full Stryker/mutmut harness not added"}
+  B14: {status: done, evidence: "Idempotent build_datasets.py --verify-only plus kernel-proved monotonicity laws in lean/Right2SolveScoring/Dominance.lean"}
   B15: {status: n/a, note: "No native C/C++/asm code"}
   B16: {status: n/a, note: "No native C/C++/asm code"}
-  B17: {status: todo, note: "ESLint, Ruff, and Lean linter checks wired in Tasks 2-4 & 8"}
-  B18: {status: todo, note: "TypeScript strict + Lean 4.35.0 kernel typechecking in Tasks 3-4"}
-  B19: {status: todo, note: "Async probe concurrency & timeout tests in Task 4"}
-  B20: {status: todo, note: "Pure integer arithmetic parity verified in Tasks 2-4"}
-  B21: {status: todo, note: "Failure-injection tests on /api/live-delta in Task 4"}
-  B22: {status: todo, note: "Lean 4.35.0 formal specification and proofs in Task 3"}
+  B17: {status: done, evidence: "eslint ., Lean --wfail with unusedVariables/deprecated linters, and zero-LLC/secret hygiene checks"}
+  B18: {status: done, evidence: "npm run typecheck (next typegen && tsc --noEmit with strict/noUncheckedIndexedAccess/exactOptionalPropertyTypes) and Lean 4.35.0 kernel"}
+  B19: {status: done, evidence: "Parallel passive probes, AbortController timeout handling, and exact maxBytes ReadableStream cancel test in web/tests/api.test.ts"}
+  B20: {status: done, evidence: "Pure integer-tenths and Nat.log2 arithmetic across Lean, Python, and TypeScript with zero IEEE-754 drift"}
+  B21: {status: done, evidence: "Failure-injection suite in web/tests/api.test.ts (AbortError, HTTP 500, Cloudflare 403, truncated HTML, LTS_PROBE_DISABLED=1)"}
+  B22: {status: done, evidence: "lean/Right2SolveScoring/*.lean, Challenge.lean, Solution.lean, VerifyAxioms.lean (48/48 theorems, [propext, Quot.sound], 0 Classical.choice)"}
   B23: {status: n/a, note: "Stateless read-only web app and API; no distributed state protocol"}
-  B24: {status: partial, evidence: "Lean 4.35.0 zero-Mathlib kernel core designed in ADR 0003; implemented in Task 3"}
+  B24: {status: done, evidence: "Lean 4.35.0 zero-Mathlib kernel core verified across 6 local kernels (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin)"}
   B25: {status: n/a, note: "No unsafe systems code; TypeScript, Python, and Lean only"}
-  B26: {status: todo, note: "Honest payload and TTFB measurements recorded in Tasks 2, 4, and 6"}
-  B27: {status: todo, note: "Report-only CI timing and payload budget checks in Task 8"}
-  B28: {status: todo, note: "Deterministic seeds and reproducible sampling in Tasks 2 and 4"}
-  B29: {status: todo, note: "Exact binomial/proportion and contingency statistics in Task 2"}
-  B30: {status: todo, note: "Exact integer-scaled bounds and simplex dominance coverage in Tasks 2-3"}
-  B31: {status: todo, note: "Domain-separated Rule R7 classification discipline documented; evaluated in Task 2"}
-  B32: {status: todo, note: "Hypotheses and kill criteria pre-registered in docs/plan/; formal ledger closed in Task 8"}
+  B26: {status: partial, evidence: "Measured API payload bytes and passive TTFB recorded in paper/main.tex Table 9, README.md, and data/web_forensics_baseline.json"}
+  B27: {status: partial, evidence: "CI enforces payload budgets and verification suites report-only; longitudinal tracking begins post-release"}
+  B28: {status: done, evidence: "Deterministic fixed-seed PRNGs (mulberry32 20261205 & 777) in web/tests/scoring.test.ts and deterministic sorted datasets"}
+  B29: {status: done, evidence: "Exact ledger accounting conservation and defect-rate bounds proved in lean/Right2SolveScoring/LedgerConservation.lean and pytest"}
+  B30: {status: done, evidence: "Exact integer dominance ratio (>3x), min_margin=500 across 154,751 vectors, and sharp wC=50 vs wC=51 & wC=100 crossover bounds"}
+  B31: {status: done, evidence: "Domain-partitioned strictly single-class Rule R7 classification across all 52 findings verified in test_audit_52_unique_single_class"}
+  B32: {status: partial, evidence: "Hypotheses and kill criteria pre-registered in docs/plan/kill-criteria.md and CLAIMS.md"}
   B33: {status: n/a, note: "No ML models trained or evaluated"}
   B34: {status: n/a, note: "No generative AI calls at runtime"}
-  B35: {status: partial, evidence: ".gitleaks.toml configured; CI secret/dep scan added in Task 8"}
+  B35: {status: done, evidence: ".gitleaks.toml plus report-only npm audit and secret/zero-LLC scan in .github/workflows/ci.yml"}
   B36: {status: done, evidence: "docs/threat-model.md"}
-  B37: {status: todo, note: "SHA256SUMS and MANIFEST.sha256 generated in Tasks 2, 7, and 8"}
-  B38: {status: todo, note: "SLSA provenance attestation and RFC 3161 .tsr/.ots stamps in Task 8"}
-  B39: {status: todo, note: "data/MANIFEST.sha256 and RAW_EVIDENCE_MANIFEST.sha256 created in Task 2"}
-  B40: {status: todo, note: "Run logs and CI receipts recorded in Tasks 8-9"}
+  B37: {status: done, evidence: "CHECKSUMS.sha256, MANIFEST.sha256, and CI verification with SHA256SUMS staging in .github/workflows/ci.yml"}
+  B38: {status: partial, evidence: "DigiCert RFC 3161 MANIFEST.sha256.tsr verified locally and actions/attest-build-provenance@v2 wired in CI; online SLSA runs on push; ots CLI absent locally"}
+  B39: {status: done, evidence: "data/MANIFEST.sha256 and data/RAW_EVIDENCE_MANIFEST.sha256"}
+  B40: {status: partial, evidence: "CLAIMS.md receipts and main commit history recorded; online CI run logs begin upon public push"}
   B41: {status: done, evidence: "LIMITATIONS.md"}
   B42: {status: done, evidence: "CLAIMS.md Refuted-if column"}
   B43: {status: done, evidence: "REPLICATION.md"}
-  B44: {status: todo, note: "External replication runs recorded post-release"}
-  B45: {status: todo, note: "Multi-stage SDD review logs recorded across Tasks 1-9"}
+  B44: {status: todo, note: "Independent third-party external replication runs recorded post-release"}
+  B45: {status: partial, evidence: "Independent spec/code review and fix rounds completed across pre-release slices; external peer review pending post-release"}

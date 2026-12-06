@@ -8,15 +8,15 @@ Canonical instructions for every coding agent working in `0thernes/right2solve` 
 - **Name:** `right2solve` (`https://github.com/0thernes/right2solve`, canonical site `https://right2solve.com`)
 - **Purpose:** Solo-operated scientific benchmarking platform, zero-Mathlib Lean 4.35.0 formal verification suite, passive web/SRE forensic counter-architecture, and Tectonic AMS-LaTeX white paper auditing `lefttosolve.com` (`open-math-agents`).
 - **Owner & Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA` · ORCID `0009-0006-8168-9648` · `0_0@0thernes.art` · `https://github.com/0thernes`)
-- **Current Build Pipeline Phase:** `P5` (Repo and environment setup; Tasks 1–9 roadmap in `docs/plan/slices.md`)
+- **Current Build Pipeline Phase:** `P7` (Verify — local verification, informational CI, closed `CLAIMS.md`, and SHA-256 + RFC 3161 cryptographic provenance complete; Tasks 1–8 complete, release/deploy pending)
 - **Target Profile & Deploy Target:** `T02` (Full-stack web app, adapted with zero DB/accounts) · `D02` (Vercel)
 - **Process Models:** `M04` (Iterative), `M12` (DevOps CALMS), `M14` (Trunk-based development), `M17` (SRE), `M21` (DevSecOps)
 - **Governing Standards:**
   - Build Standard for LLMs `v1.2.0` (`I:\All GH Repos\Repo Checklist\build-standard\build-standard.md`, checklist in `repo.yaml` & `docs/verification.md`)
   - Build Pipeline Models `v1.1.1` (`I:\All GH Repos\Build Pipeline Models\build-pipeline-models\build-pipeline-models.md`, checklist in `docs/plan/checklist.md`)
   - Defensible Independent AI Research Playbook `v1.3` (`I:\White Papers\DEFENSIBLE_INDEPENDENT_AI_RESEARCH_PLAYBOOK.md`)
-- **Manifest:** `repo.yaml` validated against `repo-standard.schema.json`
-- **Status:** `pre-release` (Task 1 initialized; Tasks 2–9 pending)
+- **Manifest:** `repo.yaml` validated against `repo-standard.schema.json` (Draft 2020-12)
+- **Status:** `pre-release` (Tasks 1–8 complete and verified locally; public GitHub release, Vercel deployment, DNS cutover & archive registration pending)
 - **Dev Container Rationale (P5.07):** Not added because the repository separates stateless Node/Next.js (`web/`), pure Python (`scripts/`), pinned `elan` Lean 4.35.0 (`lean/lean-toolchain`), and standalone Tectonic (`paper/`), all reproducible cleanly on Windows/Linux/macOS in GitHub Actions without Docker-in-Docker overhead.
 
 ## Identity, Licensing & Epistemic Constraints (Mandatory)
@@ -29,10 +29,13 @@ Canonical instructions for every coding agent working in `0thernes/right2solve` 
 
 ## Commands
 
-Every command below is non-gating. Local toolchains verified on this host: `Git 2.56.1`, `PowerShell 7.6.10`, `Node v25.8.2` (`npm 11.11.1`), `Python 3.13` / `Python 3.12` (`pyyaml`, `jsonschema`), `Tectonic 0.17.0`.
+Every command below is non-gating. Local toolchains verified on this host: `Git 2.56.1`, `PowerShell 7.6.10`, `Node v25.8.2` (`npm 11.11.1`), `Python 3.13` / `Python 3.12` (`pyyaml`, `jsonschema`), `Lean 4.35.0`, `Tectonic 0.17.0`, `OpenSSL 3.5.9`.
 
 - `pwsh -File scripts/Audit-Repo.ps1` (or `bash scripts/audit-repo.sh .`): report-only Build Standard v1.2.0 score
-- `just setup` / `just data` / `just lean` / `just test` / `just lint` / `just build` / `just paper` / `just reproduce` / `just deploy` / `just rollback` (see `justfile`; Tasks 2–9 populate `data/`, `lean/`, `web/`, `paper/`)
+- `python3 scripts/build_datasets.py --verify-only && python3 scripts/verify_scoring_oracle.py && python3 scripts/check_readme_axioms.py`
+- `cd lean && lake build --wfail && lake env leanchecker --fresh Right2SolveScoring && lake env lean VerifyAxioms.lean`
+- `cd web && npm run typecheck && npm run lint && npm test && LTS_PROBE_DISABLED=1 npm run build && npx playwright test`
+- `just setup` / `just data` / `just lean` / `just test` / `just lint` / `just build` / `just paper` / `just checksums` / `just reproduce` / `just deploy` / `just rollback` (see `justfile`)
 
 ## Hard Rules (`R1`–`R9`)
 
