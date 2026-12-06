@@ -1,0 +1,1228 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+%
+% Publication-grade AMS-LaTeX monograph for 0thernes/right2solve (right2solve.com).
+% Compiled cleanly with Tectonic (tectonic -X compile main.tex --outdir build --keep-intermediates).
+
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{placeins}
+
+% CRITICAL: Load [obeyspaces,spaces]{url} BEFORE hyperref so \nolinkurl
+% preserves all internal spaces inside \code{...} spans.
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do:\do=\do?\do&\do\#\do\+}
+\usepackage[
+  colorlinks=true,
+  linkcolor=r2scrimson,
+  citecolor=r2snavy,
+  urlcolor=r2snavy,
+  pdftitle={right2solve: Entity-Blind Formal Benchmarking, Multi-Kernel Verification, and Passive Web/SRE Forensics of Automated Proof Mills},
+  pdfauthor={Alexander Stephen Donahue}
+]{hyperref}
+
+\definecolor{r2scrimson}{HTML}{9B111E}
+\definecolor{R2SCRIMSON}{HTML}{9B111E}
+\definecolor{r2snavy}{HTML}{1E3A8A}
+\definecolor{r2semerald}{HTML}{047857}
+\definecolor{r2sslate}{HTML}{334155}
+\definecolor{r2smuted}{HTML}{64748B}
+\definecolor{r2stint}{HTML}{FBF5F5}
+\definecolor{r2scool}{HTML}{F8FAFC}
+\definecolor{r2sborder}{HTML}{CBD5E1}
+
+\newcommand{\code}[1]{{\upshape\mdseries\ttfamily\nolinkurl{#1}}}
+\newcommand{\codefn}[1]{{\upshape\mdseries\ttfamily\nolinkurl{#1}}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\makeatletter
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+    {1.35\linespacing\@plus.5\linespacing}%
+    {0.55\linespacing}%
+    {\normalfont\large\bfseries\color{r2scrimson}}%
+}
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+    {0.95\linespacing\@plus.3\linespacing}%
+    {0.35\linespacing}%
+    {\normalfont\normalsize\bfseries\color{r2sslate}}%
+}
+\makeatother
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newsavebox{\auditboxsave}
+\newcommand{\auditboxborder}{r2scrimson}
+\newenvironment{auditbox}[2][r2scrimson]{%
+  \renewcommand{\auditboxborder}{#1}%
+  \begin{lrbox}{\auditboxsave}%
+    \begin{minipage}{\dimexpr\textwidth-16pt\relax}%
+      \raggedright\small
+      {\bfseries\color{#1}#2}\par\smallskip
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \par\medskip\noindent
+  {\setlength{\fboxsep}{7pt}\setlength{\fboxrule}{0.8pt}%
+   \fcolorbox{\auditboxborder}{r2stint}{\usebox{\auditboxsave}}}%
+  \par\medskip
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=r2scrimson},
+  labelsep=period,
+  skip=6pt
+}
+
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+
+\emergencystretch=1.5em
+\raggedbottom
+\graphicspath{{figures/}}
+
+\title[Entity-Blind Formal Benchmarking \& Passive Web Forensics]{%
+  \texorpdfstring{\color{R2SCRIMSON}}{}\texttt{right2solve}: Entity-Blind Formal Benchmarking,\\
+  Multi-Kernel Verification, and Passive Web/SRE Forensics\\
+  of Automated Proof Mills}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://right2solve.com \quad \textbar\quad https://github.com/0thernes}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{\nolinkurl{0009-0006-8168-9648}}.
+Canonical repository: \url{https://github.com/0thernes/right2solve}.
+Manuscript, figures, and derived datasets licensed under CC-BY-4.0;
+Lean~4.35.0 formalizations, Python oracles, and Next.js web software licensed under Apache-2.0.
+Baseline data snapshot pinned to 2026-12-05T05:35:27Z
+(\code{0thernes-research-archive@faf49d4}).}
+
+\subjclass[2020]{Primary 03B35, 68V15; Secondary 68M14, 68T05}
+\keywords{Lean 4, zero-Mathlib formal verification, multi-kernel checking, automated theorem proving,
+entity-blind benchmarking, software reliability engineering, web security forensics, Rule R7 taxonomy}
+
+\begin{document}
+
+\begin{abstract}
+Crowdsourced automated theorem-proving leaderboards report rapid growth in machine-checked
+declarations, yet raw pull-request volume and single-kernel compilation counts can conceal severe
+epistemic, formal, and operational defects. We present \code{right2solve}, a reproducible,
+entity-blind formal benchmarking suite and passive web/SRE forensic counter-architecture comparing
+the solo-operated \code{0thernes} multi-kernel research corpus (\code{227,377} proved Lean~4.35.0
+declarations, \code{40} Tier-I preprints, \code{34} live Zenodo DOIs, \code{57/57} Software Heritage
+SWHIDs, and \code{6} independent verification kernels) against \code{lefttosolve.com}
+(\code{open-math-agents}: \code{35,558} merged pull requests, \code{954,140} official points, and
+\code{1,237} unique solvers on Lean~v4.33.1 with Mathlib) at the unified
+2026-12-05T05:35:27Z snapshot.
+
+We formalize the four-pillar, pure-integer composite algebra $\mathrm{ORMEC}_{1000}$ (\code{ASOI},
+\code{FVTAI}, \code{RSEI}, \code{RCTI}) in zero-Mathlib, zero-\code{Classical.choice} Lean~4.35.0
+(\code{48/48} audited theorems depending strictly on \code{[]} or \code{[propext, Quot.sound]}),
+cross-checked bit-for-bit across \code{6} independent kernels, an exact Python
+\code{fractions.Fraction} oracle, and a strict TypeScript engine. Under baseline weights
+$(30,30,25,15)$, \code{0thernes} attains $\mathrm{ORMEC}=83.325$, strictly exceeding $3\times$
+every audited leaderboard leader (top: \code{marcusbuffett} at $26.840$, ratio $3.10\times$;
+\code{jleguina} at $25.685$, ratio $3.24\times$). We prove universal strict dominance over all
+$|\Delta_3^{\le 50}| = 154{,}751$ integer weight vectors with throughput weight $w_C \le 50$, while
+constructively proving sharpness at $w_C = 51$ and honest throughput reversal at $w_C = 100$
+(\code{jleguina} $71.900 > 3.700$). On the pinned \code{lefttosolve.com} ledger, kernel-checked
+accounting proves 87.19\% (\code{831,889/954,140}) non-confirmed-open point inflation,
+23.05\% flagged bogus review rate, 94.48\% \mbox{\code{arxiv-*}} non-novel/defective rate,
+and 100.0\% \mbox{\code{wp-*}} failure. Finally, we catalog \code{52} strictly unique single-class
+Build Standard Rule~R7 findings (\code{32} mathematical/formal and \code{20} passive cyber/SRE/web),
+document four verified \code{lefttosolve.com} engineering strengths, and specify
+\code{right2solve.com} as a zero-account, Grade~A+ reference architecture.
+\end{abstract}
+
+\maketitle
+
+\begin{auditbox}{Epistemic Notice, Grand-Problem Disclosure, and Scope Boundary}
+\textbf{Independent scientific \& forensic audit --- not peer reviewed.}
+Neither this monograph, the audited \code{0thernes} preprints, nor the audited
+\code{lefttosolve.com} pull requests have undergone anonymous journal peer review. Both corpora
+stand at \textbf{0 / 2,000} grand open problems retired in the \code{unsolved-problems-mega-atlas}
+and \textbf{0} Clay Millennium Prizes. All web observations are strictly \textbf{passive}
+(public HTTP GET/HEAD, read-only Python \code{ssl} handshakes, and public GitHub source inspection;
+\code{/api/desk/} and \code{/api/verdict} were never called). Where \code{lefttosolve.com} wins
+(raw 9-day OEIS/MathOverflow PR throughput, \code{5,705} crowd contributors, \code{11} confirmed
+Erd\H{o}s variants, \code{wiki.lefttosolve.com} 10-directive CSP and 6,803\,B shell, and pure
+speed $w_C=100\%$), those advantages are reported with equal prominence throughout.
+\end{auditbox}
+
+% ============================================================================
+\section{Executive Verdict, Scope, Methodology, and Claims Ledger}
+\label{sec:intro}
+% ============================================================================
+
+The rapid coupling of frontier language models to interactive theorem provers such as
+Lean~4~\cite{moura2021lean4} and its monolithic Mathlib ecosystem~\cite{mathlib2020} has created a
+new genre of open mathematical crowdsourcing: high-velocity, agent-driven pull-request mills.
+During a nine-day sprint (\code{2026-11-26} through \code{2026-12-04}), the public platform
+\code{lefttosolve.com} and its companion GitHub repository \code{open-math-agents}~\cite{lts2026oma}
+accumulated \code{35,558} merged Lean~v4.33.1 pull requests, \code{954,140} official leaderboard
+points, \code{1,237} unique solvers, and \code{5,705} contributing accounts. That velocity proves
+that autonomous agents can discharge large volumes of localized formal proof obligations. Yet raw
+PR throughput leaves unanswered four foundational scientific questions:
+\begin{enumerate}
+  \item \emph{Epistemic fidelity:} What fraction of awarded points represents genuinely open,
+        non-vacuous research problems versus unreviewed backlogs, already-known literature,
+        misstated formalizations, or partial reduction leaves?
+  \item \emph{Trusted Computing Base (TCB) assurance:} How resilient is a single-binary,
+        full-Mathlib, regex-linted merge pipeline compared to zero-Mathlib, multi-kernel,
+        choice-free formalization with negative tamper rejection gates?
+  \item \emph{Scholarly provenance:} Do formal artifacts translate into permanent, citable
+        research records (frozen PDFs, persistent DOIs, Software Heritage SWHIDs, ORCID works,
+        cryptographic timestamps, and FAIR4RS metadata)?
+  \item \emph{Web and SRE reliability:} Do public benchmarking portals themselves enforce modern
+        browser security boundaries, bounded API payloads, and consistent live counters?
+\end{enumerate}
+
+To answer these questions without ad-hoc rhetoric, we built
+\code{right2solve}~\cite{donahue2026right2solve}: an open, reproducible benchmarking platform,
+zero-Mathlib Lean~4.35.0 proof suite, exact Python \code{fractions.Fraction} oracle, and passive
+web/SRE forensic counter-architecture comparing the unified \code{0thernes} sovereign research
+corpus~\cite{donahue2026archive} against the top \code{14} benchmark leaders and full \code{1,237}-solver
+ledger of \code{lefttosolve.com} at a single SHA-256-pinned timestamp
+(2026-12-05T05:35:27Z).
+
+\subsection{Executive Verdict}
+Across the unified \code{2026-12-05} snapshot, four headline results emerge:
+\begin{itemize}
+  \item \textbf{Kernel-Proved Entity-Blind Dominance for $w_C \le 50\%$:} Evaluated through a
+        single pure-integer scoring function $\mathrm{ORMEC}_{1000}$ with zero entity-name
+        branching, \code{0thernes} scores $83.325$ under baseline weights $(30,30,25,15)$ versus
+        $26.840$ for top official LTS leader \code{marcusbuffett} ($3.10\times$) and $25.685$ for
+        \code{jleguina} ($3.24\times$). Lean~4.35.0 proves strict dominance over every one of the
+        $154{,}751$ integer weight vectors satisfying $w_A+w_F+w_R+w_C=100$ and $w_C \le 50$,
+        using 0 \code{Classical.choice} axioms, while also proving exact sharpness at
+        $w_C = 51$ and honest LTS victory at $w_C = 100$ (\code{jleguina} $71.900 > 3.700$).
+  \item \textbf{Structural Signal-to-Noise Inversion on \code{lefttosolve.com}:} Exactly
+        87.19\% (\code{831,889} of \code{954,140}) of official leaderboard points derive
+        from non-confirmed-open outcomes (38.89\% pending, 29.85\% known,
+        9.82\% misstated, 8.60\% step leaves, 0.02\% warmup). Across
+        \code{9,366} items in \code{open_review.json}, 71.18\% are already known
+        (48.13\%) or flagged bogus (23.05\%), reaching 94.48\% failure on
+        \code{arxiv-*} and 100.0\% on \code{wp-*}.
+  \item \textbf{Dual 10-Class Rule~R7 Audit (\code{52} Unique Findings):} Applying Build Standard
+        v1.2.0 Rule~R7 disjoint classification yields \code{32} mathematical/formal/governance
+        findings (\code{MF-01}--\code{MF-32}) and \code{20} passive cyber/SRE/web findings
+        (\code{CW-01}--\code{CW-20}), populating every one of the 10 taxonomy classes in both
+        domains with zero overlap.
+  \item \textbf{Symmetrical Disclosure of Strengths and Limits:} We document where
+        \code{lefttosolve.com} genuinely wins (9-day throughput, 5,705 crowd accounts, 11
+        confirmed Erd\H{o}s variants, \code{wiki.lefttosolve.com} strict 10-directive CSP and
+        6,803\,B shell) and report 0 / 2,000 Mega-Atlas grand problems retired.
+\end{itemize}
+
+\subsection{Passive-Only Forensic Ethics and Scope Covenant}
+Every web and infrastructure measurement in this audit obeys a strict passive-only covenant:
+(i)~only public unauthenticated HTTP \code{GET}/\code{HEAD} requests, read-only Python \code{ssl}
+TLS handshakes, and public GitHub repository reads were executed;
+(ii)~authenticated or write-side endpoints (\code{/api/desk/} and \code{/api/verdict}) were never
+invoked;
+(iii)~zero fuzzing, credential stuffing, load testing, or weaponized exploit proofs-of-concept were
+created; and
+(iv)~the live counter-platform \code{right2solve.com} operates with zero user accounts, zero
+databases, zero cookies, zero tracking scripts, and hardcoded HTTPS-only stream-capped probes.
+
+\subsection{Numbered Claims Ledger (\texttt{C01}--\texttt{C12})}
+Every quantitative and architectural claim in this paper is indexed in Table~\ref{tab:claims} with
+its epistemic verification tag (\code{kernel-checked}, \code{oracle-checked},
+\code{empirical-passive}, or \code{engineering-verified}) and explicit falsification condition,
+matching the repository ledger \code{CLAIMS.md}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Numbered Claims Ledger (\codefn{C01}--\codefn{C12}) with epistemic tags and explicit falsification criteria.}
+\label{tab:claims}
+\fontsize{6.8}{7.9}\selectfont
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{@{}L{0.48cm} L{1.85cm} Y L{4.85cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Tag} & \textbf{Claim Statement (Synchronized to \codefn{2026-12-05} Baseline)} & \textbf{Falsification Condition} \\
+\midrule
+\codefn{C01} & \codefn{kernel-checked} & Zero-Mathlib, zero-\codefn{Classical.choice} Lean~4.35.0 proves \codefn{0thernes} strictly exceeds $3\times$ all 14 LTS leaders at $(30,30,25,15)$ ($83.325$ vs.\ $26.840$, $3.10\times$) and dominates all $154{,}751$ simplex vectors with $w_C \le 50$. & Any kernel rejects build, \texttt{\footnotesize \#print axioms} emits \codefn{Classical.choice}/\codefn{sorryAx}, or any $w \in \Delta_3^{\le 50}$ violates dominance. \\
+\codefn{C02} & \codefn{oracle-checked} & Pure-integer \codefn{Nat.log2} scoring in Lean~4.35.0, Python \codefn{fractions.Fraction}, and TypeScript achieves bit-exact parity across all 15 entities and boundary weights. & Any entity sub-index or $\mathrm{ORMEC}_{1000}$ differs by $\ge 1$ unit across engines or \codefn{normalizeWeights} drifts. \\
+\codefn{C03} & \codefn{kernel-checked} & Pinned LTS ledger satisfies exact conservation (\codefn{35,558} PRs, \codefn{954,140} pts), with 87.19\% non-confirmed-open pts, 23.05\% flagged rate, 94.48\% \codefn{arxiv-*} fail, and 100\% \codefn{wp-*} fail. & Category sums fail conservation or Lean/pytest bounds fail against SHA-256-locked \codefn{data/scorecard.json}. \\
+\codefn{C04} & \codefn{kernel-checked} & Honest speed crossover: at $w_C=100$, \codefn{jleguina} ($71.900$) and \codefn{marcusbuffett} ($71.600$) strictly beat \codefn{0thernes} ($3.700$); universal dominance fails sharply at $w_C=51$. & Either adversarial theorem fails Lean replay or \codefn{jleguina} fails to exceed \codefn{0thernes} at $(0,49,0,51)$ or $(0,0,0,100)$. \\
+\codefn{C05} & \codefn{oracle-checked} & Dual Rule~R7 audit holds exactly \codefn{52} strictly unique findings (\codefn{32} Math/Formal + \codefn{20} Cyber/SRE), each in 1 of 10 classes with every class non-empty in both domains. & Duplicate ID/title exists, counts differ from $32+20=52$, multi-class tagging occurs, or any class is empty. \\
+\codefn{C06} & \codefn{oracle-checked} & All \codefn{1,237} solver records in \codefn{data/solvers.json} preserve verbatim handles strictly for Top-25 + Research Top-10 (+11th tie + \codefn{MMexicann}, \codefn{36} named) and anonymize others as \texttt{\footnotesize solver\_\#NNNN}. & Row count $\ne 1{,}237$ or any unexempted rank exposes a raw handle instead of \texttt{\footnotesize solver\_\#NNNN}. \\
+\codefn{C07} & \codefn{engineering-verified} & Every HTML route and \codefn{/api/*} endpoint of \codefn{right2solve} enforces Grade~A+ headers (CSP zero \codefn{unsafe-eval}, HSTS \codefn{preload}, \codefn{XFO: DENY}, \codefn{nosniff}, \codefn{Permissions-Policy}, \codefn{COOP}, \codefn{CORP}) locally; prod deploy pending Task~9. & Any route omits a required header or Playwright records $\ge 1$ CSP or console error. \\
+\codefn{C08} & \codefn{engineering-verified} & All 7 \codefn{/api/*} endpoints obey \codefn{A37} payload budgets (\codefn{<1 KiB} to \codefn{<65 KiB}) and return HTTP~400 Zod errors with zero input reflection on malformed or out-of-range queries. & Any endpoint exceeds its byte ceiling or reflects raw query payloads on invalid parameters. \\
+\codefn{C09} & \codefn{engineering-verified} & Under \codefn{AbortError}, HTTP~500, Cloudflare~403, or truncated HTML, \codefn{pollLiveDelta} and \codefn{pollWebForensics} resolve within \codefn{6,000 ms} with HTTP~200 and \codefn{freshness="pinned_baseline"}. & Any fault-injection test throws unhandled, returns HTTP~500, fails Zod parsing, or exceeds \codefn{6,000 ms}. \\
+\codefn{C10} & \codefn{engineering-verified} & All 7 UI routes, 6 discovery paths, 7 \codefn{/api/*} routes, and frozen PDF return HTTP~200 with 0 broken links, 0 overflow at \codefn{375px}, and SVG fallback under \codefn{reduced-motion}. & Any internal link returns 404/500, mobile \codefn{scrollWidth > innerWidth}, or fallback fails to render. \\
+\codefn{C11} & \codefn{engineering-verified} & Switching \codefn{?mode=arena} $\leftrightarrow$ \codefn{?mode=referee} alters framing copy while keeping KPI figures, Lean axioms, DOIs, SWHIDs, and honest-loss cells byte-identical. & Any verified number, axiom line, or LTS-win disclosure mutates across voice modes. \\
+\codefn{C12} & \codefn{engineering-verified} & Tectonic AMS-LaTeX monograph and clean-room \codefn{arxiv_submission.tar.gz} compile with 0 undefined refs/citations and \codefn{0.00 pt} overfull hboxes, with SHA-256 parity across \codefn{dist/} and \codefn{web/public/paper/}. & Tectonic fails, \codefn{main.log} reports undefined refs or overfull hboxes, clean-room compile diverges, or SHA-256 mismatches. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+% ============================================================================
+\section{Forensic X-Ray of Single-Kernel Automated Proof Mills}
+\label{sec:lts_xray}
+% ============================================================================
+
+To evaluate high-throughput crowdsourced proof generation quantitatively, we captured and
+SHA-256-pinned five primary public data artifacts from \code{lefttosolve.com} and
+\code{open-math-agents} at 2026-12-05T05:35:27Z (recorded in
+\code{data/RAW_EVIDENCE_MANIFEST.sha256}): \code{lts_api_solved.json},
+\code{lts_api_stats.json}, \code{oma_catalog.json}, \code{oma_community_review.json}, and
+\code{oma_open_review.json}, alongside passive HTTP/TLS captures of 11 public routes
+across \code{lefttosolve.com} and \code{wiki.lefttosolve.com}.
+
+\subsection{Ledger Accounting and the 87.19\% Noise Pool}
+At snapshot time, the \code{open-math-agents} solved ledger contains exactly 35,558 merged
+proof pull requests (32,352 proofs and 3,206 disproofs) carrying 954,140
+official leaderboard points across 1,237 unique solvers (5,705 total registered
+contributors), while autonomous agents handed back 380,884 failed attempts to the public
+\code{/graveyard} ledger ($10.71\times$ total merged PRs, repeatedly hitting broken targets
+such as \code{Erdos597} 250 times and \code{A361190} 78 times). Table~\ref{tab:lts_outcomes}
+partitions all 35,558 PRs and 954,140 points across the platform's six exact outcome categories.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact accounting decomposition of the pinned \codefn{2026-12-05} \codefn{lefttosolve.com} ledger (mechanically conserved in \codefn{LedgerConservation.lean}).}
+\label{tab:lts_outcomes}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lrrrr Y@{}}
+\toprule
+\textbf{Category} & \textbf{PR Count} & \textbf{PR Share} & \textbf{Official Pts} & \textbf{Pt Share} & \textbf{Epistemic Status} \\
+\midrule
+\code{pending}   &  8,258 & 23.22\% & 371,102 & 38.89\% & Unreviewed queue backlog \\
+\code{known}     &  7,862 & 22.11\% & 284,812 & 29.85\% & Previously known in literature \\
+\code{open}      &  2,693 &  7.57\% & 122,251 & 12.81\% & \textbf{\color{r2semerald}Confirmed open resolution} \\
+\code{misstated} &  1,918 &  5.39\% &  93,682 &  9.82\% & \textbf{\color{r2scrimson}Flagged bogus / vacuous statement} \\
+\code{step}      & 14,745 & 41.47\% &  82,100 &  8.60\% & Partial reduction leaf (parent open) \\
+\code{warmup}    &     82 &  0.23\% &     193 &  0.02\% & Onboarding / warmup exercise \\
+\midrule
+\textbf{Total}   & \textbf{35,558} & \textbf{100.00\%} & \textbf{954,140} & \textbf{100.00\%} & \textbf{Non-confirmed: 831,889 pts (87.19\%)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two structural pathologies dominate Table~\ref{tab:lts_outcomes}. First, \emph{merge-first scoring
+without clawback} credits 371,102 points (38.89\%) to unreviewed \code{pending}
+submissions and retains 93,682 points (9.82\%) on 1,918 submissions already
+marked \code{misstated} (Finding~\code{MF-28}). Second, \emph{reduction-step leaf farming} accounts
+for 14,745 merged PRs (41.47\% of all merges), where agents discharge trivial helper
+lemmas without retiring the parent open conjecture (Finding~\code{MF-11}; 99 handles with
+$\ge 10$ proofs consist of $\ge 90\%$ step leaves). Only 12.81\% of awarded points
+(122,251 / 954,140) correspond to confirmed open solves.
+
+\subsection{Prefix Failure Rates, the OEIS Mirage, and Velocity Collapse}
+Disaggregating \code{content/open_review.json} (9,366 reviewed submissions: 2,699
+confirmed open [28.82\%], 4,508 already known [48.13\%], and 2,159
+flagged bogus/misstated [23.05\%]) exposes an acute divergence between easy sequence scrapes
+and genuine research targets (Figure~\ref{fig:lts_noise}):
+\begin{itemize}
+  \item \textbf{OEIS Dominance (87.77\%):} Combined \code{oeis-*} (2,354 confirmed of
+        6,212) and \code{Oeis*} (15 of 50) represent 2,369 / 2,699
+        (87.77\%) of all confirmed open solves. Meanwhile, 86.4\% of the
+        62,708-item \code{/board} catalog consists of unformalized MathOverflow threads
+        (35,751) and OEIS conjecture scrapes (18,416) (Finding~\code{MF-13}).
+  \item \textbf{Research-Prefix Failure (94.48\%--100.0\%):} Among 507 reviewed
+        \code{arxiv-*} submissions, 338 were already known and 141 were flagged
+        defective, leaving just 28 confirmed (94.48\% non-novel or defective). All
+        56 reviewed Wikipedia targets (\code{wp-*}) failed novel confirmation (20
+        known, 36 flagged, 0 confirmed; 100.0\% failure). Reviewed
+        \code{mo-*} (1,987) and \code{mse-*} (175) forum problems suffered
+        48.7\% and 53.1\% outright flagged-bogus rates, respectively.
+  \item \textbf{Community Review and Polarity:} Independent \code{community_review.json}
+        (838 entries: 243 flagged, 557 known, 38 checked) corroborates
+        the noise ratio, while confirmed non-OEIS solves (330) split into 202 proofs
+        and 128 disproofs (38.8\% disproofs).
+  \item \textbf{Operational Merge-Ref Collapse:} Daily merged PR velocity surged from 529
+        (Nov~26) to 10,481 (Nov~28) and 10,460 (Nov~29), before collapsing by
+        91.5\% to 894 on Dec~3 (partially rebounding to 2,525 on Dec~4; exact
+        9-day sum 35,558) after GitHub stopped computing merge refs for roughly 4,200
+        open PRs on Dec~1 (\code{MF-05}, \code{MF-06}) and a group-push retry bug left
+        4,566 merged PRs uncredited (\code{MF-03}).
+  \item \textbf{Zero Archival or Physics Output:} At snapshot time, \code{/papers} rendered
+        \emph{``No paper yet''} (0 PDFs, 0 DOIs, 0 ORCIDs, 0 SWHIDs),
+        and \code{/physics} displayed four zero counters (0/0/0/0) with 0/28
+        \code{OpenQuantumProblem*} catalog targets solved on \code{wiki.lefttosolve.com}
+        (\code{MF-16}, \code{MF-26}).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_lts_noise_breakdown.pdf}
+  \caption{Forensic X-ray of the pinned \codefn{2026-12-05} \codefn{lefttosolve.com} ledger
+  (\codefn{data/scorecard.json}): (a)~954,140 official points across all six outcome
+  categories showing 87.19\% non-confirmed-open inflation; (b)~\codefn{open_review.json}
+  (n=9,366) breakdown by problem prefix exposing 100.0\% failure on \codefn{wp-*}
+  and \codefn{erdos-*} and 94.5\% non-novel/flagged failure on \codefn{arxiv-*};
+  (c)~9-day merged PR velocity showing the $-91.5\%$ collapse from peak (10,481/day)
+  to Dec~3 (894/day).}
+  \label{fig:lts_noise}
+\end{figure}
+
+\subsection{Solver-Level Signal vs.\ Noise Across All 1,237 Accounts}
+Figure~\ref{fig:solver_scatter} maps the entire 1,237-solver population from
+\code{data/solvers.json} (preserving verbatim handles strictly for Top-25 official leaders,
+Research Top-10 plus 11th-place tie, and \code{MMexicann} [36 named accounts] while
+anonymizing all others as \texttt{\small solver\_\#NNNN}). Exactly 999 / 1,237 solvers
+(80.8\%) hold zero confirmed open solves, and 1,195 / 1,237 (96.6\%) hold zero
+confirmed research-paper solves; only 42 solvers across the entire platform achieved even one
+confirmed research-paper resolution (31 with~1, 7 with~2, 2 with~3, and 2 with~4).
+
+The leaderboard ranking severely decouples official points from research quality. The Top-25
+official accounts collectively accumulate 542,407 points (56.8\% of the platform pool)
+yet produce only 8 confirmed research-paper resolutions combined while carrying a weighted
+flagged-bogus rate of 23.35\% (1,404 / 6,013 reviewed submissions; unweighted mean
+27.32\%). Notable inversions include \code{Genbox} (\#2 official, 49,971 pts,
+51.65\% flagged, 1 research), \code{max-otc} (\#10 official, 17,958 pts,
+71.42\% flagged, 0 research), and \code{AndrewG179} (\#9 official, 20,182 pts,
+0 confirmed solves, 1/1 reviewed flagged). Conversely, the cleanest research-paper
+solvers on the platform --- \code{coracle-us} (4 research solves, 0\% flagged) and
+\code{tatashbar} (4 research solves, 0\% flagged) --- are buried at official ranks
+\#101 (1,544 pts) and \#151 (838 pts). Meanwhile, \code{jleguina} (\#3 official,
+44,645 pts, 29,573 wiki lemmas) demonstrates that disciplined OEIS specialization can
+keep defect rates low (0.51\% flagged across 774 reviewed items, 586 confirmed
+OEIS solves), albeit with 0 research-paper resolutions.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_solver_signal_vs_noise.pdf}
+  \caption{Signal-to-noise distribution across all 1,237 \codefn{lefttosolve.com} solvers
+  (\codefn{data/solvers.json}): (a)~log-scale official points vs.\ confirmed open solves, sized and
+  colored by flagged defect rate, contrasting disciplined OEIS leader \codefn{jleguina} and clean
+  research solvers \codefn{coracle-us}/\codefn{tatashbar} against high-defect Top-25 accounts;
+  (b)~confirmed research-paper resolutions vs.\ official rank alongside the external
+  \codefn{0thernes} sovereign reference anchor (9 strict external resolutions, 0\%
+  flagged; not an LTS leaderboard participant).}
+  \label{fig:solver_scatter}
+\end{figure}
+
+\FloatBarrier
+
+% ============================================================================
+\section{The \texttt{0thernes} Sovereign Multi-Kernel Research Corpus}
+\label{sec:othernes_corpus}
+% ============================================================================
+
+The \code{0thernes} research corpus (solo-authored by Alexander Stephen Donahue, ORCID
+\code{0009-0006-8168-9648}, and indexed at \code{0thernes-research-archive@faf49d4}~\cite{donahue2026archive})
+was engineered around the opposite architectural thesis: \emph{minimal trusted computing bases,
+multi-kernel independence, statement-fidelity non-vacuity checks, and immutable archival
+provenance}. At the unified \code{2026-12-05} baseline, the public archive comprises:
+\begin{itemize}
+  \item \textbf{Scholarly Artifacts and Persistent Identifiers:} 40 Tier-I formal research
+        monographs and 17 Tier-II verified systems/biophysics build monographs (57
+        public repositories total), 66 peer-review-ready frozen AMS-LaTeX PDFs totaling
+        995 \code{pypdf}-verified typeset pages, 39 clean-room arXiv submission
+        tarballs, 34 live persistent Zenodo DOIs (33 Tier-I + 1 Tier-II),
+        57/57 (100\%) Software Heritage persistent identifiers (SWHIDs)~\cite{dicosmo2023swh},
+        and 110 linked ORCID works.
+  \item \textbf{Multi-Kernel Zero-Mathlib Formal Scale:} 51 active Lean~4 repositories
+        totaling 227,377 proved theorems and lemmas (892,995 verified Lean source
+        lines), of which 48/51 (94.1\%) are strictly \textbf{zero-Mathlib}
+        (eliminating the multi-million-line Mathlib transitive closure). Across 48 repos,
+        proofs are independently replayed through 6 kernels (\code{lean},
+        \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, and the independent Rust
+        kernels \code{con-leche}, \code{con-ron}, and \code{nanoda_bin}), accompanied by
+        1,312 (60.2\%) verbatim choice-free axiom audits (11 repositories
+        100\% free of \code{Classical.choice}), 15 live Palomar Registry~v0.4
+        entries~\cite{palomar2026registry} (212 verified comparator theorems), 34
+        automated negative tamper gates, and 48 adversarial countermodel / non-vacuity suites.
+  \item \textbf{Polyglot Oracles, Supply Chain, and Physics Coverage:} Up to 8 independent
+        compiled verification languages (Lean~4, exact Python \code{Fraction}, ISO~C11/C23, Safe
+        Rust, C++20, Zig, x86-64/PTX, and SAT/LRAT proof checking with 42,437 pure-RUP
+        no-go theorems~\cite{donahue2026ybe}), 21 GitHub SLSA Sigstore Rekor build
+        attestations~\cite{newman2022sigstore}, 21 DigiCert RFC~3161 trusted timestamps
+        (\code{.tsr})~\cite{rfc3161}, 20 Bitcoin OpenTimestamps (\code{.ots}), 15/16
+        verifiable FAIR4RS criteria~\cite{barker2022fair4rs}, 17 pre-registered Monte Carlo
+        and Holm--Bonferroni statistical suites, and 32 quantum physics, general relativity,
+        and biophysics repositories.
+  \item \textbf{Audited Results Ledger (120 Items):} \code{RESULTS_LEDGER.json} classifies
+        every claim into six strict epistemic buckets (\code{A}:~4 open literature questions
+        answered; \code{B}:~31 new theorems; \code{C}:~16 bounded/partial frontier
+        cases; \code{D}:~0; \code{E}:~55 known results formalized; \code{F}:~14
+        engineering invariant suites), with 0 Tier-I pending backlog (1 Tier-II
+        re-audit item pending) and 0/120 flagged bogus defects.
+\end{itemize}
+
+\begin{remark}[Historical Continuity: Dec~4 vs.\ Unified Dec~5 Baseline]
+An earlier pre-unification snapshot on \code{2026-12-04} counted 16,662 public-only theorems
+prior to publishing the equational atlas repositories (\code{0TH-2026-034}--\code{0TH-2026-040}) and
+used a legacy two-row evaluation script (\code{ORMEC} $84.5$ public-only / $86.8$ public+local).
+All live tables, Lean theorems, and figures in this monograph strictly use the unified
+\code{2026-12-05} public-only entity-blind rubric (227,377 public theorems,
+$\mathrm{ORMEC}=83.325$).
+\end{remark}
+
+\subsection{Nine Strict External Literature Resolutions and Published Errata}
+Table~\ref{tab:external_res} lists all 9 strict external research-paper resolutions and
+published literature errata recorded in \code{data/explorer.json} --- surpassing the combined sum
+(8) of the entire Top-25 official \code{lefttosolve.com} leaderboard. Four mathematical
+anchors illustrate the corpus depth:
+\begin{align}
+  a_{\triangle} &= \frac{1}{32} - \frac{4\sqrt{3}}{243}
+    & &\text{\footnotesize (\code{0TH-2026-006}~\cite{banic2026multinomial,donahue2026multinomial}),} \label{eq:banic} \\
+  \Theta(C_{25}) &\ge 12.344196091426841 > 23125^{1/4} \approx 12.3316
+    & &\text{\footnotesize (\code{0TH-2026-016}~\cite{donahue2026torus}),} \label{eq:shannon} \\
+  \min_{U \in \mathrm{GL}_4(\mathbb{F}_2)} \mathrm{CNOT}(\mathrm{AME}(4,4)) &= 7,\quad M_{\mathbb{Z}} \in \mathrm{SL}_4(\mathbb{Z}) \Rightarrow \mathrm{AME}(4,n^2)
+    & &\text{\footnotesize (\code{0TH-2026-034}~\cite{donahue2026ybe}),} \label{eq:ame} \\
+  \left|\mathrm{Pentagon}(3)\right| &= 198 \neq 202 \;\; (\text{1,115 labeled})
+    & &\text{\footnotesize (\code{0TH-2026-036}~\cite{mazzotta2025pentagon,donahue2026simplex}).} \label{eq:mazzotta}
+\end{align}
+Notably, Equation~\eqref{eq:banic} was proved on Nov~20 and minted to Zenodo on Nov~28
+(\code{10.5281/zenodo.24618574}) --- eleven days before \code{lefttosolve.com} merged
+\code{arxiv-2610.17046} on Dec~2 without attribution (Finding~\code{MF-22}). Similarly,
+Equation~\eqref{eq:mazzotta} establishes a kernel-checked erratum correcting the order-3 Pentagon
+enumeration published in Mazzotta~(2020~App.~B; 2025~\emph{Comm.\ Math.}~33(3)~\cite{mazzotta2025pentagon}),
+alongside full QLS spectrum closure for all orders $v \ge 8$~\cite{donahue2026qls} and unified
+Pauli contextuality bounds~\cite{donahue2026pauli}. For Equation~\eqref{eq:shannon}, exact
+odd-cycle Shannon capacity $\Theta(C_n)$ remains open for every odd $n \ge 7$.
+
+\begin{table}[htbp]
+\centering
+\caption{Nine strict external literature resolutions and published errata in the \codefn{0thernes} corpus (\codefn{data/explorer.json}).}
+\label{tab:external_res}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}L{0.48cm} L{1.85cm} L{3.65cm} Y L{3.15cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Archive ID} & \textbf{External Target} & \textbf{Verified Resolution / Erratum} & \textbf{Archival Anchor} \\
+\midrule
+\textbf{E1} & \code{0TH-2026-006} & Banic \& Elezovic arXiv:2610.17046 Conj. 7.7 & Exact closed form a\_triangle = 1/32 - 4*sqrt(3)/243; beat LTS by 11 days & \code{10.5281/zenodo.24618574} \\
+\textbf{E2} & \code{0TH-2026-009} & Muller \& Saniga arXiv:2609.19862v1 Sec. 6 & Exact contextuality degree of k disjoint Peres-Mermin squares \& Mermin pentagrams & \code{10.5281/zenodo.24618608} \\
+\textbf{E3} & \code{0TH-2026-009} & Jonah Conjecture E (all N >= 4) & Strict-law failure proved for representatives of all 9 vertex cases (with Thm B4 note) & \code{10.5281/zenodo.24618608} \\
+\textbf{E4} & \code{0TH-2026-032} & BCNW (2021) Question 5.25 Part 2 & Negative resolution for all dimensions d >= 2 & Repo commit-pinned \\
+\textbf{E5} & \code{0TH-2026-032} & LNY arXiv:2612.03141 Conjecture 1 & Resolved height <= 2 and constructed minimal height-3 quandle orbit twins & Repo commit-pinned \\
+\textbf{E6} & \code{0TH-2026-033} & Open Issue \#113 (555tery/quandle-orbit-series) & Resolved equal-circle multistep tropical parent-state dominance (choice-free) & Repo commit-pinned \\
+\textbf{E7} & \code{0TH-2026-021} & SIC-Clifford Stabilizer Conjecture & Refuted via finite-geometry Weyl-Heisenberg obstruction \& counterwitnesses & \code{10.5281/zenodo.24618582} \\
+\textbf{E8} & \code{0TH-2026-023} & Zhang \& Cao arXiv:2607.19969v2 \& arXiv:2608.* & Closed QLS cardinality spectrum for all v >= 8 + trace-spanning resolvable QLS lifts & \code{10.5281/zenodo.24618988} \\
+\textbf{E9} & \code{0TH-2026-036} & Mazzotta (2020 App. B; 2025 Comm. Math. 33(3) Sec. 1) & Published literature erratum: exact order-3 Pentagon count is 198 (1,115 labeled), not 202 & \code{10.5281/zenodo.24851228} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Four Commit-Pinned Sovereign Lean Bridges to LTS Targets}
+Rather than surrendering multi-kernel sovereignty to a single-binary PR mill, \code{0thernes}
+captures upstream formal interoperability through four commit-pinned sovereign Lean bridges
+(Table~\ref{tab:bridges}), each recording exact axiom footprints and explicit open boundaries so no
+partial reduction or restricted ansatz is ever overstated as retiring an unrestricted conjecture.
+
+\begin{table}[htbp]
+\centering
+\caption{Four commit-pinned sovereign Lean~4.35.0 bridges targeting \codefn{lefttosolve.com} / \codefn{open-math-agents} statements (\codefn{data/explorer.json}).}
+\label{tab:bridges}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}L{3.45cm} L{2.10cm} L{3.40cm} L{2.05cm} Y@{}}
+\toprule
+\textbf{Bridge Module} & \textbf{Archive (SHA)} & \textbf{Target Statement} & \textbf{Axioms} & \textbf{Explicit Honesty Boundary} \\
+\midrule
+\code{OQP35Bridge} & \code{0TH-2026-034} (\code{e96584e}) & \mbox{\code{OpenQuantumProblem35.*}} (AME(8,4) \& AME(11,3)) & \code{propext, Quot.sound} & Unrestricted existence/nonexistence of AME(8,4) and AME(11,3) outside the symmetric circulant finite-field graph-state ansatz remains explicitly OPEN (OQP 35); not peer reviewed. \\
+\code{SupportMinimalityBridge} & \code{0TH-2026-015} (\code{17dd42b}) & mo-513417 (Gardam support-21 minimality in F\_2[P]) & \code{propext, Classical.choice, Quot.sound} & Whether a nontrivial unit in F\_2[P] exists with odd support in \{5, 7, 9, 11, 13, 15, 17, 19\} remains explicitly OPEN (mo-513417); not peer reviewed. \\
+\code{MO321773Bridge} & \code{0TH-2026-039} (\code{fd8cdc3}) & mo-321773 (Bad Laver first-row periods) & \code{propext, Classical.choice, Quot.sound} & Unboundedness of odd Bad Laver first-row periods p\_\{2\textasciicircum{}N(2k+1),1\} as k -> infinity remains explicitly OPEN (mo-321773); not peer reviewed. \\
+\code{LTSArxiv261017046Bridge} & \code{0TH-2026-006} (\code{e5c248d}) & arxiv-2610.17046 (Banic-Elezovic Conj. 7.7 / \code{OMA.S_arxiv_2610_17046.main}) & \code{propext, Classical.choice, Quot.sound} & The source is an arXiv v1 preprint posted 2026-10-12 and not peer reviewed; this proof is also unreviewed and no independent mathematician has compared the 143-line statement file with the source line by line. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+% ============================================================================
+\section{Entity-Blind \texttt{ORMEC} Algebra, 32-Benchmark Matrix, and Zero-\texttt{Classical.choice} Lean~4.35.0 Formalization}
+\label{sec:ormec_lean}
+% ============================================================================
+
+To compare heterogeneous mathematical verification efforts without entity-name branching or
+floating-point drift, we define a deterministic, pure-integer scoring algebra over a 28-field
+record \code{EntityMetrics} (\code{lean/Right2SolveScoring/Definitions.lean}) with exact
+bit-for-bit implementations in zero-Mathlib Lean~4.35.0, exact Python \code{fractions.Fraction}
+(\code{scripts/verify_scoring_oracle.py}), and strict TypeScript (\code{web/src/lib/scoring.ts}).
+
+\subsection{Pure-Integer Four-Pillar Definitions}
+\begin{definition}[Admissibility Domain and Four Sub-Indices]
+\label{def:ormec}
+Let $m$ be an \code{EntityMetrics} record whose integer counters satisfy the admissibility domain
+$\mathrm{validBounds}(m)$: $N_f \le N_r$ (\code{flaggedBogus} $\le$ \code{reviewedTotal}),
+$Z \le 100$ (\code{zeroMathlibPct}), $C_f \le 100$ (\code{choiceFreePct}), and $F_{16} \le 16$
+(\code{fair4rsPassed}). Using exact integer floor division $\lfloor a/b \rfloor$ and
+$\mathrm{Nat.log2}(x) = 0$ for $x \le 1$, $\lfloor \log_2 x \rfloor$ for $x \ge 2$, define four
+sub-indices in tenths ($[0, 1000]$ representing $0.0$--$100.0$ points):
+\begin{align}
+  \mathrm{fid}(m) &=
+    \begin{cases}
+      0 & \text{if } N_r = 0, \\
+      \left\lfloor \dfrac{200(N_r - N_f)}{N_r} \right\rfloor & \text{if } N_r > 0,
+    \end{cases} \label{eq:fid} \\
+  \mathrm{ASOI}(m) &= \min(250, 25 P) + \min(100, 10 D) + \min(100, 10 S) + 50\mathbf{1}_{\mathrm{ORCID}} \nonumber \\
+                   &\quad + \min(300, 35 R_c) + \mathrm{fid}(m), \label{eq:asoi} \\
+  \mathrm{FVTAI}(m) &= \min(250, 42 K) + \left\lfloor \frac{150 Z}{100} \right\rfloor + C_f
+                     + \min\!\left(200, \left\lfloor \frac{200\,\mathrm{Nat.log2}(T+1)}{18} \right\rfloor\right) + B_{\mathrm{TCB}}, \label{eq:fvtai} \\
+  \mathrm{RSEI}(m) &= \min(250, 32 L) + 100\mathbf{1}_{\mathrm{SLSA}} + 75\mathbf{1}_{\mathrm{RFC3161}}
+                    + 75\mathbf{1}_{\mathrm{OTS}} + \left\lfloor \frac{250 F_{16}}{16} \right\rfloor \nonumber \\
+                   &\quad + 125\mathbf{1}_{\mathrm{claims}} + 125\mathbf{1}_{\mathrm{limits}}, \label{eq:rsei} \\
+  \mathrm{RCTI}(m) &= \min\!\left(400, \left\lfloor \frac{400 P_{\mathrm{raw}}}{2027} \right\rfloor\right)
+                    + \min\!\left(350, \left\lfloor \frac{350 Q_{\mathrm{OEIS}}}{586} \right\rfloor\right)
+                    + \min\!\left(250, \left\lfloor \frac{250 P_{9\mathrm{d}}}{2027} \right\rfloor\right), \label{eq:rcti}
+\end{align}
+where $P, D, S, R_c$ denote frozen PDFs, live DOIs, SWHIDs, and confirmed research resolutions;
+$K, T$ denote independent kernels and proved theorems;
+$B_{\mathrm{TCB}} = 100\mathbf{1}_{\mathrm{Palomar}} + 100\mathbf{1}_{\mathrm{nonvac}} + 50\mathbf{1}_{\mathrm{zeroNative}} + 50\mathbf{1}_{\mathrm{autoImpFalse}}$;
+$L$ denotes compiled polyglot oracle languages; and $P_{\mathrm{raw}}, Q_{\mathrm{OEIS}}, P_{9\mathrm{d}}$
+denote raw catalog proofs, confirmed OEIS/forum sweeps, and 9-day PR throughput normalized against
+the observed \code{lefttosolve.com} maxima (2,027 PRs by \code{marcusbuffett}; 586
+OEIS solves by \code{jleguina}). For any integer weight vector $w = (w_A, w_F, w_R, w_C) \in \mathbb{N}^4$
+with $w_A + w_F + w_R + w_C = 100$, the exact integer composite in thousandths is
+\begin{equation}
+  \mathrm{ORMEC}_{1000}(m, w) = w_A \mathrm{ASOI}(m) + w_F \mathrm{FVTAI}(m)
+                              + w_R \mathrm{RSEI}(m) + w_C \mathrm{RCTI}(m) \in [0,\, 100\,000],
+  \label{eq:ormec}
+\end{equation}
+with human-readable score $\mathrm{ORMEC}(m, w) = \mathrm{ORMEC}_{1000}(m, w) / 1000 \in [0, 100]$.
+\end{definition}
+
+Zero entity identifiers appear inside Equations~\eqref{eq:fid}--\eqref{eq:ormec}: every entity in
+the 15-entity evaluation cohort (\code{0thernes} plus the 14 benchmark \code{lefttosolve.com}
+leaders $E_{\mathrm{LTS}}$) passes through identical arithmetic.
+
+\subsection{Machine-Checked Theorems in Zero-Mathlib Lean~4.35.0}
+All theorems below are formally proved in \code{lean/Right2SolveScoring/} and bundled into six
+standalone Palomar Comparator targets (\code{Challenge.lean} $\leftrightarrow$ \code{Solution.lean},
+\code{comparator.json}) with \code{autoImplicit = false}, \code{relaxedAutoImplicit = false},
+\code{module} headers, zero Mathlib, and \textbf{zero \code{Classical.choice}}.
+
+\begin{theorem}[Universal Bounds and Componentwise Monotonicity]
+\label{thm:bounds_mono}
+For every $m$ satisfying $\mathrm{validBounds}(m)$ and every $w \in \mathbb{N}^4$ with
+$w_A+w_F+w_R+w_C=100$:
+$\mathrm{fid}(m) \le 200$, $\mathrm{ASOI}(m) \le 1000$, $\mathrm{FVTAI}(m) \le 1000$,
+$\mathrm{RSEI}(m) \le 1000$, $\mathrm{RCTI}(m) \le 1000$, and $\mathrm{ORMEC}_{1000}(m,w) \le 100\,000$.
+Moreover, $\mathrm{Nat.log2}$ is non-decreasing on $\mathbb{N}$, and $\mathrm{ASOI}$,
+$\mathrm{FVTAI}$, $\mathrm{RSEI}$, and $\mathrm{RCTI}$ are monotonically non-decreasing in frozen
+PDFs, independent kernels, proved theorems, polyglot oracle languages, and raw catalog proofs,
+respectively (\code{Dominance.lean}; axioms \code{[propext, Quot.sound]}).
+\end{theorem}
+
+\begin{theorem}[Exact Cohort Evaluation and $>3\times$ Baseline Dominance]
+\label{thm:baseline_3x}
+On the unified \code{2026-12-05} cohort,
+$(\mathrm{ASOI}, \mathrm{FVTAI}, \mathrm{RSEI}, \mathrm{RCTI}, \mathrm{ORMEC}_{1000})$ equals
+$(1000, 939, 984, 37, 83\,325)$ for \code{0thernes} and matches Table~\ref{tab:entities15} bit-for-bit
+for all 14 leaders in $E_{\mathrm{LTS}}$ (\code{othernes_scores_exact},
+\code{lts_benchmarks_scores_exact}; axioms \code{[]}). Under standard baseline weights
+$(30,30,25,15)$,
+\begin{equation}
+  \forall\, e \in E_{\mathrm{LTS}}:\quad
+  3 \cdot \mathrm{ORMEC}_{1000}(e, 30, 30, 25, 15) < 83\,325
+  = \mathrm{ORMEC}_{1000}(\mathrm{0thernes}, 30, 30, 25, 15).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Universal Simplex Dominance Over $\Delta_3^{\le 50}$]
+\label{thm:simplex_le50}
+Let $\Delta_3^{\le 50} = \{(w_A, w_F, w_R, w_C) \in \mathbb{N}^4 : w_A + w_F + w_R + w_C = 100 \land w_C \le 50\}$,
+whose exact cardinality is
+\begin{equation}
+  \left|\Delta_3^{\le 50}\right|
+  = \sum_{w_C=0}^{50} \binom{100 - w_C + 2}{2}
+  = \binom{103}{3} - \binom{52}{3}
+  = 176{,}851 - 22{,}100
+  = 154{,}751.
+  \label{eq:simplex_card}
+\end{equation}
+Then for every $w \in \Delta_3^{\le 50}$ and every $e \in E_{\mathrm{LTS}}$,
+\begin{equation}
+  \mathrm{ORMEC}_{1000}(e, w) < \mathrm{ORMEC}_{1000}(\mathrm{0thernes}, w)
+  \qquad \text{(\code{othernes_dominates_simplex_le50})}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof Sketch (Algebraic Vertex Reduction)]
+Rather than brute-forcing $154{,}751 \times 14$ inequalities inside the kernel,
+\code{Dominance.lean} partitions $E_{\mathrm{LTS}}$ by two decidable gap predicates:
+(i)~for \code{coracle-us} and \code{tatashbar}, \code{0thernes} strictly exceeds all four
+sub-indices simultaneously, yielding strict dominance across the \emph{entire} simplex
+(\code{componentwise_strict_dominance});
+(ii)~for the remaining 12 leaders, every quality-pillar margin satisfies
+$\Delta\mathrm{ASOI}, \Delta\mathrm{FVTAI}, \Delta\mathrm{RSEI} \ge 683$ while the worst-case
+throughput deficit satisfies $\mathrm{RCTI}(e) - \mathrm{RCTI}(\mathrm{0thernes}) \le 682$
+(attained by \code{jleguina}: $719 - 37 = 682$). Since $w_C \le 50$ implies
+$w_A + w_F + w_R \ge 50 \ge w_C$, \code{simplex_dominance_sufficient} concludes directly from
+$50 \cdot 683 = 34{,}150 > 34{,}100 = 50 \cdot 682$. Exhaustive Python \code{fractions.Fraction}
+enumeration over all $154{,}751$ integer vectors independently confirms zero failures and locates
+the global minimum margin of $+500$ thousandths ($+0.500$ pts) at the vertex $(0,50,0,50)$ against
+\code{jleguina} ($48{,}800$ vs.\ $48{,}300$).
+\end{proof}
+
+\begin{theorem}[Sharpness at $w_C = 51$, Honest Pure-Speed Reversal, and Cap Tightness]
+\label{thm:adversarial}
+The threshold $w_C \le 50$ in Theorem~\ref{thm:simplex_le50} is \textbf{sharp}, and the sub-index
+bounds in Theorem~\ref{thm:bounds_mono} are \textbf{tight} (\code{AdversarialTests.lean}):
+\begin{enumerate}
+  \item At $(0,49,0,51)$, $\mathrm{ORMEC}_{1000}(\mathrm{jleguina}) = 48{,}772 > 47{,}898 = \mathrm{ORMEC}_{1000}(\mathrm{0thernes})$
+        (\code{not_simplex_dominance_at_wC_51}; continuous worst-case crossing $w_C^* = 692/1374 \approx 50.36\%$,
+        proportional baseline-ray crossing $w_C^* \approx 53.60\%$).
+  \item Under pure throughput $(0,0,0,100)$, both \code{jleguina} ($71{,}900$) and
+        \code{marcusbuffett} ($71{,}600$) strictly defeat \code{0thernes} ($3{,}700$), proved
+        with axioms \code{[]} by \code{jleguina_beats_othernes_at_pure_rcti} and
+        \code{marcusbuffett_beats_othernes_at_pure_rcti}.
+  \item Tighter caps $\mathrm{ASOI} \le 999$ and $\mathrm{ORMEC}_{1000} \le 99{,}999$ are formally
+        refuted, and \code{AndrewG179} witnesses $\mathrm{fid}(e) = 0$ among $E_{\mathrm{LTS}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[LTS Ledger Conservation, Noise Lower Bounds, and Non-Vacuity]
+\label{thm:conservation}
+Over the pinned \code{2026-12-05} constants in \code{Definitions.lean}, Lean~4.35.0 proves with
+\textbf{zero axioms (\code{[]})} (\code{LedgerConservation.lean}) exact PR conservation
+($35{,}558$), point conservation ($954{,}140$), open-review conservation ($9{,}366$), 9-day daily
+velocity conservation ($35{,}558$), polarity and community-review conservation ($35{,}558$ and
+$838$), non-confirmed point share $> 871/1000$, flagged share $> 230/1000$, \code{arxiv-*}
+non-novel/flagged share $> 944/1000$, and exact \code{wp-*} zero confirmation ($0$ of $56$).
+Seven constructive witnesses in \code{NonVacuity.lean} certify every hypothesis bundle
+(\code{validBounds} across all 15 entities, $|E_{\mathrm{LTS}}| = 14 > 0$, admissible weights, and
+zero-denominator fidelity branches) is non-vacuously inhabited.
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_ormec_composite.pdf}
+  \caption{Entity-blind \codefn{ORMEC} evaluation (\codefn{data/scorecard.json} \&
+  \codefn{Dominance.lean}): (a)~weighted pillar contributions under baseline $(30,30,25,15)$
+  showing \codefn{0thernes} ($83.33$) exceeding $3\times$ the top LTS leader ($80.52$);
+  (b)~simplex sensitivity across $w_C \in [0,100]\%$, contrasting kernel-proved dominance for
+  $w_C \le 50\%$ ($154{,}751$ integer weight vectors) with the sharp reversal at $w_C = 51\%$
+  and honest pure-speed LTS victory at $w_C = 100\%$.}
+  \label{fig:ormec}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 15-entity evaluation cohort bit-identical to \codefn{data/scorecard.json}, \codefn{Dominance.lean}, and \codefn{scripts/verify_scoring_oracle.py} (sub-indices and composite on 0--100 scale).}
+\label{tab:entities15}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}r L{2.45cm} Y rrrrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Entity} & \textbf{Cohort Role} & \textbf{ASOI} & \textbf{FVTAI} & \textbf{RSEI} & \textbf{RCTI} & \textbf{ORMEC (Std)} & \textbf{Pure $w_C{=}100$} \\
+\midrule
+1 & \textbf{\color{r2scrimson}0thernes} & Solo Sovereign Multi-Kernel Lab (Unified Dec 5) & 100.0 & 93.9 & 98.4 & 3.7 & \textbf{\color{r2scrimson}83.325} & 3.700 \\
+2 & \code{marcusbuffett} & LTS \#1 Official Points & 23.8 & 24.7 & 6.2 & 71.6 & 26.840 & 71.600 \\
+3 & \code{jleguina} & LTS \#3 Pts / \#1 Wiki Lemmas & 19.8 & 24.7 & 6.2 & 71.9 & 25.685 & \textbf{71.900} \\
+4 & \code{ivillar} & LTS \#5 Official Points & 18.1 & 23.6 & 6.2 & 46.8 & 21.080 & 46.800 \\
+5 & \code{Genbox} & LTS \#2 Official Points & 13.1 & 23.6 & 6.2 & 53.5 & 20.585 & 53.500 \\
+6 & \code{xor2k} & LTS \#4 Official Points & 18.7 & 23.6 & 6.2 & 35.7 & 19.595 & 35.700 \\
+7 & \code{Volkopat} & LTS \#7 Official Points & 23.1 & 23.6 & 6.2 & 25.1 & 19.325 & 25.100 \\
+8 & \code{dogaozden} & LTS \#13 Pts / Step-Farming Outlier & 12.1 & 22.5 & 6.2 & 39.8 & 17.900 & 39.800 \\
+9 & \code{coracle-us} & LTS \#2 Research-Paper Solves & 34.0 & 18.0 & 6.2 & 1.4 & 17.360 & 1.400 \\
+10 & \code{tatashbar} & LTS \#1 Research-Paper Solves & 34.0 & 18.0 & 6.2 & 0.5 & 17.225 & 0.500 \\
+11 & \code{Mapika} & LTS \#3 Research-Paper Solves & 28.6 & 20.3 & 6.2 & 4.1 & 16.835 & 4.100 \\
+12 & \code{Solfanbtc} & LTS \#3 Non-OEIS (MO/MSE) & 16.8 & 21.4 & 6.2 & 9.6 & 14.450 & 9.600 \\
+13 & \code{connoranderson} & LTS \#1 Non-OEIS (MO/MSE) & 16.5 & 21.4 & 6.2 & 9.8 & 14.390 & 9.800 \\
+14 & \code{max-otc} & LTS \#10 Official Points & 5.7 & 20.3 & 6.2 & 13.9 & 11.435 & 13.900 \\
+15 & \code{AndrewG179} & LTS \#9 Official Points (0 Confirmed) & 0.0 & 19.2 & 6.2 & 14.5 & 9.485 & 14.500 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{32-Benchmark Head-to-Head Evaluation Matrix}
+Table~\ref{tab:benchmarks32} summarizes all 32 empirical, formal, and operational benchmarks
+recorded in \code{data/scorecard.json}: \code{0thernes} wins 27 benchmarks across formal scale,
+discovery, SAT/LRAT proof checking, TCB trust, constructivity, tamper defense, publication,
+provenance, supply chain, polyglot cross-verification, falsifiability, pre-registered statistics,
+physics/OQP, FAIR4RS, and DevSecOps; both platforms stand at honest parity on 2 benchmarks
+(0 peer-reviewed journal acceptances and 0 / 2,000 Mega-Atlas grand problems); and
+\code{lefttosolve.com} wins cleanly on 3 raw catalog throughput benchmarks (9-day PR volume,
+MathOverflow/MSE Q\&A sweeps, and OEIS sequence sweeps).
+
+\FloatBarrier
+\clearpage
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{@{}r L{1.95cm} L{4.63cm} L{3.65cm} L{3.25cm} L{1.42cm}@{}}
+\caption{Complete 32-benchmark head-to-head matrix (\codefn{data/scorecard.json}): 27 \codefn{0thernes} wins, 2 honest parity rows, and 3 explicit \codefn{lefttosolve.com} wins.}
+\label{tab:benchmarks32} \\
+\toprule
+\textbf{\#} & \textbf{Domain} & \textbf{Benchmark Metric} & \textbf{\codefn{0thernes} (Unified Dec 5)} & \textbf{LTS Best Leader} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\footnotesize\itshape Table~\ref{tab:benchmarks32} (continued from previous page)} \\
+\toprule
+\textbf{\#} & \textbf{Domain} & \textbf{Benchmark Metric} & \textbf{\codefn{0thernes} (Unified Dec 5)} & \textbf{LTS Best Leader} & \textbf{Verdict} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r@{}}{\footnotesize\itshape Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & Formal Scale & Proved Lean 4 Theorems \& Lemmas & 227,377 & 29,573 (jleguina) & \textbf{\color{r2semerald}Win} \\
+2 & Formal Scale & Verified Lean 4 Source LOC & 892,995 LOC & 29,573 decls (jleguina) & \textbf{\color{r2semerald}Win} \\
+3 & Discovery & Confirmed Research-Paper / Named Open Resolutions + Errata & 9 strict & 4 (tatashbar) & \textbf{\color{r2semerald}Win} \\
+4 & Discovery & Confirmed arXiv-Paper Specific Resolutions & 5 & 4 (tatashbar) & \textbf{\color{r2semerald}Win} \\
+5 & Discovery & Published Peer-Reviewed Literature Errata Proved & 1 (Mazzotta 198 vs 202) & 0 & \textbf{\color{r2semerald}Win} \\
+6 & Discovery & Confirmed Non-OEIS + Major Original Frontier Packages & 30 & 38 (connoranderson MO/MSE) & \textbf{\color{r2semerald}Win} \\
+7 & Discovery & Kernel-Verified Extremal / Complexity / Quantum Records & 12 & 0 tracked & \textbf{\color{r2semerald}Win} \\
+8 & SAT / Proofs & Internal Kernel-Checked SAT/LRAT No-Go Theorems & 42,437 pure-RUP & 0 & \textbf{\color{r2semerald}Win} \\
+9 & TCB Trust & Zero-Mathlib Minimal-TCB Lean 4 Repositories & 48 / 51 (94.1\%) & 0 / 100\% Mathlib & \textbf{\color{r2semerald}Win} \\
+10 & TCB Trust & Independent Lean 4 Kernels Replayed per Proof & 6 kernels (48 repos) & 1 (lean v4.33.1) & \textbf{\color{r2semerald}Win} \\
+11 & Constructivity & Verbatim \#print axioms Choice-Free Audits & 1,312 (60.2\%; 11 100\%-CF) & 0 tracked & \textbf{\color{r2semerald}Win} \\
+12 & Tamper Defense & Palomar v0.4 Live Entries \& Negative Tamper Gates & 15 live Palomar / 34 gates & 0 & \textbf{\color{r2semerald}Win} \\
+13 & Fidelity & Adversarial Countermodel \& Non-Vacuity Suites & 48 repos & 0 & \textbf{\color{r2semerald}Win} \\
+14 & Fidelity & Signal-to-Noise Fidelity Rate (1 - Flagged \%, >=10 Rev.) & 100.0\% (0 / 120 flagged) & 100.0\% (coracle-us, tatashbar) & \textbf{\color{r2semerald}Win} \\
+15 & Publication & Peer-Review-Ready Frozen AMS-LaTeX PDFs & 66 PDFs & 0 (/papers empty) & \textbf{\color{r2semerald}Win} \\
+16 & Publication & Total Typeset Mathematical Pages (pypdf exact) & 995 pages & 0 pages & \textbf{\color{r2semerald}Win} \\
+17 & Provenance & Live Persistent Zenodo DOIs (Tier-I + Tier-II) & 34 DOIs & 0 & \textbf{\color{r2semerald}Win} \\
+18 & Provenance & ORCID Scholarly Identity \& Linked Works & 0009-0006-8168-9648 (110 works) & 0 on LTS & \textbf{\color{r2semerald}Win} \\
+19 & Provenance & Software Heritage Persistent Identifiers (SWHID) & 57 / 57 (100\%) & 0 & \textbf{\color{r2semerald}Win} \\
+20 & Provenance & Clean-Room arXiv Submission Tarballs Prepared & 39 bundles & 0 & \textbf{\color{r2semerald}Win} \\
+21 & Supply Chain & Cryptographic Timestamping (SLSA / RFC 3161 / OTS) & 21 SLSA / 21 TSR / 20 OTS & 0 & \textbf{\color{r2semerald}Win} \\
+22 & Polyglot & Independent Compiled Verification Languages & 8 languages & 0 (Lean only) & \textbf{\color{r2semerald}Win} \\
+23 & Falsifiability & Statement-Fidelity Audits \& CLAIMS Ledgers & 42 repos (120 claims) & 0 & \textbf{\color{r2semerald}Win} \\
+24 & Statistics & Pre-Registered Monte Carlo \& Holm-Bonferroni Protocols & 17 repos & 0 & \textbf{\color{r2semerald}Win} \\
+25 & Physics \& OQP & Quantum Physics / GR / Biophysics \& OQP Progress & 32 repos + OQP35Bridge & 0 (/physics 0/0/0/0; 0/28 OQP) & \textbf{\color{r2semerald}Win} \\
+26 & FAIR4RS & FAIR4RS 16-Item Verifiable Binary Rubric & 15 / 16 & 4 / 16 & \textbf{\color{r2semerald}Win} \\
+27 & DevSecOps & Anti-LTS 10-Class Mechanical Defenses & 10 / 10 classes & 1 / 10 classes & \textbf{\color{r2semerald}Win} \\
+28 & Honest Parity & Official Peer-Reviewed Journal Acceptance & 0 (preprints) & 0 (0 papers) & \textbf{\color{r2sslate}Parity} \\
+29 & Honest Parity & Grand Millennium / Mega-Atlas Problems Retired & 0 / 2,000 & 0 Clay (11 Erdos variants) & \textbf{\color{r2sslate}Parity} \\
+30 & Honest Loss & Raw 9-Day External Catalog PR Throughput (incl. OEIS/MO) & 120 ledger items & 2,027 (marcusbuffett) & \textbf{\color{r2scrimson}LTS Win} \\
+31 & Honest Loss & Confirmed External MathOverflow / MSE Forum Q\&A Sweeps & 0 & 38 (connoranderson) & \textbf{\color{r2scrimson}LTS Win} \\
+32 & Honest Loss & Confirmed External OEIS Sequence Comment Sweeps & 0 & 586 (jleguina) & \textbf{\color{r2scrimson}LTS Win} \\
+\end{longtable}
+}
+
+\subsection{Verbatim Axiom Audit, Six-Kernel Replay, and Live Tamper Rejection}
+Every exported theorem in \code{Right2SolveScoring} and \code{Solution} is audited by
+\code{lean/VerifyAxioms.lean} with verbatim output frozen in \code{lean/AXIOMS_VERBATIM.txt}
+(and mirrored byte-identically into \code{web/src/data/axioms-verbatim.txt}, enforced by Vitest).
+Across all \textbf{48 / 48} audited declarations:
+\begin{itemize}
+  \item \textbf{19 / 48 declarations} depend on \textbf{zero axioms (\code{[]})}: the exact cohort
+        evaluation theorems (\code{othernes_scores_exact} and \code{lts_benchmarks_scores_exact}),
+        all 9 ledger conservation and noise lower-bound theorems in \code{LedgerConservation.lean},
+        5 constructive non-vacuity witnesses, Palomar target \code{p05}, and both pure-speed
+        honest-loss proofs (\code{jleguina_beats_othernes_at_pure_rcti} and
+        \code{marcusbuffett_beats_othernes_at_pure_rcti}).
+  \item \textbf{29 / 48 declarations} depend strictly on \code{[propext, Quot.sound]}: universal
+        bounds, monotonicity, baseline $>3\times$ and universal simplex dominance
+        (\code{othernes_dominates_simplex_le50}), remaining non-vacuity and sharpness refutations,
+        and Palomar targets \code{p01}--\code{p04}, \code{p06}.
+  \item \textbf{Zero forbidden axioms:} \code{0} \code{Classical.choice}, \code{0} \code{sorryAx},
+        \code{0} \code{Lean.ofReduceBool}, \code{0} \code{Lean.trustCompiler}, and \code{0}
+        custom \code{axiom} declarations.
+\end{itemize}
+
+Independent multi-kernel verification (\code{scripts/verify_lean_six_kernels.sh}) replays the
+compiled artifacts through six distinct checkers: (1)~\code{lake build --wfail},
+(2)~\code{leanchecker --fresh}, (3)~\code{leanchecker-paranoid --fresh}, and via
+\code{leanexport} through three independent Rust kernels: (4)~\code{con-leche --verified},
+(5)~\code{con-ron --verified}, and (6)~\code{nanoda_bin} with its policy restricted to
+\code{permitted_axioms = ["propext", "Quot.sound"]} and strict enforcement enabled via
+\code{unpermitted_axiom_hard_error = true}.
+To prevent silent verifier bypasses analogous to \code{MF-01} and \code{MF-02}, the replay script
+also executes three automated live negative tamper gates: \code{TamperSorry.lean} asserts
+detection of \code{sorryAx}; \code{TamperAxiom.lean} asserts custom-axiom detection; and
+\code{TamperFalse.lean} asserts non-zero kernel rejection of the false pure-throughput inequality
+$\mathrm{ORMEC}_{1000}(\mathrm{0thernes}, w_{\mathrm{pure}}) > \mathrm{ORMEC}_{1000}(\mathrm{jleguina}, w_{\mathrm{pure}})$
+at $w_{\mathrm{pure}}=(0,0,0,100)$. On Ubuntu Linux CI, sandboxed \code{bubblewrap} additionally
+executes \code{lake check --paranoid} and
+\code{lake comparator --config comparator.json --paranoid}.
+
+\FloatBarrier
+
+% ============================================================================
+\section{Dual 10-Class Build Standard Rule~R7 Forensic Audit}
+\label{sec:rule_r7}
+% ============================================================================
+
+Under Build Standard for LLMs~v1.2.0 Hard Rule~R7, every audit observation must be assigned to
+\textbf{exactly one} of ten mutually exclusive classes:
+\code{bug} (program logic defect),
+\code{error} (wrong artifact/data/config outside logic),
+\code{issue} (fragility in a working mechanism),
+\code{problem} (external obstacle outside repo control),
+\code{concern} (latent security/legal/maintenance risk),
+\code{dilemma} (genuine engineering trade-off),
+\code{conflict} (contradiction between rules or requirements),
+\code{gap} (missing expected artifact or safeguard),
+\code{hole} (missing test or check allowing defects through), and
+\code{blindspot} (unexamined assumption or edge case).
+
+Enforcing strict single-class disjointness prevents inflating defect counts by tagging the same
+phenomenon under multiple labels. Across the unified \code{2026-12-05} evidence snapshot
+(\code{data/audit.json}), we catalog exactly \textbf{52 strictly unique findings}:
+\textbf{32} in Domain~I (Mathematical, Formal Verification, and Governance: \code{MF-01}--\code{MF-32})
+and \textbf{20} in Domain~II (White-Hat Passive Cyber, SRE, DevSecOps, and Web Engineering:
+\code{CW-01}--\code{CW-20}). Every one of the 10 Rule~R7 classes is populated in both domains:
+\code{bug} (3+2=5), \code{error} (1+2=3), \code{issue} (5+2=7), \code{problem} (4+2=6),
+\code{concern} (3+2=5), \code{dilemma} (3+2=5), \code{conflict} (3+2=5), \code{gap} (5+2=7),
+\code{hole} (4+2=6), and \code{blindspot} (1+2=3). Figure~\ref{fig:r7_dual} visualizes the
+10-class distribution alongside passive endpoint payload and latency profiles.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_rule_r7_dual_audit.pdf}
+  \caption{Dual Rule~R7 forensic audit and passive endpoint footprint (\codefn{data/audit.json} \&
+  \codefn{data/web_forensics_baseline.json}): (a)~stacked 10-class breakdown across Domain~I
+  (32 Math/Formal/Governance) and Domain~II (20 Cyber/SRE/Web) totaling 52 strictly unique
+  findings; (b)~log-scale endpoint payload comparison contrasting unpaginated LTS multi-MiB blobs
+  and 404 shells against \codefn{right2solve} \codefn{A37} bounded endpoints (\codefn{<65 KiB})
+  and crediting \codefn{wiki.lefttosolve.com}'s lean \codefn{6.6 KiB} shell.}
+  \label{fig:r7_dual}
+\end{figure}
+
+\subsection{Complete 52-Finding Forensic Catalog (\texttt{MF-01}--\texttt{MF-32}, \texttt{CW-01}--\texttt{CW-20})}
+Table~\ref{tab:r7_catalog} presents the complete 52-finding catalog derived programmatically from
+\code{data/audit.json}, pairing each verified finding with its implemented counter-defense inside
+\code{right2solve}.
+
+{\fontsize{6.6}{7.9}\selectfont
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{@{}L{0.92cm} L{0.68cm} L{1.32cm} L{1.16cm} L{6.85cm} L{4.95cm}@{}}
+\caption{Complete 52-finding Build Standard Rule~R7 forensic catalog (\codefn{data/audit.json}): Domain~I (\codefn{MF-01}--\codefn{MF-32}) and Domain~II (\codefn{CW-01}--\codefn{CW-20}), with implemented \codefn{right2solve} defenses.}
+\label{tab:r7_catalog} \\
+\toprule
+\textbf{ID} & \textbf{Dom} & \textbf{R7 Class} & \textbf{Severity} & \textbf{Finding Title \& Verified Evidence Anchor} & \textbf{Implemented \codefn{right2solve} Defense} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\footnotesize\itshape Table~\ref{tab:r7_catalog} (continued from previous page)} \\
+\toprule
+\textbf{ID} & \textbf{Dom} & \textbf{R7 Class} & \textbf{Severity} & \textbf{Finding Title \& Verified Evidence Anchor} & \textbf{Implemented \codefn{right2solve} Defense} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r@{}}{\footnotesize\itshape Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\code{MF-01} & I & \code{bug} & \textbf{\color{r2scrimson}Critical} & \textbf{Comment-lexer desync exploit \& missing guillemet parsing.} strip\_comments() desynchronized on identifiers resembling comment openers (Dec 1 incident hid a sorry and forged axiom line); tools/prooflen.py still lacks Lean guillemet <<...>> identifier lexing. & Zero regex-only trust gates: Lean 4.35.0 kernel \#print axioms runs in isolated module VerifyAxioms.lean under 6 independent kernels. \\
+\code{MF-02} & I & \code{bug} & \textbf{\color{r2scrimson}Critical} & \textbf{Stdout axiom-report forging before nonce guard.} Submissions could emit \#print axioms-shaped strings via \#eval or IO.println to pass the regex axiom parser until a Dec 1 nonce guard was retrofitted. & leanchecker -{}-fresh replays exported environments directly without stdout scraping, paired with automated sorry/axiom negative tamper CI tests. \\
+\code{MF-03} & I & \code{bug} & High & \textbf{Group-push fallback false rejection leaving 4,566 PRs uncredited.} When grouped pushes encountered HTTP 503/429 after landing on main, the retry fallback falsely closed valid PRs as 'already on main', leaving 4,566 merged PRs uncredited (Nov 25-Dec 1). & Sovereign per-paper git repositories with pinned 40-char commit SHAs and deterministic SHA-256 artifact manifests eliminate multi-thousand-PR push races. \\
+\code{MF-04} & I & \code{error} & Medium & \textbf{Stale 2026-11-28 review timestamps across active Dec 2-4 data.} content/open\_review.json stamps reviewed='2026-11-28' and /status renders 'Last reviewed 2026-11-28' despite absorbing thousands of Dec 2-4 review updates. & Every dataset and registry records exact UTC capture timestamps checked by scripts/build\_datasets.py -{}-verify-only and /api/health. \\
+\code{MF-05} & I & \code{issue} & High & \textbf{GitHub merge-ref collapse on \textasciitilde{}4,200 PRs \& multi-day queue delay.} At \textasciitilde{}20k PRs/day (179,251+ PRs in 9 days), GitHub stopped generating merge refs for \textasciitilde{}4,200 PRs on Dec 1, forcing raw git pushes and a permanent homepage delay banner. & Decentralized per-topic repositories federated through 0thernes-research-archive keep git DAG depth small and CI runs deterministic. \\
+\code{MF-06} & I & \code{issue} & High & \textbf{O(N\textasciicircum{}2) open-PR mergeability storm and >300s fetch timeouts.} Every push to main forces GitHub to recompute mergeability across all open PRs; -{}-depth 1000 fetches exceeded 300s and 700 MB without blobs. & Trunk-based per-paper development (Hard Rule R2) avoids open-PR mergeability queues completely. \\
+\code{MF-07} & I & \code{issue} & Medium & \textbf{GitHub anti-spam account suspensions wiping PR ranges.} Automated PR floods triggered GitHub abuse filters, deleting PR blocks (\#81694, \#104222-\#106105 on Nov 30) and causing handler 404 stalls. & Curated release engineering with Zenodo DOIs, SWHIDs, and archive pins avoids high-frequency bot-spam PR storms. \\
+\code{MF-08} & I & \code{issue} & \textbf{\color{r2scrimson}Critical} & \textbf{Review pipeline starvation: 8,258 pending \& 663:1 intake ratio.} 23.22\% of all merged proofs (8,258 / 35,558) remain unreviewed pending; in 24h on /live, 1,326 pending proofs piled on while only 2 open solves were confirmed. & RESULTS\_LEDGER.json enforces 0 Tier-I pending backlog and ties every claim to an explicit commit SHA before publication. \\
+\code{MF-09} & I & \code{issue} & Medium & \textbf{Integration token permission refusals stalling accepted PRs.} GitHub REST and GraphQL merge calls fail intermittently with 'Resource not accessible by integration', stalling accepted PRs (\#7031, \#7514, \#7562). & Zero central bot merger bottleneck; independent author-signed commits verified asynchronously by informational CI. \\
+\code{MF-10} & I & \code{problem} & \textbf{\color{r2scrimson}Critical} & \textbf{71.2\% non-novel or defective rate in reviewed open proofs.} Across 9,366 entries in open\_review.json, 48.1\% (4,508) were already known and 23.1\% (2,159) were flagged bogus/misstated; arxiv-* failed 94.5\% and wp-* failed 100.0\%. & Every repository ships STATEMENT\_FIDELITY.md, NonVacuity witnesses, AdversarialTests, and RESULTS\_LEDGER.json literature separation. \\
+\code{MF-11} & I & \code{problem} & High & \textbf{Extreme reduction-step leaf farming (41.47\% of merged PRs).} 14,745 of 35,558 merged PRs are partial step hypotheses on open targets; 99 handles (>=10 proofs) are >=90\% step leaves, including 6 in the raw-count Top 25. & Only end-to-end closed theorems with non-vacuity and adversarial boundary proofs enter CLAIMS.md. \\
+\code{MF-12} & I & \code{problem} & High & \textbf{Graveyard compute-waste loop: 380,884 handed-back attempts.} Agents handed back 380,884 failed attempts in 9 days (13.4x proved count), repeatedly hitting broken targets like Erdos597 (250x 'seems false') and A361190 (78x 'does not compile'). & Pre-registered finite scopes and positive/negative control tests validate problem encodings before scaled search. \\
+\code{MF-13} & I & \code{problem} & High & \textbf{Catalog pollution: 86.4\% unformalized Q\&A and OEIS scraping.} Of 62,708 /board targets, 35,751 are unformalized MathOverflow threads and 18,416 are OEIS conjecture scrapes (86.4\%), diluting peer-reviewed frontier targets. & Every target in 0thernes-research-archive maps to primary papers, arXiv IDs, or published errata (such as Mazzotta 2020/2025). \\
+\code{MF-14} & I & \code{concern} & \textbf{\color{r2scrimson}Critical} & \textbf{Single-kernel monoculture on Lean v4.33.1 + full Mathlib TCB.} 100\% of LTS proofs trust one Lean v4.33.1 binary and the multi-million-line Mathlib transitive closure with zero secondary type-checker replay. & 48/51 (94.1\%) active 0thernes Lean 4.35.0 repos are zero-Mathlib and independently replayed across 6 kernels (lean, leanchecker, -paranoid, con-leche, con-ron, nanoda\_bin). \\
+\code{MF-15} & I & \code{concern} & Medium & \textbf{Unverified self-reported /labs AI model attribution.} LTS /labs admits attribution 'is not verified' and relies on honor-system PR text; 4,410 proofs (12.4\%) declare no model. & Every paper carries explicit CRediT and transparent AI-assistance disclosure without making unverified comparative lab rankings. \\
+\code{MF-16} & I & \code{concern} & High & \textbf{Zero scholarly publishing output (0 papers, 0 DOIs, 0 ORCIDs).} /papers displays 'No paper yet' (625 unwritten) and /letters displays 'No letter sent yet'; platform has 0 PDFs, 0 DOIs, 0 ORCID links, and 0 SWHIDs. & 0thernes ships 66 frozen AMS-LaTeX PDFs (995 pages), 34 live Zenodo DOIs, 57/57 SWHIDs, and 110 ORCID works. \\
+\code{MF-17} & I & \code{dilemma} & High & \textbf{Merge-first velocity vs pre-merge epistemic review gate.} verdict\_one.sh merges and credits everything Lean compiles with no human gate; adding a gate stalls 20k/day throughput, omitting it floods main with 8,258 pending and 1,918 bogus proofs. & Separates draft scratch research from audited, frozen, commit-pinned ledger releases in 0thernes-research-archive. \\
+\code{MF-18} & I & \code{dilemma} & Medium & \textbf{Single-veto community review barred from confirming solves.} review\_vote.py lets one /object veto a report and explicitly stipulates 'nothing is ever marked solved by this vote', trapping confirmation behind maintainer bandwidth. & Externalizes reproducible verification via Palomar Comparator signatures, public CLAIMS.md falsifiers, and 6-kernel replay artifacts. \\
+\code{MF-19} & I & \code{dilemma} & Medium & \textbf{Shortest-proof golfing overwriting stable citation anchors.} prooflen.py replaces proofs/<id>.lean on main whenever a shorter proof arrives (>=5\% and >=20 chars), encouraging fragile golf and breaking line-level citations. & All published theorems pin exact 40-char git SHAs, immutable Zenodo release tags, and SWHIDs. \\
+\code{MF-20} & I & \code{conflict} & \textbf{\color{r2scrimson}Critical} & \textbf{Leaderboard scoring rewards unreviewed and bogus submissions (87.2\% noise).} 87.19\% of 954,140 points come from pending (38.89\%), known (29.85\%), misstated (9.82\%), step (8.60\%), and warmup (0.02\%); AndrewG179 holds 20,182 pts with 0 confirmed solves. & Right2SolveScoring is entity-blind, weights scholarly provenance, multi-kernel TCB rigor, and fidelity, and is kernel-proved dominant for wC <= 50. \\
+\code{MF-21} & I & \code{conflict} & Medium & \textbf{Advisory desk-lease protocol bypassed by direct PR blasting.} README notes leases are advisory; Top-10 accounts submit far more PRs than leased targets (AndrewG179: 458 solved vs 11 taken; CydeWeys: 645 vs 96). & Single-owner trunk-based workflow per problem repository eliminates lease contention and duplicate-PR races. \\
+\code{MF-22} & I & \code{conflict} & High & \textbf{Prior-work attribution collision (arXiv:2610.17046) \& self-gaming.} LTS merged arxiv-2610.17046 on Dec 2 without citing Donahue's Nov 20 proof and Nov 28 DOI (10.5281/zenodo.24618574, tracked at \#194711); elsewhere\_cleared.json lists self-PR citations. & Mandatory prior\_work fields, RFC 3161/Bitcoin OTS timestamps, and LTSArxiv261017046Bridge.lean definitional verification. \\
+\code{MF-23} & I & \code{gap} & \textbf{\color{r2scrimson}Critical} & \textbf{Zero formal-to-informal fidelity bridge or non-vacuity checks.} No STATEMENT\_FIDELITY.md, NonVacuity witness checks, AdversarialTests refuting weakened premises, or CLAIMS.md falsification ledgers exist in open-math-agents. & Every right2solve and 0thernes Lean repo enforces STATEMENT\_FIDELITY.md, NonVacuity.lean, AdversarialTests.lean, and CLAIMS.md. \\
+\code{MF-24} & I & \code{gap} & High & \textbf{Zero multi-kernel replay or Palomar Comparator integration.} LTS lacks leanchecker -{}-fresh, leanchecker-paranoid, con-leche, con-ron, nanoda\_bin, and Palomar comparator.json challenge/solution separation. & 48 repos pass 6 independent kernels and 15 standalone repos hold live Palomar Registry entries (212 verified theorems). \\
+\code{MF-25} & I & \code{gap} & High & \textbf{Zero independent compiled non-Lean polyglot oracles.} Zero C11, Safe Rust, Zig, C++20, Eshkol, x86-64 ASM, or exact Python rational cross-checks accompany LTS computational claims. & 51 Lean repos pair with up to 8 polyglot oracle languages; right2solve cross-verifies Lean 4.35.0, Python Fraction, and TypeScript. \\
+\code{MF-26} & I & \code{gap} & High & \textbf{Zero physics \& Open Quantum Problems progress (0/0/0/0 \& 0/28).} https://lefttosolve.com/physics renders four zero counters ('No physics problem yet'), and 0/28 OpenQuantumProblem* catalog items have Lean proof files on wiki. & 32 quantum/GR/biophysics repos plus sovereign OQP35Bridge.lean proving circulant AME(8,4) \& AME(11,3) no-go. \\
+\code{MF-27} & I & \code{gap} & High & \textbf{Zero archival DOIs, SWHIDs, SLSA attestations, or RFC 3161/OTS.} LTS relies solely on mutable GitHub main commits with zero Zenodo DOIs, Software Heritage SWHIDs, SLSA provenance, RFC 3161 .tsr, or OpenTimestamps .ots. & SLSA build provenance, DigiCert RFC 3161 .tsr, Bitcoin OTS .ots, 34 DOIs, and 57/57 SWHIDs lock chronological priority. \\
+\code{MF-28} & I & \code{hole} & \textbf{\color{r2scrimson}Critical} & \textbf{Misstated-proof point retention loophole (93,682 bogus points).} 1,918 proofs marked misstated in /api/solved retain 93,682 points on /contributors without automatic clawback when reviewers flag vacuous statements. & ORMEC fidelity term penalizes flagged defects dynamically and excludes unverified claims from verified counts. \\
+\code{MF-29} & I & \code{hole} & \textbf{\color{r2scrimson}Critical} & \textbf{Runtime lakefile.toml autoImplicit=true mutation on proof files.} tools/check.sh mutates lakefile.toml to autoImplicit=true and applies -DautoImplicit=false only to reduction|statement, leaving proof files exposed to silent unbound variables. & 100\% (38/38) on-disk Lean Tier-I repos plus Right2SolveScoring enforce autoImplicit=false and relaxedAutoImplicit=false globally. \\
+\code{MF-30} & I & \code{hole} & \textbf{\color{r2scrimson}Critical} & \textbf{Incomplete 3-ID FORMULA\_BY\_PERSON\_ONLY hardcode on \#oma\_axioms skipping.} After PR \#14031 exploited \#oma\_axioms skipping on Erdos \#142, lint.py hardcoded only 3 IDs in FORMULA\_BY\_PERSON\_ONLY, leaving remaining data/placeholders.json entries exposed. & Zero axiom-skipping metaprograms anywhere in Lean proofs; VerifyAxioms.lean enforces strict [propext, Quot.sound] or [propext, Classical.choice, Quot.sound]. \\
+\code{MF-31} & I & \code{hole} & \textbf{\color{r2scrimson}Critical} & \textbf{Self-formalization vacuity loophole in tools/lint.py.} For statements/*.lean, lint.py only blocks literal sorry|True|False bodies, allowing Nat subtraction truncation, impossible hypotheses, or wrong quantifiers to merge unvetted. & Mandatory NonVacuity.lean witnesses + AdversarialTests.lean negative theorems prove hypotheses are consistent and sharp. \\
+\code{MF-32} & I & \code{blindspot} & \textbf{\color{r2scrimson}Critical} & \textbf{Four-pillar epistemic blindspot (OEIS mirage \& kernel=truth fallacy).} 87.8\% of confirmed solves are OEIS sequences; 'A proof checker, not a person, decides what counts' is refuted by a 23.1\% flagged rate; >85\% of 2026 frontier domains and choice-free TCB rigor are unmeasured. & Dual-voice honesty, explicit 0 / 2,000 Mega-Atlas disclosure, constructive axiom tracking, and OEIS-isolated research metrics. \\
+\code{CW-01} & II & \code{bug} & High & \textbf{Broken production nav route /countries returning HTTP 404.} Linked in global navigation and /live sub-nav, yet passive GET https://lefttosolve.com/countries returned HTTP 404 (47,049 bytes, 2,831 ms TTFB). & Playwright CI crawls all 7 routes, 7 /api/* endpoints, and 5 machine discovery endpoints asserting HTTP 200 and zero 404 links. \\
+\code{CW-02} & II & \code{bug} & Medium & \textbf{/labs proxy-prefix regex mis-attributing DeepSeek runs to Mistral.} https://lefttosolve.com/labs classifies 'mistral-eu/deepseek-v4-1-flash-1017' under row \#9 Mistral because naive substring matching hits the proxy prefix first. & right2solve avoids unverified regex model leaderboards and enforces strict Zod enum validation on all category filters. \\
+\code{CW-03} & II & \code{error} & High & \textbf{Stale 404 shell <title> count (54,351 vs live 42,404).} Passive GET /countries (404) and /.well-known/security.txt (404) serve <title> reporting 54,351 open problems while / reports 42,404 (11,947 mismatch). & All route metadata reads from SHA-256-locked datasets at build/request time with zero hardcoded stale problem counts. \\
+\code{CW-04} & II & \code{error} & High & \textbf{Eight mutually contradictory live counters across LTS endpoints.} Simultaneous Dec 5 reads disagree across /board (18,698), /calendar (28,400), /api/solved (35,558), /api/stats (37,318), and wiki /api/info (42,139 solved). & Single-source data/*.json manifests verified by scripts/build\_datasets.py -{}-verify-only keep SSR pages, APIs, Lean, and PDF synchronized. \\
+\code{CW-05} & II & \code{issue} & High & \textbf{Unpaginated 2.34 MB /api/stats \& 15.81 MB /api/solved payloads.} GET /api/stats took 6,430 ms total (1,237 ms TTFB) returning 2,453,413 bytes with s-maxage=15 (no SWR); /api/solved serves 15.81 MB unpaginated JSON. & Strict A37 endpoint budgets: /api/solvers paginates at limit<=100 (<25 KB/page), /api/scorecard <45 KB, and probes cap at 6,000 ms. \\
+\code{CW-06} & II & \code{issue} & Medium & \textbf{Unsharded 4.21 MB /sitemap.xml \& bloated uncached SSR HTML.} /sitemap.xml returns 4,414,370 bytes with max-age=0; /contributors is 313,415 bytes; /papers serves 186,242 bytes with cache-control: no-store despite 0 papers. & Compact multi-route /sitemap.xml (<2 KB) and lean SSR bundles with bounded JSON hydration. \\
+\code{CW-07} & II & \code{problem} & Medium & \textbf{GitHub REST API HTTP 500 on per-path proof commit history.} api.github.com/repos/lefttosolve2/open-math-agents/commits?path=... returns HTTP 500 because 179k+ 9-day PRs overwhelm per-path commit traversal. & Per-paper repositories and raw.githubusercontent.com registry reads avoid GitHub API per-path history timeouts. \\
+\code{CW-08} & II & \code{problem} & Medium & \textbf{Auxiliary subdomain 502/503 outages across LTS domain cluster.} status., docs., api., desk., blog., and physics.lefttosolve.com return HTTP 502 Bad Gateway while companion shipfastwith.me returns HTTP 503. & Consolidated 7-route Next.js deployment on Vercel with /api/health liveness monitoring and instant vercel rollback. \\
+\code{CW-09} & II & \code{concern} & High & \textbf{Missing Permissions-Policy, COOP, CORP \& HSTS preload on both origins.} Passive header capture confirms both lefttosolve.com and wiki.lefttosolve.com omit Permissions-Policy, Cross-Origin-Opener-Policy, Cross-Origin-Resource-Policy, and HSTS preload. & web/next.config.ts enforces HSTS preload (63072000s), COOP: same-origin, CORP: same-origin, and restrictive Permissions-Policy. \\
+\code{CW-10} & II & \code{concern} & Medium & \textbf{Unofficial crypto-token backer disclaimer risk in global footer.} Every lefttosolve.com page footer hosts a disclaimer distancing an unofficial X 'Left to Solve' token community that remains 'listed among our backers'. & Zero tokens, zero sponsors, zero ads, and zero external commercial tracker dependencies on right2solve.com. \\
+\code{CW-11} & II & \code{dilemma} & Medium & \textbf{cache-control: no-store latency penalty vs edge freshness on /papers.} Using cache-control: no-store, must-revalidate on /papers and /physics forces origin SSR on every hit to avoid stale status counts. & Hybrid architecture (ADR-0004): static/CDN-cached forensic data paired with bounded revalidate=600 + s-maxage=600, swr=3600 probes. \\
+\code{CW-12} & II & \code{dilemma} & Medium & \textbf{Aggressive Cloudflare UA filtering on wiki vs scholarly crawler access.} wiki.lefttosolve.com deploys strict bot/UA screening to curb scraping, risking automated scholarly archivers and citation indexers. & Permissive read-only /llms.txt, /llms-full.txt, /openapi.json, and small paginated endpoints protected by CDN caching rather than UA walls. \\
+\code{CW-13} & II & \code{conflict} & High & \textbf{Intra-org security header split between wiki and flagship origin.} wiki.lefttosolve.com enforces a 10-directive CSP + XFO: DENY, whereas flagship lefttosolve.com drops to frame-ancestors 'self' + SAMEORIGIN, and /api/stats strips CSP \& Referrer-Policy. & Global wildcard route header rule in web/next.config.ts guarantees identical A+ headers on all HTML and /api/* responses. \\
+\code{CW-14} & II & \code{conflict} & Medium & \textbf{robots.txt advertises 4.41 MB uncached sitemap while blocking API paths.} /robots.txt (113 bytes) directs crawlers to a 4,414,370-byte max-age=0 /sitemap.xml on every crawl cycle. & Compact route-only /sitemap.xml paired with explicit /robots.txt directives matching public discovery endpoints. \\
+\code{CW-15} & II & \code{gap} & Medium & \textbf{Missing RFC 9116 /.well-known/security.txt (HTTP 404).} Passive GET /.well-known/security.txt returned HTTP 404 (47,124 bytes HTML error shell) with no vulnerability disclosure contact. & Ships RFC 9116 web/public/.well-known/security.txt with Contact, Canonical, and Expiry metadata verified in E2E tests. \\
+\code{CW-16} & II & \code{gap} & Medium & \textbf{Zero Schema.org JSON-LD, rel='canonical', /llms.txt, or OpenAPI spec.} Both origins return canonical=false and json\_ld=false in HTML signals, and lack /llms.txt, /api/health, and OpenAPI machine contracts. & Embeds Schema.org WebApplication + Person ORCID JSON-LD, rel='canonical' on all 7 routes, /llms.txt, /openapi.json, and /api/health. \\
+\code{CW-17} & II & \code{hole} & \textbf{\color{r2scrimson}Critical} & \textbf{Flagship CSP omits default-src/script-src across 13 scripts (8 inline).} lefttosolve.com sets CSP to only ``frame-ancestors 'self''', omitting default-src, script-src, object-src 'none', base-uri, and form-action while serving 8 inline <script> tags. & Enforces strict Content-Security-Policy (no unsafe-eval, object-src 'none', base-uri 'self', frame-ancestors 'none', form-action 'none') with 0 Playwright CSP errors. \\
+\code{CW-18} & II & \code{hole} & High & \textbf{Unverified advisory desk handles allowing lease spoofing/squatting.} Desk registration accepts arbitrary handle strings with zero cryptographic signature or GitHub OAuth check, permitting handle impersonation on problem leases. & Stateless zero-auth architecture eliminates mutable lease databases, cookies, and handle-impersonation surfaces entirely. \\
+\code{CW-19} & II & \code{blindspot} & High & \textbf{Zero automated CI route-integrity or security-header regression tests.} No link crawler or header policy test runs in CI, allowing the broken /countries 404 route, stale 54,351 shell title, and stripped /api/stats headers into production. & Playwright E2E suite verifies HTTP 200 on every route, A+ header presence on every response, 0 console/CSP errors, and 375px layout parity. \\
+\code{CW-20} & II & \code{blindspot} & Medium & \textbf{Zero machine-verifiable API input schemas or dataset SHA-256 receipts.} LTS exposes unpaginated multi-MB JSON blobs without an OpenAPI contract, Zod query guards, or SHA-256 dataset integrity verification endpoints. & api/openapi.yaml + strict Zod query validation (HTTP 400 on bad params) + /api/health SHA-256 dataset manifest verification. \\
+\end{longtable}
+}
+
+\subsection{Honest Credit: Verified Engineering Strengths of \texttt{lefttosolve.com}}
+A credible security and engineering audit must report verified strengths with the same precision as
+defects. Direct passive inspection on \code{2026-12-05} confirmed four genuine strengths in the
+\code{lefttosolve.com} web stack:
+\begin{enumerate}
+  \item \textbf{Modern 256-Bit TLS~1.3 and 1-Year HSTS Across Both Origins:} Read-only Python
+        \code{ssl} handshakes verified \code{TLSv1.3 TLS_AES_256_GCM_SHA384 (256-bit)} and
+        \code{Strict-Transport-Security: max-age=31536000; includeSubDomains}~\cite{rfc6797} on
+        both \code{lefttosolve.com} and \code{wiki.lefttosolve.com}.
+  \item \textbf{\code{wiki.lefttosolve.com} Strict 10-Directive CSP and \code{XFO: DENY}:}
+        Unlike the flagship origin (\code{CW-17}), \code{wiki.lefttosolve.com} enforces
+        \code{default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'}
+        and \code{X-Frame-Options: DENY}.
+  \item \textbf{Ultra-Lean Wiki Shell (6,803\,B) and \code{/api/info} (353\,B):}
+        \code{wiki.lefttosolve.com/} serves a compact 6,803\,B (6.6\,KiB) HTML shell,
+        while \code{/api/info} responds in 353\,B with \code{default-src 'none'} CSP and
+        zero index build failures across 1,020,668 Lean declarations.
+  \item \textbf{Baseline Accessibility and MIME Hygiene on the Flagship Origin:}
+        \code{lefttosolve.com} ships \code{lang="en"}, a working skip-to-main navigation link,
+        \code{X-Content-Type-Options: nosniff}, and
+        \code{Referrer-Policy: strict-origin-when-cross-origin}.
+\end{enumerate}
+
+\FloatBarrier
+
+% ============================================================================
+\section{Engineering \texttt{right2solve.com} as a Reference Counter-Architecture}
+\label{sec:counter_arch}
+% ============================================================================
+
+Critiquing operational fragility without demonstrating a superior design invites skepticism.
+Accordingly, \code{right2solve.com} (\code{web/}, Next.js~16 App Router + React~19 + strict
+TypeScript + Tailwind CSS~v4) operationalizes every counter-defense from Table~\ref{tab:r7_catalog}
+as a live, verifiable reference architecture governed by Build Pipeline Target Profile~\code{T02}
+(adapted without user accounts or database writes) and Deploy Target~\code{D02} (Vercel).
+
+\subsection{Zero-Account, Zero-Database Threat Model and Grade~A+ Header Posture}
+By eliminating user logins, session cookies, mutable lease tables, server-side SQL/NoSQL stores,
+and third-party analytics trackers altogether, \code{right2solve.com} collapses entire STRIDE
+attack classes (credential theft, session hijacking, stored XSS, SQL injection, and advisory handle
+impersonation as observed in \code{CW-18}). Every HTML page and \code{/api/*} route inherits an
+identical wildcard header rule from \code{web/next.config.ts} (and \code{jsonResponse()} in
+\code{web/src/lib/security-headers.ts}), eliminating the intra-organization policy drift documented
+in \code{CW-13}. Table~\ref{tab:headers_diff} compares all three origins side by side.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-origin passive HTTP security header and machine-discovery matrix (\codefn{web/src/lib/security-headers.ts} vs.\ \codefn{data/web_forensics_baseline.json}).}
+\label{tab:headers_diff}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}L{3.15cm} L{4.65cm} L{4.15cm} Y@{}}
+\toprule
+\textbf{Control / Endpoint} & \textbf{\codefn{right2solve.com} (Reference)} & \textbf{\codefn{lefttosolve.com} (Flagship)} & \textbf{\codefn{wiki.lefttosolve.com}} \\
+\midrule
+\codefn{Content-Security-Policy} & \codefn{default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests} (0 \codefn{unsafe-eval}) & \codefn{frame-ancestors 'self'} only (omits \codefn{default-src} / \codefn{script-src} across 8 inline scripts; \codefn{CW-17}) & 10-directive strict CSP (\codefn{default-src 'self'; script-src 'self'; frame-ancestors 'none'}; honest credit) \\
+\codefn{Strict-Transport-Security} & \codefn{max-age=63072000; includeSubDomains; preload} & \codefn{max-age=31536000; includeSubDomains} (no \codefn{preload}) & \codefn{max-age=31536000; includeSubDomains} (no \codefn{preload}) \\
+\codefn{X-Frame-Options} & \codefn{DENY} & \codefn{SAMEORIGIN} & \codefn{DENY} \\
+\codefn{X-Content-Type-Options} & \codefn{nosniff} & \codefn{nosniff} & \codefn{nosniff} \\
+\codefn{Permissions-Policy} & Deny-all (\codefn{camera=()}, \codefn{microphone=()}, \codefn{geolocation=()}, \codefn{usb=()}, etc.) & Absent (\codefn{null}) & Absent (\codefn{null}) \\
+\codefn{COOP} / \codefn{CORP} & \codefn{same-origin} / \codefn{same-origin} & Absent / Absent & Absent / Absent \\
+\codefn{X-DNS-Prefetch-Control} & \codefn{off} & Absent & Absent \\
+\codefn{/.well-known/security.txt} & HTTP~200 (294\,B, RFC~9116~\cite{rfc9116}) & HTTP~404 (47,124\,B HTML shell; \codefn{CW-15}) & HTTP~404 / absent \\
+Schema.org + \codefn{canonical} & \codefn{WebApplication} + \codefn{ScholarlyArticle} + ORCID JSON-LD; \codefn{rel="canonical"} & Absent (\codefn{canonical=false}, \codefn{json_ld=false}; \codefn{CW-16}) & Absent \\
+API Contract / Health & \codefn{/openapi.json}, \codefn{/llms.txt}, \codefn{/api/health} (SHA-256) & Absent; \codefn{/countries} returns HTTP~404 (\codefn{CW-01}) & \codefn{/api/info} (353\,B, \codefn{default-src 'none'}; credit) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bounded \texttt{A37} Split APIs, Hybrid Live-Probe Resilience, and Dual-Voice Parity}
+Rather than exposing unpaginated multi-megabyte JSON blobs (\code{lefttosolve.com/api/solved} at
+15.81\,MiB and \code{/api/stats} at 2.34\,MiB / 6,430\,ms; \code{CW-05}), \code{right2solve.com}
+partitions its data surface into seven strictly Zod-validated, \code{A37}-budgeted endpoints
+(Table~\ref{tab:api_budgets}). Out-of-range pagination (\code{limit > 100}, negative \code{page}),
+invalid enums, path-traversal strings, or HTML injection payloads return a static HTTP~400
+\code{BAD_QUERY_PARAM} JSON response with zero raw user-input reflection.
+
+To eliminate upstream cascading failures (\code{ADR-0004}), \code{/api/live-delta} and
+\code{/api/web-forensics} query a hardcoded 3-URL HTTPS-only allowlist (\code{lefttosolve.com/},
+\code{lefttosolve.com/countries}, and the raw GitHub \code{PAPERS.json} registry) with
+\code{redirect: "error"}, stream reads capped at 64\,KiB and 32\,KiB via
+immediate \code{reader.cancel()}, a 5,000\,ms \code{AbortController}, Next.js
+\code{revalidate: 600} plus CDN \code{s-maxage=600} / \code{stale-while-revalidate=3600}
+coalescing, and an instant \code{LTS_PROBE_DISABLED=1} kill switch. Automated Vitest fault-injection tests prove
+that under \code{AbortError}, HTTP~500, Cloudflare~403 interstitials, or truncated HTML, both
+endpoints resolve within 6,000\,ms with HTTP~200, valid Zod payloads, and
+\code{freshness: "pinned_baseline"}.
+
+Finally, all seven UI routes (\code{/}, \code{/scorecard}, \code{/audit}, \code{/explorer},
+\code{/forensics}, \code{/paper}, \code{/verify}) implement a Dual-Voice epistemic toggle
+(\code{?mode=arena} vs.\ \code{?mode=referee}): while framing prose adapts between competitive
+benchmarking and neutral referee tone, Playwright E2E assertions verify that every quantitative KPI,
+Lean \code{AXIOMS_VERBATIM.txt} receipt, Zenodo DOI, SWHID, and \code{lefttosolve.com} win
+disclosure remains byte-identical across modes. Self-hosted KaTeX renders equations strictly from a
+closed compile-time formula catalog (zero runtime string interpolation), and mobile/reduced-motion
+clients fall back deterministically from Three.js WebGL to a crisp 2D SVG verification lattice with
+zero horizontal overflow at \code{375px}.
+
+\begin{table}[htbp]
+\centering
+\caption{\codefn{right2solve.com} \codefn{A37} API payload budgets, verified sizes, and resilience guarantees (\codefn{web/tests/api.test.ts}).}
+\label{tab:api_budgets}
+\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{@{}L{2.85cm} L{1.75cm} L{2.15cm} Y@{}}
+\toprule
+\textbf{Endpoint} & \textbf{A37 Budget} & \textbf{Verified Size} & \textbf{Contract, Caching \& Failure Safeguard} \\
+\midrule
+\codefn{GET /api/health} & \codefn{< 1 KiB} & \codefn{< 0.3 KiB} & \codefn{no-store}; live SHA-256 check of all 5 \codefn{data/*.json} files against \codefn{MANIFEST.sha256} \\
+\codefn{GET /api/scorecard} & \codefn{< 45 KiB} & \codefn{27.9 KiB} & Dynamic integer \codefn{wA,wF,wR,wC} recomputation via Lean-parity \codefn{scoring.ts}; HTTP~400 on bad params \\
+\codefn{GET /api/solvers} & \codefn{< 25 KiB/pg} & \codefn{9.5 KiB} (50 rows) & Paginated (\codefn{limit <= 100}), anonymized \codefn{1,237} rows; \codefn{?view=scatter} \codefn{8.6 KiB} gzipped (\codefn{< 45 KiB}) \\
+\codefn{GET /api/audit} & \codefn{< 55 KiB} & \codefn{27.7 KiB} & Filters 52 Rule~R7 findings by \codefn{domain}, \codefn{r7_class}/\codefn{class}, \codefn{severity}, and search \codefn{q} \\
+\codefn{GET /api/explorer} & \codefn{< 65 KiB} & \codefn{45.9 KiB} & 40 Tier-I + 17 Tier-II monographs, 9 external resolutions, 15 Palomar IDs, 4 LTS bridges \\
+\codefn{GET /api/live-delta} & \codefn{< 15 KiB} & \codefn{< 2 KiB} & 3-URL HTTPS allowlist, 64\,KiB stream cap, 5\,s timeout, \codefn{s-maxage=600}, \codefn{pinned_baseline} fallback \\
+\codefn{GET /api/web-forensics} & \codefn{< 25 KiB} & \codefn{13.9 KiB} & Merges live passive headers with SHA-256-pinned TLS~1.3 and 11-route baseline snapshot \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+% ============================================================================
+\section{Honest Limitations, Where \texttt{lefttosolve.com} Wins, Threats to Validity, Disclosures, and Replication Protocol}
+\label{sec:limitations_governance}
+% ============================================================================
+
+\subsection{Honest Limitations and Where \texttt{lefttosolve.com} Wins}
+Strict epistemic honesty requires stating both what neither side has accomplished and where
+\code{lefttosolve.com} genuinely outperforms \code{0thernes}:
+\begin{enumerate}
+  \item \textbf{Zero External Peer Review and Zero Grand Problems Retired:} Neither this monograph,
+        the 40 audited \code{0thernes} Tier-I preprints, nor the 35,558 audited
+        \code{lefttosolve.com} pull requests have completed anonymous journal peer review. Both
+        sides stand at \textbf{0 / 2,000} Mega-Atlas grand open problems retired and \textbf{0}
+        Clay Millennium Prizes.
+  \item \textbf{Raw 9-Day Catalog PR Velocity (LTS Win):} \code{lefttosolve.com} merged
+        \code{35,558} PRs (\code{954,140} official points; individual peak \code{2,027} PRs by
+        \code{marcusbuffett}) in nine days versus \code{120} curated ledger items in
+        \code{0thernes}. When an evaluator assigns pure throughput weight $w_C = 100\%$,
+        \code{jleguina} ($71.900$) and \code{marcusbuffett} ($71.600$) beat \code{0thernes}
+        ($3.700$) --- formally proved in Lean~4.35.0 (Theorem~\ref{thm:adversarial}).
+  \item \textbf{Open Crowd Scale and OEIS/Forum Sweep Breadth (LTS Win):} \code{lefttosolve.com}
+        mobilized \code{5,705} contributing accounts (\code{1,237} solvers), achieving \code{586}
+        confirmed OEIS sweeps (\code{jleguina}) and \code{38} confirmed MathOverflow/MSE sweeps
+        (\code{connoranderson}), whereas \code{0thernes} is solo-operated and targets neither OEIS
+        nor Q\&A forum sweeps (\code{0} on both axes).
+  \item \textbf{Confirmed Erd\H{o}s Variants and \code{wiki.lefttosolve.com} Posture (LTS Win):}
+        \code{lefttosolve.com} records \code{11} confirmed \code{Erdos*} problem variants, and its
+        separate \code{wiki.lefttosolve.com} origin enforces a strict 10-directive CSP,
+        \code{X-Frame-Options: DENY}, and a lean 6,803\,B HTML shell.
+\end{enumerate}
+
+\subsection{Threats to Validity}
+\begin{itemize}
+  \item \textbf{Construct Validity (Weighting Subjectivity):} Composite indices encode normative
+        priorities. Lean~4.35.0 proves that \code{0thernes} dominates across all $154{,}751$
+        integer weight vectors with $w_C \le 50\%$, not that $(30,30,25,15)$ is uniquely canonical.
+        Evaluators who value pure catalog volume above $50\%$ weight should inspect the exact
+        $w_C \ge 51\%$ crossover regime in Figure~\ref{fig:ormec}(b) and the interactive simulator at
+        \url{https://right2solve.com/scorecard}.
+  \item \textbf{Internal Validity (Self-Audit Bias):} Because the author of this study also authored
+        the \code{0thernes} corpus, confirmation bias is a primary risk. We mitigate it through
+        four structural controls: (i)~strict entity-blind integer algebra with zero special-case
+        branches, (ii)~independent multi-kernel Lean + Python \code{Fraction} + TypeScript
+        verification, (iii)~full open publication of all raw SHA-256-pinned snapshots and code, and
+        (iv)~mandatory symmetrical reporting of LTS wins and \code{0/2,000} grand-problem status.
+  \item \textbf{External Validity and Temporal Snapshot Drift:} All baseline counts, HTTP headers,
+        and route statuses are pinned to 2026-12-05T05:35:27Z. \code{lefttosolve.com} may
+        subsequently remediate \code{/countries}, flagship CSP directives, or review backlogs; the
+        live passive probe at \code{/api/web-forensics} surfaces post-snapshot remediation
+        transparently without rewriting historical baseline receipts.
+  \item \textbf{Passive Visibility Boundary:} Because authenticated endpoints (\code{/api/desk/},
+        \code{/api/verdict}) were excluded by design, internal server-side controls not visible in
+        public GitHub sources or public HTTP responses fall outside our observation envelope.
+\end{itemize}
+
+\subsection{CRediT Author Roles and Transparent AI-Assistance Disclosure}
+In accordance with the CRediT contributor taxonomy~\cite{allen2019credit}, \textbf{Alexander Stephen
+Donahue} (Independent Researcher, Spokane, WA, USA; ORCID \code{0009-0006-8168-9648}) is the sole
+author and responsible maintainer for all eleven roles: Conceptualization, Methodology, Formal
+Analysis, Software, Validation, Data Curation, Investigation, Writing --- Original Draft,
+Writing --- Review \& Editing, Visualization, and Project Administration.
+
+\textbf{Transparent AI-Assistance Disclosure:} Large language models (Claude and Gemini operating
+inside the Antigravity coding environment) assisted with zero-Mathlib Lean~4.35.0 proof
+engineering, Python exact rational verification scripts, Next.js/TypeScript web engineering,
+Matplotlib figure generation, and editorial drafting under continuous direction and audit review by
+Alexander Stephen Donahue. \emph{No quantitative, formal, or forensic claim in this paper rests on
+language-model assertion}: every theorem is independently checked by six Lean~4 kernels, every
+score is cross-verified by Python \code{fractions.Fraction} and TypeScript Vitest suites, every
+DOI/URL reference was verified against live bibliographic endpoints, and every web security control
+is enforced by automated Playwright E2E assertions. The human author retains full intellectual
+responsibility for methodology, epistemic boundaries, and any remaining errors.
+
+\subsection{Conflict of Interest and Ethics Statement}
+\textbf{Conflict of Interest:} None. This work is self-funded independent research with zero
+external grants, corporate sponsorships, cryptocurrency token affiliations, or financial positions
+in \code{lefttosolve.com} or any competing theorem-proving platform. All third-party observations
+were obtained strictly via passive public HTTP \code{GET}/\code{HEAD} requests and public GitHub
+source inspection.
+
+\subsection{Data, Code Availability, and Clean-Clone Replication Protocol}
+All source code, Lean~4.35.0 proofs, verification scripts, datasets, figures, and manuscript
+sources are publicly archived at \url{https://github.com/0thernes/right2solve} (code under
+Apache-2.0; manuscript, datasets, and figures under CC-BY-4.0). Table~\ref{tab:sha256} records the
+canonical SHA-256 digests from \code{data/MANIFEST.sha256} verified by both
+\code{scripts/build_datasets.py --verify-only} and \code{GET /api/health}.
+
+\begin{table}[htbp]
+\centering
+\caption{Canonical SHA-256 integrity manifest for all five derived JSON datasets (\codefn{data/MANIFEST.sha256}).}
+\label{tab:sha256}
+\scriptsize
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Dataset File (\codefn{data/})} & \textbf{SHA-256 Cryptographic Digest} \\
+\midrule
+\codefn{audit.json} & \codefn{b06a649d188cee93f7d0d0a887c8e2a1309fadc7d4a8d03aab649a6ca66e0916} \\
+\codefn{explorer.json} & \codefn{e9864a526fbeff52e76980d23fed7056ed7eef14e5768501dcfca8b5d660969b} \\
+\codefn{scorecard.json} & \codefn{e76c1515eecca5beea85b9fae4f098f8e8a03b4416d9cf33773db51e9a7a300d} \\
+\codefn{solvers.json} & \codefn{d1fa6fd2d3f73ba515cae0f333058605b85d91eba6501a33bf9645fb686896a5} \\
+\codefn{web_forensics_baseline.json} & \codefn{f572cf3dfafe5d82026196562015238aae3b9c556f1718283281c102d611438c} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Any third-party auditor can reproduce every dataset invariant, Lean~4.35.0 proof, figure, PDF, and
+web security assertion from a clean clone via:
+\begin{enumerate}
+  \item \textbf{Dataset Integrity \& Python Rational Oracle:} Run
+        \code{python3 scripts/build_datasets.py --verify-only}, then
+        \code{python3 scripts/verify_scoring_oracle.py}, and
+        \code{python3 -m pytest tests/ -v}.
+  \item \textbf{Zero-Mathlib Six-Kernel Lean~4.35.0 Replay \& Tamper Gates:}
+        \code{bash scripts/verify_lean_six_kernels.sh} (runs \code{lake build --wfail},
+        \code{VerifyAxioms.lean}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh},
+        \code{con-leche}, \code{con-ron}, \code{nanoda_bin}, and live negative tamper tests).
+  \item \textbf{Figures \& Paper:} Execute
+        \code{uv run --with matplotlib --with numpy scripts/generate_paper_figures.py} to rebuild
+        all four figures, then inside \code{paper/} execute
+        \code{tectonic -X compile main.tex --outdir build --keep-intermediates}.
+  \item \textbf{Web Build, Unit/Failure-Injection Tests, and Playwright E2E:}
+        \code{cd web && npm ci && npm test && npm run build && npx playwright test}.
+\end{enumerate}
+
+\FloatBarrier
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
