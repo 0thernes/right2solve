@@ -12,21 +12,17 @@ import { HonestBoundaryBanner } from "@/components/hud/HonestBoundaryBanner";
 import { VoicePageHeader } from "@/components/hud/VoicePageHeader";
 import { KaTeXFormula } from "@/components/math/KaTeXFormula";
 import { getExplorerData, getScorecardData } from "@/lib/data-loader";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "0thernes Sovereign Corpus Explorer",
   description:
     "Filterable registry of 40 Tier-I research papers and 17 Tier-II builds (57/57 SWHIDs, 34 live Zenodo DOIs), 120-result A–F ledger distribution, 9 external resolutions including Mazzotta 198 vs 202 erratum, 4 sovereign LTS Lean 4.35.0 bridges, and Palomar v0.4 status.",
-  alternates: {
-    canonical: "/explorer",
-  },
-  openGraph: {
-    title: "0thernes Sovereign Corpus Explorer | right2solve",
-    description:
-      "40 Tier-I papers, 17 audited builds, 57/57 SWHIDs, 34 Zenodo DOIs, 15 live Palomar v0.4 entries, and 4 sovereign LTS Lean bridges.",
-    url: "/explorer",
-  },
-};
+  path: "/explorer",
+  ogTitle: "0thernes Sovereign Corpus Explorer | right2solve",
+  ogDescription:
+    "40 Tier-I papers, 17 audited builds, 57/57 SWHIDs, 34 Zenodo DOIs, 15 live Palomar v0.4 entries, and 4 sovereign LTS Lean bridges.",
+});
 
 function parseLedgerByKind(raw: unknown): Record<string, number> {
   const fallback: Record<string, number> = { A: 4, B: 31, C: 16, D: 0, E: 55, F: 14 };

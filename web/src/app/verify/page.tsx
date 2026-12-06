@@ -21,21 +21,17 @@ import {
   getVerbatimAxiomsText,
   verifyDatasetsSha256,
 } from "@/lib/data-loader";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Lean 4.35.0 & SHA-256 Reproducibility Vault",
   description:
     "Verbatim 48/48 zero-Classical.choice Lean 4.35.0 #print axioms output, 6-kernel replay & Palomar v0.4 comparator.json targets, SHA-256 dataset manifest hashes, negative tamper tests, and one-command clean-clone replication instructions.",
-  alternates: {
-    canonical: "/verify",
-  },
-  openGraph: {
-    title: "Lean 4.35.0 & SHA-256 Reproducibility Vault | right2solve",
-    description:
-      "Inspect verbatim 48-theorem Lean 4.35.0 axioms ([propext, Quot.sound], 0 Classical.choice), 6-kernel replay, SHA-256 manifests, and clean-clone commands.",
-    url: "/verify",
-  },
-};
+  path: "/verify",
+  ogTitle: "Lean 4.35.0 & SHA-256 Reproducibility Vault | right2solve",
+  ogDescription:
+    "Inspect verbatim 48-theorem Lean 4.35.0 axioms ([propext, Quot.sound], 0 Classical.choice), 6-kernel replay, SHA-256 manifests, and clean-clone commands.",
+});
 
 const SIX_KERNEL_PROFILES = [
   {

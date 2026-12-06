@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Alexander Stephen Donahue
 
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -15,13 +15,7 @@ const PAGE_ROUTES = [
   "/verify",
 ] as const;
 
-const DISCOVERY_AND_API_ENDPOINTS = [
-  "/.well-known/security.txt",
-  "/robots.txt",
-  "/sitemap.xml",
-  "/llms.txt",
-  "/llms-full.txt",
-  "/openapi.json",
+const API_ENDPOINTS = [
   "/api/health",
   "/api/scorecard",
   "/api/solvers",
@@ -31,18 +25,47 @@ const DISCOVERY_AND_API_ENDPOINTS = [
   "/api/web-forensics",
 ] as const;
 
+const DISCOVERY_AND_API_ENDPOINTS = [
+  "/.well-known/security.txt",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
+  "/llms-full.txt",
+  "/openapi.json",
+  ...API_ENDPOINTS,
+] as const;
+
+const WHITE_PAPER_PDF_PUBLIC_PATH = "/paper/Donahue_2026_right2solve_forensic_audit.pdf";
+const WHITE_PAPER_PDF_DISK_PATH = resolve(
+  process.cwd(),
+  "public",
+  "paper",
+  "Donahue_2026_right2solve_forensic_audit.pdf",
+);
+
 const VISUAL_DIR = resolve(process.cwd(), "test-results", "visual");
 
 interface RuntimeMonitors {
   readonly consoleErrors: string[];
-  readonly consolePolicyWarnings: string[];
+  readonly consoleWarnings: string[];
   readonly pageErrors: string[];
   readonly cspViolations: string[];
 }
 
+/**
+ * Narrow upstream/driver-only warning allowlist:
+ * 1. `@react-three/fiber@9.8.2` internally instantiates `THREE.Clock`, deprecated in `three@0.187.0`.
+ * 2. Chromium ANGLE/OpenGL emits a `GPU stall due to ReadPixels` hint during `page.screenshot()` over WebGL.
+ * Every application, React, Next.js, ECharts, KaTeX, CSP, and Permissions-Policy warning still fails tests.
+ */
+const ALLOWED_UPSTREAM_CONSOLE_WARNINGS: readonly RegExp[] = [
+  /^THREE\.Clock: This module has been deprecated\./,
+  /GL Driver Message \(OpenGL, Performance,.*GPU stall due to ReadPixels/,
+];
+
 function attachMonitors(page: Page): RuntimeMonitors {
   const consoleErrors: string[] = [];
-  const consolePolicyWarnings: string[] = [];
+  const consoleWarnings: string[] = [];
   const pageErrors: string[] = [];
   const cspViolations: string[] = [];
 
@@ -51,6 +74,11 @@ function attachMonitors(page: Page): RuntimeMonitors {
     const text = msg.text();
     if (type === "error") {
       consoleErrors.push(text);
+    } else if (type === "warning") {
+      const isAllowedUpstream = ALLOWED_UPSTREAM_CONSOLE_WARNINGS.some((rx) => rx.test(text));
+      if (!isAllowedUpstream) {
+        consoleWarnings.push(text);
+      }
     }
     if (
       text.includes("Content Security Policy") ||
@@ -59,27 +87,71 @@ function attachMonitors(page: Page): RuntimeMonitors {
     ) {
       cspViolations.push(text);
     }
-    if (
-      type === "warning" &&
-      (text.includes("Permissions-Policy") || text.includes("interest-cohort"))
-    ) {
-      consolePolicyWarnings.push(text);
-    }
   });
 
   page.on("pageerror", (err) => {
     pageErrors.push(err.message);
   });
 
-  return { consoleErrors, consolePolicyWarnings, pageErrors, cspViolations };
+  return { consoleErrors, consoleWarnings, pageErrors, cspViolations };
+}
+
+function assertCleanMonitors(monitors: RuntimeMonitors): void {
+  expect(monitors.consoleErrors, `Console errors: ${monitors.consoleErrors.join(" | ")}`).toEqual(
+    [],
+  );
+  expect(
+    monitors.consoleWarnings,
+    `Console warnings: ${monitors.consoleWarnings.join(" | ")}`,
+  ).toEqual([]);
+  expect(monitors.pageErrors, `Page errors: ${monitors.pageErrors.join(" | ")}`).toEqual([]);
+  expect(
+    monitors.cspViolations,
+    `CSP violations: ${monitors.cspViolations.join(" | ")}`,
+  ).toEqual([]);
+}
+
+function assertGradeAPlusHeaders(headers: Record<string, string>, label: string): void {
+  const hsts = headers["strict-transport-security"] ?? "";
+  expect(hsts, `HSTS max-age on ${label}`).toContain("max-age=63072000");
+  expect(hsts, `HSTS includeSubDomains on ${label}`).toContain("includeSubDomains");
+  expect(hsts, `HSTS preload on ${label}`).toContain("preload");
+
+  const csp = headers["content-security-policy"] ?? "";
+  expect(csp, `CSP default-src on ${label}`).toContain("default-src 'self'");
+  expect(csp, `CSP object-src on ${label}`).toContain("object-src 'none'");
+  expect(csp, `CSP base-uri on ${label}`).toContain("base-uri 'self'");
+  expect(csp, `CSP form-action on ${label}`).toContain("form-action 'none'");
+  expect(csp, `CSP frame-ancestors on ${label}`).toContain("frame-ancestors 'none'");
+  expect(csp, `CSP zero unsafe-eval on ${label}`).not.toContain("unsafe-eval");
+
+  expect(headers["x-frame-options"], `XFO on ${label}`).toBe("DENY");
+  expect(headers["x-content-type-options"], `XCTO on ${label}`).toBe("nosniff");
+  expect(headers["referrer-policy"], `Referrer-Policy on ${label}`).toBe(
+    "strict-origin-when-cross-origin",
+  );
+  expect(headers["x-dns-prefetch-control"], `X-DNS-Prefetch-Control on ${label}`).toBe("off");
+
+  const pp = headers["permissions-policy"] ?? "";
+  expect(pp, `Permissions-Policy camera on ${label}`).toContain("camera=()");
+  expect(pp, `Permissions-Policy microphone on ${label}`).toContain("microphone=()");
+  expect(pp, `Permissions-Policy geolocation on ${label}`).toContain("geolocation=()");
+  expect(pp, `Permissions-Policy no interest-cohort on ${label}`).not.toContain("interest-cohort");
+  expect(pp, `Permissions-Policy no browsing-topics on ${label}`).not.toContain("browsing-topics");
+
+  expect(headers["cross-origin-opener-policy"], `COOP on ${label}`).toBe("same-origin");
+  expect(headers["cross-origin-resource-policy"], `CORP on ${label}`).toBe("same-origin");
 }
 
 test.describe("right2solve E2E Verification Suite", () => {
-  test("Desktop: all 7 routes, discovery & API endpoints return HTTP 200 with 0 broken links, 0 console/CSP errors, unique SEO metadata, and zero LLC assertions", async ({
+  test("Desktop: all 7 routes, discovery & API endpoints return HTTP 200 with 0 broken links, 0 console/CSP errors/warnings, complete SEO/OG metadata, and zero LLC assertions", async ({
     page,
     request,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== "desktop-chromium", "Desktop crawl runs once in desktop-chromium");
+    test.skip(
+      testInfo.project.name !== "desktop-chromium",
+      "Desktop crawl runs once in desktop-chromium",
+    );
 
     const monitors = attachMonitors(page);
     const seenTitles = new Set<string>();
@@ -91,9 +163,12 @@ test.describe("right2solve E2E Verification Suite", () => {
       expect(response?.status(), `HTTP status for ${route}`).toBe(200);
       await expect(page.locator("h1").first()).toBeVisible();
 
-      // Unique SEO title, description, canonical, and single H1
+      // Unique SEO title containing brand name, description, canonical, OpenGraph, and single H1
       const title = await page.title();
       expect(title.length, `Non-empty <title> on ${route}`).toBeGreaterThan(10);
+      expect(title.toLowerCase(), `<title> includes right2solve on ${route}`).toContain(
+        "right2solve",
+      );
       expect(seenTitles.has(title), `Duplicate <title> on ${route}: ${title}`).toBe(false);
       seenTitles.add(title);
 
@@ -105,6 +180,18 @@ test.describe("right2solve E2E Verification Suite", () => {
 
       const canonical = await page.locator('link[rel="canonical"]').first().getAttribute("href");
       expect(canonical, `Canonical link on ${route}`).toBeTruthy();
+
+      const ogSiteName = await page
+        .locator('meta[property="og:site_name"]')
+        .first()
+        .getAttribute("content");
+      expect(ogSiteName, `og:site_name on ${route}`).toBe("right2solve");
+
+      const ogType = await page
+        .locator('meta[property="og:type"]')
+        .first()
+        .getAttribute("content");
+      expect(ogType, `og:type on ${route}`).toBe(route === "/paper" ? "article" : "website");
 
       const h1Count = await page.locator("h1").count();
       expect(h1Count, `Exactly one <h1> on ${route}`).toBe(1);
@@ -143,55 +230,21 @@ test.describe("right2solve E2E Verification Suite", () => {
       }
     }
 
-    // Zero console errors, zero page errors, zero CSP violations, zero Permissions-Policy warnings
-    expect(monitors.consoleErrors, `Console errors: ${monitors.consoleErrors.join(" | ")}`).toEqual(
-      [],
-    );
-    expect(monitors.pageErrors, `Page errors: ${monitors.pageErrors.join(" | ")}`).toEqual([]);
-    expect(
-      monitors.cspViolations,
-      `CSP violations: ${monitors.cspViolations.join(" | ")}`,
-    ).toEqual([]);
-    expect(
-      monitors.consolePolicyWarnings,
-      `Permissions-Policy warnings: ${monitors.consolePolicyWarnings.join(" | ")}`,
-    ).toEqual([]);
+    assertCleanMonitors(monitors);
   });
 
-  test("Desktop: Grade A+ HTTP security headers enforced on all 7 page routes (zero unsafe-eval)", async ({
+  test("Desktop: Grade A+ HTTP security headers enforced on all 7 page routes and all 7 /api/* endpoints (zero unsafe-eval)", async ({
     request,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== "desktop-chromium", "Header audit runs once in desktop-chromium");
+    test.skip(
+      testInfo.project.name !== "desktop-chromium",
+      "Header audit runs once in desktop-chromium",
+    );
 
-    for (const route of PAGE_ROUTES) {
-      const res = await request.get(route);
-      expect(res.status(), `Route ${route}`).toBe(200);
-      const headers = res.headers();
-
-      const hsts = headers["strict-transport-security"] ?? "";
-      expect(hsts).toContain("max-age=63072000");
-      expect(hsts).toContain("includeSubDomains");
-      expect(hsts).toContain("preload");
-
-      const csp = headers["content-security-policy"] ?? "";
-      expect(csp).toContain("default-src 'self'");
-      expect(csp).toContain("object-src 'none'");
-      expect(csp).toContain("base-uri 'self'");
-      expect(csp).toContain("form-action 'none'");
-      expect(csp).toContain("frame-ancestors 'none'");
-      expect(csp).not.toContain("unsafe-eval");
-
-      expect(headers["x-frame-options"]).toBe("DENY");
-      expect(headers["x-content-type-options"]).toBe("nosniff");
-
-      const pp = headers["permissions-policy"] ?? "";
-      expect(pp).toContain("camera=()");
-      expect(pp).toContain("microphone=()");
-      expect(pp).toContain("geolocation=()");
-      expect(pp).not.toContain("interest-cohort");
-
-      expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
-      expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
+    for (const target of [...PAGE_ROUTES, ...API_ENDPOINTS]) {
+      const res = await request.get(target);
+      expect(res.status(), `Route ${target}`).toBe(200);
+      assertGradeAPlusHeaders(res.headers(), target);
     }
   });
 
@@ -230,16 +283,16 @@ test.describe("right2solve E2E Verification Suite", () => {
       ).toBeLessThanOrEqual(overflowCheck.innerWidth);
     }
 
-    expect(monitors.consoleErrors).toEqual([]);
-    expect(monitors.pageErrors).toEqual([]);
-    expect(monitors.cspViolations).toEqual([]);
-    expect(monitors.consolePolicyWarnings).toEqual([]);
+    assertCleanMonitors(monitors);
   });
 
-  test("Review Focus #5 (Dual-Voice Parity): ?mode=arena vs ?mode=referee switches headings while KPIs, axioms, and honest-loss boundaries remain byte-identical", async ({
+  test("Review Focus #5 (Dual-Voice Parity): ?mode=arena vs ?mode=referee switches headings while KpiStrip figures, axioms, and honest-loss boundaries remain byte-identical", async ({
     page,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== "desktop-chromium", "Dual-voice check runs in desktop-chromium");
+    test.skip(
+      testInfo.project.name !== "desktop-chromium",
+      "Dual-voice check runs in desktop-chromium",
+    );
 
     const monitors = attachMonitors(page);
 
@@ -248,13 +301,17 @@ test.describe("right2solve E2E Verification Suite", () => {
     await expect(page.getByTestId("voice-page-heading")).toContainText("Single-Kernel Proof Mill");
     const homeArenaHeading = (await page.getByTestId("voice-page-heading").innerText()).trim();
     const homeArenaEyebrow = (await page.getByTestId("voice-page-eyebrow").innerText()).trim();
+    const homeArenaKpi = (await page.getByTestId("kpi-strip").innerText()).trim();
     const homeArenaHonest = (
       await page.locator('aside[aria-label*="Epistemic boundaries"]').innerText()
     ).trim();
-    const homeArenaBody = await page.locator("main").innerText();
+
     for (const invariant of ["227,377", "40", "52", "0 / 2,000"]) {
-      expect(homeArenaBody).toContain(invariant);
+      expect(homeArenaKpi, `Arena KpiStrip invariant ${invariant}`).toContain(invariant);
     }
+    expect(homeArenaHonest).toContain("Independent scientific & forensic audit — not peer reviewed");
+    expect(homeArenaHonest).toContain("jleguina");
+    expect(homeArenaHonest).toContain("0 / 2,000");
 
     await page.goto("/?mode=referee", { waitUntil: "load" });
     await expect(page.getByTestId("voice-page-heading")).toContainText(
@@ -262,16 +319,16 @@ test.describe("right2solve E2E Verification Suite", () => {
     );
     const homeRefHeading = (await page.getByTestId("voice-page-heading").innerText()).trim();
     const homeRefEyebrow = (await page.getByTestId("voice-page-eyebrow").innerText()).trim();
+    const homeRefKpi = (await page.getByTestId("kpi-strip").innerText()).trim();
     const homeRefHonest = (
       await page.locator('aside[aria-label*="Epistemic boundaries"]').innerText()
     ).trim();
-    const homeRefBody = await page.locator("main").innerText();
 
     expect(homeRefHeading).not.toBe(homeArenaHeading);
     expect(homeRefEyebrow).not.toBe(homeArenaEyebrow);
     expect(homeRefHonest).toBe(homeArenaHonest);
     for (const invariant of ["227,377", "40", "52", "0 / 2,000"]) {
-      expect(homeRefBody).toContain(invariant);
+      expect(homeRefKpi, `Referee KpiStrip invariant ${invariant}`).toContain(invariant);
     }
 
     // 2. Check /audit in Arena vs Referee mode (including live UI toggle)
@@ -288,12 +345,14 @@ test.describe("right2solve E2E Verification Suite", () => {
     const auditRefHonest = (
       await page.locator('aside[aria-label*="Epistemic boundaries"]').innerText()
     ).trim();
-    const auditRefBody = await page.locator("main").innerText();
+    const auditRefPills = (await page.getByTestId("voice-meta-pills").innerText()).trim();
 
     expect(auditRefHeading).not.toBe(auditArenaHeading);
     expect(auditRefHonest).toBe(auditArenaHonest);
+    expect(auditRefHonest).toContain("jleguina");
+    expect(auditRefHonest).toContain("Independent scientific & forensic audit — not peer reviewed");
     for (const invariant of ["227,377", "40", "52", "0 / 2,000"]) {
-      expect(auditRefBody).toContain(invariant);
+      expect(auditRefPills).toContain(invariant);
     }
 
     // 3. Check /verify axioms remain byte-identical across Arena & Referee modes
@@ -311,15 +370,17 @@ test.describe("right2solve E2E Verification Suite", () => {
     expect(verifyRefAxioms).toBe(verifyArenaAxioms);
     expect(verifyRefAxioms).toContain("0 Classical.choice · 0 sorry · 48 Theorems");
 
-    expect(monitors.consoleErrors).toEqual([]);
-    expect(monitors.pageErrors).toEqual([]);
-    expect(monitors.cspViolations).toEqual([]);
+    assertCleanMonitors(monitors);
   });
 
-  test("Desktop: interactive ORMEC simulator crossover, passive forensics re-check, and visual screenshot capture", async ({
+  test("Desktop: interactive ORMEC simulator crossover, passive forensics re-check, PDF status parity, and visual screenshot capture", async ({
     page,
+    request,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== "desktop-chromium", "Visual capture runs in desktop-chromium");
+    test.skip(
+      testInfo.project.name !== "desktop-chromium",
+      "Visual capture runs in desktop-chromium",
+    );
 
     mkdirSync(VISUAL_DIR, { recursive: true });
     const monitors = attachMonitors(page);
@@ -333,10 +394,14 @@ test.describe("right2solve E2E Verification Suite", () => {
       fullPage: true,
     });
 
-    // 2. Test /scorecard ORMEC simulator crossover & capture screenshot
+    // 2. Test /scorecard lazy scatter hydration, ORMEC simulator crossover & capture screenshot
+    const scatterPromise = page.waitForResponse(
+      (r) => r.url().includes("/api/solvers?view=scatter") && r.status() === 200,
+    );
     await page.goto("/scorecard", { waitUntil: "load" });
+    await scatterPromise;
     await expect(page.locator("#ormec")).toBeVisible();
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(500);
     await page.screenshot({
       path: resolve(VISUAL_DIR, "desktop-scorecard.png"),
       fullPage: true,
@@ -358,17 +423,22 @@ test.describe("right2solve E2E Verification Suite", () => {
       fullPage: true,
     });
 
-    // 4. Test /forensics live passive re-check button & capture screenshot
+    // 4. Test /forensics live passive re-check button awaiting /api/web-forensics HTTP 200
     await page.goto("/forensics", { waitUntil: "load" });
     await expect(page.getByTestId("voice-page-heading")).toBeVisible();
-    await page.getByRole("button", { name: /Re-Run Passive Check/i }).click();
-    await page.waitForTimeout(400);
+    const recheckBtn = page.getByRole("button", { name: /Re-Run Passive Check/i });
+    const [wfResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes("/api/web-forensics") && r.status() === 200),
+      recheckBtn.click(),
+    ]);
+    expect(wfResp.status()).toBe(200);
+    await expect(recheckBtn).toBeEnabled();
     await page.screenshot({
       path: resolve(VISUAL_DIR, "desktop-forensics.png"),
       fullPage: true,
     });
 
-    // 5. Capture /explorer, /paper, /verify for thorough visual audit
+    // 5. Capture /explorer, /paper (dynamic pre/post-Task-7 PDF check), and /verify
     await page.goto("/explorer", { waitUntil: "load" });
     await expect(page.getByTestId("voice-page-heading")).toBeVisible();
     await page.screenshot({
@@ -377,7 +447,14 @@ test.describe("right2solve E2E Verification Suite", () => {
     });
 
     await page.goto("/paper", { waitUntil: "load" });
-    await expect(page.getByTestId("pdf-compiling-badge")).toBeVisible();
+    const pdfExistsOnDisk = existsSync(WHITE_PAPER_PDF_DISK_PATH);
+    if (pdfExistsOnDisk) {
+      await expect(page.getByTestId("pdf-verified-badge")).toBeVisible();
+      const pdfRes = await request.get(WHITE_PAPER_PDF_PUBLIC_PATH);
+      expect(pdfRes.status()).toBe(200);
+    } else {
+      await expect(page.getByTestId("pdf-compiling-badge")).toBeVisible();
+    }
     await page.screenshot({
       path: resolve(VISUAL_DIR, "desktop-paper.png"),
       fullPage: false,
@@ -390,9 +467,6 @@ test.describe("right2solve E2E Verification Suite", () => {
       fullPage: false,
     });
 
-    expect(monitors.consoleErrors).toEqual([]);
-    expect(monitors.pageErrors).toEqual([]);
-    expect(monitors.cspViolations).toEqual([]);
-    expect(monitors.consolePolicyWarnings).toEqual([]);
+    assertCleanMonitors(monitors);
   });
 });

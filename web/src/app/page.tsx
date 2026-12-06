@@ -22,21 +22,17 @@ import { VoicePageHeader } from "@/components/hud/VoicePageHeader";
 import { KaTeXFormula } from "@/components/math/KaTeXFormula";
 import { VerificationLatticeCanvas } from "@/components/three/VerificationLatticeCanvas";
 import { getAuditData, getExplorerData, getScorecardData } from "@/lib/data-loader";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Executive Command Deck — Formal Verification & Passive Web/SRE Forensic Audit",
+export const metadata: Metadata = buildPageMetadata({
+  title: "right2solve — Executive Command Deck, Formal Verification & Passive Web/SRE Audit",
   description:
     "227,377 zero-Mathlib Lean 4.35.0 theorems across 6 independent kernels, 40 Tier-I papers, 34 Zenodo DOIs, interactive ORMEC dominance simulator, and 52 single-class Rule R7 forensic findings auditing lefttosolve.com.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "right2solve — Executive Command Deck",
-    description:
-      "Entity-blind zero-Mathlib Lean 4.35.0 benchmark (227,377 theorems, 6 kernels), interactive ORMEC simplex dominance proof, and 52 Rule R7 findings.",
-    url: "/",
-  },
-};
+  path: "/",
+  ogTitle: "right2solve — Executive Command Deck",
+  ogDescription:
+    "Entity-blind zero-Mathlib Lean 4.35.0 benchmark (227,377 theorems, 6 kernels), interactive ORMEC simplex dominance proof, and 52 Rule R7 findings.",
+});
 
 const FEATURED_FINDING_IDS = new Set(["MF-01", "MF-14", "MF-20", "CW-01", "CW-09", "CW-17"]);
 

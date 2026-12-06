@@ -112,7 +112,7 @@ export const SHARED_HONEST_BOUNDARIES: HonestBoundariesCopy = Object.freeze({
     "Crowd contributor scale: 5,705 joined contributors and 1,237 unique solvers vs a single independent researcher.",
     "External OEIS sequence sweeps (jleguina: 586 confirmed OEIS solves vs 0) and MathOverflow/MSE forum Q&A sweeps (connoranderson: 38 vs 0).",
     "Confirmed Erdős catalog variants: 11 confirmed variants on lefttosolve.com vs 0 Clay/Mega-Atlas grand problems retired.",
-    "wiki.lefttosolve.com enforces a clean 10-directive Content-Security-Policy with X-Frame-Options: DENY and compact 6.8 KB shell HTML.",
+    "wiki.lefttosolve.com enforces a clean 10-directive Content-Security-Policy with X-Frame-Options: DENY and compact 6,803 B (6.6 KiB) shell HTML.",
   ]),
   parityItems: Object.freeze([
     "Official peer-reviewed journal acceptances: 0 on both sides (0thernes publishes archived preprints; lefttosolve.com lists 0 papers).",

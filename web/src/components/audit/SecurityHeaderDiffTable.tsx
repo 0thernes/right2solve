@@ -308,12 +308,12 @@ export function SecurityHeaderDiffTable({
           grade: "pass",
         },
         lts: {
-          value: `${lts?.ttfb_ms ?? 347} ms TTFB · ${((lts?.payload_bytes ?? 236625) / 1024).toFixed(1)} KB HTML`,
-          detail: "/api/stats 2.34 MB (6.43s) · /api/solved 15.81 MB",
+          value: `${lts?.ttfb_ms ?? 347} ms TTFB · ${((lts?.payload_bytes ?? 236625) / 1024).toFixed(1)} KiB HTML`,
+          detail: "/api/stats 2.34 MiB (6.43s) · /api/solved 15.81 MiB",
           grade: "fail",
         },
         wiki: {
-          value: `${wiki?.ttfb_ms ?? 809} ms TTFB · ${((wiki?.payload_bytes ?? 6803) / 1024).toFixed(1)} KB HTML`,
+          value: `${wiki?.ttfb_ms ?? 809} ms TTFB · ${((wiki?.payload_bytes ?? 6803) / 1024).toFixed(1)} KiB (${(wiki?.payload_bytes ?? 6803).toLocaleString("en-US")} B) HTML`,
           detail: "Compact shell HTML (LTS wiki advantage)",
           grade: "pass",
         },

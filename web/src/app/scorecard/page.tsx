@@ -19,21 +19,17 @@ import {
   type HistoricalDec4Note,
 } from "@/components/scorecard/Top25XrayTable";
 import { getScorecardData, getSolversData } from "@/lib/data-loader";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Head-to-Head Scorecard & 1,237-Solver X-Ray",
   description:
     "Interactive entity-blind ORMEC dominance simulator, 32-benchmark head-to-head matrix (27 wins, 2 parities, 3 honest losses), 954,140-point inflation waterfall, daily velocity collapse, Top-25 X-ray, and 1,237-solver explorer.",
-  alternates: {
-    canonical: "/scorecard",
-  },
-  openGraph: {
-    title: "Head-to-Head Scorecard & 1,237-Solver X-Ray | right2solve",
-    description:
-      "Drag all four ORMEC weight sliders, inspect 32 benchmarks, decompose 954,140 LTS points, and explore all 1,237 solvers.",
-    url: "/scorecard",
-  },
-};
+  path: "/scorecard",
+  ogTitle: "Head-to-Head Scorecard & 1,237-Solver X-Ray | right2solve",
+  ogDescription:
+    "Drag all four ORMEC weight sliders, inspect 32 benchmarks, decompose 954,140 LTS points, and explore all 1,237 solvers.",
+});
 
 function extractDailyVelocity(raw: unknown): readonly DailyVelocityPoint[] {
   if (!Array.isArray(raw)) return [];
@@ -197,10 +193,7 @@ export default function ScorecardPage() {
         subtitle="Interactive log-scale scatter backed by paginated GET /api/solvers (< 25 KB/page). Top-25 + Research Top-10 named verbatim; ranks #26–#1,237 anonymized as solver_#NNNN."
         badge="1,237 SOLVERS"
       >
-        <SolverScatterChart
-          initialScatterRows={solvers.rows}
-          initialTablePage={initialTablePage}
-        />
+        <SolverScatterChart initialTablePage={initialTablePage} />
       </SectionFrame>
 
       <HonestBoundaryBanner defaultExpanded />

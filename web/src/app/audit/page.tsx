@@ -7,22 +7,18 @@ import { HonestBoundaryBanner } from "@/components/hud/HonestBoundaryBanner";
 import { SectionFrame } from "@/components/hud/SectionFrame";
 import { VoicePageHeader } from "@/components/hud/VoicePageHeader";
 import { getAuditData, getScorecardData } from "@/lib/data-loader";
+import { buildPageMetadata } from "@/lib/metadata";
 import { R7_CLASSES } from "@/lib/schemas";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Dual 10-Class Rule R7 Forensic War Room",
   description:
     "52 strictly unique single-class Build Standard Rule R7 findings auditing lefttosolve.com: 32 Mathematical/Formal/Governance defects and 20 passive Cyber/SRE/Web defects, each paired with public evidence anchors and right2solve mechanical defenses.",
-  alternates: {
-    canonical: "/audit",
-  },
-  openGraph: {
-    title: "Dual 10-Class Rule R7 Forensic War Room | right2solve",
-    description:
-      "52 single-class Rule R7 findings (32 Formal/Math + 20 Passive Web/SRE) with searchable evidence drawers and implemented mechanical defenses.",
-    url: "/audit",
-  },
-};
+  path: "/audit",
+  ogTitle: "Dual 10-Class Rule R7 Forensic War Room | right2solve",
+  ogDescription:
+    "52 single-class Rule R7 findings (32 Formal/Math + 20 Passive Web/SRE) with searchable evidence drawers and implemented mechanical defenses.",
+});
 
 export default function AuditPage() {
   const audit = getAuditData();

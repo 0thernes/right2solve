@@ -79,7 +79,11 @@ export function KpiStrip({
   const { copy } = useVoice();
 
   return (
-    <section aria-label={copy.kpiStrip.title} className={className}>
+    <section
+      data-testid="kpi-strip"
+      aria-label={copy.kpiStrip.title}
+      className={className}
+    >
       {showHeading ? (
         <div className="mb-3 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#ff4d6d]">

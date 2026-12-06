@@ -17,21 +17,17 @@ import { HonestBoundaryBanner } from "@/components/hud/HonestBoundaryBanner";
 import { SectionFrame } from "@/components/hud/SectionFrame";
 import { VoicePageHeader } from "@/components/hud/VoicePageHeader";
 import { getAuditData, getWebForensicsBaseline } from "@/lib/data-loader";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "White-Hat Cyber, SRE, DevSecOps & Passive Web Forensics",
   description:
     "Passive HTTP GET/HEAD security header matrix comparing right2solve.com, lefttosolve.com, and wiki.lefttosolve.com, 11-route latency/payload/TLS telemetry, live /api/web-forensics passive probe, honest credit where LTS excels, and 20 Cyber/SRE Rule R7 findings.",
-  alternates: {
-    canonical: "/forensics",
-  },
-  openGraph: {
-    title: "White-Hat Cyber, SRE & Passive Web Forensics | right2solve",
-    description:
-      "3-origin security header diff, live passive /api/web-forensics check, latency/payload budgets, and explicit credit where lefttosolve.com excels.",
-    url: "/forensics",
-  },
-};
+  path: "/forensics",
+  ogTitle: "White-Hat Cyber, SRE & Passive Web Forensics | right2solve",
+  ogDescription:
+    "3-origin security header diff, live passive /api/web-forensics check, latency/payload budgets, and explicit credit where lefttosolve.com excels.",
+});
 
 interface BaselineRouteRow {
   readonly url: string;
@@ -76,8 +72,8 @@ function parseBaselineRoutes(raw: readonly Record<string, unknown>[]): BaselineR
 }
 
 function formatBytes(bytes: number): string {
-  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
   return `${bytes} B`;
 }
 
@@ -104,8 +100,8 @@ export default function ForensicsPage() {
         "The separate wiki origin enforces default-src 'self', script-src 'self', object-src 'none', base-uri 'none', frame-ancestors 'none', and X-Frame-Options: DENY — markedly stricter than the main origin.",
     },
     {
-      title: "Ultra-Lean 6.8 KB Wiki HTML Shell & 353 B /api/info Endpoint",
-      detail: `wiki.lefttosolve.com/ delivers a compact ${formatBytes(wikiOrigin?.payload_bytes ?? 6803)} HTML shell, while /api/info responds in 353 bytes with default-src 'none' CSP and 0 build failures across 1,020,668 declarations.`,
+      title: `Ultra-Lean ${(wikiOrigin?.payload_bytes ?? 6803).toLocaleString("en-US")} B (${formatBytes(wikiOrigin?.payload_bytes ?? 6803)}) Wiki HTML Shell & 353 B /api/info Endpoint`,
+      detail: `wiki.lefttosolve.com/ delivers a compact ${(wikiOrigin?.payload_bytes ?? 6803).toLocaleString("en-US")} B (${formatBytes(wikiOrigin?.payload_bytes ?? 6803)}) HTML shell, while /api/info responds in 353 B with default-src 'none' CSP and 0 build failures across 1,020,668 declarations.`,
     },
     {
       title: "Baseline Accessibility & Content-Type Hygiene on Main Origin",
@@ -173,7 +169,7 @@ export default function ForensicsPage() {
                 <span>Largest Unpaginated Payloads</span>
               </p>
               <p className="font-mono-tabular mt-1.5 font-semibold text-[#f5f2f0]">
-                /sitemap.xml: 4.21 MB · /api/stats: 2.34 MB
+                /sitemap.xml: 4.21 MiB · /api/stats: 2.34 MiB
               </p>
               <p className="mt-0.5 text-[10px] text-[#94a3b8]">
                 Plus 15.81 MB /api/solved vs right2solve &lt; 25 KB/page pagination

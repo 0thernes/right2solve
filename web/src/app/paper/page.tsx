@@ -26,24 +26,20 @@ import {
   getScorecardData,
   WHITE_PAPER_PDF_PUBLIC_PATH,
 } from "@/lib/data-loader";
+import { buildPageMetadata } from "@/lib/metadata";
 
 const SITE_URL = process.env.SITE_URL ?? "https://right2solve.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "AMS-LaTeX White Paper Reader & Scholarly Hub",
   description:
     "Structured monograph overview of the right2solve forensic audit with self-hosted KaTeX equations (ORMEC_1000, a_triangle, Theta(C_25), AME(4,4)), Schema.org ScholarlyArticle metadata, BibTeX/CFF citations, CRediT roles, transparent AI disclosure, and frozen PDF status.",
-  alternates: {
-    canonical: "/paper",
-  },
-  openGraph: {
-    title: "AMS-LaTeX White Paper Reader & Scholarly Hub | right2solve",
-    description:
-      "Entity-blind ORMEC dominance theorems, self-hosted KaTeX formal specifications, BibTeX/CFF citations, CRediT attribution, and AI-assistance disclosure.",
-    url: "/paper",
-    type: "article",
-  },
-};
+  path: "/paper",
+  ogTitle: "AMS-LaTeX White Paper Reader & Scholarly Hub | right2solve",
+  ogDescription:
+    "Entity-blind ORMEC dominance theorems, self-hosted KaTeX formal specifications, BibTeX/CFF citations, CRediT attribution, and AI-assistance disclosure.",
+  type: "article",
+});
 
 /**
  * Compile-time static Schema.org ScholarlyArticle JSON-LD.
@@ -166,7 +162,10 @@ export default function PaperPage() {
                   Frozen AMS-LaTeX White Paper Monograph
                 </h2>
                 {pdfReady ? (
-                  <span className="inline-flex items-center gap-1 rounded border border-[#10b981]/50 bg-[#10b981]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#34d399]">
+                  <span
+                    data-testid="pdf-verified-badge"
+                    className="inline-flex items-center gap-1 rounded border border-[#10b981]/50 bg-[#10b981]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#34d399]"
+                  >
                     <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                     <span>FROZEN PDF VERIFIED</span>
                   </span>
