@@ -10,6 +10,8 @@ and cross-checks ORMEC arithmetic against scripts/verify_scoring_oracle.py.
 from __future__ import annotations
 
 import json
+import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -199,7 +201,8 @@ def build_fig1_ormec_composite(scorecard: dict[str, Any]) -> None:
     ax2.scatter([50], [float(oth_worst[50])], color=EMERALD, s=36, zorder=6, edgecolor="#FFFFFF", linewidth=0.7)
     ax2.scatter([51, 100], [float(jleg_worst[51]), jleg_pure], color=NAVY, s=36, zorder=6, edgecolor="#FFFFFF", linewidth=0.7)
 
-    ax2.text(24.5, 106.5, "Lean-Proved Dominance\n(wC <= 50: 154,751 vectors)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=EMERALD)
+    simplex_le50 = math.comb(103, 3) - math.comb(52, 3)
+    ax2.text(24.5, 106.5, f"Lean-Proved Dominance\n(wC <= 50: {simplex_le50:,} vectors)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=EMERALD)
     ax2.text(76.5, 106.5, "Honest Speed Reversal\n(wC >= 51: LTS can win)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=CRIMSON)
     ax2.annotate(
         f"Sharp flip:\nwC=50 ({diff_50:+.2f})\nwC=51 ({diff_51:+.2f})", xy=(50.0, float(oth_worst[50])), xytext=(11.5, 48.0),
@@ -272,7 +275,7 @@ def build_fig2_lts_noise_breakdown(scorecard: dict[str, Any]) -> None:
     ax1.set_yticklabels(labels, fontsize=7.6)
     ax1.set_xlim(0, 610)
     ax1.set_xlabel("Official LTS Points (thousands)")
-    ax1.set_title("(a) 954,140 Points by Outcome", pad=8)
+    ax1.set_title(f"(a) {total_pts:,} Points by Outcome", pad=8)
     ax1.grid(axis="x", linestyle=":")
     ax1.set_axisbelow(True)
     ax1.spines["top"].set_visible(False)
@@ -308,7 +311,8 @@ def build_fig2_lts_noise_breakdown(scorecard: dict[str, Any]) -> None:
     ax2.set_xlim(0, 120)
     ax2.set_xticks([0, 25, 50, 75, 100])
     ax2.set_xlabel("Share (%)  [right = Non-Novel+Flagged]")
-    ax2.set_title("(b) open_review.json by Prefix (n=9,366)", pad=8)
+    open_review_total = sum(p["total"] for p in prefixes_raw)
+    ax2.set_title(f"(b) open_review.json by Prefix (n={open_review_total:,})", pad=8)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.legend(
@@ -326,8 +330,9 @@ def build_fig2_lts_noise_breakdown(scorecard: dict[str, Any]) -> None:
     ax3.plot(x3, counts / 1000.0, color=SLATE_DARK, marker="o", markersize=3.5, linewidth=1.2)
 
     peak_idx = int(np.argmax(counts))
-    trough_idx = 7
+    trough_idx = peak_idx + int(np.argmin(counts[peak_idx:]))
     drop_pct = (1.0 - counts[trough_idx] / counts[peak_idx]) * 100.0
+    trough_date_short = dates[trough_idx].replace("Dec 0", "Dec ").replace("Nov 0", "Nov ")
 
     ax3.annotate(
         f"Peak: {counts[peak_idx]:,}", xy=(peak_idx, counts[peak_idx] / 1000.0),
@@ -335,7 +340,7 @@ def build_fig2_lts_noise_breakdown(scorecard: dict[str, Any]) -> None:
         arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.8),
     )
     ax3.annotate(
-        f"Dec 3: {counts[trough_idx]:,}\n(-{drop_pct:.1f}% vs peak)",
+        f"{trough_date_short}: {counts[trough_idx]:,}\n(-{drop_pct:.1f}% vs peak)",
         xy=(trough_idx, counts[trough_idx] / 1000.0), xytext=(4.1, 5.6),
         fontsize=7.2, color=SLATE_DARK, arrowprops=dict(arrowstyle="->", color=SLATE_DARK, lw=0.8),
         bbox=dict(boxstyle="round,pad=0.22", fc="#FFFFFF", ec=SLATE_MID, lw=0.6),
@@ -345,7 +350,7 @@ def build_fig2_lts_noise_breakdown(scorecard: dict[str, Any]) -> None:
     ax3.set_xticklabels(dates, rotation=40, ha="right", fontsize=7.2)
     ax3.set_ylim(0, 12.6)
     ax3.set_ylabel("Merged PRs per Day (thousands)")
-    ax3.set_title("(c) 9-Day Velocity Collapse (35,558 PRs)", pad=8)
+    ax3.set_title(f"(c) 9-Day Velocity Collapse ({lts['total_proofs']:,} PRs)", pad=8)
     ax3.grid(axis="y", linestyle=":")
     ax3.set_axisbelow(True)
     ax3.spines["top"].set_visible(False)
@@ -382,14 +387,21 @@ def build_fig3_solver_signal_vs_noise(solvers: dict[str, Any], scorecard: dict[s
         s=sizes[order], alpha=0.72, edgecolors="#FFFFFF", linewidths=0.35, zorder=3,
     )
 
+    def _fmt_pts(r: dict[str, Any]) -> str:
+        return f"{r['official_points'] / 1000.0:.1f}k pts"
+
+    def _fmt_flag(r: dict[str, Any]) -> str:
+        bps = r["flagged_rate_bps"]
+        return "0% flag" if bps == 0 else f"{bps / 100.0:.1f}% flag"
+
     ann_panel_a = [
-        ("jleguina", (750, 430), "jleguina\n(586 OEIS, 0.5% flag)", EMERALD),
-        ("marcusbuffett", (2200, 18), "marcusbuffett\n(84.2k pts, 33.1% flag)", CRIMSON),
-        ("Genbox", (850, 120), "Genbox\n(50.0k pts, 51.7% flag)", CRIMSON),
-        ("max-otc", (165, 3.8), "max-otc\n(18.0k pts, 71.4% flag)", CRIMSON),
-        ("AndrewG179", (3400, 1.95), "AndrewG179\n(20.2k pts, 0 conf.)", CRIMSON),
-        ("coracle-us", (14, 110), "coracle-us\n(4 res., 0% flag)", TEAL),
-        ("tatashbar", (10, 18), "tatashbar\n(4 res., 0% flag)", TEAL),
+        ("jleguina", (750, 430), f"jleguina\n({by_handle['jleguina']['confirmed_open']} OEIS, {_fmt_flag(by_handle['jleguina'])})", EMERALD),
+        ("marcusbuffett", (2200, 18), f"marcusbuffett\n({_fmt_pts(by_handle['marcusbuffett'])}, {_fmt_flag(by_handle['marcusbuffett'])})", CRIMSON),
+        ("Genbox", (850, 120), f"Genbox\n({_fmt_pts(by_handle['Genbox'])}, {_fmt_flag(by_handle['Genbox'])})", CRIMSON),
+        ("max-otc", (165, 3.8), f"max-otc\n({_fmt_pts(by_handle['max-otc'])}, {_fmt_flag(by_handle['max-otc'])})", CRIMSON),
+        ("AndrewG179", (3400, 1.95), f"AndrewG179\n({_fmt_pts(by_handle['AndrewG179'])}, {by_handle['AndrewG179']['confirmed_open']} conf.)", CRIMSON),
+        ("coracle-us", (14, 110), f"coracle-us\n({by_handle['coracle-us']['confirmed_research']} res., {_fmt_flag(by_handle['coracle-us'])})", TEAL),
+        ("tatashbar", (10, 18), f"tatashbar\n({by_handle['tatashbar']['confirmed_research']} res., {_fmt_flag(by_handle['tatashbar'])})", TEAL),
     ]
     for h, xytext, txt, col in ann_panel_a:
         r = by_handle[h]
@@ -422,7 +434,7 @@ def build_fig3_solver_signal_vs_noise(solvers: dict[str, Any], scorecard: dict[s
     ax1.set_yticklabels(["0", "1", "10", "50", "100", "500"])
     ax1.set_xlabel("Official LTS Points (log scale, offset +1)")
     ax1.set_ylabel("Confirmed Open Solves (log scale, offset +1)")
-    ax1.set_title("(a) All 1,237 LTS Solvers: Points vs. Confirmed Solves", pad=9)
+    ax1.set_title(f"(a) All {len(rows):,} LTS Solvers: Points vs. Confirmed Solves", pad=9)
     ax1.grid(True, which="major", linestyle=":")
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
@@ -442,11 +454,11 @@ def build_fig3_solver_signal_vs_noise(solvers: dict[str, Any], scorecard: dict[s
     )
 
     ann_panel_b = [
-        ("marcusbuffett", (1.35, 58000), "marcusbuffett\n(3 res., 84.2k pts)", CRIMSON),
-        ("Mapika", (1.15, 780), "Mapika\n(3 res., 4.3k pts)", SLATE_DARK),
-        ("coracle-us", (2.85, 12000), "coracle-us (#101)\n4 res., 0% flag", TEAL),
-        ("tatashbar", (2.35, 65), "tatashbar (#151)\n4 res., 0% flag", TEAL),
-        ("jleguina", (0.42, 18500), "jleguina\n(0 res.)", NAVY),
+        ("marcusbuffett", (1.35, 58000), f"marcusbuffett\n({by_handle['marcusbuffett']['confirmed_research']} res., {_fmt_pts(by_handle['marcusbuffett'])})", CRIMSON),
+        ("Mapika", (1.15, 780), f"Mapika\n({by_handle['Mapika']['confirmed_research']} res., {_fmt_pts(by_handle['Mapika'])})", SLATE_DARK),
+        ("coracle-us", (2.85, 12000), f"coracle-us (#{by_handle['coracle-us']['rank']})\n{by_handle['coracle-us']['confirmed_research']} res., {_fmt_flag(by_handle['coracle-us'])}", TEAL),
+        ("tatashbar", (2.35, 65), f"tatashbar (#{by_handle['tatashbar']['rank']})\n{by_handle['tatashbar']['confirmed_research']} res., {_fmt_flag(by_handle['tatashbar'])}", TEAL),
+        ("jleguina", (0.42, 18500), f"jleguina\n({by_handle['jleguina']['confirmed_research']} res.)", NAVY),
     ]
     for h, xytext, txt, col in ann_panel_b:
         r = by_handle[h]
@@ -501,7 +513,10 @@ def build_fig4_rule_r7_dual_audit(audit: dict[str, Any], wf: dict[str, Any], sol
     classes = ["bug", "error", "issue", "problem", "concern", "dilemma", "conflict", "gap", "hole", "blindspot"]
     mf_counts = np.array([sum(1 for f in audit["findings"] if f["domain"] == "math_formal" and f["r7_class"] == c) for c in classes])
     cw_counts = np.array([sum(1 for f in audit["findings"] if f["domain"] == "cyber_web" and f["r7_class"] == c) for c in classes])
-    assert int(mf_counts.sum()) == 32 and int(cw_counts.sum()) == 20
+    mf_total = int(mf_counts.sum())
+    cw_total = int(cw_counts.sum())
+    audit_total = int(audit["total"])
+    assert mf_total == 32 and cw_total == 20 and mf_total + cw_total == audit_total
 
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(11.6, 4.65), gridspec_kw={"width_ratios": [0.95, 1.25]}
@@ -509,8 +524,8 @@ def build_fig4_rule_r7_dual_audit(audit: dict[str, Any], wf: dict[str, Any], sol
     fig.subplots_adjust(wspace=0.46)
 
     y1 = np.arange(len(classes))[::-1]
-    ax1.barh(y1, mf_counts, height=0.64, color=CRIMSON, label="Domain I: Math / Formal / Governance (32)")
-    ax1.barh(y1, cw_counts, left=mf_counts, height=0.64, color=NAVY, label="Domain II: Cyber / SRE / Web (20)")
+    ax1.barh(y1, mf_counts, height=0.64, color=CRIMSON, label=f"Domain I: Math / Formal / Governance ({mf_total})")
+    ax1.barh(y1, cw_counts, left=mf_counts, height=0.64, color=NAVY, label=f"Domain II: Cyber / SRE / Web ({cw_total})")
 
     for yp, mf, cw in zip(y1, mf_counts, cw_counts):
         ax1.text(mf / 2.0, yp, str(mf), ha="center", va="center", fontsize=7.5, color="#FFFFFF", fontweight="bold")
@@ -521,7 +536,7 @@ def build_fig4_rule_r7_dual_audit(audit: dict[str, Any], wf: dict[str, Any], sol
     ax1.set_yticklabels([c.capitalize() for c in classes], fontsize=8.0)
     ax1.set_xlim(0, 8.4)
     ax1.set_xticks(range(0, 9))
-    ax1.set_xlabel("Strictly Unique Single-Class Findings (Total = 52)")
+    ax1.set_xlabel(f"Strictly Unique Single-Class Findings (Total = {audit_total})")
     ax1.set_title("(a) Dual 10-Class Rule R7 Forensic Breakdown", pad=9)
     ax1.grid(axis="x", linestyle=":")
     ax1.set_axisbelow(True)
@@ -535,9 +550,15 @@ def build_fig4_rule_r7_dual_audit(audit: dict[str, Any], wf: dict[str, Any], sol
     r2s_audit_b = (DATA_DIR / "audit.json").stat().st_size
     r2s_sectxt_b = (REPO_ROOT / "web" / "public" / ".well-known" / "security.txt").stat().st_size
     page50_b = len(json.dumps({
-        "snapshot_utc": solvers["snapshot_utc"], "view": "table", "page": 1, "limit": 50,
-        "total": solvers["total"], "total_pages": 25, "rows": solvers["rows"][:50],
+        "view": "table", "total": solvers["total"], "page": 1, "limit": 50,
+        "rows": solvers["rows"][:50],
     }, separators=(",", ":")).encode("utf-8"))
+
+    cw05 = next(f for f in audit["findings"] if f["id"] == "CW-05")
+    m_solved = re.search(r"(\d+\.\d+)\s*MB\s*/api/solved", cw05["title"])
+    if not m_solved:
+        raise RuntimeError("Failed to parse /api/solved payload MiB from CW-05 in data/audit.json")
+    lts_solved_mib = float(m_solved.group(1))
 
     sitemap_r = routes_by_key["lefttosolve.com/sitemap.xml"]
     stats_r = routes_by_key["lefttosolve.com/api/stats"]
@@ -547,7 +568,7 @@ def build_fig4_rule_r7_dual_audit(audit: dict[str, Any], wf: dict[str, Any], sol
     wiki_r = routes_by_key["wiki.lefttosolve.com/"]
 
     entries = [
-        ("LTS /api/solved (unpaginated)", 15.81 * 1024.0, CRIMSON, "15.81 MiB (CW-05)"),
+        ("LTS /api/solved (unpaginated)", lts_solved_mib * 1024.0, CRIMSON, f"{lts_solved_mib:.2f} MiB (CW-05)"),
         ("LTS /sitemap.xml", sitemap_r["payload_bytes"] / 1024.0, CRIMSON, f"{sitemap_r['payload_bytes']/(1024*1024):.2f} MiB · {sitemap_r['total_ms']/1000:.1f}s"),
         ("LTS /api/stats", stats_r["payload_bytes"] / 1024.0, CRIMSON, f"{stats_r['payload_bytes']/(1024*1024):.2f} MiB · {stats_r['total_ms']/1000:.1f}s"),
         ("LTS /contributors (HTML)", contrib_r["payload_bytes"] / 1024.0, AMBER_LIGHT, f"{contrib_r['payload_bytes']/1024:.0f} KiB · {contrib_r['total_ms']/1000:.1f}s"),
