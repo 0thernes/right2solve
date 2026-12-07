@@ -60,7 +60,7 @@ def test_lean_axioms_verbatim_zero_classical_choice() -> None:
     for forbidden in ["Classical.choice", "sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"]:
         assert forbidden not in txt
     lines = [l for l in txt.splitlines() if l.strip()]
-    assert len(lines) == 43
+    assert len(lines) == 48
 
 
 def test_lean_negative_tamper_script_passes() -> None:

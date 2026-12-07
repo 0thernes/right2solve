@@ -276,7 +276,7 @@ def run_six_way_cross_check() -> dict:
     for forbidden in ["Classical.choice", "sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"]:
         assert forbidden not in axioms_txt, f"Forbidden axiom in Lean audit: {forbidden}"
     lean_theorem_count = len([l for l in axioms_txt.splitlines() if l.strip()])
-    assert lean_theorem_count == 43, f"Expected 43 Lean theorems, got {lean_theorem_count}"
+    assert lean_theorem_count == 48, f"Expected 48 Lean theorems, got {lean_theorem_count}"
 
     # Bit-exact cross-language equality assertions!
     for oracle_name, o in [("C11+ASM", c_out), ("C++20+ASM", cpp_out), ("Zig", zig_out)]:
