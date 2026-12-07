@@ -1,0 +1,64 @@
+{
+  "filed_by": "0thernes",
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "issues": [
+    {
+      "dedup_key": "mo-187176",
+      "status": "filed",
+      "number": 221524,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221524"
+    },
+    {
+      "dedup_key": "mo-450033",
+      "status": "filed",
+      "number": 221529,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221529"
+    },
+    {
+      "dedup_key": "mo-476567",
+      "status": "filed",
+      "number": 221535,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221535"
+    },
+    {
+      "dedup_key": "oeis-a357127",
+      "status": "skipped_duplicate_already_filed_by_0thernes",
+      "existing_number": 221527
+    },
+    {
+      "dedup_key": "mo-217457",
+      "status": "skipped_duplicate_already_filed_by_0thernes",
+      "existing_number": 221488
+    },
+    {
+      "dedup_key": "mo-107437",
+      "status": "skipped_duplicate_already_filed_by_0thernes",
+      "existing_number": 221481
+    },
+    {
+      "dedup_key": "mo-331165",
+      "status": "skipped_duplicate_already_filed_by_0thernes"
+    },
+    {
+      "dedup_key": "mo-298064",
+      "status": "skipped_duplicate_already_filed_by_0thernes"
+    },
+    {
+      "dedup_key": "wiki.lefttosolve.com",
+      "status": "filed",
+      "number": 221549,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221549",
+      "title": "Site & Wiki Integrity Erratum: wiki.lefttosolve.com omits open_review.json flagged badges (2,167 flagged problems) + /papers 404 link",
+      "created_at": "2026-12-07T12:54:04Z"
+    },
+    {
+      "dedup_key": "open_review.json",
+      "status": "filed",
+      "number": 221551,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221551",
+      "title": "Systemic Integrity Bug: post-review shortest-proof overwrites replace confirmed proofs with degenerate witnesses without invalidating open_review.json",
+      "created_at": "2026-12-07T12:54:12Z"
+    }
+  ]
+}
