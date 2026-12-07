@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_commit": "db57a046e3d54f637d35d9d9bae73afc8a145fe0",
+  "offline_sandbox_only": true,
+  "lean_4_35_confirms_v3_desync_is_valid_lean": true,
+  "v1_live_bypass_1hop": {
+    "before_patch_exit": 0,
+    "before_patch_ok": true,
+    "after_patch_exit": 1,
+    "after_patch_ok": false,
+    "after_patch_errors": [
+      "OMA.answer (or a helper it calls) may not use the problem's own definitions (BusyBeaver.\u2026): give the value itself, not a restatement of the question",
+      "OMA.answer (or a helper it calls) may not mention the placeholder",
+      "OMA.answer (or a helper it calls) must be an explicit value: no choice, infimum/supremum or limit of the very quantity asked for"
+    ]
+  },
+  "v1_live_bypass_2hop": {
+    "before_patch_exit": 0,
+    "before_patch_ok": true,
+    "after_patch_exit": 1,
+    "after_patch_ok": false,
+    "after_patch_errors": [
+      "OMA.answer (or a helper it calls) must be an explicit value: no choice, infimum/supremum or limit of the very quantity asked for"
+    ]
+  },
+  "v3_char_literal_lexer_desync": {
+    "note": "Unpatched lint.py strips #eval and axiom into a phantom block comment (blocked from exit 0 only by downstream blanket double-quote ban); patched lint.py directly detects #eval and axiom.",
+    "before_patch_exit": 1,
+    "before_patch_missed_eval_and_axiom": true,
+    "before_patch_errors": [
+      "no double-quote characters (string literals) allowed"
+    ],
+    "after_patch_exit": 1,
+    "after_patch_detected_eval_and_axiom": true,
+    "after_patch_errors": [
+      "no double-quote characters (string literals) allowed",
+      "forbidden: 'axiom'",
+      "forbidden: 'IO'",
+      "forbidden: '#eval'"
+    ]
+  },
+  "v3_single_quote_char_unterminated_string_bug": {
+    "before_patch_has_unterminated_string_error": true,
+    "after_patch_has_unterminated_string_error": false
+  },
+  "benign_explicit_answer_regression": {
+    "after_patch_exit": 0,
+    "after_patch_ok": true
+  },
+  "patch_file": "patches/lts_verifier_hardening.patch",
+  "patch_lines": 66
+}

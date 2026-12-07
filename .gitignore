@@ -78,3 +78,18 @@ venv/
 data/raw/
 raw_evidence/
 *.raw.json
+
+# Polyglot compiled binaries & sub-pillar build artifacts
+**/target/
+**/paper/build/
+**/*.exe
+**/*.obj
+**/*.pdb
+**/*.o
+**/*.out
+**/*.dll
+**/*.lib
+**/*.exp
+**/*.ilk
+**/*.zig-cache/
+**/.zig-cache/

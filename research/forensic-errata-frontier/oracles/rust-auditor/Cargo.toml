@@ -1,0 +1,13 @@
+[package]
+name = "lts-errata-rust-auditor"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Independent zero-unsafe Rust verification oracle for the Left to Solve forensic errata & mathematical resolution chain"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

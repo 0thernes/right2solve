@@ -1,0 +1,254 @@
+{
+  "captured_utc": "2026-12-07T12:29:33Z",
+  "source_endpoint": "https://lefttosolve.com/api/solved",
+  "payload_bytes": 20277964,
+  "total_rows": 48938,
+  "total_points": 1378986,
+  "unique_contributors": 1456,
+  "counts_by_outcome": {
+    "pending": 16325,
+    "step": 19161,
+    "misstated": 1927,
+    "known": 8350,
+    "open": 3093,
+    "warmup": 82
+  },
+  "points_by_outcome": {
+    "pending": 751739,
+    "step": 89327,
+    "misstated": 93865,
+    "known": 303896,
+    "open": 139966,
+    "warmup": 193
+  },
+  "open_by_family": {
+    "MathOverflow": 286,
+    "OpenProblemGarden": 9,
+    "Other/FormalConjectures": 11,
+    "arXiv": 30,
+    "Erdos": 11,
+    "OEIS": 2728,
+    "MSE": 18
+  },
+  "top25_zero_confirmed_open_leaders": [
+    {
+      "rank": 1,
+      "handle": "faddat",
+      "points": 114682,
+      "open": 0,
+      "pending": 2348,
+      "step": 1050
+    },
+    {
+      "rank": 3,
+      "handle": "AndrewG179",
+      "points": 57678,
+      "open": 0,
+      "pending": 1249,
+      "step": 9
+    },
+    {
+      "rank": 8,
+      "handle": "kent234535",
+      "points": 36992,
+      "open": 0,
+      "pending": 790,
+      "step": 127
+    },
+    {
+      "rank": 11,
+      "handle": "Interne52105110",
+      "points": 28562,
+      "open": 0,
+      "pending": 612,
+      "step": 0
+    },
+    {
+      "rank": 14,
+      "handle": "pankajarm",
+      "points": 22242,
+      "open": 0,
+      "pending": 458,
+      "step": 73
+    },
+    {
+      "rank": 19,
+      "handle": "bigdegenenergy",
+      "points": 15343,
+      "open": 0,
+      "pending": 337,
+      "step": 0
+    },
+    {
+      "rank": 23,
+      "handle": "cdev9",
+      "points": 11900,
+      "open": 0,
+      "pending": 256,
+      "step": 0
+    }
+  ],
+  "live_audited_targets": {
+    "mo-107437": {
+      "outcome": "open",
+      "handle": "koolkao",
+      "points": 62,
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35021",
+      "created_at": "2026-11-28T19:03:19.801144+00:00",
+      "title": "Eigenvalues of a special block matrix associated with strongly connected graph"
+    },
+    "mo-217457": {
+      "outcome": "open",
+      "handle": "ricnov",
+      "points": 62,
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/28432",
+      "created_at": "2026-11-28T14:26:52.584687+00:00",
+      "title": "Is this 2x2 determinant sequence positive and increasing?"
+    },
+    "mo-298064": {
+      "outcome": "open",
+      "handle": "yhay81",
+      "points": 62,
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24510",
+      "created_at": "2026-11-28T12:06:11.128798+00:00",
+      "title": "Trace of Symmetric matrices in fixed rank"
+    },
+    "mo-331165": {
+      "outcome": "open",
+      "handle": "Genbox",
+      "points": 62,
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24394",
+      "created_at": "2026-11-28T11:52:50.729245+00:00",
+      "title": "Solution of equation on vector field"
+    },
+    "mo-137989": {
+      "outcome": "open",
+      "handle": "rexmhall09",
+      "points": 62,
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/37848",
+      "created_at": "2026-11-28T20:28:27.03669+00:00",
+      "title": "Recurrence relation for trinomial Apery numbers"
+    },
+    "mo-194396": {
+      "outcome": "open",
+      "handle": "Genbox",
+      "points": 62,
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/27258",
+      "created_at": "2026-11-28T13:28:38.211386+00:00",
+      "title": "Normalizing a matrix via triangular transformations"
+    },
+    "mo-427161": {
+      "outcome": "open",
+      "handle": "ivillar",
+      "points": 62,
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26551",
+      "created_at": "2026-11-28T13:09:47.6578+00:00",
+      "title": "Is every discrete compound Poisson distribution a mixed Poisson distribution?"
+    },
+    "oeis-a357127": {
+      "outcome": "open",
+      "handle": "agchua",
+      "points": 45,
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24312",
+      "created_at": "2026-11-28T11:41:57.976705+00:00",
+      "title": "A357127: a(n) = A081257(n) if A081257(n) > n, otherwise a(n) = 1."
+    },
+    "arxiv-2610.17046": {
+      "outcome": "pending",
+      "handle": "LocalSymmetry",
+      "points": 60,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164101",
+      "created_at": "2026-12-04T21:06:27.750837+00:00",
+      "title": "Discrete total variation under the multinomial, Part 2: variance under the uniform null"
+    }
+  },
+  "bouras_a357127_5000": {
+    "max_n": 5000,
+    "nontrivial_count": 4046,
+    "conj1_failures": 0,
+    "conj2_pairs": 419,
+    "conj2_sum_failures": 0,
+    "conj2_gcd_refutations_count": 29,
+    "first_10_refutations": [
+      {
+        "n": 35,
+        "m": 61,
+        "p": 97,
+        "gcd": 1261,
+        "extra_factor": 13
+      },
+      {
+        "n": 88,
+        "m": 284,
+        "p": 373,
+        "gcd": 2611,
+        "extra_factor": 7
+      },
+      {
+        "n": 282,
+        "m": 594,
+        "p": 877,
+        "gcd": 11401,
+        "extra_factor": 13
+      },
+      {
+        "n": 646,
+        "m": 884,
+        "p": 1531,
+        "gcd": 10717,
+        "extra_factor": 7
+      },
+      {
+        "n": 86,
+        "m": 982,
+        "p": 1069,
+        "gcd": 7483,
+        "extra_factor": 7
+      },
+      {
+        "n": 354,
+        "m": 1026,
+        "p": 1381,
+        "gcd": 9667,
+        "extra_factor": 7
+      },
+      {
+        "n": 508,
+        "m": 1250,
+        "p": 1759,
+        "gcd": 12313,
+        "extra_factor": 7
+      },
+      {
+        "n": 826,
+        "m": 1262,
+        "p": 2089,
+        "gcd": 227701,
+        "extra_factor": 109
+      },
+      {
+        "n": 1062,
+        "m": 1284,
+        "p": 2347,
+        "gcd": 86839,
+        "extra_factor": 37
+      },
+      {
+        "n": 543,
+        "m": 1677,
+        "p": 2221,
+        "gcd": 15547,
+        "extra_factor": 7
+      }
+    ]
+  }
+}

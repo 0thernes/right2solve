@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0.0",
+  "captured_utc": "2026-12-06T11:37:00Z",
+  "upstream_pins": {
+    "open_math_agents_main_sha": "db57a046e3d54f637d35d9d9bae73afc8a145fe0",
+    "wiki_lts_commit_sha": "bbb6516520f25cab040f7d79443838f3ec29202c",
+    "formal_conjectures_commit_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "wiki_built_at": "2026-12-06T11:27:24.575Z"
+  },
+  "wiki_api_info": {
+    "decls": 1087530,
+    "problems": 42732,
+    "files": {
+      "proofs": 47795,
+      "reductions": 23506,
+      "statements": 38807,
+      "upstream": 1901
+    },
+    "status": {
+      "definition": 307305,
+      "open": 52059,
+      "proved": 680384,
+      "solved": 47782
+    },
+    "ltsCommit": "bbb6516520f25cab040f7d79443838f3ec29202c",
+    "upstreamCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "builtAt": "2026-12-06T11:27:24.575Z",
+    "failures": 0
+  },
+  "open_review_summary": {
+    "header_reviewed_field": "2026-11-28",
+    "confirmed_total": 3099,
+    "flagged_total": 2167,
+    "known_total": 4569,
+    "total_reviewed": 9835,
+    "entries_dated_after_2026_11_28": 3396,
+    "date_histogram": {
+      "2026-11-27": 362,
+      "2026-11-28": 6077,
+      "2026-11-29": 98,
+      "2026-11-30": 1126,
+      "2026-12-01": 1520,
+      "2026-12-02": 62,
+      "2026-12-03": 121,
+      "2026-12-05": 469
+    },
+    "leaked_local_filesystem_paths": 130,
+    "leaked_path_samples": [
+      {
+        "bucket": "confirmed",
+        "id": "mo-348551",
+        "path": "/home/user/open-math-agents/statements/mo-348551.lean"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "mo-348551",
+        "path": "/home/user/open-math-agents/proofs/mo-348551.lean"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "oeis-a229623",
+        "path": "/home/user/oeis/oeisdata/seq/A229/A229623.seq"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "oeis-a229623",
+        "path": "/home/user/oeis/oeisdata/seq/A229/A229621.seq"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "oeis-a229623",
+        "path": "/home/user/open-math-agents/statements/oeis-a229623.lean"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "oeis-a229623",
+        "path": "/home/user/open-math-agents/proofs/oeis-a229623.lean"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "arxiv-2404.06445",
+        "path": "/home/user/open-math-agents/statements/arxiv-2404.06445.lean"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "arxiv-2404.06445",
+        "path": "/home/user/open-math-agents/proofs/arxiv-2404.06445.lean"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "arxiv-2404.06445",
+        "path": "/tmp/claude-0/-home-user-open-math-agents/9a66cfa6-a77c-551f-a973-f3caa1e31938/scratchpad/w8/ext.py"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "oeis-a122251",
+        "path": "/home/user/oeis/oeisdata/seq/A122/A122251.seq"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "oeis-a122251",
+        "path": "/home/user/oeis/oeisdata/seq/A122/A122249.seq"
+      },
+      {
+        "bucket": "confirmed",
+        "id": "oeis-a122251",
+        "path": "/home/user/oeis/oeisdata/seq/A122/A122250.seq"
+      }
+    ]
+  },
+  "stackexchange_confirmed_audit": {
+    "mo_confirmed_checked": 286,
+    "mo_with_existing_answers": 56,
+    "mse_confirmed_checked": 18,
+    "mse_with_existing_answers": 2
+  },
+  "placeholders_audit": {
+    "total_placeholder_problems": 229,
+    "hardcoded_formula_by_person_only": 3,
+    "unprotected_placeholder_targets": 226
+  },
+  "vacuous_mod3_mersenne_ring": {
+    "author_handle": "@loopstudioapp",
+    "statement_author_handle": "@cjchaffin",
+    "lemma_name": "euler_mersenne",
+    "wiki_copies": 9,
+    "family_formula": "f_m(n) = 2*n^2 + (8*m + 2)*n + (4*m - 1)",
+    "members": [
+      {
+        "id": "oeis-a221902",
+        "m": 1,
+        "b": 10,
+        "c": 3,
+        "vacuous_branch": "H2",
+        "branch_status": "OPEN_TRAP"
+      },
+      {
+        "id": "oeis-a243888",
+        "m": 3,
+        "b": 26,
+        "c": 11,
+        "vacuous_branch": "H1",
+        "branch_status": "FARMED_9L"
+      },
+      {
+        "id": "oeis-a217494",
+        "m": 4,
+        "b": 34,
+        "c": 15,
+        "vacuous_branch": "H2",
+        "branch_status": "FARMED_9L"
+      },
+      {
+        "id": "oeis-a221903",
+        "m": 5,
+        "b": 42,
+        "c": 19,
+        "vacuous_branch": "H2",
+        "branch_status": "FARMED_9L"
+      },
+      {
+        "id": "oeis-a217496",
+        "m": 6,
+        "b": 50,
+        "c": 23,
+        "vacuous_branch": "H1",
+        "branch_status": "OPEN_TRAP"
+      },
+      {
+        "id": "oeis-a217498",
+        "m": 7,
+        "b": 58,
+        "c": 27,
+        "vacuous_branch": "H2",
+        "branch_status": "FARMED_5L"
+      },
+      {
+        "id": "oeis-a243957",
+        "m": 8,
+        "b": 66,
+        "c": 31,
+        "vacuous_branch": "H2",
+        "branch_status": "FARMED_9L"
+      },
+      {
+        "id": "oeis-a217500",
+        "m": 9,
+        "b": 74,
+        "c": 35,
+        "vacuous_branch": "H1",
+        "branch_status": "FARMED_12L"
+      },
+      {
+        "id": "oeis-a217621",
+        "m": 11,
+        "b": 90,
+        "c": 43,
+        "vacuous_branch": "H2",
+        "branch_status": "FARMED_9L"
+      }
+    ]
+  },
+  "audited_cases": {
+    "mo-107437": {
+      "open_review_bucket": "confirmed",
+      "pr": 35021,
+      "date": "2026-11-28",
+      "review_note": "The claim is that M = [[B-A,-A],[A-B,D]] has all nonzero eigenvalues in the open right half-plane for every strongly connected digraph. It is refuted by the directed 4-cycle, where M has eigenvalue i; I checked numerically that the spectrum contains ±i. The three MO answers are wrong (a congruence argument and a non-counterexample), so the question was not settled. The formalization is faithful: 0-1 adjacency, strong connectivity, and roots of the characteristic polynomial with one 0 removed. A small explicit counterexample. Second review: A valid and new disproof. The MO thread holds two wrong 'proofs' and one non-counterexample, so it did not settle the question. Routine explicit counterexample.",
+      "proof_lines_on_main": 6,
+      "proof_bytes_on_main": 424,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 60
+    },
+    "mo-217457": {
+      "open_review_bucket": "confirmed",
+      "pr": 28432,
+      "date": "2026-11-28",
+      "review_note": "I checked the recurrences index by index against the question: seq(n+3) uses s_1..s_{n+2}, the force terms are -a_{n-2} and -a_{n-2}c_0 + c_0 sum a_k b_{n-1-k}, and alpha_2, beta_2 match. The hypotheses are a joint PMF (arbitrary dependence, as the asker allowed) and 0<s_0<1. The statement covers both D_{n+1}>D_n>0 and the tilde-D claim. The proof is a ~1000-line random-walk / substochastic-matrix argument. No MO answer, and the source paper (Grigutis–Korvel–Šiaulys, arXiv:1601.01153) defines alpha, beta but does not prove the determinant property. Non-routine. Second review: Disproof valid within the stated hypotheses. The Lean counterexample is a degenerate equality case (two claims identically zero). The claim also fails strictly for dependent laws, so the negative answer is robust. The proof file also proves weak monotonicity for independent claims.",
+      "proof_lines_on_main": 13,
+      "proof_bytes_on_main": 820,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 59
+    },
+    "mo-298064": {
+      "open_review_bucket": "confirmed",
+      "pr": 24510,
+      "date": "2026-11-28",
+      "review_note": "The inequality |S_0(t,m)| >= |S_a(t,m)| is refuted. The Lean witness is the degenerate m = t = 1 case over F_2 ([1] has trace 1 and no rank-1 1x1 matrix has trace 0). My enumeration shows the claim also fails in non-degenerate cases: F_2 with m = 2, t = 1 (1 vs 2), F_3 with m = 3, t = 1 (8 vs 9), and F_5 with m = 2, t = 2 (16 vs 21). So the refutation is genuine, not an edge-case exploit. The question has no answers. Second review: Correct disproof. For an announcement, a nondegenerate counterexample (e.g. q=3, m=4, t=3) should go next to the 1x1 one.",
+      "proof_lines_on_main": 13,
+      "proof_bytes_on_main": 668,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 28
+    },
+    "mo-331165": {
+      "open_review_bucket": "confirmed",
+      "pr": 24394,
+      "date": "2026-11-28",
+      "review_note": "Berger's conjecture (div(rho B x v) = 0 for all B forces v parallel to grad rho) is refuted with constant rho and constant v. That witness is degenerate, but the conjecture also fails for non-constant rho: the condition is v x grad rho = rho curl v, and v = grad(psi)/rho solves it for every psi. The formal statement (all nonzero B, positive differentiable rho, differentiable v) matches the question, and it has no answers. Second review: The refutation is correct, but the Lean counterexample uses constant rho, which the asker probably did not intend. The announcement should give the general solution v=grad(phi)/rho (e.g. rho=e^x, v=e^{-x} e_y) so it cannot be dismissed as an edge case.",
+      "proof_lines_on_main": 6,
+      "proof_bytes_on_main": 334,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 40
+    },
+    "mo-137989": {
+      "open_review_bucket": "confirmed",
+      "pr": 37848,
+      "date": "2026-11-28",
+      "review_note": "The question asks whether the Beukers-like congruence (3), A_{np-1} == A_{n-1} mod p^3 for trinomial Apery numbers, holds for every prime p and n >= 1. The trinomial definition matches the question, with data 1, 9, 721, ... The disproof gives p=3, n=1: A_2 - A_0 = 720, which is not divisible by 27. I checked further: (3) also fails for p = 7, 11, 13 at every n tried, so it is not just a degenerate small prime. The question has no answers and its comments never address (3). This is a valid, routine negative answer. Second review: Congruence (3) of MO 137989 is faithfully stated and refuted by the smallest counterexample (p=3, n=1); I checked that it fails for p=7, 11, 13 at every small n, so the refutation does not hinge on the A_0 edge case. Routine finite check, but it settles the question as asked.",
+      "proof_lines_on_main": 6,
+      "proof_bytes_on_main": 227,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 24
+    },
+    "mo-463783": {
+      "open_review_bucket": "confirmed",
+      "pr": 33235,
+      "date": "2026-11-28",
+      "review_note": "Disproof in the asker's own unit-circle reformulation (sum over i = 1..k of z^(p(i) mod k), z = e(alpha/k)). Counterexample p = 3 - 3X^2, k = 4: residues 0, 3, 0, 3 give 2 + 2z^3, which vanishes at z = e^(i pi/3) (alpha = 2/3) although z^4 != 1. I checked this by hand. The question has no answers and its comments do not raise it; a small, routine counterexample to a 'Note' the asker thought special to polynomials. Second review: Kuca's conjecture fails for tiny examples (k=5, p=X^2+1). Several site attempts (#32384, #33235, #38326), all on this site; no outside prior.",
+      "proof_lines_on_main": 12,
+      "proof_bytes_on_main": 671,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 25
+    },
+    "mo-371684": {
+      "open_review_bucket": "confirmed",
+      "pr": 26530,
+      "date": "2026-12-05",
+      "review_note": "Faithful: B(H) for finite-dimensional H is a von Neumann algebra, projections are identified with subspaces (join/meet as subspace sup/inf), and Rel is pa = qa, so a negative answer for M_2(C) answers the question. Counterexample: a = projection onto e0, p1 = 0 and p2 = span(e1) (both kill a), q1 = q2 = span(e0+e1); then p1 v q1 is the diagonal line while p2 v q2 is all of C^2, and they differ on a e0. The only MO answer (also 'No') used a wrong example, as the asker's comment and the answerer's reply acknowledge, so the question was not settled there.",
+      "proof_lines_on_main": 12,
+      "proof_bytes_on_main": 688,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 41
+    },
+    "mo-260379": {
+      "open_review_bucket": "confirmed",
+      "pr": 35403,
+      "date": "2026-11-28",
+      "review_note": "Faithful to one of the three questions asked (is lambda -> c_lambda unimodal on (0,1)?), with c_lambda = lim (e^lambda - ^n a)/lambda^n and a = exp(lambda e^(-lambda)). The proof works through iterate approximants, log-concavity of the iterates, and a peak-of-approximants lemma. The three MO answers (via the API) address only the series and its coefficients, not unimodality. The location of the maximum and the summation are not addressed. Second review: Answers the unimodality part of the MO question positively via log-concavity of c_lambda. Faithful to that part; the maximum's location and summation remain unanswered, which the statement does not claim.",
+      "proof_lines_on_main": 755,
+      "proof_bytes_on_main": 30414,
+      "proof_polarity": "solution",
+      "stmt_lines_on_main": 43
+    },
+    "mo-427161": {
+      "open_review_bucket": "confirmed",
+      "pr": 26551,
+      "date": "2026-11-28",
+      "review_note": "Disproof: with jumps X = 2 almost surely, the compound Poisson law gives mass 0 to k=1, while any mixed Poisson law with a density on [0,inf) gives positive mass to 1. Carlo Beenakker's answer also says 'no', but via a variance argument that, as the asker points out, fails for nonnegative integer jumps; the parity example is new on the page and elementary. The counterexample works for any mixing distribution other than the point mass at 0. Second review: Elementary parity counterexample; genuinely unanswered on MO/MSE despite a bounty on MSE.",
+      "proof_lines_on_main": 22,
+      "proof_bytes_on_main": 1631,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 62
+    },
+    "arxiv-2603.18243": {
+      "open_review_bucket": "confirmed",
+      "pr": 8540,
+      "date": "2026-11-28",
+      "review_note": "Hyman's Conjecture 3.17 states lim_{B→∞} #{b <= B : b is PERS}/(B-1) = 1/12, where PERS is Corollary 3.16's continued-fraction criterion on log10(b) at sample size N. Its evidence (ρ(1000..5000) ≈ 0.081-0.084) is at the survey depth N = 10,000, which the formalization fixes. The PERS predicate transcribes the criterion (some q_k <= N with a_{k+1} q_k > N log N). The disproof is elementary and robust. Every b in (10^(k+8), 10^(k+8)+10^k] has log10 b = integer + r with r tiny, so a_1 >= 10^6 > N log N, and the whole block is persistent. A convergent density L would then force L = 1 via 100000001*ρ(R_k) - 100000000*ρ(L_k) = 1. The same argument works for any fixed N, so the conjectured limit fails (it does not exist). This is a low-profile 2026 numerical conjecture, and I found no earlier refutation. Statement PR #7163, disproof PR #8540.",
+      "proof_lines_on_main": 65,
+      "proof_bytes_on_main": 3782,
+      "proof_polarity": "disproof",
+      "stmt_lines_on_main": 55
+    }
+  },
+  "snapshot_files": {
+    "data/lts_snapshot/lint.py": {
+      "sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+      "bytes": 36509
+    },
+    "data/lts_snapshot/check.sh": {
+      "sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+      "bytes": 15988
+    },
+    "data/lts_snapshot/placeholders.json": {
+      "sha256": "cf3bfd2d469f8bbd61fa461b4a2874478f7cd1829226ce11e06e1693c0b7b308",
+      "bytes": 17579
+    },
+    "data/lts_snapshot/wiki_info.json": {
+      "sha256": "c65adb9cfbc9d10bb883751dedb947410b8f099b78294f82f018118c2c40fec4",
+      "bytes": 353
+    },
+    "data/lts_snapshot/wiki_frontier.json": {
+      "sha256": "425d565193b4e70a942359f381f3404084d4517f14f2a86c5c2b2408292fa32b",
+      "bytes": 75336
+    }
+  }
+}

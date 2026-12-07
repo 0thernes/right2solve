@@ -1,0 +1,10 @@
+'Palomar.main_digraph_spectral_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_nondegenerate_insurance_refutation' depends on axioms: [propext, Quot.sound]
+'Palomar.main_finite_field_trace_rank_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_solenoidal_current_pde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_mod3_vacuity_ring_and_euler1747' depends on axioms: [propext, Quot.sound]
+'Palomar.main_trinomial_apery_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_fixed_cutoff_and_verifier_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_nonvacuity_and_adversarial_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_bouras_a357127_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_live_census_2026_12_07' does not depend on any axioms

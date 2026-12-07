@@ -1,0 +1,66 @@
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -195,6 +195,16 @@
+             res.append(s[i:j + 1])
+             i = j + 1
+             continue
++        if depth == 0 and s[i] == "'":
++            # Lean 4 character literal: 'x' or escaped '\x' (notably '"' must NOT open a string)
++            if i + 2 < n and s[i + 1] != "\\" and s[i + 1] != "'" and s[i + 1] != "\n" and s[i + 2] == "'":
++                res.append(s[i:i + 3])
++                i += 3
++                continue
++            if i + 3 < n and s[i + 1] == "\\" and s[i + 3] == "'":
++                res.append(s[i:i + 4])
++                i += 4
++                continue
+         if depth == 0 and s[i] == '"':
+             j = i + 1
+             while j < n and s[j] != '"':
+@@ -426,18 +436,38 @@
+     sol = re.findall(r"\btheorem\s+OMA\.solution\s*:\s*" + a + r"\s*=\s*OMA\.answer\s*→\s*type_of%\s*@" + d + r"\s*:=", code)
+     if len(sol) != 1 or len(re.findall(r"\bOMA\.(solution|disproof)\b", code)) != 1:
+         errors.append(f"this problem asks for a value: the file must contain exactly one `theorem OMA.solution : {ph[0]} = OMA.answer → type_of% @{target['decl']} := ...` (and no OMA.disproof)")
+-    defs = re.findall(r"^\s*(?:noncomputable\s+)?(?:def|abbrev)\s+OMA\.answer\b(.*?)(?=^\S|\Z)", code, re.M | re.S)
++    defs = re.findall(r"^\s*(?:(?:private|protected|noncomputable)\s+)*(?:def|abbrev)\s+OMA\.answer\b(.*?)(?=^\S|\Z)", code, re.M | re.S)
+     if len(defs) != 1:
+         errors.append("define the value exactly once: `def OMA.answer : <same type as the placeholder> := <explicit value>`")
+     else:
+-        body = defs[0]
++        # Build transitive closure over ALL top-level def/abbrev/opaque declarations reachable from OMA.answer
++        all_decls: dict[str, str] = {}
++        for _m in re.finditer(
++            r"^\s*(?:(?:private|protected|noncomputable|scoped|local)\s+)*(?:def|abbrev|opaque)\s+([A-Za-z_][\w.']*)(.*?)(?=^\S|\Z)",
++            code, re.M | re.S
++        ):
++            all_decls[_m.group(1)] = _m.group(2)
++        reachable: set[str] = set()
++        queue = ["OMA.answer"]
++        all_decls["OMA.answer"] = defs[0]
++        while queue:
++            cur = queue.pop()
++            if cur in reachable:
++                continue
++            reachable.add(cur)
++            cur_body = all_decls.get(cur, "")
++            for cand in all_decls:
++                short = cand.split(".")[-1]
++                if cand not in reachable and (re.search(r"(?<![\w.])" + re.escape(cand) + r"\b", cur_body) or re.search(r"(?<![\w.])" + re.escape(short) + r"\b", cur_body)):
++                    queue.append(cand)
++        combined_body = "\n".join(all_decls[k] for k in sorted(reachable))
+         top = target["decl"].split(".")[0]
+-        if re.search(r"(?<![\w.])" + re.escape(top) + r"\.", body) or re.search(r"^\s*(open|namespace)\s+[^\n]*\b" + re.escape(top) + r"\b", code, re.M):
+-            errors.append(f"OMA.answer may not use the problem's own definitions ({top}.…): give the value itself, not a restatement of the question")
+-        if re.search(re.escape(ph[0].split(".")[-2] + "." + ph[0].split(".")[-1]) if "." in ph[0] else re.escape(ph[0]), body):
+-            errors.append("OMA.answer may not mention the placeholder")
+-        if re.search(r"\b(Classical\.choose|Exists\.choose|Classical\.epsilon|Classical\.indefiniteDescription|Nat\.find|sInf|sSup|iInf|iSup|Function\.invFun|limUnder|choose)\b|[⨅⨆]", body):
+-            errors.append("OMA.answer must be an explicit value: no choice, infimum/supremum or limit of the very quantity asked for")
++        if re.search(r"(?<![\w.])" + re.escape(top) + r"\.", combined_body) or re.search(r"^\s*(open|namespace)\s+[^\n]*\b" + re.escape(top) + r"\b", code, re.M):
++            errors.append(f"OMA.answer (or a helper it calls) may not use the problem's own definitions ({top}.…): give the value itself, not a restatement of the question")
++        if re.search(re.escape(ph[0].split(".")[-2] + "." + ph[0].split(".")[-1]) if "." in ph[0] else re.escape(ph[0]), combined_body):
++            errors.append("OMA.answer (or a helper it calls) may not mention the placeholder")
++        if re.search(r"\b(Classical\.choose|Exists\.choose|Classical\.epsilon|Classical\.indefiniteDescription|Nat\.find|sInf|sSup|iInf|iSup|Function\.invFun|limUnder|choose)\b|[⨅⨆]", combined_body):
++            errors.append("OMA.answer (or a helper it calls) must be an explicit value: no choice, infimum/supremum or limit of the very quantity asked for")
+     polarity, theorem = "proof", "OMA.solution"
+     out["skipAxiomsOf"] = ph
+ elif ftype == "proof":
