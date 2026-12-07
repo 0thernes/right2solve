@@ -1,0 +1,27 @@
+{
+  "title": "The Spectral Errata Atlas: Reproducible Forensic Audit of Left to Solve and Six Linked Machine-Checked Structural Theorems",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-06",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "description": "Commit-pinned three-site forensic audit of Left to Solve (commit c9fb3b6d, 110,151 Lean files, 3,099 open_review.json entries) paired with six linked zero-Mathlib, zero-Classical.choice Lean 4.35.0 formal modules (90 public theorems) independently verified across six Lean kernels and nine polyglot engines (5-way bit-exact FNV-1a64 parity 70b782493fb2c2c6 over 231,592 finite-field symmetric matrices and 4,096 digraphs). Status: Independent preprint, not peer reviewed.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "spectral graph theory",
+    "finite fields",
+    "directed Laplacian",
+    "solenoidal vector fields",
+    "Left to Solve"
+  ],
+  "notes": "Code is dual-licensed under Apache-2.0; manuscript, PDF, and datasets are licensed under CC-BY-4.0."
+}

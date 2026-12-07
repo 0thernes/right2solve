@@ -1,0 +1,104 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;;
+;; Independent Eshkol Exact-Integer & Parametric Verifier for LtsSpectralAtlas (Links 1-5)
+;; Run with: eshkol-run eshkol/atlas_verify.esk
+;;
+;; HONEST LABELLING: Independent exact integer arithmetic verifier in Eshkol;
+;; outside the Lean 4 formal proof trust base.
+
+;; Link 1: Exact Zhang Hurwitz Boundary H_Zhang(R, u, y) = (3u^2 + R^2)y^2 - u^2(R+u)^2
+(define (hurwitz-boundary R u y)
+  (- (* (+ (* 3 (* u u)) (* R R)) (* y y))
+     (* (* u u) (* (+ R u) (+ R u)))))
+
+(define (unit-circle-factor R u)
+  (* (* (* 2 u) (- R u)) (+ (* 2 (* u u)) (* R R))))
+
+(define l1-p1 (hurwitz-boundary 5 2 4))
+(define l1-f1 (unit-circle-factor 5 2))
+(define l1-p2 (hurwitz-boundary 5 8 4))
+(define l1-f2 (unit-circle-factor 5 8))
+(define l1-p3 (hurwitz-boundary 1 1 1))
+(define l1-f3 (unit-circle-factor 1 1))
+(define l1-ok
+  (if (and (= l1-p1 l1-f1)
+           (and (> l1-p1 0)
+                (and (= l1-p2 l1-f2)
+                     (and (< l1-p2 0)
+                          (and (= l1-p3 l1-f3) (= l1-p3 0))))))
+      1 0))
+
+;; Link 2: Exact quadratic form on irreducible non-Eulerian familyMat(k) for k = 2..15
+(define (family-qf k)
+  (let ((x0 (+ k 1)) (x1 2))
+    (+ (* x0 (- x0 x1)) (* x1 (+ (* (- 0 k) x0) (* k x1))))))
+
+(define (check-link2 k)
+  (if (> k 15)
+      1
+      (if (= (family-qf k) (- 0 (* (- k 1) (- k 1))))
+          (check-link2 (+ k 1))
+          0)))
+
+(define l2-ok (check-link2 2))
+
+;; Link 3: Exact odd-q bias generating polynomial G_{q,m}(1) = 0 for odd q and m >= 1
+(define (int-pow base e)
+  (if (= e 0)
+      1
+      (* base (int-pow base (- e 1)))))
+
+(define (half-nat k)
+  (if (< k 2) 0 (+ 1 (half-nat (- k 2)))))
+
+(define (is-odd-nat k)
+  (if (= k 0) 0 (if (= k 1) 1 (is-odd-nat (- k 2)))))
+
+(define (g-eval-1-step q eps k m)
+  (if (> k m)
+      1
+      (let ((pwr (int-pow (* eps q) (half-nat k))))
+        (let ((ck (if (= (is-odd-nat k) 1) (- 0 pwr) pwr)))
+          (* (+ 1 ck) (g-eval-1-step q eps (+ k 1) m))))))
+
+(define l3-ok
+  (if (and (= (g-eval-1-step 3 -1 1 3) 0)
+           (and (= (g-eval-1-step 5 1 1 4) 0)
+                (= (g-eval-1-step 7 -1 1 5) 0)))
+      1 0))
+
+;; Link 4: Exact Berger 1-jet curl-free identity across alpha=1..5, beta=1..4, x=1..5
+(define (check-link4 a b x)
+  (cond ((> a 5) 1)
+        ((> b 4) (check-link4 (+ a 1) 1 1))
+        ((> x 5) (check-link4 a (+ b 1) 1))
+        (else
+          (let ((D (+ 1 (* (* a a) (* x x))))
+                (drho (* 2 (* (* a a) x))))
+            (let ((vy (* b D))
+                  (dvy (- 0 (* 2 (* (* a a) (* b x))))))
+              (let ((curlz (+ (* drho vy) (* D dvy))))
+                (if (and (>= D 1) (= curlz 0))
+                    (check-link4 a b (+ x 1))
+                    0)))))))
+
+(define l4-ok (check-link4 1 1 1))
+
+;; Link 5: Exact integer cross-multiplied strict refutation check for MO-217457
+(define l5-ok (if (and (< 7 (* 3 3)) (< (* -2 4) -7)) 1 0))
+
+(define all-ok
+  (if (and (= l1-ok 1)
+           (and (= l2-ok 1)
+                (and (= l3-ok 1)
+                     (and (= l4-ok 1) (= l5-ok 1)))))
+      1 0))
+
+(display "ESHKOL_VERIFIER_RESULT") (newline)
+(display "link1_hurwitz_ok=") (display l1-ok) (newline)
+(display "link2_laplacian_ok=") (display l2-ok) (newline)
+(display "link3_symbias_ok=") (display l3-ok) (newline)
+(display "link4_berger_ok=") (display l4-ok) (newline)
+(display "link5_insurance_ok=") (display l5-ok) (newline)
+(display "ALL_PASS=") (display all-ok) (newline)

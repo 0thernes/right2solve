@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+schema_version: "1.0"
+project: "lts-spectral-errata-atlas"
+version: "1.0.0"
+toolchain: "leanprover/lean4:v4.35.0"
+dependencies: []
+mathlib_used: false
+allowed_axioms:
+  - "propext"
+  - "Quot.sound"
+forbidden_axioms:
+  - "Classical.choice"
+  - "sorryAx"
+  - "Lean.ofReduceBool"
+  - "Lean.trustCompiler"
+public_theorem_count: 90
+library_theorem_count: 68
+palomar_target_count: 22
+axiom_audit_file: "lean/VerifyAxioms.lean"
+axiom_audit_declarations: 38
+axiom_receipt: "results/lean_axioms_verbatim.txt"
+six_kernel_receipt: "results/six_kernel_report.json"
+independent_kernels:
+  - name: "leanprover/lean4:v4.35.0"
+    status: "PASS"
+  - name: "leanchecker --fresh PalomarSolution"
+    status: "PASS"
+  - name: "leanchecker-paranoid --fresh PalomarSolution"
+    status: "PASS"
+  - name: "con-leche --verified"
+    status: "PASS"
+    declarations_checked: 58832
+  - name: "con-ron --verified"
+    status: "PASS"
+    declarations_checked: 58832
+  - name: "nanoda_bin"
+    status: "PASS"
+    declarations_checked: 60301
+negative_tamper_tests:
+  - name: "sorry_injection_PalomarSolution"
+    status: "CAUGHT"
+  - name: "delete_coeff_mul_pair_cancel_Link3"
+    status: "CAUGHT"

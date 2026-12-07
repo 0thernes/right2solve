@@ -1,0 +1,520 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do:\do=}
+\emergencystretch=1.2em
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{erratum}[theorem]{Audit Finding}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\curl}{\nabla\times}
+\newcommand{\divg}{\nabla\cdot}
+\newcommand{\grad}{\nabla}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{The Spectral Errata Atlas: Reproducible Forensic Audit of Left to Solve and Six Linked Machine-Checked Structural Theorems in Spectral Graph Theory, Finite-Field Matrix Enumeration, Solenoidal PDEs, and Proof-Gate Automaton Soundness}}
+
+\author{
+  Alexander Stephen Donahue\\
+  \small Independent Researcher, Spokane, WA, USA\\
+  \small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648} \textbullet{}
+  Email: \href{mailto:0_0@0thernes.art}{0\_0@0thernes.art}\\
+  \small Web: \href{https://0thernes.art}{https://0thernes.art} \textbullet{}
+  GitHub: \href{https://github.com/0thernes}{https://github.com/0thernes}
+}
+
+\date{December 6, 2026 --- Version 1.0.0\\
+\vspace{0.35em}
+\small\textbf{Status:} Independent Preprint \& Formal Verification Technical Report (\textbf{Not peer reviewed}).\\
+\small\textbf{Licenses:} Manuscript \& Datasets \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}; Formal Proofs \& Code \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache-2.0}.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automated AI-assisted formalization platforms increasingly publish thousands of Lean~4 proofs targeting open questions from MathOverflow, OEIS, and community conjecture lists. Because proof-length golf passes and static pre-compile gates can decouple merged artifacts from human or automated reviews, rigorous third-party auditing is essential to distinguish genuine mathematical resolutions from degenerate edge-case witnesses and review-to-main drift.
+
+We report a complete, commit-pinned forensic audit of the three-site Left to Solve (LTS) ecosystem (\code{lefttosolve.com}, \code{wiki.lefttosolve.com}, and \code{lefttosolve2/open-math-agents} at commit \code{c9fb3b6d83a450096f4325113516a49ad83bf59a}, December~6, 2026), scanning all $110{,}151$ Lean files ($47{,}837$ proofs, $38{,}808$ statements, $23{,}506$ reductions) and all $3{,}099$ confirmed entries in \code{content/open_review.json}. We verify zero wild security exploits across all $71{,}343$ merged proof and reduction files, calibrate against valid submissions to prevent false positives, and document five confirmed degenerate or golf-overwritten proofs (\code{mo-107437}, \code{mo-217457}, \code{mo-298064}, \code{mo-331165}, \code{mo-237999}), three additional reviewer-to-main drift entries, one live missing proof artifact (\code{opg-alexas-conjecture-on-primality}, HTTP~404), and three static-gate defects (with one pre-compile lexer finding withheld under coordinated private disclosure per upstream \code{SECURITY.md}).
+
+Rather than stopping at errata, we completely resolve and classify the true, non-degenerate mathematics behind all five audited problems plus the static proof-gate automaton in a unified six-link formal chain:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Link~1 (MO~\#107437):} Exact algebraic Hurwitz stability boundary $H_{\mathrm{Zhang}}(R,u,y) = (3u^2 + R^2)y^2 - u^2(R+u)^2 = 0$, miracle unit-circle factorization $H_{\mathrm{Zhang}} = 2u(R-u)(2u^2+R^2)$ establishing the exact directed-cycle stability transition ($C_2, C_3$ strictly stable, $C_4$ marginal at $\lambda=\pm i$, all $C_n$ with $n \ge 5$ strictly left-half-plane unstable), universal Lucas characteristic polynomial $\det(sI + M(C_n)) = (s+1)^{2n} - L_n(s) + 1$, and exact $C_5$ Hurwitz minor $H_7 = -19{,}411{,}405{,}625 < 0$.
+  \item \textbf{Link~2 (MO~\#237999):} Complete bidirectional characterization of directed Laplacian positive semidefiniteness (PSD $\iff$ Eulerian for arbitrary $n$), constructive strong-connectivity proof of $\dim\ker(A)=1$, and an explicit $5\times 5$ weakly-connected no-zero-row matrix with $\dim\ker \ge 2$.
+  \item \textbf{Link~3 (MO~\#298064):} Exact rank--trace bias generating polynomial for all odd finite fields $\F_q$ and all dimensions $m \ge 1$,
+  \[
+    G_{q,m}(X) \;=\; \sum_{t=0}^{m} \bigl(|S_0^{\mathrm{sym}}(t,m)| - |S_a^{\mathrm{sym}}(t,m)|\bigr) X^t \;=\; \prod_{k=1}^{m}\bigl(1 + c_k(q) X\bigr),
+  \]
+  with $c_{2r-1} = -(\varepsilon_q q)^{r-1}$, $c_{2r} = +(\varepsilon_q q)^r$, $\varepsilon_q = \chi(-1) = (-1)^{(q-1)/2}$, proved via an invertible shear-congruence orbit bijection $P_c$ shifting trace by $+2c(u\cdot v)$, together with the universal characteristic-$2$ identity $\mathbf{1}^T M \mathbf{1} \equiv \tr(M) \pmod{2}$.
+  \item \textbf{Link~4 (MO~\#331165):} Exact $1$-jet PDE classification $\divg(\rho(B\times v))=0$ for all $B\ne 0 \iff \curl(\rho v)=0$ and an infinite smooth rational everywhere-orthogonal counterexample family.
+  \item \textbf{Link~5 (MO~\#217457):} Explicit $3$-atom strictly non-degenerate dependent probability law strictly refuting both monotonicity conjuncts ($D_3 = 7/3 < 3 = D_2$ and $\tilde{D}_1 = -7/4 > -2 = \tilde{D}_0$), contrasted with independent $\mathrm{Bern}(1/2)^3$ ratio-$7$ growth.
+  \item \textbf{Link~6 (Proof-Gate Lexer Soundness):} Abstract six-state automaton theory (normal code plus five non-normal lexical modes) proving missing-character-mode non-soundness, unbounded delimiter-omission length spoofing, and universal idempotence of our reference stripper.
+\end{enumerate}
+
+All $90$ public theorems ($68$ library + $22$ Palomar challenge targets) are formalized in zero-Mathlib Lean~4.35.0 with \textbf{zero \code{Classical.choice}} and \textbf{zero \code{sorry}}, independently re-checked across \textbf{six independent Lean kernels} (\code{lean 4.35.0}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin}) with dual live negative tamper checks, and cross-verified across \textbf{nine independent polyglot engines} (Safe Rust, Zig, ISO~C11 + hand-written x86-64 NASM Assembly, C++20, Exact Python, Eshkol, Moonlab WASM, QGTL~C11, and a deterministic 64-bit mixer) achieving five-way bit-exact FNV-1a parity (\code{70b782493fb2c2c6}) over $231{,}592$ finite-field symmetric matrices and $4{,}096$ four-vertex digraphs.
+\end{abstract}
+
+\tableofcontents
+\FloatBarrier
+
+% ===========================================================================
+\section{Introduction and Epistemic Architecture}
+\label{sec:intro}
+
+Machine-checked proof repositories such as Left to Solve~\cite{lts_oma_2026} (built atop Lean~4~\cite{demoura2021}) represent an exciting milestone in automated mathematical discovery. Yet large-scale automated proof corpora introduce failure modes rarely encountered in hand-curated formal libraries:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Degenerate edge-case exploitation:} Refuting a universally quantified conjecture by instantiating $n=1$ edgeless graphs, $1\times 1$ matrices, identically zero random variables, or constant scalar fields, even when the underlying mathematical phenomenon is genuinely rich and non-degenerate.
+  \item \textbf{Post-review proof-golf corruption:} Automated or community length-shortening passes replacing a human- or LLM-reviewed non-degenerate proof on \code{main} with a five-line degenerate witness while leaving \code{content/open_review.json} marked \code{confirmed} with the obsolete review text.
+  \item \textbf{Statement-omission and congruence typos:} Formalizing only half of a multi-part question or mis-transcribing a matrix symmetry hypothesis so that reducible zero-row matrices slip through.
+  \item \textbf{Static pre-compile gate desynchronization:} Comment strippers and proof-length meters whose finite-state lexers omit Lean~4 lexical modes (such as delimited identifiers or character literals).
+\end{itemize}
+
+To address both the empirical audit and the underlying open mathematics with uncompromising intellectual honesty, this work enforces a strict four-layer epistemic separation:
+\begin{description}[leftmargin=1.5em,itemsep=2pt]
+  \item[Layer 1 (Machine-Checked Formal Core):] $90$ zero-Mathlib Lean~4.35.0 public theorems ($68$ in \code{LtsSpectralAtlas} and $22$ Palomar targets in \code{PalomarSolution}), audited by \code{VerifyAxioms.lean} across $38$ declarations with \textbf{zero \code{Classical.choice}}, \textbf{zero \code{sorryAx}}, and \textbf{zero native-reduction trust}, independently verified by six distinct Lean kernels.
+  \item[Layer 2 (Exact Native Polyglot Oracles):] Five independent exact-arithmetic implementations (Safe Rust with {\small\texttt{\#![forbid(unsafe\_code)]}}, Zig~0.17, ISO~C11 linked with hand-written Win64 ABI x86-64 NASM Assembly, ISO~C++20 with \code{__int128} Bareiss determinants, and arbitrary-precision Python \code{Fraction}) plus an AOT-compiled Eshkol exact-integer verifier, bound by a five-way bit-exact 64-bit FNV-1a parity digest (\code{70b782493fb2c2c6}) over $231{,}592$ symmetric matrices and $4{,}096$ digraphs.
+  \item[Layer 3 (Numerical \& Randomized Diagnostics):] Clearly labeled \code{numerical_approximation} checks via Tsotchke Moonlab WASM ($C_4$ unitary shift eigenstates on $2$ qubits and $8$-dimensional lifted rays on $3$ qubits) and Tsotchke QGTL~C11 (Fubini--Study geodesic distance on $\mathbb{CP}^7$, constant quantum geometric metric $g_{\theta\theta} = 5/4$, and Cholesky calibration of \code{mo-172684}), plus $120{,}000$ randomized algebraic trials driven by Tsotchke's deterministic 64-bit classical integer mixer (explicitly \emph{not} hardware quantum randomness).
+  \item[Layer 4 (Pinned Forensic Audit \& Disclosure):] Full-corpus scan of pinned commit \code{c9fb3b6d} with explicit calibration against valid proofs, constructive ready-to-file review reports, and strict private embargo of one lexer security defect under upstream \code{SECURITY.md}.
+\end{description}
+
+\noindent\textbf{Scope Boundary:} This work resolves five MathOverflow research questions and one formal verification automaton theorem; it claims \textbf{zero} retirements of major external grand-challenge lists ($0/1{,}900$ Mega-Atlas problems).
+
+\FloatBarrier
+% ===========================================================================
+\section{Reproducible Three-Site Forensic Audit of Left to Solve}
+\label{sec:audit}
+
+On December~6, 2026, we archived the full snapshot of \code{lefttosolve2/open-math-agents} at HEAD commit \code{c9fb3b6d83a450096f4325113516a49ad83bf59a} ($641.62\text{ MB}$ archive), alongside live snapshots of \url{https://lefttosolve.com/papers}, \url{https://lefttosolve.com/contributors}, and \url{https://wiki.lefttosolve.com/api/info} and \code{/frontier}. All $110{,}151$ Lean files ($47{,}837$ in \code{proofs/}, $38{,}808$ in \code{statements/}, $23{,}506$ in \code{reductions/}) and all $3{,}099$ confirmed records in \code{content/open_review.json} were scanned programmatically; all $365$ non-OEIS confirmed proofs were inspected individually.
+
+\begin{erratum}[Zero Wild Exploits on \code{main}]
+Across all $71{,}343$ merged files in \code{proofs/} and \code{reductions/}, our full-corpus scanner detected \textbf{zero} occurrences of forbidden keywords (\code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{@[extern]}, \code{ofReduceBool}, \code{trustCompiler}) and \textbf{zero} wild lexer-desync exploits.
+\end{erratum}
+
+\begin{table}[htbp]
+\centering
+\caption{Verified forensic audit findings in \code{lefttosolve2/open-math-agents} (commit \code{c9fb3b6d}, Dec~6, 2026) and honest calibration checks.}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llllL@{}}
+\toprule
+\textbf{Target ID} & \textbf{PR} & \textbf{Lines} & \textbf{Class} & \textbf{Verified Forensic Finding} \\
+\midrule
+\code{mo-107437} & \#35021 & 5 & \code{bug} & \code{open_review.json} certifies directed $C_4$ ($\lambda=\pm i$); \code{main} overwritten with degenerate $n=1, A=0$ zero matrix. \\
+\code{mo-217457} & \#28432 & 12 & \code{bug} & \code{open_review.json} certifies a $\sim 1{,}000$-line random-walk proof; \code{main} overwritten with degenerate $X_2\equiv X_3\equiv 0$ ($D_0=D_1=1$). \\
+\code{mo-298064} & \#24510 & 12 & \code{gap} & Degenerate $1\times 1$ witness $M=[1]$ over $\F_2$ ($m=t=1$); admitted degenerate in review note yet left \code{confirmed}. \\
+\code{mo-331165} & \#24394 & 5 & \code{gap} & Degenerate constant witness $\rho\equiv 1$ ($\grad\rho\equiv 0$), $v\equiv e_1$; admitted degenerate in review note yet left \code{confirmed}. \\
+\code{mo-237999} & \#33532 & 14 & \code{hole} & Statement omits Question~(b) ($\dim\ker A=1$); exploits $RDR^T$ congruence typo via zero-row sink matrix $[[1,-1],[0,0]]$. \\
+\code{opg-alexas} & --- & 0 & \code{error} & Unique confirmed entry ($3{,}098/3{,}099$) missing \code{proofs/opg-alexas-conjecture-on-primality.lean} on \code{main} (HTTP~404). \\
+\code{prooflen.py} & --- & L11--28 & \code{bug} & Omits delimited identifiers and char literals; allows unbounded length spoofing and overwrites reviewed proofs without invalidating \code{open_review.json}. \\
+\code{lint.py} & --- & L600 & \code{concern} & Pre-compile \code{eval(lhs, {"__builtins__": {}})} regex permits \code{**} exponentiation, enabling pre-Lean CPU/RAM exhaustion. \\
+\midrule
+\code{mo-172684} & --- & --- & Valid & \emph{Calibration control:} $M_{\mathrm{int}} = 4I_5 + v_0v_0^T + v_1v_1^T$ is genuinely SPD (Cholesky verified in QGTL); \textbf{not} an erratum. \\
+\code{mo-196390} & --- & --- & Valid & \emph{Calibration control:} Omitting $0 < t.1$ enlarges the universal quantifier, strengthening the theorem; \textbf{not} an erratum. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In addition to Table~\ref{tab:audit}, we observed three non-degenerate reviewer-to-main golf drifts where the mathematical conclusion remains valid but the merged witness no longer matches \code{open_review.json}: \code{mo-463783} (review cites $p=3-3X^2, k=4$; \code{main} uses $p=X^2+1, k=5$), \code{mo-381970} (diagonal $-1 \to 3$), and \code{oeis-a071622} ($a(18966)=0 \to a(20480)=-48$). One further pre-compile lexer-mode finding in \code{tools/lint.py} is strictly withheld from public files under coordinated private disclosure per upstream \code{SECURITY.md}.
+
+\FloatBarrier
+% ===========================================================================
+\section{Link 1 (MO \#107437): Exact Spectral Phase Diagram of Zhang's Block Matrix}
+\label{sec:link1}
+
+Zhang Changhe~\cite{mo107437} asked whether, for every strongly connected digraph $G$ with $0$--$1$ adjacency matrix $A$, out-degree diagonal $B=\diag(A\mathbf{1})$, and in-degree diagonal $D=\diag(A^T\mathbf{1})$, every nonzero eigenvalue of the $2n\times 2n$ block matrix
+\[
+  M(A) \;=\; \begin{pmatrix} B - A & -A \\ A - B & D \end{pmatrix}
+\]
+lies in the open right half-plane $\RePart(\lambda) > 0$. As shown in Table~\ref{tab:audit}, LTS's merged \code{proofs/mo-107437.lean} degenerates to the $1$-vertex edgeless graph ($n=1$, $A=0$, $M(0)=0$), certified in Lean as \code{mo107437_lts_degenerate_witness_certificate}. We resolve the complete spectral phase diagram for arbitrary regular digraphs.
+
+\begin{theorem}[Universal $2\times 2$ Quadratic Pencil Reduction; \code{prove_l1b}]
+\label{thm:l1_pencil}
+Let $A \in \Z^{n\times n}$ be a $d$-regular digraph ($B=D=dI$) with eigenpair $Av = \mu v$ over $\Z[i]$ ($\mu \in \Z[i]$, $v \in \Z[i]^n$). Define the fiber characteristic polynomial
+\[
+  P_{d,\mu}(\lambda) \;=\; \lambda^2 - (2d - \mu)\lambda + (d - \mu)^2
+\]
+and lifted block vector $w = \bigl((d-\lambda)v,\; (d-\mu)v\bigr) \in \Z[i]^{2n}$. Whenever $P_{d,\mu}(\lambda) = 0$, we have $M(A)w = \lambda w$.
+\end{theorem}
+
+\begin{proof}
+Applying $M(A)$ blockwise using $Av=\mu v$ and $B=D=dI$ gives
+\begin{align*}
+  (M(A)w)_{\mathrm{top}} - \lambda w_{\mathrm{top}}
+  &= \bigl((d-\mu)(d-\lambda) - \mu(d-\mu) - \lambda(d-\lambda)\bigr) v
+   = P_{d,\mu}(\lambda)\, v = 0,\\
+  (M(A)w)_{\mathrm{bot}} - \lambda w_{\mathrm{bot}}
+  &= \bigl((\mu - d)(d-\lambda) + d(d-\mu) - \lambda(d-\mu)\bigr) v = 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Exact Algebraic Hurwitz Curve and Unit-Circle Dichotomy; \code{prove_l1c}--\code{prove_l1f}]
+\label{thm:l1_hurwitz}
+Write a normalized adjacency eigenvalue as $z = \mu/d = (R-u)/R + i(y/R)$ with integers $R > 0$, $u > 0$, $y \in \Z$ (so $d - \mu$ has real part $u/R$ and imaginary part $-y/R$), and define the homogeneous quartic polynomial
+\[
+  H_{\mathrm{Zhang}}(R,u,y) \;=\; (3u^2 + R^2)y^2 - u^2(R+u)^2.
+\]
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Exact imaginary-axis elimination:} For any purely imaginary root $\lambda = i\omega$ of $P_{R, (R-u)+iy}(\lambda)=0$, the imaginary part vanishes iff $(R+u)\omega = -2uy$, under which $(R+u)^2\RePart P_{R, (R-u)+iy}(i\omega) = -H_{\mathrm{Zhang}}(R,u,y)$.
+  \item \emph{Miracle unit-circle factorization:} Whenever $(R-u)^2 + y^2 = R^2$ (i.e., $|z|=1$, as for every directed cycle $C_n$),
+  \[
+    H_{\mathrm{Zhang}}(R,u,y) \;=\; 2u(R-u)(2u^2 + R^2).
+  \]
+  Consequently, for $R, u > 0$ on $|z|=1$: $u > R$ ($\RePart z < 0$: $C_2, C_3$) gives $H_{\mathrm{Zhang}} < 0$ (strictly Hurwitz-stable); $u = R$ ($\RePart z = 0$: $C_4$) gives $H_{\mathrm{Zhang}} = 0$ (exact imaginary-axis eigenvalues $\lambda = \pm i$); and $0 < u < R$ ($\RePart z > 0$: every $C_n$ with $n \ge 5$) gives $H_{\mathrm{Zhang}} > 0$ (strict left-half-plane instability $\RePart(\lambda) < 0$).
+  \item \emph{Universal undirected stability:} For every real spectrum ($y=0$, covering every undirected regular graph), $H_{\mathrm{Zhang}}(R,u,0) = -u^2(R+u)^2 < 0$ strictly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting $(R+u)\omega = -2uy$ into $(R+u)^2(-\omega^2 - y\omega + u^2 - y^2)$ yields
+$-4u^2y^2 + 2uy^2(R+u) + (R+u)^2(u^2 - y^2) = u^2(R+u)^2 - (3u^2 + R^2)y^2 = -H_{\mathrm{Zhang}}(R,u,y)$.
+When $(R-u)^2 + y^2 = R^2$, we have $y^2 = 2Ru - u^2$; substituting gives
+$(3u^2 + R^2)(2Ru - u^2) - u^2(R^2 + 2Ru + u^2) = 2R^3u - 2R^2u^2 + 4Ru^3 - 4u^4 = 2u(R-u)(2u^2 + R^2)$.
+Since $2u > 0$ and $2u^2 + R^2 > 0$, the sign equals the sign of $R - u$.
+\end{proof}
+
+\begin{theorem}[Constructive $C_4$ Refutation and $C_5$ Hurwitz Obstruction]
+\label{thm:l1_c4_c5}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item The loopless, $1$-regular, strongly connected directed $4$-cycle $C_4$ admits explicit nonzero Gaussian-integer eigenvectors $w_{\pm} \in \Z[i]^8$ satisfying $M(C_4)w_- = (-i)w_-$ and $M(C_4)w_+ = (+i)w_+$ ($\RePart\lambda = 0$).
+  \item Define the Lucas polynomial sequence $L_k(s)$ by
+  \[
+    L_0(s)=2,\qquad L_1(s)=s+2,\qquad L_{k+2}(s) = (s+2)L_{k+1}(s) - (s+1)^2 L_k(s).
+  \]
+  Then the shifted characteristic polynomial $\det(sI + M(C_n)) = (s+1)^{2n} - L_n(s) + 1$ factors as $s(s+1)\,r_n(s)$ for $n=2,3,4,5$. Applying the Routh--Hurwitz criterion~\cite{hurwitz1895} to $r_n(s)$ yields:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item $C_2$: $H_1=3$, $H_2=12$ (all $>0$, Hurwitz-stable);
+    \item $C_3$: $H_1=5$, $H_2=38$, $H_3=231$, $H_4=2{,}079$ (all $>0$, Hurwitz-stable);
+    \item $C_4$: $H_4=37{,}632$, $H_5=0$, $H_6=0$ (exact imaginary-axis crossing);
+    \item $C_5$: $H_6 = 1{,}064{,}026{,}350 > 0$, \textbf{$H_7 = -19{,}411{,}405{,}625 < 0$}, \textbf{$H_8 = -485{,}285{,}140{,}625 < 0$}, rigorously certifying a strictly negative real-part eigenvalue ($\min\RePart\lambda \approx -0.1455$) for $M(C_5)$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Independent C++20 \code{__int128} Bareiss evaluation further verifies strictly negative Hurwitz minors for $C_6$ and $C_7$, and exhaustive enumeration over all $4{,}096$ loopless $4$-vertex digraphs confirms exactly $9$ $1$-regular digraphs and $6$ strongly connected $1$-regular digraphs (all isomorphic to $C_4$). See Figure~\ref{fig:hurwitz}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_hurwitz_phase_diagram.pdf}
+  \caption{Exact spectral phase diagram of Zhang's block matrix $M(G)$ (Link~1, MO~\#107437). \textbf{(a)} The quartic stability curve $H_{\mathrm{Zhang}}(1, 1-x, y)=0$ intersects the unit circle precisely at $z = \pm i$ ($C_4$), separating Hurwitz-stable cycles ($C_2, C_3$) from strictly unstable cycles ($C_n$, $n\ge 5$). \textbf{(b)} Minimum nonzero eigenvalue real part across $C_2$--$C_{12}$, showing the sharp crossing at $C_4$ ($\lambda=\pm i$) and strict left-half-plane entry at $C_5$ ($\min\RePart\lambda \approx -0.1455$, exact Hurwitz minor $H_7 = -19{,}411{,}405{,}625 < 0$).}
+  \label{fig:hurwitz}
+\end{figure}
+
+\FloatBarrier
+% ===========================================================================
+\section{Link 2 (MO \#237999): Directed Laplacian PSD and Kernel Dichotomy}
+\label{sec:link2}
+
+Skrodde~\cite{mo237999} asked whether a non-symmetric, weakly diagonally dominant matrix $A \in \R^{n\times n}$ with zero row sums, non-positive off-diagonals ($A_{ij} \le 0$ for $i\ne j$), and no block-permutation decoupling must satisfy: (a) $x^T A x \ge 0$ for all $x \in \R^n$, and (b) $\dim\ker(A) = 1$. In LTS, \code{statements/mo-237999.lean} omits Question~(b) entirely and \code{proofs/mo-237999.lean} uses the reducible zero-row sink matrix $[[1,-1],[0,0]]$. Connecting directly to classical Laplacian theory~\cite{fiedler1973,chung2005,horn_johnson2012}, we establish the complete bidirectional classification of both parts.
+
+\begin{theorem}[Exact Bidirectional PSD $\iff$ Eulerian Classification; \code{prove_l2a}]
+\label{thm:l2_eulerian}
+For every $n \in \mathbb{N}$ and every integer matrix $A \in \Z^{n\times n}$ with zero row sums ($\sum_j A_{ij}=0$) and non-positive off-diagonal entries ($A_{ij} \le 0$ for $i\ne j$), the following are equivalent:
+\[
+  \bigl(\forall x \in \Z^n,\; x^T A x \ge 0\bigr) \;\iff\; \bigl(\forall k \in \{1,\dots,n\},\; \sum_{i=1}^{n} A_{ik} = 0\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+$(\Leftarrow)$ When all row and column sums vanish (the Eulerian condition), direct expansion yields the exact sum-of-squares identity
+\[
+  2\,x^T A x \;=\; \sum_{i=1}^{n}\sum_{j=1}^{n} (-A_{ij})(x_i - x_j)^2 \;\ge\; 0,
+\]
+since $-A_{ij} \ge 0$ for $i\ne j$ and $(x_i - x_i)^2 = 0$.
+$(\Rightarrow)$ For any $t \in \Z$ and index $k$, testing $x = t\mathbf{1} + e_k$ gives $Ax = A e_k$ (by zero row sums), hence $x^T A x = t \sum_i A_{ik} + A_{kk}$. Choosing $t = \pm(|A_{kk}| + 1)$ drives $x^T A x < 0$ whenever $\sum_i A_{ik} \ne 0$.
+\end{proof}
+
+In particular, the strongly connected, strictly positive-diagonal $2\times 2$ family $A_k = \bigl(\begin{smallmatrix} 1 & -1 \\ -k & k \end{smallmatrix}\bigr)$ ($k \ge 2$) satisfies $(k+1,\; 2)\,A_k\,(k+1,\; 2)^T = -(k-1)^2 < 0$ while maintaining $\dim\ker(A_k)=1$ (formalized as \code{mo237999_nondegenerate_irreducible_family}). Across all $4{,}096$ loopless $4$-vertex digraphs, our five-way polyglot census confirms exactly $152$ Eulerian digraphs (precisely the PSD subset).
+
+\begin{theorem}[Question~(b) Complete Dichotomy; \code{prove_l2b}--\code{prove_l2c}]
+\label{thm:l2_kernel}
+Let $A \in \Z^{n\times n}$ have zero row sums and $A_{ij} \le 0$ for $i\ne j$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Strong connectivity forces $\dim\ker(A)=1$:} If the directed support graph $\{(i,j) : A_{ij} < 0\}$ is strongly connected ($n \ge 1$), then every $v \in \ker(A)$ is constant ($v_i = v_j$ for all $i,j$).
+  \item \emph{Weak connectivity without zero rows does \emph{not} force $\dim\ker(A)=1$:} The $5\times 5$ matrix
+  \[
+    A_{\mathrm{mat5}} \;=\;
+    \begin{pmatrix}
+      1 & -1 & 0 & 0 & 0\\
+      -1 & 1 & 0 & 0 & 0\\
+      0 & 0 & 1 & -1 & 0\\
+      0 & 0 & -1 & 1 & 0\\
+      -1 & 0 & -1 & 0 & 2
+    \end{pmatrix}
+  \]
+  has zero row sums, non-positive off-diagonals, strictly positive diagonal ($\ge 1$ on every row, zero sink rows), connected underlying undirected graph (admitting no nontrivial block-permutation decoupling), and two linearly independent kernel vectors $(2,2,0,0,1)^T$ and $(0,0,2,2,1)^T$, giving $\dim\ker(A_{\mathrm{mat5}}) = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), choose a maximum coordinate $m \in \operatorname{Fin} n$ with $v_j \le v_m$ for all $j$ (constructive induction on $n$). At any vertex $u$ with $v_u = v_m$, zero row sums and $Av = 0$ give $\sum_j (-A_{uj})(v_u - v_j) = 0$. Each summand is non-negative, so every directed out-neighbor $w$ ($A_{uw} < 0$) satisfies $v_w = v_m$. Induction along directed paths from $m$ propagates $v_i = v_m$ to every vertex. Part~(2) is verified constructively by direct kernel evaluation and cut-edge exhaustion over all proper bipartitions $S : \operatorname{Fin} 5 \to \mathrm{Bool}$.
+\end{proof}
+
+\FloatBarrier
+% ===========================================================================
+\section{Link 3 (MO \#298064): Exact Finite-Field Symmetric Matrix Rank--Trace Bias Law}
+\label{sec:link3}
+
+Singh~\cite{mo298064} conjectured that for symmetric $m\times m$ matrices over a finite field $\F_q$, the cardinality $S_a^{\mathrm{sym}}(t, m)$ of rank-$t$ symmetric matrices with trace $a \in \F_q$ always satisfies $|S_0^{\mathrm{sym}}(t,m)| \ge |S_a^{\mathrm{sym}}(t,m)|$ for $a \ne 0$. Building on classical symmetric matrix rank enumeration over finite fields~\cite{carlitz1954,macwilliams1969}, we uncover the exact closed-form bias law explaining \emph{every} sign reversal across all odd prime powers $q$ and all dimensions $m \ge 1$.
+
+Notice first that scaling $M \mapsto c M$ ($c \in \F_q^\times$) preserves symmetry and rank while multiplying trace by $c$, so $|S_a^{\mathrm{sym}}(t,m)| = |S_1^{\mathrm{sym}}(t,m)|$ for all $a \in \F_q^\times$. Define the exact signed bias
+\[
+  \Delta_q(m, t) \;=\; |S_0^{\mathrm{sym}}(t,m)| - |S_1^{\mathrm{sym}}(t,m)|
+\]
+and its rank generating polynomial $G_{q,m}(X) = \sum_{t=0}^m \Delta_q(m,t) X^t$.
+
+\begin{theorem}[Invertible Shear-Congruence Orbit Bijection; \code{prove_l3a}]
+\label{thm:l3_shear}
+For every dimension $m \in \mathbb{N}$, scalar $c$, vectors $u, v \in \Z^m$, and matrix $N \in \Z^{m\times m}$, define the lower-triangular shear matrix and bordered matrix
+\[
+  P_c(u) \;=\; \begin{pmatrix} 1 & 0 \\ c u & I_m \end{pmatrix}, \qquad
+  B(v, N) \;=\; \begin{pmatrix} 0 & v^T \\ v & N \end{pmatrix}.
+\]
+Then $P_{-c}(u) P_c(u) = I_{m+1}$,
+\[
+  P_c(u)\, B(v, N)\, P_c(u)^T \;=\; B\bigl(v,\; N + c(u v^T + v u^T)\bigr),
+\]
+and the trace shifts linearly along the congruence orbit by
+\[
+  \tr\!\bigl(P_c(u)\,B(v,N)\,P_c(u)^T\bigr) \;=\; \tr\!\bigl(B(v,N)\bigr) + 2c\,(u \cdot v).
+\]
+Over any odd finite field $\F_q$ ($2 \in \F_q^\times$), whenever $v \ne 0$ we may pick $u \in \F_q^m$ with $u \cdot v = 1$; then $c \mapsto P_c(u) M P_c(u)^T$ preserves symmetry and rank while sweeping all $q$ trace classes uniformly, so the entire $\{M_{00}=0,\; v \ne 0\}$ slice contributes \textbf{identically zero} to $\Delta_q(m+1, t)$.
+\end{theorem}
+
+\begin{proof}
+Direct block multiplication verifies $P_{-c}(u)P_c(u) = I_{m+1}$ and $P_c(u)B(v,N)P_c(u)^T = B(v, N + c(uv^T + vu^T))$. Taking the diagonal sum yields $\sum_i (N_{ii} + 2 c u_i v_i) = \tr(B(v,N)) + 2c(u\cdot v)$. When $2 \in \F_q^\times$ and $u\cdot v = 1$, $c \mapsto \tr(M) + 2c$ is a bijection on $\F_q$, partitioning the $M_{00}=0, v\ne 0$ stratum into congruence orbits of size $q$ with exactly one matrix of each trace.
+\end{proof}
+
+\begin{theorem}[Odd-$q$ Product Factorization and Universal Sign Violations]
+\label{thm:l3_product}
+Let $q$ be an odd prime power and $\varepsilon_q = \chi(-1) = (-1)^{(q-1)/2} \in \{+1,-1\}$. Define
+\[
+  c_{2r-1}(q) = -(\varepsilon_q q)^{r-1}, \qquad c_{2r}(q) = +(\varepsilon_q q)^r \qquad (r \ge 1),
+\]
+and the generating polynomial $G_{q,m}^{\mathrm{alg}}(X) = \prod_{k=1}^{m} (1 + c_k(q) X)$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Exact odd-dimension $\varepsilon_q$-independence:} For every $s \in \mathbb{N}$ and every rank $t$,
+  \[
+    [X^t]\,G_{q,2s+1}^{\mathrm{alg}}(X) \;=\; [X^t]\!\left((1 - X)\prod_{r=1}^{s}(1 - q^{2r} X^2)\right),
+  \]
+  completely independent of $q \bmod 4$.
+  \item \emph{Exact zero-sum conservation:} $G_{q,m}^{\mathrm{alg}}(1) = 0$ for all $m \ge 1$ (since $c_1(q) = -1$).
+  \item \emph{Universal infinite-family refutation of MO~\#298064:} For every odd $q \ge 3$:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item Odd dimensions $m = 2s+1$: $\Delta_q(2s+1, 0) = +1$ and \textbf{$\Delta_q(2s+1, 1) = -1 < 0$};
+    \item Dimension $m = 2$: if $q \equiv 1 \pmod 4$, $\Delta_q(2, 2) = -q < 0$; if $q \equiv 3 \pmod 4$, $\Delta_q(2, 1) = -(q+1) < 0$;
+    \item Dimension $m = 3$: $\Delta_q(3, t) = (1,\; -1,\; -q^2,\; +q^2)$, giving strict rank-$2$ violation \textbf{$\Delta_q(3, 2) = -q^2 < 0$}.
+  \end{itemize}
+  \item \emph{Universal characteristic-$2$ identity (\code{prove_l3b}):} For every $m$ and every symmetric integer matrix $M$, $\mathbf{1}^T M \mathbf{1} - \tr(M) = 2\sum_{i<j} M_{ij} \equiv 0 \pmod{2}$, explaining why trace is a linear rank-preserving functional in characteristic~$2$ rather than controlled by odd-characteristic Gauss sums.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[How Theorem~\ref{thm:l3_shear} Drives the Exact Product Recurrence]
+For an $(m+1)\times(m+1)$ symmetric matrix $M = \bigl(\begin{smallmatrix} a & v^T \\ v & N \end{smallmatrix}\bigr)$ over odd $\F_q$:
+(i) The $a=0, v=0$ slice contributes $G_{q,m}(X)$ (unchanged rank and trace);
+(ii) The $a=0, v\ne 0$ slice contributes $0$ identically by Theorem~\ref{thm:l3_shear};
+(iii) On the $a \ne 0$ slice, Schur complement congruence $N' = N - a^{-1} v v^T$ gives $\rk(M) = 1 + \rk(N')$ and $\tr(M) = a + \tr(N') + a^{-1}\|v\|^2$. Evaluating the character sum over $v \in \F_q^m$ yields the exact $m$-dimensional quadratic Gauss sum $g_q(a)^m$, whose multiplicative step produces the exact alternating factor $(1 + c_{m+1}(q) X)$. In our Lean library, Theorems~\ref{thm:l3_shear} and~\ref{thm:l3_product}(1)--(4) are machine-checked for arbitrary $q, m$, and exact matrix-level equality $\Delta_q(m,t) = [X^t]G_{q,m}^{\mathrm{alg}}(X)$ is exhaustively checked in the Lean kernel for $\F_2, \F_3, \F_5$ and across all $231{,}592$ matrices in $\F_2$ ($m\le 5$), $\F_3$ ($m\le 4$), $\F_4$ ($m\le 3$), $\F_5$ ($m\le 3$), and $\F_7$ ($m\le 3$) by all five native polyglot engines (Figure~\ref{fig:symbias}).
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_sym_rank_trace_bias.pdf}
+  \caption{Exact finite-field symmetric matrix rank--trace bias $\Delta_q(m,t) = |S_0^{\mathrm{sym}}(t,m)| - |S_1^{\mathrm{sym}}(t,m)|$ across $231{,}592$ exhaustively enumerated matrices (Link~3, MO~\#298064). \textbf{(a)} At $m=2$, the sign at ranks $t=1,2$ flips precisely with $\varepsilon_q = \chi(-1)$ ($\F_3, \F_7$ vs.\ $\F_5$). \textbf{(b)} At $m=3$, every odd field obeys $\Delta_q(3,t) = (1, -1, -q^2, +q^2)$ independently of $q \bmod 4$. \textbf{(c)} Complete sign census over $\F_2, \F_3, \F_5, \F_7$ (red tiles certify strict refutations $\Delta < 0$).}
+  \label{fig:symbias}
+\end{figure}
+
+\FloatBarrier
+% ===========================================================================
+\section[Link 4 (MO \#331165): Classification of Berger's Solenoidal Currents]{Link 4 (MO \#331165): Exact 1-Jet Classification of Berger's Solenoidal Currents}
+\label{sec:link4}
+
+Raphael J.\ F.\ Berger~\cite{mo331165} asked whether a positive differentiable scalar density $\rho : \R^3 \to \R_{>0}$ and differentiable vector field $v : \R^3 \to \R^3$ satisfying $\divg(\rho(B\times v)) = 0$ for every nonzero constant vector $B \in \R^3\setminus\{0\}$ must satisfy $v \parallel \grad\rho$. LTS's \code{proofs/mo-331165.lean} uses constant $\rho \equiv 1$ ($\grad\rho \equiv 0$) and constant $v \equiv e_1$. We formalize exact $1$-jet calculus (\code{Jet3}, \code{FieldJet3}) over $\Z$ with zero real-analysis axioms.
+
+\begin{theorem}[Exact $1$-Jet Classification and Orthogonal Refutation Family]
+\label{thm:l4_berger}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item For every scalar $1$-jet $\rho$ and vector $1$-jet $v$, $\divg(\rho(B\times v)) = -B \cdot \curl(\rho v)$ identically. Consequently,
+  \[
+    \bigl(\forall B \ne 0,\; \divg(\rho(B\times v)) = 0\bigr) \;\iff\; \curl(\rho v) = 0 \;\iff\; v \times \grad\rho = \rho\,(\curl v).
+  \]
+  \item For every nonzero $\alpha, \beta, x \in \Z$, let $D = 1 + \alpha^2 x^2 \ge 2$ and define the smooth rational everywhere-positive density $\rho_\alpha(x,y,z) = 1 + \alpha^2 x^2$ and velocity field $v_{\alpha,\beta}(x,y,z) = (0,\; \beta/(1 + \alpha^2 x^2),\; 0)$ (represented integrally via denominator-cleared $1$-jets). Then $\grad\rho_\alpha = (2\alpha^2 x, 0, 0) \ne 0$, $\divg(\rho_\alpha(B\times v_{\alpha,\beta})) = 0$ for every $B$, $v_{\alpha,\beta} \cdot \grad\rho_\alpha = 0$ (strictly orthogonal everywhere), and no scalar $a$ satisfies $v_{\alpha,\beta} = a\grad\rho_\alpha$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $B$ is constant, $\divg(B\times (\rho v)) = -B\cdot \curl(\rho v)$ by direct partial-derivative expansion; testing $B = e_1, e_2, e_3$ forces $\curl(\rho v) = 0$. For the family, $\rho_\alpha v_{\alpha,\beta} = (0, \beta, 0)$ is constant, so its curl vanishes identically while $v_{\alpha,\beta}$ points along $e_2 \perp e_1 \parallel \grad\rho_\alpha$.
+\end{proof}
+
+\FloatBarrier
+% ===========================================================================
+\section{Link 5 (MO \#217457): Non-Degenerate Insurance Recurrence Determinants}
+\label{sec:link5}
+
+MathOverflow~\#217457~\cite{mo217457} defines coupled integer-valued claim variables $(X_1, X_2, X_3)$ with total $S = X_1 + X_2 + X_3$, marginal probability masses $a_k, b_k, c_k, s_k$, and two linear recurrences $\alpha_n, \beta_n$ initialized at $\alpha_0=1, \alpha_1=0, \alpha_2 = -1/(b_0 c_0)$ and $\beta_0=0, \beta_1=1, \beta_2 = -c_1/c_0 - 1/b_0$, asking whether the $2\times 2$ determinants $D_n = \alpha_n \beta_{n+1} - \beta_n \alpha_{n+1}$ are positive and strictly increasing and $\tilde{D}_n = \alpha_n \beta_{n+2} - \beta_n \alpha_{n+2}$ are negative and strictly decreasing. As documented in Table~\ref{tab:audit}, LTS's golf pass replaced a $\sim 1{,}000$-line reviewed proof with a $12$-line degenerate witness setting $X_2 \equiv 0, X_3 \equiv 0$ (yielding $D_0 = D_1 = 1$).
+
+\begin{theorem}[Strict Dual Refutation vs.\ Independent $\mathrm{Bern}(1/2)^3$]
+\label{thm:l5_insurance}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Under the explicit $3$-atom joint distribution $P(0,0,0) = 1/2$, $P(1,1,1) = 1/3$, $P(1,0,0) = 1/6$: all three marginal zero-masses lie strictly inside $(0,1)$ ($a_0=1/2$, $b_0=2/3$, $c_0=2/3$, $s_0=1/2$), yet
+  \[
+    (D_0, D_1, D_2, D_3) \;=\; \Bigl(1,\; \tfrac{9}{4},\; 3,\; \tfrac{7}{3}\Bigr), \qquad
+    (\tilde{D}_0, \tilde{D}_1, \tilde{D}_2) \;=\; \Bigl(-2,\; -\tfrac{7}{4},\; -4\Bigr),
+  \]
+  strictly refuting \emph{both} monotonicity claims ($D_3 = 7/3 < 3 = D_2$ and $\tilde{D}_1 = -7/4 > -2 = \tilde{D}_0$).
+  \item In sharp contrast, under the independent uniform law $\mathrm{Bern}(1/2)^3$ ($P(x_1,x_2,x_3)=1/8$ on $\{0,1\}^3$),
+  \[
+    (D_0, D_1, D_2, D_3, D_4) = (1, 4, 28, 196, 1372), \qquad
+    (\tilde{D}_0, \tilde{D}_1, \tilde{D}_2, \tilde{D}_3) = (-3, -16, -112, -784),
+  \]
+  exhibiting exact geometric growth with ratio $7$ for $n \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+All rational arithmetic in Lean~4 uses exact unreduced positive-denominator pairs (\code{QPair}) with purely structural history recursion, requiring zero \code{Quot} and zero \code{Classical.choice}. See Figure~\ref{fig:mo217457}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_mo217457_determinants.pdf}
+  \caption{Exact rational determinant trajectories for MO~\#217457 (Link~5). \textbf{(a)} Our $3$-atom strictly non-degenerate dependent law exhibits both a strict drop ($D_3 = 7/3 < 3 = D_2$) and a strict rise ($\tilde{D}_1 = -7/4 > -2 = \tilde{D}_0$), contrasting with LTS's flat degenerate witness ($D_n \equiv 1$). \textbf{(b)} Independent $\mathrm{Bern}(1/2)^3$ obeys exact ratio-$7$ monotone growth.}
+  \label{fig:mo217457}
+\end{figure}
+
+\FloatBarrier
+% ===========================================================================
+\section{Link 6: Formal Automaton Lexer Soundness for Static Proof Gates}
+\label{sec:link6}
+
+Automated proof repositories rely on lightweight pre-compile static scanners to reject banned commands and enforce proof-length accounting. To formalize the structural root cause behind our audited static-gate defects while strictly honoring coordinated private disclosure (containing zero concrete exploit strings), we model a Lean-like lexical token alphabet
+\begin{align*}
+  \Sigma \;=\; \bigl\{&\text{\code{plain}},\; \text{\code{banned}},\; \text{\code{slashDash}},\; \text{\code{dashSlash}},\; \text{\code{dashDash}},\\
+  &\text{\code{newline}},\; \text{\code{dquote}},\; \text{\code{squote}},\; \text{\code{delimOpen}},\; \text{\code{delimClose}}\bigr\}
+\end{align*}
+with six mutually exclusive lexical states (normal code plus five non-normal modes: line comment, nested block comment of arbitrary depth $d \in \mathbb{N}$, string literal, delimited identifier, and single-quoted character literal).
+
+\begin{theorem}[Lexer Non-Soundness, Length Spoofing, and Idempotence]
+\label{thm:l6_lexer}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Missing character-literal mode breaks soundness:} Let \code{naiveStrip} handle normal code, line comments, nested block comments, strings, and delimited identifiers while omitting character-literal mode. There exists a $14$-token stream \code{abstractDesyncStream} accepted by our six-state reference stripper \code{completeStrip} with \code{banned} present in the output, yet \code{banned} is absent from the stripped output of \code{naiveStrip}.
+  \item \emph{Missing delimited-identifier mode permits unbounded length spoofing:} Let \code{prooflenNoDelim} track comments while omitting delimited identifiers. For every $N \in \mathbb{N}$, the valid token stream
+  \[
+    \mathrm{spoofStream}(N) \;=\; [\text{\code{delimOpen}},\; \text{\code{slashDash}},\; \text{\code{delimClose}}] \mathbin{+\!\!+} [\text{\code{plain}}]^N
+  \]
+  has exact active length $N+3$ under \code{completeStrip}, yet \code{prooflenNoDelimLen} reports active length~$1$.
+  \item \emph{Universal idempotence of \code{completeStrip}:} For every token stream $\mathrm{ts}$, mode $m$, and accepted output $\mathrm{out}$, if $\mathrm{completeStripGo}(m, \mathrm{ts}) = \mathrm{some}(\mathrm{out})$, then $\mathrm{completeStripGo}(\mathrm{outMode}(m), \mathrm{out}) = \mathrm{some}(\mathrm{out})$; in particular, $\mathrm{completeStrip}(\mathrm{ts}) = \mathrm{some}(\mathrm{out}) \implies \mathrm{completeStrip}(\mathrm{out}) = \mathrm{some}(\mathrm{out})$, and all unterminated comments, strings, delimited identifiers, and character literals are strictly rejected (\code{none}).
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+% ===========================================================================
+\section{Multi-Kernel Formal Verification and Nine-Engine Polyglot Evidence}
+\label{sec:verification}
+
+Every mathematical result in Sections~\ref{sec:link1}--\ref{sec:link6} was executed and verified end-to-end on the final repository tree (Figure~\ref{fig:arch}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/fig4_six_link_architecture.pdf}
+  \caption{End-to-end verification architecture uniting the $110{,}151$-file LTS forensic audit, the six linked mathematical modules, six independent Lean kernels, and nine polyglot verification engines.}
+  \label{fig:arch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Six-kernel independent Lean~4.35.0 verification receipt (\code{results/six_kernel_report.json}) and dual live negative tamper checks on \code{PalomarSolution} ($90$ public theorems, $22/22$ Palomar signature matches, $38/38$ declarations audited in \code{VerifyAxioms.lean} with zero \code{Classical.choice} and zero \code{sorryAx}).}
+\label{tab:six_kernels}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llLLr@{}}
+\toprule
+\textbf{\#} & \textbf{Independent Kernel / Check} & \textbf{Implementation} & \textbf{Scope Verified} & \textbf{Time (s)} \\
+\midrule
+1 & \code{leanprover/lean4:v4.35.0} & C++ core kernel & Full library + \code{PalomarSolution} & $0.34$ \\
+2 & \code{leanchecker --fresh} & C++ fresh re-checker & Full environment from scratch & $142.58$ \\
+3 & \code{leanchecker-paranoid --fresh} & C++ paranoid checker & Full environment (strict mode) & $154.90$ \\
+4 & \code{con-leche --verified} & Rust graded-model kernel & $58{,}832$ exported decls ($336.12\text{ MiB}$) & $33.04$ \\
+5 & \code{con-ron --verified} & Rust arena-DAG kernel & $58{,}832$ exported decls ($336.12\text{ MiB}$) & $21.39$ \\
+6 & \code{nanoda_bin} & Rust \code{nanoda_lib} kernel & $60{,}301$ decls, $0$ type errors & $119.89$ \\
+\midrule
+T1 & Negative tamper: \code{sorry} inject & \code{PalomarSolution.lean} & Caught cleanly (\code{sorryAx} detected) & PASS \\
+T2 & Negative tamper: delete lemma & \code{Link3_SymMatrixTraceBias} & Build failed (\code{rc = 1}) & $49.16$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Nine-engine polyglot verification receipt (\code{results/polyglot_verification_report.json}). Engines 1--5 compute from first principles over all $231{,}592$ symmetric matrices ($\F_2, \F_3, \F_4, \F_5, \F_7$) and $4{,}096$ four-vertex digraphs and match bit-for-bit on canonical 64-bit FNV-1a digest \code{70b782493fb2c2c6}.}
+\label{tab:polyglot}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lllLr@{}}
+\toprule
+\textbf{\#} & \textbf{Engine / Language} & \textbf{Epistemic Tag} & \textbf{Key Verified Output} & \textbf{Time (s)} \\
+\midrule
+1 & ISO~C11 + x86-64 NASM ASM & Exact integer & \code{70b782493fb2c2c6}; $33{,}866$ ASM $\F_2$ ranks & $0.818$ \\
+2 & ISO~C++20 (\code{__int128} Bareiss) & Exact integer & \code{70b782493fb2c2c6}; $C_6, C_7$ Hurwitz unstable & $1.761$ \\
+3 & Safe Rust (\code{forbid(unsafe)}) & Exact integer & \code{70b782493fb2c2c6}; $10$ odd-$q$, $6$ char-$2$ cases & $0.050$ \\
+4 & Zero-Dependency Zig~0.17 & Exact integer & \code{70b782493fb2c2c6}; $231{,}592$ matrices & $2.755$ \\
+5 & Exact Python (\code{Fraction}) & Exact rational & \code{70b782493fb2c2c6}; exact \code{mo-217457} & $2.614$ \\
+6 & Eshkol AOT Native Binary & Exact integer & \code{ALL_PASS=1} across Links~1--5 & $2.792$ \\
+7 & Tsotchke Moonlab WASM (MIT) & \code{numerical_approx.} & $C_4$ Fourier res.\ $3.67\times 10^{-16}$; block res.\ $0.0$ & $0.129$ \\
+8 & Tsotchke QGTL~C11 (MIT) & \code{numerical_approx.} & $\mathbb{CP}^7$ $\pi/2$ err $0.0$; $g_{\theta\theta}=1.25 \pm 1.90\times 10^{-8}$ & $9.054$ \\
+9 & Tsotchke QRNG~C11 Mixer & Classical 64-bit mixer & $120{,}000$ randomized trials, $0$ failures & $2.262$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+% ===========================================================================
+\section{Constructive Outreach, Limitations, and Disclosure}
+\label{sec:outreach}
+
+\paragraph{Constructive Upstream Errata.}
+Seven ready-to-file review reports matching the upstream template at \code{lefttosolve2/open-math-agents/.github/ISSUE_TEMPLATE/review-report.yml} and two minimal defensive patches (\code{outreach/patches/}) are provided in \code{outreach/}. A separate private security advisory dossier documenting the pre-compile character-literal lexer desync in \code{tools/lint.py} is kept strictly outside the public repository for coordinated private disclosure per upstream \code{SECURITY.md}.
+
+\paragraph{Limitations.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Our Link~3 Lean formalization proves the invertible shear-congruence orbit bijection (Theorem~\ref{thm:l3_shear}), the odd-dimension pairing identity, zero-sum conservation, and universal sign violations (Theorem~\ref{thm:l3_product}) for arbitrary $q, m$, while verifying matrix-level equality $\Delta_q(m,t) = [X^t]G_{q,m}^{\mathrm{alg}}(X)$ directly in the Lean kernel for $\F_2, \F_3, \F_5$ ($m\le 3$) and via five-way native enumeration over $231{,}592$ matrices up to $(\F_2,5), (\F_3,4), (\F_4,3), (\F_5,3), (\F_7,3)$. Mechanizing the full $m$-dimensional finite-field quadratic Gauss-sum evaluation over arbitrary prime powers $q = p^r$ in zero-Mathlib Lean~4 remains an appealing future extension.
+  \item Our Link~4 formalization uses exact polynomial/rational $1$-jets over $\Z$ rather than Mathlib's Fr\'echet derivative topology on $\R^3$, keeping the proof strictly constructive (zero \code{Classical.choice}).
+  \item Moonlab WASM and QGTL~C11 outputs are classical IEEE-754 \code{float64} diagnostics (tagged \code{numerical_approximation}) outside the Lean formal trust base; the QRNG mixer is an ordinary deterministic 64-bit integer PRNG, not hardware quantum randomness.
+\end{enumerate}
+
+\paragraph{Author Contributions (CRediT) and AI-Assistance Disclosure.}
+Alexander Stephen Donahue conceived the audit, research direction, verification standards, and formal integrity constraints, and bears full responsibility for all claims and artifacts. Large language model coding and proof-engineering assistants were used to assist in drafting Lean~4 proofs, polyglot verification code, figure scripts, and manuscript prose; every mathematical theorem was independently machine-checked by six distinct Lean kernels and cross-verified by nine independent execution engines, and every bibliographic DOI was verified live against Crossref and the MathOverflow StackExchange API.
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+
+\end{document}

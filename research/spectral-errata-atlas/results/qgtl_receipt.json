@@ -1,0 +1,12 @@
+{
+  "engine": "Tsotchke QGTL (differential_geometry.c, MIT)",
+  "epistemic_label": "numerical_approximation",
+  "status": "PASS",
+  "c4_eigenvector_fubini_study_distance": 1.570796326794897,
+  "c4_eigenvector_pi_over_2_error": 0.0,
+  "c4_trajectory_metric_mean": 1.249999994281,
+  "c4_trajectory_analytic_metric": 1.25,
+  "c4_trajectory_max_metric_error": 1.904e-08,
+  "mo172684_calibration_cholesky_spd": true,
+  "seconds": 9.0542
+}

@@ -1,0 +1,12 @@
+{
+  "engine": "Tsotchke QRNG Deterministic Classical 64-Bit Mixer (MIT)",
+  "epistemic_label": "classical_deterministic_mixer_NOT_hardware_qrng",
+  "status": "PASS",
+  "total_randomized_trials": 120000,
+  "link1_hurwitz_trials_passed": 30000,
+  "link2_eulerian_trials_passed": 30000,
+  "link3_shear_congruence_trials_passed": 30000,
+  "link4_berger_1jet_trials_passed": 30000,
+  "failures": 0,
+  "seconds": 2.2618
+}

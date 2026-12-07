@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "audit_date_utc": "2026-12-06",
+  "upstream_repository": "https://github.com/lefttosolve2/open-math-agents",
+  "pinned_commit_sha": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "sites_audited": [
+    "https://lefttosolve.com",
+    "https://wiki.lefttosolve.com",
+    "https://github.com/lefttosolve2/open-math-agents"
+  ],
+  "corpus_census": {
+    "total_lean_files_scanned": 110151,
+    "proofs_files": 47837,
+    "statements_files": 38808,
+    "reductions_files": 23506,
+    "open_review_confirmed_total": 3099,
+    "open_review_confirmed_with_proof_on_main": 3098,
+    "open_review_confirmed_missing_proof_on_main": [
+      "opg-alexas-conjecture-on-primality"
+    ],
+    "non_oeis_confirmed_individually_audited": 365,
+    "wild_forbidden_keyword_or_lexer_exploits_on_main": 0
+  },
+  "verified_errata": [
+    {
+      "id": "mo-107437",
+      "r7_class": "bug",
+      "pr": 35021,
+      "review_status": "confirmed",
+      "proof_lines_on_main": 5,
+      "defect_summary": "Golf-overwrite review mismatch: open_review.json certifies a directed 4-cycle refutation (lambda = +-i), whereas proofs/mo-107437.lean on main uses the degenerate 1-vertex edgeless graph (n = 1, A = 0, blockM 0 = 0), violating VERIFY.md section 3.",
+      "our_resolution": "Link 1 (LtsSpectralAtlas.Link1): complete quadratic pencil reduction, exact Hurwitz curve H_Zhang = (3u^2+R^2)y^2 - u^2(R+u)^2, unit-circle factorization 2u(R-u)(2u^2+R^2), constructive C_4 eigenvector refutation (lambda = +-i), Lucas formula (s+1)^(2n) - L_n(s) + 1, and exact C_5 Hurwitz minor H_7 = -19411405625 < 0."
+    },
+    {
+      "id": "mo-217457",
+      "r7_class": "bug",
+      "pr": 28432,
+      "review_status": "confirmed",
+      "proof_lines_on_main": 12,
+      "defect_summary": "Golf-overwrite destruction: open_review.json certifies a ~1000-line random-walk / substochastic-matrix argument also proving weak monotonicity for independent claims, whereas proofs/mo-217457.lean on main was replaced by a 12-line degenerate witness (X_2 = 0, X_3 = 0, D_0 = D_1 = 1).",
+      "our_resolution": "Link 5 (LtsSpectralAtlas.Link5): explicit strictly positive 3-atom dependent law P(0,0,0)=1/2, P(1,1,1)=1/3, P(1,0,0)=1/6 strictly refuting BOTH conjuncts (D_3 = 7/3 < 3 = D_2 and Dt_1 = -7/4 > -2 = Dt_0), contrasted with independent Bern(1/2)^3 (D = 1, 4, 28, 196, 1372)."
+    },
+    {
+      "id": "mo-298064",
+      "r7_class": "gap",
+      "pr": 24510,
+      "review_status": "confirmed",
+      "proof_lines_on_main": 12,
+      "defect_summary": "Degenerate 1x1 witness (M = [1] over F_2, m = t = 1) admitted as degenerate in open_review.json yet left confirmed without non-degenerate formalization.",
+      "our_resolution": "Link 3 (LtsSpectralAtlas.Link3): invertible shear-congruence orbit bijection P_c shifting trace by +2c(u.v), universal char-2 bilinear identity 1^T M 1 = tr(M) mod 2, exact odd-q product law G_{q,m}(X) = prod_{k=1}^m (1 + c_k(q) X), and exhaustive verification across 230,300+ symmetric matrices."
+    },
+    {
+      "id": "mo-331165",
+      "r7_class": "gap",
+      "pr": 24394,
+      "review_status": "confirmed",
+      "proof_lines_on_main": 5,
+      "defect_summary": "Degenerate constant-density witness (rho = 1, grad rho = 0, v = e_1) admitted as degenerate in open_review.json yet left confirmed.",
+      "our_resolution": "Link 4 (LtsSpectralAtlas.Link4): exact 1-jet equivalence div(rho(B x v)) = 0 forall B != 0 iff curl(rho v) = 0 iff v x grad rho = rho curl v, plus infinite smooth rational everywhere-orthogonal family rho_a = 1 + a^2 x^2, v_{a,b} = (0, b/(1 + a^2 x^2), 0)."
+    },
+    {
+      "id": "mo-237999",
+      "r7_class": "hole",
+      "pr": 33532,
+      "review_status": "confirmed",
+      "proof_lines_on_main": 14,
+      "defect_summary": "Statement omits Question (b) (dim ker A = 1) entirely and exploits an R D R^T congruence typo (symmetric at d = 2) with reducible zero-row sink matrix [[1, -1], [0, 0]].",
+      "our_resolution": "Link 2 (LtsSpectralAtlas.Link2): exact bidirectional PSD iff Eulerian for arbitrary n, irreducible non-Eulerian familyMat(k), constructive strong connectivity => dim ker = 1, and explicit 5x5 no-zero-row weakly-connected matrix mat5 with dim ker >= 2."
+    },
+    {
+      "id": "opg-alexas-conjecture-on-primality",
+      "r7_class": "error",
+      "pr": null,
+      "review_status": "confirmed",
+      "proof_lines_on_main": 0,
+      "defect_summary": "Unique confirmed entry (3,098 of 3,099) missing proofs/opg-alexas-conjecture-on-primality.lean on main, causing HTTP 404 from lefttosolve.com/papers.",
+      "our_resolution": "Reported constructively in outreach/errata_reports/06_opg_alexas_missing_proof.md."
+    }
+  ],
+  "additional_golf_drift_entries": [
+    {
+      "id": "mo-463783",
+      "pr": 33235,
+      "note": "open_review.json certifies p = 3 - 3X^2, k = 4; proofs/mo-463783.lean on main uses p = X^2 + 1, k = 5."
+    },
+    {
+      "id": "mo-381970",
+      "pr": null,
+      "note": "open_review.json describes diagonal -1; main proof uses diagonal 3."
+    },
+    {
+      "id": "oeis-a071622",
+      "pr": null,
+      "note": "open_review.json cites a(18966) = 0; main proof uses a(20480) = -48."
+    }
+  ],
+  "non_embargoed_checker_defects": [
+    {
+      "file": "tools/prooflen.py",
+      "lines": "11-28",
+      "r7_class": "bug",
+      "summary": "Omits delimited identifiers and character literals during comment stripping, enabling unbounded active-code length spoofing (proved in Link 6 Theorem 6B) and silently overwriting reviewed proofs without invalidating open_review.json."
+    },
+    {
+      "file": "tools/lint.py",
+      "lines": "600",
+      "r7_class": "concern",
+      "summary": "Pre-compile arithmetic check permits Python exponentiation operator `**` inside eval(lhs, {\"__builtins__\": {}}), allowing CPU/RAM exhaustion prior to Lean invocation."
+    }
+  ],
+  "honest_calibration_non_errata": [
+    {
+      "id": "mo-172684",
+      "verdict": "VALID_NOT_ERRATUM",
+      "reason": "M_int = 4I_5 + v0 v0^T + v1 v1^T is strictly positive definite (Cholesky verified in stack/verify_qgtl.c) with I_5 < I_3."
+    },
+    {
+      "id": "mo-196390",
+      "verdict": "VALID_NOT_ERRATUM",
+      "reason": "Omitting 0 < t.1 enlarges the universal quantifier domain, strengthening rather than weakening the proved theorem."
+    }
+  ],
+  "embargo_notice": "One additional pre-compile lexer-mode defect in tools/lint.py is strictly withheld from public artifacts pending coordinated private disclosure under upstream SECURITY.md. Zero wild exploits exist across all 71,343 proof and reduction files on main."
+}

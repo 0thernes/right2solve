@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "engines": {
+    "c11_x86_64_nasm": {
+      "engine": "ISO C11 + Hand-Written x86-64 NASM Assembly (Win64 ABI)",
+      "status": "PASS",
+      "total_sym_matrices_enumerated": 231592,
+      "asm_gf2_matrices_cross_checked": 33866,
+      "loopless_4v_digraphs": 4096,
+      "eulerian_4v_digraphs": 152,
+      "reg1_4v_digraphs": 9,
+      "strongly_connected_reg1_4v": 6,
+      "c5_hurwitz_H7": -19411405625,
+      "c5_hurwitz_H8": -485285140625,
+      "canonical_fnv1a64": "70b782493fb2c2c6",
+      "seconds": 0.8182
+    },
+    "cpp20": {
+      "engine": "ISO C++20 (__int128 Bareiss + Extended C2..C7 Hurwitz)",
+      "status": "PASS",
+      "total_sym_matrices_enumerated": 231592,
+      "extended_c6_hurwitz_unstable": true,
+      "extended_c7_hurwitz_unstable": true,
+      "canonical_fnv1a64": "70b782493fb2c2c6",
+      "seconds": 1.7607
+    },
+    "safe_rust": {
+      "engine": "Safe Rust (#![forbid(unsafe_code)])",
+      "status": "PASS",
+      "total_sym_matrices_enumerated": 231592,
+      "odd_q_product_cases_verified": 10,
+      "char2_cases_verified": 6,
+      "loopless_4v_digraphs": 4096,
+      "eulerian_4v_digraphs": 152,
+      "canonical_fnv1a64": "70b782493fb2c2c6",
+      "seconds": 0.0496
+    },
+    "zig": {
+      "engine": "Zero-Dependency Zig 0.17",
+      "status": "PASS",
+      "total_sym_matrices_enumerated": 231592,
+      "canonical_fnv1a64": "70b782493fb2c2c6",
+      "seconds": 2.7554
+    },
+    "python_exact": {
+      "engine": "Exact Python (arbitrary-precision int & fractions.Fraction)",
+      "status": "PASS",
+      "total_sym_matrices_enumerated": 231592,
+      "loopless_4v_digraphs": 4096,
+      "eulerian_4v_digraphs": 152,
+      "reg1_4v_digraphs": 9,
+      "strongly_connected_reg1_4v": 6,
+      "c5_hurwitz_H7": -19411405625,
+      "c5_hurwitz_H8": -485285140625,
+      "canonical_fnv1a64": "70b782493fb2c2c6",
+      "seconds": 2.614
+    },
+    "eshkol": {
+      "engine": "Eshkol (eshkol-run exact integer arithmetic)",
+      "status": "PASS",
+      "seconds": 2.7922,
+      "stdout": "ESHKOL_VERIFIER_RESULT\nlink1_hurwitz_ok=1\nlink2_laplacian_ok=1\nlink3_symbias_ok=1\nlink4_berger_ok=1\nlink5_insurance_ok=1\nALL_PASS=1"
+    },
+    "moonlab_wasm": {
+      "engine": "Tsotchke Moonlab WASM (MIT)",
+      "epistemic_label": "numerical_approximation",
+      "status": "PASS",
+      "pinned_sha256": {
+        "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+        "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+      },
+      "c4_shift_basis_verified": true,
+      "c4_fourier_eigenstates": [
+        {
+          "k": 0,
+          "mu_re": 1,
+          "mu_im": 0,
+          "max_err": 0
+        },
+        {
+          "k": 1,
+          "mu_re": 0,
+          "mu_im": 1,
+          "max_err": 1.2246467991473532e-16
+        },
+        {
+          "k": 2,
+          "mu_re": -1,
+          "mu_im": 0,
+          "max_err": 2.4492935982947064e-16
+        },
+        {
+          "k": 3,
+          "mu_re": 0,
+          "mu_im": -1,
+          "max_err": 3.6739403974420594e-16
+        }
+      ],
+      "max_fourier_residual": 3.6739403974420594e-16,
+      "zhang_block_c4_neg_i_residual": 0,
+      "zhang_block_c4_pos_i_residual": 0,
+      "seconds": 0.1291
+    },
+    "qgtl_c11": {
+      "engine": "Tsotchke QGTL (differential_geometry.c, MIT)",
+      "epistemic_label": "numerical_approximation",
+      "status": "PASS",
+      "c4_eigenvector_fubini_study_distance": 1.570796326794897,
+      "c4_eigenvector_pi_over_2_error": 0.0,
+      "c4_trajectory_metric_mean": 1.249999994281,
+      "c4_trajectory_analytic_metric": 1.25,
+      "c4_trajectory_max_metric_error": 1.904e-08,
+      "mo172684_calibration_cholesky_spd": true,
+      "seconds": 9.0542
+    },
+    "qrng_c11_mixer": {
+      "engine": "Tsotchke QRNG Deterministic Classical 64-Bit Mixer (MIT)",
+      "epistemic_label": "classical_deterministic_mixer_NOT_hardware_qrng",
+      "status": "PASS",
+      "total_randomized_trials": 120000,
+      "link1_hurwitz_trials_passed": 30000,
+      "link2_eulerian_trials_passed": 30000,
+      "link3_shear_congruence_trials_passed": 30000,
+      "link4_berger_1jet_trials_passed": 30000,
+      "failures": 0,
+      "seconds": 2.2618
+    }
+  },
+  "five_way_parity": {
+    "status": "PASS",
+    "engines_matched": [
+      "c11_x86_64_nasm",
+      "cpp20",
+      "safe_rust",
+      "zig",
+      "python_exact"
+    ],
+    "canonical_fnv1a64": "70b782493fb2c2c6"
+  }
+}

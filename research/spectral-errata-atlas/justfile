@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+# Task runner for lts-spectral-errata-atlas (Build Standard v1.2.0 A31, B01).
+
+set shell := ["pwsh", "-NoProfile", "-Command"]
+
+default:
+    @just --list
+
+# Reproducible end-to-end verification from a clean clone (B01)
+reproduce: lean oracles test paper audit
+
+# Build zero-Mathlib Lean 4.35.0 library, audit VerifyAxioms.lean, and run all 6 Lean kernels + dual tamper checks
+lean:
+    python scripts/verify_lean_six_kernels.py
+
+# Compile and run all 9 polyglot verification engines and assert 5-way bit-exact FNV-1a parity (70b782493fb2c2c6)
+oracles:
+    python scripts/run_polyglot_stack.py
+
+# Run falsifiable, negative, property-based (Hypothesis), differential, and mutation test suite
+test:
+    python -m pytest -v tests/test_all.py
+
+# Run optional C/C++ sanitizer & static analysis checks (B16, B17, B18 - report-only)
+sanitize:
+    gcc -std=c11 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror -pedantic c/atlas_oracle.c -lm -o c/atlas_san || true
+    g++ -std=c++20 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror cpp/spectral_verifier.cpp -o cpp/cpp_san || true
+    cargo clippy --manifest-path rust/Cargo.toml -- -D warnings || true
+    ruff check python scripts tests || true
+    mypy python scripts tests || true
+
+# Regenerate vector figures and compile AMS-LaTeX paper with Tectonic (asserting 0 warnings / 0.00 pt hboxes)
+paper:
+    python scripts/generate_figures.py
+    tectonic -X compile paper/main.tex --outdir paper/build --keep-intermediates --keep-logs
+
+# Verify live Crossref DOI and MathOverflow API citations
+citations:
+    python scripts/verify_citations.py
+
+# Run Build Standard v1.2.0 audit, schema validation, and README axiom-verbatim lock check
+audit:
+    python scripts/check_readme_axioms.py
+    pwsh -NoProfile -File scripts/Audit-Repo.ps1 -Path .
+
+# Run full verification driver
+all:
+    python scripts/verify_all.py

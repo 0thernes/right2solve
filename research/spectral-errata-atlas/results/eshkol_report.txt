@@ -1,0 +1,7 @@
+ESHKOL_VERIFIER_RESULT
+link1_hurwitz_ok=1
+link2_laplacian_ok=1
+link3_symbias_ok=1
+link4_berger_ok=1
+link5_insurance_ok=1
+ALL_PASS=1

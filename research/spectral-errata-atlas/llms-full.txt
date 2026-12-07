@@ -1,0 +1,29 @@
+# lts-spectral-errata-atlas (Full Context Index)
+
+Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
+ORCID: 0009-0006-8168-9648 | Email: 0_0@0thernes.art | Web: https://0thernes.art | GitHub: https://github.com/0thernes
+Version: 1.0.0 | Date: 2026-12-06 | Code License: Apache-2.0 | Docs/Manuscript/Datasets License: CC-BY-4.0
+Status: Independent Preprint & Formal Verification Technical Report (Not peer reviewed; 0/1,900 Mega-Atlas problems retired)
+
+## Summary of Audited Corpus (Pinned Commit)
+- Upstream repository: `lefttosolve2/open-math-agents` at commit `c9fb3b6d83a450096f4325113516a49ad83bf59a` (2026-12-06).
+- Total Lean files scanned: `110,151` (`47,837` proofs, `38,808` statements, `23,506` reductions).
+- Confirmed `content/open_review.json` entries: `3,099` (`3,098` with live proof file, `1` missing HTTP 404: `opg-alexas-conjecture-on-primality`).
+- Wild exploits detected on `main`: `0` across all `71,343` merged proof and reduction files.
+- Confirmed degenerate/golf-corrupted proofs: `mo-107437`, `mo-217457`, `mo-298064`, `mo-331165`, `mo-237999`.
+- Calibration controls confirmed valid (not errata): `mo-172684`, `mo-196390`.
+- Static-gate findings: `tools/prooflen.py` (delimited-identifier length spoofing, public), `tools/lint.py` line 600 (`**` exponentiation DoS in `eval`, public), plus one pre-compile lexer-mode finding strictly embargoed outside this public repository per upstream `SECURITY.md`.
+
+## Six Linked Zero-Mathlib Lean 4.35.0 Formal Modules (Zero Classical.choice, Zero sorry)
+- `lean/LtsSpectralAtlas/Link1_ZhangBlockMatrix.lean`: Exact Hurwitz curve `H_Zhang(R,u,y) = (3u^2+R^2)y^2 - u^2(R+u)^2`, unit-circle factorization `2u(R-u)(2u^2+R^2)`, constructive `C_4` `+-i` eigenvectors, Lucas characteristic polynomial `(s+1)^(2n) - L_n(s) + 1`, exact `C_5` Hurwitz minor `H_7 = -19,411,405,625 < 0`.
+- `lean/LtsSpectralAtlas/Link2_DirectedLaplacian.lean`: Exact bidirectional PSD <=> Eulerian theorem for arbitrary `n`, constructive strong connectivity => `dim ker = 1`, explicit `5x5` no-zero-row weakly-connected matrix `mat5` with `dim ker = 2`.
+- `lean/LtsSpectralAtlas/Link3_SymMatrixTraceBias.lean`: Invertible shear congruence `P_c` shifting trace by `+2c(u.v)`, char-2 `1^T M 1 == tr(M) mod 2`, odd-dim `eps_q`-independence, zero-sum conservation `G_{q,m}(1)=0`, universal sign violations for all odd `q`, exhaustive kernel check over `F_2, F_3, F_5`.
+- `lean/LtsSpectralAtlas/Link4_SolenoidalCurrents.lean`: Exact 1-jet PDE equivalence `div(rho(B x v)) = 0 forall B != 0 <=> curl(rho v) = 0`, infinite smooth rational everywhere-orthogonal counterexample family `rho_alpha = 1 + alpha^2 x^2`, `v = (0, beta/(1 + alpha^2 x^2), 0)`.
+- `lean/LtsSpectralAtlas/Link5_InsuranceDeterminants.lean`: Explicit 3-atom strictly non-degenerate dependent law refuting both monotonicity conjuncts (`D_3 = 7/3 < 3 = D_2`, `D_tilde_1 = -7/4 > -2 = D_tilde_0`) vs independent `Bern(1/2)^3` ratio-7 growth.
+- `lean/LtsSpectralAtlas/Link6_LexerSoundness.lean`: Abstract 6-state lexer automaton proving missing char-mode unsoundness, unbounded delimited-identifier length spoofing (`1` vs `N+3`), and universal idempotence of `completeStrip`.
+
+## Multi-Kernel & Polyglot Receipts
+- Lean theorem inventory: `90` public theorems (`68` library + `22` Palomar signature matches), `38/38` `VerifyAxioms.lean` declarations strictly in `[]` or `[propext, Quot.sound]`.
+- Six independent Lean kernels PASS: `lean 4.35.0`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified` (`58,832` decls), `con-ron --verified` (`58,832` decls), `nanoda_bin` (`60,301` decls, 0 type errors); dual live negative tamper checks BOTH CAUGHT.
+- Nine polyglot engines PASS: ISO C11 + Win64 x86-64 NASM ASM, ISO C++20, Safe Rust (`#![forbid(unsafe_code)]`), Zig 0.17, Exact Python (`Fraction`), Eshkol AOT native binary, Tsotchke Moonlab WASM (`numerical_approximation`), Tsotchke QGTL C11 (`numerical_approximation`), Tsotchke QRNG deterministic 64-bit mixer (`120,000` trials, `0` failures).
+- Five-way bit-exact canonical FNV-1a64 parity digest: `70b782493fb2c2c6` over `231,592` finite-field symmetric matrices and `4,096` loopless 4-vertex digraphs.

@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/audit-repo.sh and Audit-Repo.ps1.
+standard: "1.2.0"
+name: "lts-spectral-errata-atlas"
+description: "Reproducible three-site forensic audit of Left to Solve paired with six linked zero-Mathlib, zero-Classical.choice Lean 4.35.0 structural theorems verified across 6 Lean kernels and 9 polyglot engines."
+owner: "Alexander Stephen Donahue"
+year: 2026
+project_type: research
+stack: [python, rust, c-cpp, zig, node, other]
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A01: {status: done}
+  A02: {status: done}
+  A03: {status: done}
+  A04: {status: done}
+  A05: {status: done}
+  A06: {status: done}
+  A07: {status: done}
+  A08: {status: done}
+  A09: {status: done}
+  A10: {status: done}
+  A11: {status: done}
+  A12: {status: done}
+  A13: {status: done}
+  A14: {status: done}
+  A15: {status: done}
+  A16: {status: done}
+  A17: {status: done}
+  A18: {status: done}
+  A19: {status: done, note: "About description and GitHub topics recorded in CITATION.cff and .zenodo.json; ready to apply on push."}
+  A20: {status: done}
+  A21: {status: done}
+  A22: {status: done}
+  A23: {status: done}
+  A24: {status: done}
+  A25: {status: done}
+  A26: {status: done}
+  A27: {status: done}
+  A28: {status: done}
+  A29: {status: done}
+  A30: {status: done}
+  A31: {status: done}
+  A32: {status: done}
+  A33: {status: done}
+  A34: {status: n/a, note: "Not a long-running service (flags.service: false)."}
+  A35: {status: done}
+  A36: {status: n/a, note: "Not deployed as a live service (flags.deployed: false)."}
+  A37: {status: n/a, note: "No speed or latency claims made (flags.perf: false)."}
+  A38: {status: n/a, note: "No interactive GUI/web UI (flags.ui: false)."}
+  A39: {status: done}
+  A40: {status: n/a, note: "Repository ships zero AI models or AI API calls (flags.ai: false)."}
+  A41: {status: done}
+  A42: {status: done}
+  A43: {status: done}
+  A44: {status: done}
+  A45: {status: n/a, note: "Processes zero personal data (flags.personal_data: false)."}
+  B01: {status: done}
+  B02: {status: done}
+  B03: {status: done, note: "Bit-exact 5-way FNV-1a64 determinism (70b782493fb2c2c6) and byte-identical arXiv clean-room PDF (350,555 bytes)."}
+  B04: {status: done}
+  B05: {status: done, note: "Falsifiable pytest suite in tests/test_all.py plus 6 Lean kernels and 9 polyglot engines."}
+  B06: {status: done, note: "Dual live negative Lean tamper checks (sorry injection + lemma deletion), Lean AdversarialTests.lean, and pytest negative/embargo/LLC tests."}
+  B07: {status: done, note: "Regression tests added for every fixed bug in HARDENING_LOG.md (including __pycache__ embargo regex and legal attribution hygiene)."}
+  B08: {status: done, note: "Golden 5-way FNV-1a64 parity digest 70b782493fb2c2c6, verbatim axiom receipt results/lean_axioms_verbatim.txt, and sym_matrix_bias_table.json."}
+  B09: {status: n/a, note: "No external network API contract exposed (flags.api: false)."}
+  B10: {status: done}
+  B11: {status: done, note: "5-way differential cross-check across C11+ASM, C++20, Safe Rust, Zig 0.17, and Python Fraction plus Eshkol AOT."}
+  B12: {status: done, note: "Exact Python Fraction oracle + Lean 4.35.0 formal core serve as independent reference oracles."}
+  B13: {status: done}
+  B14: {status: done, note: "Shear-congruence trace shift invariance, undirected real-spectrum stability, and 6-state lexer strip idempotence tested polymorphically."}
+  B15: {status: n/a, note: "Finite domains exhaustively enumerated (231,592 sym matrices + 4,096 digraphs) alongside Hypothesis property fuzzing and 120,000 deterministic mixer trials."}
+  B16: {status: done}
+  B17: {status: done}
+  B18: {status: done}
+  B19: {status: n/a, note: "Strictly sequential deterministic verification executables (flags.concurrent: false)."}
+  B20: {status: done, note: "Exact integer/rational Layer 1 & Layer 2 arithmetic separated from IEEE-754 float64 Layer 3 Moonlab/QGTL diagnostics (residuals <= 1.90e-8)."}
+  B21: {status: n/a, note: "Not a networked runtime service (flags.service: false)."}
+  B22: {status: done}
+  B23: {status: n/a, note: "Automaton state-machine properties proved universally for arbitrary stream length in Lean 4 kernel rather than finite-state TLA+/Alloy."}
+  B24: {status: done, note: "Zero-Mathlib, zero-Classical.choice Lean 4.35.0 formal core (90 public theorems) + Safe Rust #![forbid(unsafe_code)]."}
+  B25: {status: n/a, note: "Safe Rust forbids unsafe code and all native engines are differentially checked bit-for-bit against Lean and Python exact oracles."}
+  B26: {status: n/a, note: "No performance/speedup claims made (flags.perf: false)."}
+  B27: {status: n/a, note: "No performance tracking claims made (flags.perf: false)."}
+  B28: {status: done, note: "Explicit calibration negative controls (mo-172684, mo-196390) and deterministic seeded QRNG-mixer trials (120,000 trials, 0 failures)."}
+  B29: {status: n/a, note: "Audit census is an exact complete population scan (110,151/110,151 files, 231,592/231,592 matrices), not sampled hypothesis testing."}
+  B30: {status: n/a, note: "Exact population counts and algebraic theorems require zero sampling confidence intervals; QGTL float64 spread +-1.90e-8 is reported directly."}
+  B31: {status: n/a, note: "No multiple-comparison statistical p-value fishing; exact algebraic/census results only."}
+  B32: {status: done}
+  B33: {status: n/a, note: "Trains zero ML models (flags.ml: false)."}
+  B34: {status: n/a, note: "Ships zero AI models or LLM API calls (flags.ai: false)."}
+  B35: {status: done}
+  B36: {status: done}
+  B37: {status: done}
+  B38: {status: done}
+  B39: {status: done}
+  B40: {status: done}
+  B41: {status: done}
+  B42: {status: done}
+  B43: {status: done}
+  B44: {status: done}
+  B45: {status: done}

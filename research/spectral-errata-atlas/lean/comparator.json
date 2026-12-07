@@ -1,0 +1,33 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "LtsSpectralAtlas.Palomar.prove_l1a_lts_degenerate_witness",
+    "LtsSpectralAtlas.Palomar.prove_l1b_zhang_universal_quadratic_pencil",
+    "LtsSpectralAtlas.Palomar.prove_l1c_zhang_exact_hurwitz_boundary",
+    "LtsSpectralAtlas.Palomar.prove_l1d_zhang_unit_circle_factorization",
+    "LtsSpectralAtlas.Palomar.prove_l1e_zhang_unit_circle_sign_dichotomy",
+    "LtsSpectralAtlas.Palomar.prove_l1f_zhang_undirected_real_spectrum_stable",
+    "LtsSpectralAtlas.Palomar.prove_l1g_c4_nondegenerate_eigenvector_refutation",
+    "LtsSpectralAtlas.Palomar.prove_l1h_c5_charpoly_and_hurwitz_obstruction",
+    "LtsSpectralAtlas.Palomar.prove_l2a_psd_iff_eulerian",
+    "LtsSpectralAtlas.Palomar.prove_l2b_strongly_connected_kernel_dim_one",
+    "LtsSpectralAtlas.Palomar.prove_l2c_weakly_connected_no_zero_row_kernel_dim_two",
+    "LtsSpectralAtlas.Palomar.prove_l3a_congruence_orbit_and_trace_shift",
+    "LtsSpectralAtlas.Palomar.prove_l3b_char2_trace_bilinear_identity",
+    "LtsSpectralAtlas.Palomar.prove_l3c_odd_dim_pair_factorization",
+    "LtsSpectralAtlas.Palomar.prove_l3d_universal_sign_violations",
+    "LtsSpectralAtlas.Palomar.prove_l3e_exhaustive_finite_field_certificates",
+    "LtsSpectralAtlas.Palomar.prove_l4a_berger_divergence_iff_curl_free",
+    "LtsSpectralAtlas.Palomar.prove_l4b_berger_infinite_nondegenerate_orthogonal_family",
+    "LtsSpectralAtlas.Palomar.prove_l5a_nondegenerate_strict_refutation",
+    "LtsSpectralAtlas.Palomar.prove_l5b_independent_bern_half_geometric_growth",
+    "LtsSpectralAtlas.Palomar.prove_l6a_naive_strip_unsound_and_unbounded_spoofing",
+    "LtsSpectralAtlas.Palomar.prove_l6b_complete_strip_idempotent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

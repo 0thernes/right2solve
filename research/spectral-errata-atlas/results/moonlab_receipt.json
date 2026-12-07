@@ -1,0 +1,39 @@
+{
+  "engine": "Tsotchke Moonlab WASM (MIT)",
+  "epistemic_label": "numerical_approximation",
+  "status": "PASS",
+  "pinned_sha256": {
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "c4_shift_basis_verified": true,
+  "c4_fourier_eigenstates": [
+    {
+      "k": 0,
+      "mu_re": 1,
+      "mu_im": 0,
+      "max_err": 0
+    },
+    {
+      "k": 1,
+      "mu_re": 0,
+      "mu_im": 1,
+      "max_err": 1.2246467991473532e-16
+    },
+    {
+      "k": 2,
+      "mu_re": -1,
+      "mu_im": 0,
+      "max_err": 2.4492935982947064e-16
+    },
+    {
+      "k": 3,
+      "mu_re": 0,
+      "mu_im": -1,
+      "max_err": 3.6739403974420594e-16
+    }
+  ],
+  "max_fourier_residual": 3.6739403974420594e-16,
+  "zhang_block_c4_neg_i_residual": 0,
+  "zhang_block_c4_pos_i_residual": 0
+}

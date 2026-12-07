@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you cite this audit, formal library, or preprint, please use the metadata below."
+type: software
+title: "The Spectral Errata Atlas: Reproducible Forensic Audit of Left to Solve and Six Linked Machine-Checked Structural Theorems"
+version: "1.0.0"
+date-released: "2026-12-06"
+url: "https://github.com/0thernes/lts-spectral-errata-atlas"
+repository-code: "https://github.com/0thernes/lts-spectral-errata-atlas"
+license: Apache-2.0
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "spectral graph theory"
+  - "finite fields"
+  - "symmetric matrices"
+  - "directed Laplacian"
+  - "solenoidal vector fields"
+  - "forensic audit"
+  - "Left to Solve"

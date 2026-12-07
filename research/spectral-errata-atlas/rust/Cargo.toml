@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "lts-spectral-errata-atlas"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[[bin]]
+name = "atlas_rust_oracle"
+path = "src/main.rs"

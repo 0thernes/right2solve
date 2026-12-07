@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lts-spectral-errata-atlas"
+version = "1.0.0"
+description = "Reproducible forensic audit of Left to Solve and six linked zero-Mathlib Lean 4.35.0 theorems verified across 6 Lean kernels and 9 polyglot engines."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "Alexander Stephen Donahue", email = "0_0@0thernes.art"}
+]
+dependencies = [
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+  "pytest>=8.0",
+  "hypothesis>=6.0",
+  "jsonschema>=4.0",
+  "PyYAML>=6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+strict = false
+ignore_missing_imports = true

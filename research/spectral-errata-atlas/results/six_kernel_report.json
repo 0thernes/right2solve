@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "project": "LtsSpectralAtlas",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_4_35_0_core": {
+      "status": "PASS",
+      "seconds": 0.337
+    },
+    "leanchecker_fresh": {
+      "status": "PASS",
+      "target": "PalomarSolution",
+      "seconds": 142.581
+    },
+    "leanchecker_paranoid_fresh": {
+      "status": "PASS",
+      "target": "PalomarSolution",
+      "seconds": 154.901
+    },
+    "con_leche_verified": {
+      "status": "PASS",
+      "seconds": 33.035,
+      "stdout": "con-leche: accepted 58832 declarations (--verified)"
+    },
+    "con_ron_verified": {
+      "status": "PASS",
+      "seconds": 21.395,
+      "stdout": "con-ron: accepted 58832 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "status": "PASS",
+      "seconds": 119.889,
+      "stdout": "Checked 60301 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    }
+  },
+  "theorem_inventory": {
+    "library_public_theorems": 68,
+    "palomar_solution_theorems": 22,
+    "total_public_theorems": 90,
+    "per_module": {
+      "AdversarialTests.lean": 6,
+      "Core.lean": 20,
+      "Link1_ZhangBlockMatrix.lean": 8,
+      "Link2_DirectedLaplacian.lean": 7,
+      "Link3_SymMatrixTraceBias.lean": 9,
+      "Link4_SolenoidalCurrents.lean": 5,
+      "Link5_InsuranceDeterminants.lean": 3,
+      "Link6_LexerSoundness.lean": 4,
+      "NonVacuity.lean": 6
+    }
+  },
+  "axioms_audit": {
+    "status": "PASS",
+    "audited_declarations": 38,
+    "zero_classical_choice": true,
+    "zero_sorryAx": true,
+    "zero_native_decide": true,
+    "max_axiom_ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sha256_verbatim": "12dff0c123e2318f02d5bf8b2ee1324255204a64cb4b95d1b41f8d679ed60fbd"
+  },
+  "palomar_check": {
+    "status": "PASS",
+    "challenge_lines": 220,
+    "challenge_bytes": 12620,
+    "matched_theorems": 22,
+    "zero_sorry_in_solution": true
+  },
+  "tamper_test_sorry": {
+    "status": "PASS",
+    "injected_fault": "Replaced prove_l3c_odd_dim_pair_factorization body with `by sorry`",
+    "detected_sorryAx": true,
+    "detected_nonzero_exit": false
+  },
+  "tamper_test_delete": {
+    "status": "PASS",
+    "deleted_symbol": "LtsSpectralAtlas.Link3.coeff_mul_pair_cancel",
+    "returncode": 1,
+    "seconds": 49.158
+  },
+  "leanexport_ndjson_mib": 336.115,
+  "leanexport_seconds": 35.312,
+  "passed_kernel_count": 6,
+  "passed_kernels": [
+    "lean_4_35_0_core",
+    "leanchecker_fresh",
+    "leanchecker_paranoid_fresh",
+    "con_leche_verified",
+    "con_ron_verified",
+    "nanoda_bin"
+  ]
+}

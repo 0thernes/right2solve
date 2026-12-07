@@ -1,0 +1,15 @@
+# lts-spectral-errata-atlas
+
+> Reproducible forensic errata audit of Left to Solve (commit `c9fb3b6d`, Dec 6, 2026) paired with six linked zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 mathematical theorems independently verified across six Lean kernels and nine polyglot verification engines.
+
+## Core Entry Points
+- [README.md](README.md): Overview, quickstart, verbatim `#print axioms` receipts, and epistemic boundaries.
+- [AGENTS.md](AGENTS.md): Canonical build rules, hard invariants, and one-word commands.
+- [CLAIMS.md](CLAIMS.md): Claim-to-artifact ledger with explicit falsification criteria.
+- [LIMITATIONS.md](LIMITATIONS.md): Scope boundaries, epistemic separation, and open extensions.
+- [REPLICATION.md](REPLICATION.md): Step-by-step clean-clone verification protocol.
+- [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md): Literal statement-to-Lean fidelity audit.
+- [INDEX.md](INDEX.md): Complete repository index and hardening pass inventory.
+- [blueprint/README.md](blueprint/README.md): Paper theorem to Lean declaration dependency map.
+- [paper/main.tex](paper/main.tex): Publication AMS-LaTeX white paper (`dist/Donahue_2026_lts_spectral_errata_atlas.pdf`).
+- [outreach/README.md](outreach/README.md): Constructive upstream errata reports and defensive checker diffs.

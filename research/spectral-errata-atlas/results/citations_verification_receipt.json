@@ -1,0 +1,157 @@
+{
+  "crossref": {
+    "hurwitz1895": {
+      "doi": "10.1007/bf01446812",
+      "title": "Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt",
+      "authors": [
+        "A. Hurwitz"
+      ],
+      "year": 1895,
+      "container": "Mathematische Annalen",
+      "volume": "46",
+      "issue": "2",
+      "page": "273-284",
+      "retracted": false,
+      "status": "VERIFIED_CROSSREF"
+    },
+    "carlitz1954": {
+      "doi": "10.1215/s0012-7094-54-02114-6",
+      "title": "Representations by quadratic forms in a finite field",
+      "authors": [
+        "L. Carlitz"
+      ],
+      "year": 1954,
+      "container": "Duke Mathematical Journal",
+      "volume": "21",
+      "issue": "1",
+      "page": "",
+      "retracted": false,
+      "status": "VERIFIED_CROSSREF"
+    },
+    "macwilliams1969": {
+      "doi": "10.1080/00029890.1969.12000160",
+      "title": "Orthogonal Matrices Over Finite Fields",
+      "authors": [
+        "Jessie MacWilliams"
+      ],
+      "year": 1969,
+      "container": "The American Mathematical Monthly",
+      "volume": "76",
+      "issue": "2",
+      "page": "152-164",
+      "retracted": false,
+      "status": "VERIFIED_CROSSREF"
+    },
+    "fiedler1973": {
+      "doi": "10.21136/cmj.1973.101168",
+      "title": "Algebraic connectivity of graphs",
+      "authors": [
+        "Miroslav Fiedler"
+      ],
+      "year": 1973,
+      "container": "Czechoslovak Mathematical Journal",
+      "volume": "23",
+      "issue": "2",
+      "page": "298-305",
+      "retracted": false,
+      "status": "VERIFIED_CROSSREF"
+    },
+    "chung2005": {
+      "doi": "10.1007/s00026-005-0237-z",
+      "title": "Laplacians and the Cheeger Inequality for Directed Graphs",
+      "authors": [
+        "Fan Chung"
+      ],
+      "year": 2005,
+      "container": "Annals of Combinatorics",
+      "volume": "9",
+      "issue": "1",
+      "page": "1-19",
+      "retracted": false,
+      "status": "VERIFIED_CROSSREF"
+    },
+    "demoura2021": {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "authors": [
+        "Leonardo de Moura",
+        "Sebastian Ullrich"
+      ],
+      "year": 2021,
+      "container": "Lecture Notes in Computer Science",
+      "volume": "",
+      "issue": "",
+      "page": "625-635",
+      "retracted": false,
+      "status": "VERIFIED_CROSSREF"
+    },
+    "horn_johnson2012": {
+      "doi": "10.1017/cbo9781139020411",
+      "title": "Matrix Analysis",
+      "authors": [
+        "Roger A. Horn",
+        "Charles R. Johnson"
+      ],
+      "year": 2012,
+      "container": "",
+      "volume": "",
+      "issue": "",
+      "page": "",
+      "retracted": false,
+      "status": "VERIFIED_CROSSREF"
+    }
+  },
+  "mathoverflow": {
+    "mo-331165": {
+      "question_id": 331165,
+      "title": "Solution of equation on vector field",
+      "owner_display_name": "Raphael J.F. Berger",
+      "link": "https://mathoverflow.net/questions/331165/solution-of-equation-on-vector-field",
+      "creation_date": 1557457224,
+      "is_answered": false,
+      "answer_count": 0,
+      "status": "VERIFIED_MATHOVERFLOW_API"
+    },
+    "mo-217457": {
+      "question_id": 217457,
+      "title": "Is this 2x2 determinant sequence positive and increasing?",
+      "owner_display_name": "Fancier of Mathematica",
+      "link": "https://mathoverflow.net/questions/217457/is-this-2x2-determinant-sequence-positive-and-increasing",
+      "creation_date": 1441381297,
+      "is_answered": false,
+      "answer_count": 0,
+      "status": "VERIFIED_MATHOVERFLOW_API"
+    },
+    "mo-298064": {
+      "question_id": 298064,
+      "title": "Trace of Symmetric matrices in fixed rank",
+      "owner_display_name": "Singh",
+      "link": "https://mathoverflow.net/questions/298064/trace-of-symmetric-matrices-in-fixed-rank",
+      "creation_date": 1523963329,
+      "is_answered": false,
+      "answer_count": 0,
+      "status": "VERIFIED_MATHOVERFLOW_API"
+    },
+    "mo-237999": {
+      "question_id": 237999,
+      "title": "non-symmetric weak diagonal-dominant matrix, no decoupling: (a) is positive semi-definite? (b) has dim(ker)=1?",
+      "owner_display_name": "Skrodde",
+      "link": "https://mathoverflow.net/questions/237999/non-symmetric-weak-diagonal-dominant-matrix-no-decoupling-a-is-positive-semi",
+      "creation_date": 1462352734,
+      "is_answered": false,
+      "answer_count": 0,
+      "status": "VERIFIED_MATHOVERFLOW_API"
+    },
+    "mo-107437": {
+      "question_id": 107437,
+      "title": "Eigenvalues of a special block matrix associated with strongly connected graph",
+      "owner_display_name": "Zhang Changhe",
+      "link": "https://mathoverflow.net/questions/107437/eigenvalues-of-a-special-block-matrix-associated-with-strongly-connected-graph",
+      "creation_date": 1347946824,
+      "is_answered": true,
+      "answer_count": 3,
+      "status": "VERIFIED_MATHOVERFLOW_API"
+    }
+  },
+  "retraction_screen": "ALL_CLEAR"
+}
