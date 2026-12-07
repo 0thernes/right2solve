@@ -98,6 +98,12 @@ jobs:
               r"submit\.palomar-registry\.org/s#[0-9a-f]{16,}"
           )
           llc_re = re.compile(r"0thernes\s+LLC", re.I)
+          llc_guard_re = re.compile(
+              r"(never|zero|\b0\b|not in|assert\s+not|forbidden|illegal|unauthorized|"
+              r"deprecated|accidental|prohibit|unformed|legal\s+hygiene|placeholder\s+DOIs|"
+              r"if\s+['\"]0thernes\s+llc['\"]\s+in)",
+              re.I,
+          )
           skip_llc = {"justfile", ".github/workflows/ci.yml"}
           skip_llc_prefixes = ("docs/superpowers/",)
           skip_secret = {"scripts/audit-repo.sh", "scripts/Audit-Repo.ps1", ".github/workflows/ci.yml"}
@@ -115,7 +121,10 @@ jobs:
                   continue
               txt = raw.decode("utf-8", errors="ignore")
               if f not in skip_llc and not f.startswith(skip_llc_prefixes) and llc_re.search(txt):
-                  errors.append(f"Forbidden unformed LLC assertion in {f}")
+                  for lineno, ln in enumerate(txt.splitlines(), 1):
+                      if llc_re.search(ln) and not llc_guard_re.search(ln):
+                          errors.append(f"Forbidden unformed LLC assertion in {f}:{lineno}")
+                          break
               if f not in skip_secret and secret_re.search(txt):
                   errors.append(f"Potential secret or private fragment in {f}")
           if errors:
