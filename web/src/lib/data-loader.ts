@@ -25,7 +25,7 @@ import {
   type WebForensicsBaseline,
 } from "@/lib/schemas";
 
-export const APP_VERSION = "1.2.0";
+export const APP_VERSION = "1.3.0";
 export const PROCESS_STARTED_AT_MS = Date.now();
 
 /**
@@ -35,7 +35,7 @@ export const PROCESS_STARTED_AT_MS = Date.now();
 export const EXPECTED_DATASET_SHA256: Readonly<Record<string, string>> = Object.freeze({
   "audit.json": "b06a649d188cee93f7d0d0a887c8e2a1309fadc7d4a8d03aab649a6ca66e0916",
   "explorer.json": "7d19d75269848100926d186fd6a8751509008e77567a321442443202eb390e09",
-  "lts_errata.json": "3656681a4e5424874f9195cc42cf5d4da2e7c2a8950e71c1711f51b02afad99a",
+  "lts_errata.json": "93d4440a59251cea90b44d222ce5853204006b3093b3a3c87edf21bca61f88a0",
   "scorecard.json": "3ec6987566dd3150fc743919a72dc0aec68ab4c778b330e2a5271dfa570ec7e4",
   "solvers.json": "d1fa6fd2d3f73ba515cae0f333058605b85d91eba6501a33bf9645fb686896a5",
   "web_forensics_baseline.json":

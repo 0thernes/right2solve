@@ -1,0 +1,68 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+import AutoImplicitCovering
+import Solution
+import PalomarSolution
+
+-- Link 1: Ghost-Filter Soundness & `tools/check.sh` `autoImplicit` Audit
+#print axioms AutoImplicitCovering.GhostFilterSoundness.frequently_pure_iff
+#print axioms AutoImplicitCovering.GhostFilterSoundness.frequently_atTop_iff
+#print axioms AutoImplicitCovering.GhostFilterSoundness.unrestricted_ghost_filter_always_false
+#print axioms AutoImplicitCovering.GhostFilterSoundness.proper_ghost_filter_collapses_to_universal
+#print axioms AutoImplicitCovering.GhostFilterSoundness.ghost_filter_refuted_by_single_point
+#print axioms AutoImplicitCovering.GhostFilterSoundness.atTop_strictly_weaker_than_ghost_filter
+#print axioms AutoImplicitCovering.GhostFilterSoundness.lts_check_sh_ghost_vulnerability_and_repair
+
+-- Link 2: Erdős Problem #689 CRT Cyclic-Window Primorial-Waste Double-Covering Obstruction
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.isPrimeB_iff
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.resCount_le_ceil
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.sum_hitCount_swap
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.twoCoverable_implies_bareCapacity_ge
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.twoCoverable_implies_split_bound
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.winSum_period_invariant
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.winSum_div_mod
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.checkSlide2D_sound
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.effSum_P3_eq_winSum
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.effSum_P4_eq_winSum
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.effSum_P5_eq_winSum
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.primorial_waste_exact_constants
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.erdos689_bare_tight_137_killed_by_P3
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.erdos689_full_period_210_via_P4
+#print axioms AutoImplicitCovering.Erdos689PrimeCovering.erdos689_unconditional_impossibility_1_to_232
+
+-- Link 3: Erdős Problem #222 Constructive Bambah–Chowla & Certified Record Gaps
+#print axioms AutoImplicitCovering.BambahChowlaAndTwoSquares.isSumTwoSqUpTo_iff
+#print axioms AutoImplicitCovering.BambahChowlaAndTwoSquares.no_sum_two_sq_mod4_eq3
+#print axioms AutoImplicitCovering.BambahChowlaAndTwoSquares.bambah_chowla_universal_bound
+#print axioms AutoImplicitCovering.BambahChowlaAndTwoSquares.isExactGap_of_bool
+#print axioms AutoImplicitCovering.BambahChowlaAndTwoSquares.erdos222_record_gaps_certified
+
+-- Link 4: Strassen 7 & Laderman 23 Universal Bilinear Identities & Wave-6 Soundness
+#print axioms AutoImplicitCovering.Wave6KnownAndAlgebra.evalBilinear_eq_of_check
+#print axioms AutoImplicitCovering.Wave6KnownAndAlgebra.strassen_7_universal_identity
+#print axioms AutoImplicitCovering.Wave6KnownAndAlgebra.laderman_23_universal_identity
+#print axioms AutoImplicitCovering.Wave6KnownAndAlgebra.interval_bound_leaves_value_undetermined
+#print axioms AutoImplicitCovering.Wave6KnownAndAlgebra.bernoulli_nat_ineq
+#print axioms AutoImplicitCovering.Wave6KnownAndAlgebra.periodic_shift_invariance
+
+-- Link 5: Live 49,570-Row LTS Census & Non-Vacuity / Adversarial Checks
+#print axioms AutoImplicitCovering.LiveCensus49570.live_census_exact_conservation
+#print axioms AutoImplicitCovering.LiveCensus49570.live_census_non_open_exceeds_899_permille
+#print axioms AutoImplicitCovering.LiveCensus49570.top25_zero_open_skew_exceeds_twice_all_open
+#print axioms AutoImplicitCovering.LiveCensus49570.aist_downgrade_and_wave6_audit_totals
+#print axioms AutoImplicitCovering.NonVacuityAndAdversarial.nonvacuity_primes_and_filters
+#print axioms AutoImplicitCovering.NonVacuityAndAdversarial.adversarial_erdos689_ghost_refutation
+#print axioms AutoImplicitCovering.NonVacuityAndAdversarial.adversarial_two_squares_checks
+#print axioms AutoImplicitCovering.NonVacuityAndAdversarial.adversarial_primorial_thresholds
+
+-- Solution & Palomar Headline Theorems
+#print axioms AutoImplicitCovering.Solution.target_link1_ghost_filter_soundness
+#print axioms AutoImplicitCovering.Solution.target_link2_erdos689_primorial_waste
+#print axioms AutoImplicitCovering.Solution.target_link3_bambah_chowla_and_record_gaps
+#print axioms AutoImplicitCovering.Solution.target_link4_bilinear_rank_and_wave6
+#print axioms AutoImplicitCovering.Solution.target_link5_live_census_49570
+#print axioms Palomar.main_link1_ghost_filter_soundness
+#print axioms Palomar.main_link2_erdos689_primorial_waste
+#print axioms Palomar.main_link3_bambah_chowla_and_record_gaps
+#print axioms Palomar.main_link4_bilinear_rank_and_wave6
+#print axioms Palomar.main_link5_live_census_49570

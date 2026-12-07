@@ -19,7 +19,7 @@ export const NAV_ROUTES: readonly NavRouteItem[] = [
   { href: "/", label: "Overview", shortLabel: "Deck" },
   { href: "/scorecard", label: "Scorecard", shortLabel: "ORMEC" },
   { href: "/audit", label: "War Room", shortLabel: "R7 (52)" },
-  { href: "/errata", label: "Errata", shortLabel: "31 Live" },
+  { href: "/errata", label: "Errata", shortLabel: "43 Live" },
   { href: "/explorer", label: "Corpus", shortLabel: "Corpus" },
   { href: "/forensics", label: "Forensics", shortLabel: "Web/SRE" },
   { href: "/paper", label: "Paper", shortLabel: "PDF" },

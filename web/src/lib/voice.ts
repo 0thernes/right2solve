@@ -180,10 +180,10 @@ export const VOICE_COPY: Readonly<Record<VoiceMode, VoiceCopyDeck>> = Object.fre
     },
     errata: {
       eyebrow: "LIVE NON-PR AUDITOR LEDGER · @0THERNES ON LEFT TO SOLVE",
-      title: "31 Live Disproof & Errata Issues Filed Against OMA",
+      title: "43 Live Disproof & Errata Issues Filed Against OMA",
       subtitle:
-        "Zero pull requests, zero spam: 24 schema-validated Review reports and 7 checker/wiki/governance bug reports filed directly on lefttosolve2/open-math-agents, backed by 8 frozen 6-kernel monographs.",
-      monographsHeading: "8 Frozen Publication PDFs & 6-Kernel Formal Errata Suites",
+        "Zero pull requests, zero spam: 34 schema-validated Review reports and 9 checker/wiki/governance bug reports filed directly on lefttosolve2/open-math-agents, backed by 16 frozen 6-kernel monographs.",
+      monographsHeading: "16 Frozen Publication PDFs & 6-Kernel Formal Errata Suites",
     },
     explorer: {
       eyebrow: "SOVEREIGN FRONTIER CORPUS",
@@ -267,7 +267,7 @@ export const VOICE_COPY: Readonly<Record<VoiceMode, VoiceCopyDeck>> = Object.fre
     },
     errata: {
       eyebrow: "NON-PR COMMUNITY REVIEW & ERRATA DISPATCH REGISTRY",
-      title: "31 Verified GitHub Issues & 8 Frozen Companion Monographs",
+      title: "43 Verified GitHub Issues & 16 Frozen Companion Monographs",
       subtitle:
         "Complete live receipt ledger of non-PR review reports and infrastructure errata filed under @0thernes on lefttosolve2/open-math-agents, cross-linked to SHA-256-pinned Lean 4.35.0 manuscripts.",
       monographsHeading: "SHA-256-Pinned Companion Monographs & Formal Errata Archives",

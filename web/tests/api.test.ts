@@ -220,24 +220,24 @@ describe("Backend API Contracts, Byte Budgets, Failure Injection & Security Hard
     expect(spacedRes.status).toBe(200);
   });
 
-  it("GET /api/errata returns 31 live @0thernes non-PR issues & 8 monographs < 25 KB and filters cleanly", async () => {
+  it("GET /api/errata returns 43 live @0thernes non-PR issues & 16 monographs < 45 KB and filters cleanly", async () => {
     const res = await getErrata(makeRequest("/api/errata"));
     const raw = await res.text();
     expect(res.status).toBe(200);
-    expect(Buffer.byteLength(raw, "utf8")).toBeLessThan(25 * 1024);
+    expect(Buffer.byteLength(raw, "utf8")).toBeLessThan(45 * 1024);
 
     const parsed = LtsErrataResponseSchema.parse(JSON.parse(raw));
     expect(parsed.handle).toBe("0thernes");
-    expect(parsed.summary.total_issues).toBe(31);
+    expect(parsed.summary.total_issues).toBe(43);
     expect(parsed.summary.pull_requests_submitted).toBe(0);
-    expect(parsed.summary.frozen_monographs).toBe(8);
-    expect(parsed.issues).toHaveLength(31);
-    expect(parsed.monographs).toHaveLength(8);
+    expect(parsed.summary.frozen_monographs).toBe(16);
+    expect(parsed.issues).toHaveLength(43);
+    expect(parsed.monographs).toHaveLength(16);
 
     const loopholeRes = await getErrata(makeRequest("/api/errata?category=loophole"));
     expect(loopholeRes.status).toBe(200);
     const loopholes = LtsErrataResponseSchema.parse(await loopholeRes.json());
-    expect(loopholes.summary.total_issues).toBe(7);
+    expect(loopholes.summary.total_issues).toBe(11);
     expect(loopholes.issues.every((i) => i.category === "loophole")).toBe(true);
 
     const qRes = await getErrata(makeRequest("/api/errata?q=mo-474314"));

@@ -116,7 +116,7 @@ export function ErrataLedgerClient({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded border border-[#ff4d6d]/50 bg-[#7f0019]/35 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#f5f2f0] transition-colors hover:bg-[#dc143c]"
           >
-            <span>All 31 Live GitHub Issues</span>
+            <span>All 43 Live GitHub Issues</span>
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
         </div>

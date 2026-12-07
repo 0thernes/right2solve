@@ -12,11 +12,11 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Live LTS Disproof & Non-PR Errata Ledger (@0thernes)",
   description:
-    "31 live zero-PR GitHub Issues filed by @0thernes on lefttosolve2/open-math-agents (24 formal Review reports + 7 checker/wiki/governance errata) backed by 8 SHA-256-frozen 6-kernel monographs.",
+    "43 live zero-PR GitHub Issues filed by @0thernes on lefttosolve2/open-math-agents (34 formal Review reports + 9 checker/wiki/governance errata) backed by 16 SHA-256-frozen 6-kernel monographs.",
   path: "/errata",
   ogTitle: "Live LTS Disproof & Non-PR Errata Ledger (@0thernes) | right2solve",
   ogDescription:
-    "Interactive receipt ledger of 31 live @0thernes non-PR Review & Infra Issues on lefttosolve2/open-math-agents plus 8 frozen 6-kernel Lean 4.35.0 monographs.",
+    "Interactive receipt ledger of 43 live @0thernes non-PR Review & Infra Issues on lefttosolve2/open-math-agents plus 16 frozen 6-kernel Lean 4.35.0 monographs.",
 });
 
 export default function ErrataPage() {
@@ -66,7 +66,7 @@ export default function ErrataPage() {
         eyebrow="SHA-256-PINNED LIVE DISPATCH RECEIPTS"
         title="Interactive @0thernes Non-PR Audit & Errata Dispatch Ledger"
         subtitle="Every GitHub issue below was live-verified against lefttosolve2/open-math-agents and validated against tools/review_vote.py before submission."
-        badge="ZERO PRs · 31 LIVE"
+        badge="ZERO PRs · 43 LIVE"
       >
         <ErrataLedgerClient
           issues={errata.issues}

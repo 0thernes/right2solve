@@ -1,0 +1,350 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.9in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do:\do=\do\ }
+\usepackage[hidelinks,colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{RGB}{27,54,93}
+\definecolor{Crimson}{RGB}{178,34,52}
+\definecolor{BoxBg}{RGB}{244,247,251}
+
+% Allow clean line breaks inside long code identifiers without overfull hboxes
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\emergencystretch=2em
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Donahue (2026) --- Ghost-Filter Soundness \& Erd\H{o}s \#689}}
+\fancyhead[R]{\footnotesize\textsc{Preprint (Not Peer Reviewed)}}
+\fancyfoot[L]{\footnotesize Alexander Stephen Donahue \textbar{} ORCID \code{0009-0006-8168-9648}}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\title{\vspace{-2.0em}\textbf{Ghost-Filter \texttt{autoImplicit} Soundness,\\
+CRT Cyclic-Window Primorial-Waste Obstructions for Erd\H{o}s \#689,\\
+and a Six-Kernel Forensic Audit of Left to Solve}}
+
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, WA, USA\\
+\small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{\code{0009-0006-8168-9648}} \textbar{} \code{0_0@0thernes.art} \textbar{} \href{https://github.com/0thernes/right2solve}{\code{github.com/0thernes/right2solve}}}
+
+\date{\small December 7, 2026 \quad (\textit{Independent technical preprint --- not peer reviewed})}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent We combine a forensic soundness audit of the Left to Solve (\code{lefttosolve.com} / \code{lefttosolve2/open-math-agents}, commit \code{551425b8}, live snapshot \code{2026-12-07T20:35:42Z}) formal-proof benchmark with an original constructive obstruction for finite instances of Erd\H{o}s Problem~\#689.
+First, we isolate a systemic checker defect in \code{tools/check.sh:61}, which compiles \code{OMAStatements} with global \code{autoImplicit = true} and \code{relaxedAutoImplicit = true} (filed as non-PR Issue~\#224878). Whenever a statement file omits \code{open Filter}, an unbound \code{atTop} silently elaborates as a universally quantified ghost filter $\{ \mathrm{atTop} : \mathrm{Filter}\,\N \}$, collapsing an asymptotic statement to pointwise universality over every proper filter and enabling a one-line refutation via \code{pure 1} (witnessed live by \code{erdos-689} PR~\#215840).
+Second, addressing the genuine mathematics of Erd\H{o}s Problem~\#689 (double-covering $\{1,\dots,n\}$ by residue classes modulo primes $p \le n$), we establish the \emph{CRT Cyclic-Window Primorial-Waste Theorem}: explicit Garner Chinese Remainder Theorem idempotents reduce any residue assignment on $P_k=\{p_1,\dots,p_k\}$ of product $M_k$ to a single cyclic shift of a fixed $M_k$-periodic capped weight function, proving strict period invariance of triple-covering waste ($W_3=1/30$, $W_4=15/210$, $W_5=235/2310$, $W_6=3917/30030$). Whereas bare double-counting breaks at $n=137$ ($S(137)=274=2\cdot 137$), our theorem unconditionally certifies $\neg\mathrm{TwoCoverable}(n)$ for every $1 \le n \le 232$ inside zero-Mathlib, zero-\code{Classical.choice} Lean~4.35.0 (106 theorems; 51/51 audited theorems free of \code{Classical.choice}; 12 literally zero-axiom) across six independent kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}, \code{nanoda_bin}), and extends via six bit-exact oracles (Python, ISO C11, ISO C++20, Zig 0.17.0, Safe Rust, and hand-written x86-64 NASM Assembly; FNV-1a64 digest \code{4c49cf42db05fd20}; 6/6 mutants killed) through $1 \le n \le 271$ (and $n=280$) via $P_6$.
+Third, we formalize a completely constructive, zero-\code{Classical.choice} Bambah--Chowla upper bound $(M - N - 1)^4 \le 64N$ in $\N$ for Erd\H{o}s Problem~\#222 together with certified exact record gaps through $[1493,1508]$ in Lean and $[52393,52418]$ across all six oracles, plus zero-Choice universal $\Z$-identities for Strassen's 7-product $\langle 2,2,2\rangle$ and Laderman's 23-product $\langle 3,3,3\rangle$ bilinear decompositions (729 coordinates).
+Finally, we document the live 49,570-row platform census (1,391,374 points; 89.94\% non-confirmed-open; 7/25 Top-25 accounts holding 291,358 points with zero confirmed-open solves) and five newly filed zero-duplicate non-PR Review Reports (\#224859--\#224874, 292 points), bringing the \code{@0thernes} non-PR audit ledger to 43 verified GitHub issues and zero pull requests.
+\emph{Epistemic scope:} this monograph is not peer reviewed; 0/2,000 grand open problems are retired, and the asymptotic Erd\H{o}s Problems~\#689 and~\#222 remain open.
+\end{abstract}
+
+\section{Introduction and Honest Verification Boundaries}
+\label{sec:intro}
+
+Automated theorem-proving leaderboards that convert Lean~4 proofs into public scores rely on two distinct trust layers: (i)~the soundness of the proof-checking kernel and elaborator flags that compile problem statements, and (ii)~the semantic fidelity of each formal statement to a genuinely open problem in the primary literature.
+In an independent forensic audit of \code{lefttosolve.com} and its backing repository \code{lefttosolve2/open-math-agents}~\cite{lts_oma_2026} pinned at commit \code{551425b8} (full SHA \code{551425b8ad51df3a3c3e}--\code{bea761ce6870406d3c42}; live API snapshot \code{2026-12-07T20:35:42Z}), we identified both a systemic elaborator-flag vulnerability in the official checker (\code{tools/check.sh:61}) and five previously unreported Wave-6 non-open or known-lemma submissions totaling 292 leaderboard points.
+
+Rather than stopping at errata reporting, every audit finding in this work is paired with positive, machine-checked constructive mathematics formalized from scratch in zero-Mathlib, zero-\code{Classical.choice} Lean~4.35.0 (\code{autoImplicit = false}, \code{relaxedAutoImplicit = false}) and verified across six independent type-checking kernels and six independent computational oracles.
+
+\medskip
+\noindent\colorbox{BoxBg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+\textbf{Explicit Epistemic Boundaries.}
+(1)~\emph{Not peer reviewed:} Independent technical preprint under CC-BY-4.0 (code under Apache-2.0) at~\cite{donahue2026right2solve}.
+(2)~\emph{Grand open problems:} Exactly \code{0 / 2,000} grand Mega-Atlas problems are retired by this work; the asymptotic Erd\H{o}s Problems~\#689~\cite{bloom_erdos689} and~\#222~\cite{bloom_erdos222} and the exact bilinear rank of $\langle 3,3,3\rangle$ matrix multiplication over $\Q$ (known to lie in $[19,23]$) all remain open.
+(3)~\emph{Zero pull requests:} All external interventions by \code{@0thernes} on \code{lefttosolve2/open-math-agents} were submitted strictly through official non-PR GitHub Issues (43 authored issues verified live on December~7, 2026: 42 open, 1 closed \texttt{\#221713}; 0 pull requests).
+(4)~\emph{AI-assistance disclosure:} Computational prototyping, Lean proof drafting, polyglot oracle porting, and typesetting were performed by the author with AI coding assistance (Google Antigravity); every theorem, axiom trace, kernel verdict, oracle digest, and GitHub issue URL was executed and verified independently on the final repository tree.
+}}
+
+\section{Link 1: Ghost-Filter Collapse and \texorpdfstring{\code{autoImplicit}}{autoImplicit} Soundness}
+\label{sec:ghost-filter}
+
+In Lean~4, when \code{autoImplicit = true} is enabled globally, any unbound identifier appearing in a theorem signature is silently promoted into a universally quantified implicit parameter.
+On commit \code{551425b8} of \code{lefttosolve2/open-math-agents}, \code{tools/check.sh:61} compiles \code{OMAStatements} with global \code{autoImplicit = true} and \code{relaxedAutoImplicit = true} (reported constructively as Issue~\texttt{\#224878}).
+Its live consequence is witnessed directly by \code{statements/erdos-689.lean} and PR~\texttt{\#215840}: because the statement file omits \code{open Filter}, the identifier \code{atTop} in $\exists^f n \text{ in } \mathrm{atTop},\,\dots$ elaborates not as Mathlib's cofinite filter \code{Filter.atTop}, but as an arbitrary universally quantified implicit filter $\{\mathrm{atTop} : \mathrm{Filter}\,\N\}$.
+Consequently, the 18-line proof in PR~\texttt{\#215840} instantiates \code{@h (pure 1)} and refutes the miselaborated theorem using only the trivial case $n=1$, bypassing the open asymptotic conjecture completely.
+
+In module \code{GhostFilterSoundness.lean} (under \code{AutoImplicitCovering/}), we model constructive filters \code{SimpleFilter} and proper (\code{NeBot}) filters \code{ProperFilter} without Mathlib or \code{Classical.choice}, defining
+\[
+  \mathrm{Frequently}(P, F) \;:\equiv\; \forall S,\ F.\mathrm{sets}\,S \to \exists x,\ S(x) \wedge P(x).
+\]
+
+\begin{theorem}[Ghost-Filter Collapse and Strict Separation]
+\label{thm:ghost-collapse}
+For every predicate $P : \N \to \mathrm{Prop}$:
+\begin{enumerate}
+  \item \emph{Unrestricted collapse (\code{unrestricted_ghost_filter_always_false}):} Over all \code{SimpleFilter} on $\N$, $\neg(\forall F,\ \mathrm{Frequently}(P, F))$ holds unconditionally (witnessed by \code{botFilter}, which contains $\lambda\_.\,\bot$).
+  \item \emph{Proper-filter collapse (\code{proper_ghost_filter_collapses_to_universal}):} Even restricted to proper filters,
+  \[
+    \bigl(\forall F : \mathrm{ProperFilter}\,\N,\ \mathrm{Frequently}(P, F)\bigr) \iff (\forall n : \N,\ P(n)).
+  \]
+  Hence any single finite failure $\neg P(k)$ immediately refutes the ghost-bound statement via \code{pureProperFilter k}.
+  \item \emph{Strict separation (\code{atTop_strictly_weaker_than_ghost_filter}):} For every threshold $k \ge 1$, the intended asymptotic statement $\mathrm{Frequently}(\lambda n.\, k \le n,\ \mathrm{atTopFilter})$ is provable, whereas its ghost-bound counterpart is refutable at $n=0$.
+  \item \emph{Checker configuration soundness (\code{lts_check_sh_ghost_vulnerability_and_repair}):} A configuration \code{cfg} guarantees zero ghost binders if and only if both \code{cfg.autoImplicit = false} and \code{cfg.relaxedAutoImplicit = false}.
+\end{enumerate}
+\end{theorem}
+
+\section{Link 2: CRT Cyclic-Window Primorial-Waste Obstructions for Erd\H{o}s \#689}
+\label{sec:erdos689}
+
+We now analyze the genuine finite covering question underlying Erd\H{o}s Problem~\#689~\cite{bloom_erdos689}.
+For $n \in \N$, let $\mathcal{P}(n) = \{p \le n : p \text{ prime}\}$. Given any residue assignment $a : \N \to \N$, define the covering multiplicity of $m \in \{1,\dots,n\}$ by
+\[
+  c_n(m; a) \;=\; \bigl|\{p \in \mathcal{P}(n) : m \equiv a(p) \pmod{p}\}\bigr|.
+\]
+We say $n$ is \emph{double-coverable}, written $\mathrm{TwoCoverable}(n)$, if there exists $a : \N \to \N$ such that $c_n(m; a) \ge 2$ for every $m \in \{1,\dots,n\}$.
+
+\subsection{Bare Double-Counting and the \texorpdfstring{$n=137$}{n=137} Barrier}
+Every residue class modulo $p \ge 1$ intersects $\{1,\dots,n\}$ in at most $\lceil n/p \rceil = \lfloor (n + p - 1)/p \rfloor$ elements (\code{resCount_le_ceil}). Summing over $p \in \mathcal{P}(n)$ yields the bare double-counting obstruction (\code{twoCoverable_implies_bareCapacity_ge}):
+\[
+  \mathrm{TwoCoverable}(n) \implies 2n \;\le\; S(n) \;:=\; \sum_{p \le n} \left\lceil \frac{n}{p} \right\rceil.
+\]
+Direct evaluation shows $S(n) < 2n$ for all $1 \le n \le 136$ and $n = 138$, but bare double-counting reaches exact equality at the prime $n=137$ ($S(137) = 274 = 2\cdot 137$) and becomes strictly positive at $n=139$ ($S(139)=279 > 278$). Thus bare counting cannot rule out $n=137$ or any $n \ge 139$.
+
+\subsection{The CRT Cyclic-Window Primorial-Waste Theorem}
+Whenever small primes $P_k = \{p_1, \dots, p_k\} \subseteq \mathcal{P}(n)$ simultaneously cover an integer $m$ three or more times, the excess hits $\max(0, c_{P_k}(m;a)-2)$ contribute zero progress toward the target threshold $2$.
+Splitting $\mathcal{P}(n) = P_k \sqcup Q_k$ where $Q_k = \{p \in \mathcal{P}(n) : p > p_k\}$, pointwise subadditivity $\min(2, c_n(m;a)) \le \min(2, c_{P_k}(m;a)) + c_{Q_k}(m;a)$ yields (\code{twoCoverable_implies_split_bound}):
+\begin{equation}
+\label{eq:split-bound}
+  \mathrm{TwoCoverable}(n) \;\implies\; 2n \;\le\; \sum_{m=1}^{n} \min\bigl(2, c_{P_k}(m; a)\bigr) \;+\; \sum_{p \in Q_k} \left\lceil \frac{n}{p} \right\rceil.
+\end{equation}
+
+\begin{theorem}[CRT Cyclic-Window Primorial-Waste Reduction]
+\label{thm:crt-primorial-waste}
+Let $P_k = \{p_1,\dots,p_k\}$ with primorial $M_k = \prod_{i=1}^k p_i$, and define the fixed $M_k$-periodic capped weight function
+\[
+  w_k(u) \;:=\; \min\bigl(2,\ |\{p \in P_k : p \mid u\}|\bigr).
+\]
+For every residue assignment $a : \N \to \N$, the explicit Garner CRT shift $s_k(a) \in \{0,\dots,M_k-1\}$ satisfies $m \equiv a(p) \pmod p \iff (m + s_k(a)) \equiv 0 \pmod p$ for all $p \in P_k$. Consequently:
+\begin{enumerate}
+  \item \emph{Exact shift reduction (\code{effSum_P3/P4/P5_eq_winSum}):}
+  \[
+    \sum_{m=1}^{n} \min\bigl(2, c_{P_k}(m; a)\bigr) \;=\; \sum_{i=0}^{n-1} w_k\bigl(s_k(a) + 1 + i\bigr).
+  \]
+  \item \emph{Strict period invariance (\code{winSum_period_invariant}):} Over every complete $M_k$-block, the effective coverage sum is strictly independent of the choice of residues $a$, equal to $E_k = \sum_{u=0}^{M_k-1} w_k(u) = \sum_{p \in P_k} \frac{M_k}{p} - W_k$, where $W_k = \sum_{u=0}^{M_k-1} \max(0, c_{P_k}(u; 0) - 2)$ is the exact primorial triple-covering waste.
+  \item \emph{Universal cyclic-window upper bound (\code{winSum_div_mod}):} Writing $n = q M_k + r$ with $0 \le r < M_k$,
+  \begin{equation}
+  \label{eq:ub-k}
+    \mathrm{TwoCoverable}(n) \;\implies\; 2n \;\le\; \mathrm{UB}_k(n) \;:=\; q E_k + \max_{0 \le u < M_k} \sum_{i=0}^{r-1} w_k(u + i) + \sum_{\substack{p \le n \\ p > p_k}} \left\lceil \frac{n}{p} \right\rceil.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact primorial-waste period invariants and certified unconditional impossibility ceilings for Erd\H{o}s Problem~\#689.}
+\label{tab:erdos689-primorial}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Tier & $M_k$ & Raw Hits & Eff.\ $E_k$ & Waste $W_k$ & Uncond.\ $\le N$ & Max Fail & Verification Layer \\
+\midrule
+Bare ($k=0$) & $1$ & --- & --- & $0$ & $136$ & $138$ & 6-kernel Lean + 6 oracles \\
+$P_3=\{2,3,5\}$ & $30$ & $31$ & $30$ & $1$ & $166$ & $166$ & 6-kernel Lean + 6 oracles \\
+$P_4=\{2,\dots,7\}$ & $210$ & $247$ & $232$ & $15$ & $198$ & $210$ & 6-kernel Lean + 6 oracles \\
+$P_5=\{2,\dots,11\}$ & $2{,}310$ & $2{,}927$ & $2{,}692$ & $235$ & $\mathbf{232}$ & $\mathbf{232}$ & \textbf{6-kernel Lean} + 6 oracles \\
+$P_6=\{2,\dots,13\}$ & $30{,}030$ & $40{,}361$ & $36{,}444$ & $3{,}917$ & $271$ & $280$ & 6 polyglot oracles \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Certified Unconditional Impossibility through \texorpdfstring{$n=232$}{n=232}]
+\label{cor:erdos689-232}
+The following finite obstructions hold unconditionally and are machine-checked across all six Lean~4.35.0 kernels with zero \code{Classical.choice}:
+\begin{itemize}
+  \item At $n=137$, bare double-counting is tight ($S(137)=274$), yet $P_3$ proves $\neg\mathrm{TwoCoverable}(137)$ (\code{erdos689_bare_tight_137_killed_by_P3}).
+  \item At $n=210$, despite a bare surplus $S(210)=434=420+14$, the exact zero-remainder $P_4$ full-period invariant yields $E_4 + \sum_{11 \le p \le 210} \lceil 210/p \rceil = 232 + 187 = 419 < 420$, proving $\neg\mathrm{TwoCoverable}(210)$ (\code{erdos689_full_period_210_via_P4}).
+  \item Combining Bare ($[1,136]$), $P_3$ ($[137,166]$), $P_4$ ($[167,198]\cup[201,210]$), and monotonicity-batched $P_5$ ($O(M_5)$ 2D-chunked sliding-window certificates with recursion depth $\le 55$ covering $\{199,200\}\cup[211,232]$), we obtain
+  \[
+    \forall n \in \N,\quad 1 \le n \le 232 \implies \neg\mathrm{TwoCoverable}(n).
+  \]
+\end{itemize}
+Across all six polyglot oracles, $P_6$ ($M_6=30{,}030$, $E_6=36{,}444$, $W_6=3{,}917$) further certifies $\neg\mathrm{TwoCoverable}(n)$ for every $1 \le n \le 271$ and for $n \in \{274, 275, 276, 277, 278, 280\}$.
+\end{corollary}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_erdos689_primorial_staircase.pdf}
+\caption{Exact upper-bound surplus $\mathrm{UB}_k(n) - 2n$ across $80 \le n \le 300$. Bare double-counting crosses zero at $n=137$, whereas CRT cyclic-window primorial waste pushes unconditional impossibility to $n \le 166$ ($P_3$), $n=210$ ($P_4$ exact period), $n \le 232$ ($P_5$, machine-checked across all six Lean~4.35.0 kernels), and $n \le 271$ ($P_6$, six bit-exact polyglot oracles).}
+\label{fig:erdos689}
+\end{figure}
+\FloatBarrier
+
+\section{Link 3: Constructive Bambah--Chowla Bound and Exact Record Gaps for Erd\H{o}s \#222}
+\label{sec:erdos222}
+
+Let $S_2 = \{x^2 + y^2 : x, y \in \N\}$ denote the set of sums of two squares, ordered as $0 = s_0 < s_1 < s_2 < \dots$. Erd\H{o}s Problem~\#222~\cite{bloom_erdos222} studies the upper and lower growth rates of consecutive gaps $s_{k+1} - s_k$; Bambah and Chowla~\cite{bambah1947sum} established $s_{k+1} - s_k \le (2\sqrt{2} + o(1)) s_k^{1/4}$, while Richards~\cite{richards1982gaps} proved $\limsup (s_{k+1}-s_k)/\log s_k \ge 1/4$.
+
+Because Lean's standard \code{Nat.sqrt_le} and \code{Nat.lt_succ_sqrt} depend on \code{Classical.choice}, we define our own structurally recursive integer square root \code{isqrt} and prove \code{isqrt_spec} inductively with zero \code{Classical.choice} (\code{BambahChowlaAndTwoSquares.lean}).
+
+\begin{theorem}[Constructive Zero-Choice Bambah--Chowla Bound in $\N$]
+\label{thm:bambah-chowla}
+For every $N \in \N$, set $x = \lfloor\sqrt{N}\rfloor$, $r = N - x^2$, $t = \lfloor\sqrt{r}\rfloor$, and $M = x^2 + (t + 1)^2$. Then:
+\begin{enumerate}
+  \item $N < M$ and $M \in S_2$;
+  \item $M - N - 1 \le 2t$, $(M - N - 1)^2 \le 4r \le 8x$, and hence
+  \[
+    (M - N - 1)^4 \;\le\; 64 N \qquad \bigl(\text{equivalently } M - N \le 2\sqrt{2}\, N^{1/4} + 1\bigr).
+  \]
+\end{enumerate}
+Moreover, no integer $n \equiv 3 \pmod 4$ lies in $S_2$ (\code{no_sum_two_sq_mod4_eq3}), and every consecutive record-gap interval $[a, b]$ through $[1493, 1508]$ (gap $15$; 10 records total) is certified in six-kernel Lean (\code{erdos222_record_gaps_certified}), while all six polyglot oracles exhaustively verify all $24{,}029$ elements of $S_2 \cap [0, 10^5]$, all $15$ record gaps through $[52393, 52418]$ (gap $25$), and $(M - N - 1)^4 \le 64N$ for all $100{,}001$ integers $N \in [0, 10^5]$.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_erdos222_record_gaps.pdf}
+\caption{All 15 exact record gaps between consecutive sums of two squares in $[0, 10^5]$ versus our constructive zero-Choice Bambah--Chowla upper envelope $2\sqrt{2}\,N^{1/4} + 1$. The first 10 records (through $[1493, 1508]$, gap $15$) are certified across all six Lean~4.35.0 kernels; all 15 records (through $[52393, 52418]$, gap $25$) are cross-checked bit-for-bit across all six polyglot oracles.}
+\label{fig:erdos222}
+\end{figure}
+\FloatBarrier
+
+\section{Link 4: Universal Bilinear Identities (Strassen 7, Laderman 23) and Wave-6 Errata}
+\label{sec:bilinear-wave6}
+
+A recurring failure mode on \code{lefttosolve.com} is substituting an already-proved preliminary lemma or a known upper/lower interval bound in place of a paper's actual open conjecture.
+To ground both the mathematical theory of bilinear rank windows and our Wave-6 errata reports, \code{Wave6KnownAndAlgebra.lean} proves a general zero-Choice bilinear reduction (\code{evalBilinear_eq_of_check}): verifying the $d^2$ integer tensor contractions $\sum_{r=0}^{R-1} w_r u_{r,i} v_{r,j} = T_{i,j}$ via \code{of_decide_eq_true} (avoiding \code{BEq Int}'s \code{Classical.choice}) certifies the polynomial identity
+\[
+  \sum_{r=0}^{R-1} w_r \left(\sum_{i=0}^{d-1} u_{r,i} a_i\right)\!\left(\sum_{j=0}^{d-1} v_{r,j} b_j\right) \;=\; \sum_{i=0}^{d-1}\sum_{j=0}^{d-1} T_{i,j} a_i b_j
+\]
+for \emph{every} $a, b : \N \to \Z$ without requiring Mathlib's \code{ring} or \code{Classical.choice}.
+Applying this theorem yields machine-checked universal $\Z$-identities for both Strassen's~\cite{strassen1969gaussian} 7-product $\langle 2,2,2\rangle$ algorithm (64 coordinates; \code{strassen_7_universal_identity}) and Laderman's~\cite{laderman1976noncommutative} 23-product $\langle 3,3,3\rangle$ algorithm across all 9 matrix entries and 729 tensor coordinates (\code{laderman_23_universal_identity}), together with \code{interval_bound_leaves_value_undetermined} ($L < U$ leaves exact rank undetermined, as for $[19,23]$), constructive Bernoulli's inequality $(1+x)^n \ge 1 + nx$ (\code{bernoulli_nat_ineq}, modeling Wave-6 Issue~\texttt{\#224860}), and exact periodic shift invariance (\code{periodic_shift_invariance}, modeling Wave-6 Issue~\texttt{\#224859}).
+
+\section{Link 5: Live 49,570-Row LTS Census and Wave-6 Non-PR Dispatch Receipts}
+\label{sec:census}
+
+On \code{2026-12-07T20:35:42Z}, the live \code{lefttosolve.com/api/solved} endpoint contained exactly $49{,}570$ solution rows totaling $1{,}391{,}374$ points across $1{,}478$ contributors (pinned in zero-axiom Lean theorems inside \code{LiveCensus49570.lean}):
+\begin{itemize}
+  \item \textbf{Outcome breakdown:} \code{pending}: $16{,}497$ rows ($759{,}348$ pts, $54.58\%$); \code{known}: $8{,}433$ rows ($307{,}200$ pts, $22.08\%$); confirmed \code{open}: $3{,}093$ rows ($139{,}966$ pts, $10.06\%$); \code{misstated}: $1{,}927$ rows ($93{,}865$ pts, $6.75\%$); \code{step}: $19{,}538$ rows ($90{,}802$ pts, $6.53\%$); \code{warmup}: $82$ rows ($193$ pts, $0.01\%$).
+  \item \textbf{Non-open share:} Exactly $1{,}251{,}408 / 1{,}391{,}374 = 89.94\%$ ($> 899/1000$) of all platform points sit outside confirmed-open outcomes.
+  \item \textbf{Top-25 zero-open skew:} Seven of the Top-25 accounts (\code{@faddat} $115{,}134$; \code{@AndrewG179} $57{,}725$; \code{@kent234535} $38{,}509$; \code{@Interne52105110} $28{,}562$; \code{@pankajarm} $22{,}403$; \code{@bigdegenenergy} $16{,}961$; \code{@cdev9} $12{,}064$) hold $0$ confirmed-open solves yet command $291{,}358$ points --- more than twice the $139{,}966$ confirmed-open points across all $1{,}478$ contributors combined.
+  \item \textbf{Maintainer-reviewed \code{aist-*} downgrade rate:} $5/5$ ($100\%$): $4$ \code{misstated} plus $1$ \code{known}, $0$ confirmed \code{open}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/fig3_live_census_and_wave6.pdf}
+\caption{Live \code{lefttosolve.com/api/solved} snapshot (\code{2026-12-07T20:35:42Z}). Left: outcome distribution across $49{,}570$ rows ($1{,}391{,}374$ points; $89.94\%$ non-confirmed-open). Right: the seven Top-25 leaders holding zero confirmed-open solves ($291{,}358$ points total, exceeding $2\times$ all confirmed-open points platform-wide).}
+\label{fig:census}
+\end{figure}
+\FloatBarrier
+
+After checking every candidate against both open and closed issues on \code{lefttosolve2/open-math-agents} (cleanly skipping seven pre-existing issues), we filed six zero-duplicate Wave-6 non-PR GitHub Issues under \code{@0thernes} using the official \code{review-report.yml} form (Table~\ref{tab:wave6-issues}), bringing the cumulative verified \code{@0thernes} non-PR audit ledger to \textbf{43 authored issues} ($42$ open, $1$ closed \texttt{\#221713}) and \textbf{0 pull requests}.
+
+\begin{table}[htbp]
+\centering
+\caption{Six newly filed zero-duplicate Wave-6 non-PR GitHub Issues under \code{@0thernes} on \code{lefttosolve2/open-math-agents} (292 review-report points plus 1 systemic checker bug).}
+\label{tab:wave6-issues}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llrrL@{}}
+\toprule
+Issue & Target ID & PR & Pts & Verified Defect / Primary Literature Basis \\
+\midrule
+\href{https://github.com/lefttosolve2/open-math-agents/issues/224859}{\#224859} & \code{arxiv-2506.15427} & \#220680 & 60 & Statement explicitly marks open conjecture ``Not stated''; proves only preliminary shift lemma of~\cite{he2025geography}. \\
+\href{https://github.com/lefttosolve2/open-math-agents/issues/224860}{\#224860} & \code{arxiv-2308.09652} & \#220846 & 59 & Statement marks abstract's conjecture ``Not stated''; 54-line proof formalizes only elementary Bernoulli lemma of~\cite{oberdieck2023pt}. \\
+\href{https://github.com/lefttosolve2/open-math-agents/issues/224865}{\#224865} & \code{arxiv-2309.09961} & \#213547 & 59 & Statement formalizes two results already proved in Section~3.3 of~\cite{grimmer2023accelerated}. \\
+\href{https://github.com/lefttosolve2/open-math-agents/issues/224868}{\#224868} & \code{arxiv-2111.07595} & \#215818 & 57 & Paper~\cite{wei2021qsupercongruences} itself proves the formalized conjecture (Corollary~1.2 with $r=1$). \\
+\href{https://github.com/lefttosolve2/open-math-agents/issues/224874}{\#224874} & \code{arxiv-2003.04571} & \#207775 & 57 & Statement formalizes Table~1 / Appendix~1 comparison of 95 previously known unitals in~\cite{stoichev2020unitals}. \\
+\href{https://github.com/lefttosolve2/open-math-agents/issues/224878}{\#224878} & \code{tools/check.sh:61} & --- & --- & Systemic \code{[infra]} bug: global \code{autoImplicit = true} on \code{OMAStatements} (live exploit: \code{erdos-689} PR~\#215840). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Six-Kernel Lean Verification and Six-Engine Polyglot Parity}
+\label{sec:verification}
+
+Every theorem in \code{AutoImplicitCovering}, \code{Solution}, and \code{PalomarSolution} was compiled without Mathlib or \code{Classical.choice} under Lean~4.35.0 (\code{autoImplicit = false}, \code{relaxedAutoImplicit = false}), then independently re-checked across all six Lean~4.35.0 kernels together with a live negative tamper gate proving kernel rejection of false arithmetic claims (\code{bareCapacity 137 = 275}). Exact verification telemetry from \code{results/six_kernel_report.json} and \code{results/polyglot_oracle_report.json} is summarized in Tables~\ref{tab:kernels} and~\ref{tab:oracles}.
+
+\begin{table}[htbp]
+\centering
+\caption{Six-kernel independent Lean~4.35.0 verification ledger (\code{PalomarSolution}; zero \code{Classical.choice}, zero \code{sorryAx}, zero \code{native_decide}, live negative tamper rejected).}
+\label{tab:kernels}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lllL@{}}
+\toprule
+Verification Stage / Kernel & Implementation & Verdict & Telemetry (from \code{six_kernel_report.json}) \\
+\midrule
+Static forbidden-token scan & Python lexer & PASS & 9 proof files scanned, 0 forbidden tokens \\
+Kernel 1: \code{lake build --wfail} & Lean 4.35.0 C++ & PASS & 106 zero-Mathlib theorems (8.809\,s) \\
+Axiom audit (\code{VerifyAxioms.lean}) & Lean 4.35.0 C++ & PASS & 51/51 zero-\code{Classical.choice} (12 \code{[]}; 1.201\,s) \\
+Statement fidelity lock & Palomar / Chal. & PASS & 5/5 Palomar + 5/5 Solution exact match \\
+Kernel 2: \code{leanchecker --fresh} & Fresh C++ & PASS & Fresh re-check accepted (86.423\,s) \\
+Kernel 3: \code{leanchecker-paranoid} & Paranoid C++ & PASS & Paranoid \code{--fresh} accepted (102.858\,s) \\
+Kernel 4: \code{con-leche --verified} & Rust kernel & PASS & Accepted 58,426 declarations (22.457\,s) \\
+Kernel 5: \code{con-ron --verified} & Rust kernel & PASS & Accepted 58,426 declarations (16.009\,s) \\
+Kernel 6: \code{nanoda_bin} & Rust kernel & PASS & Checked 59,861 decls, 0 type errors (79.295\,s) \\
+Live negative tamper gate & False claim & PASS & \code{bareCapacity 137 = 275} rejected (\code{rc=1}, 1.259\,s) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Six-engine polyglot differential parity (FNV-1a64 digest \code{4c49cf42db05fd20}) and 6/6 automated mutation kills across Erd\H{o}s~\#689 ($1\le n\le 500$, $P_3$--$P_6$), Erd\H{o}s~\#222 ($N\le 10^5$), and Strassen/Laderman bilinear tensors (793 coordinates).}
+\label{tab:oracles}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lLrrl@{}}
+\toprule
+Engine & Toolchain / Safety Flags & Run Time & Parity & FNV-1a64 Digest \\
+\midrule
+Python 3 & Exact arbitrary-precision reference & 1.298\,s & Reference & \code{4c49cf42db05fd20} \\
+ISO C11 & \code{gcc -std=c11 -Wall -Wextra -Werror -O2} & 0.128\,s & Bit-exact & \code{4c49cf42db05fd20} \\
+ISO C++20 & \code{g++ -std=c++20 -Wall -Wextra -Werror -O2} & 0.183\,s & Bit-exact & \code{4c49cf42db05fd20} \\
+Zig 0.17.0 & \code{zig build-exe -lc -O ReleaseFast} & 0.266\,s & Bit-exact & \code{4c49cf42db05fd20} \\
+Safe Rust & \texttt{\#![forbid(unsafe\_code)]}, \code{rustc -O} & 0.173\,s & Bit-exact & \code{4c49cf42db05fd20} \\
+x86-64 NASM ASM & \code{nasm -f win64} + ISO C11 driver & 0.189\,s & Bit-exact & \code{4c49cf42db05fd20} \\
+\midrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\textbf{Mutation gate (6/6 killed):} \code{M1_c11_cap_off_by_one}, \code{M2_c11_laderman_sign_flip}, \code{M3_asm_fnv_prime_perturb}, \code{M4_asm_sliding_cmov_bug}, \code{M5_rust_cap_clamp_3}, \code{M6_rust_bc_bound_flip}.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Reproducibility and Artifact Provenance}
+\label{sec:repro}
+
+All Lean source modules, six-kernel verification scripts, native C11/C++20/Zig/Safe-Rust/x86-64-NASM oracles, figure generators, and frozen cryptographic manifests are archived openly in \code{0thernes/right2solve}~\cite{donahue2026right2solve} under \code{research/autoimplicit-covering-frontier/} (code: Apache-2.0; monograph and data: CC-BY-4.0). Reproducing the complete verification pipeline requires:
+\begin{small}
+\begin{verbatim}
+python research/autoimplicit-covering-frontier/scripts/verify_six_kernels.py
+python research/autoimplicit-covering-frontier/scripts/run_oracles_and_mutations.py
+python research/autoimplicit-covering-frontier/scripts/generate_figures.py
+\end{verbatim}
+\end{small}
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+
+\end{document}

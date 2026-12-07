@@ -1,0 +1,15 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "Palomar.main_link1_ghost_filter_soundness",
+    "Palomar.main_link2_erdos689_primorial_waste",
+    "Palomar.main_link3_bambah_chowla_and_record_gaps",
+    "Palomar.main_link4_bilinear_rank_and_wave6",
+    "Palomar.main_link5_live_census_49570"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound"],
+  "enable_nanoda": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true
+}

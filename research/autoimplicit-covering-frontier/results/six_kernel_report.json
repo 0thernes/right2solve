@@ -1,0 +1,121 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_reference_wfail": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 8.809
+    },
+    "leanchecker_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 86.423,
+      "stderr": ""
+    },
+    "leanchecker_paranoid_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 102.858,
+      "stderr": ""
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 22.457,
+      "stdout": "con-leche: accepted 58426 declarations (--verified)",
+      "stderr": ""
+    },
+    "con_ron_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 16.009,
+      "stdout": "con-ron: accepted 58426 declarations (--verified)",
+      "stderr": ""
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 79.295,
+      "stdout": "Checked 59861 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+      "stderr": ""
+    }
+  },
+  "gates": {
+    "static_forbidden_token_scan": {
+      "pass": true,
+      "scanned_files": [
+        "AutoImplicitCovering/BambahChowlaAndTwoSquares.lean",
+        "AutoImplicitCovering/Erdos689PrimeCovering.lean",
+        "AutoImplicitCovering/GhostFilterSoundness.lean",
+        "AutoImplicitCovering/LiveCensus49570.lean",
+        "AutoImplicitCovering/NonVacuityAndAdversarial.lean",
+        "AutoImplicitCovering/Wave6KnownAndAlgebra.lean",
+        "AutoImplicitCovering.lean",
+        "PalomarSolution.lean",
+        "Solution.lean"
+      ],
+      "hits": []
+    },
+    "verify_axioms": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 1.201,
+      "audited_theorems": 51,
+      "zero_axiom_theorems": 12,
+      "zero_classical_choice_theorems": 51,
+      "banned_hits": []
+    },
+    "statement_fidelity": {
+      "pass": true,
+      "palomar_match": true,
+      "palomar_count": 5,
+      "palomar_theorems": [
+        "main_link1_ghost_filter_soundness",
+        "main_link2_erdos689_primorial_waste",
+        "main_link3_bambah_chowla_and_record_gaps",
+        "main_link4_bilinear_rank_and_wave6",
+        "main_link5_live_census_49570"
+      ],
+      "challenge_match": true,
+      "challenge_count": 5,
+      "challenge_theorems": [
+        "target_link1_ghost_filter_soundness",
+        "target_link2_erdos689_primorial_waste",
+        "target_link3_bambah_chowla_and_record_gaps",
+        "target_link4_bilinear_rank_and_wave6",
+        "target_link5_live_census_49570"
+      ]
+    },
+    "leanexport": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 16.494,
+      "bytes": 353985510,
+      "sha256": "00aa8353b1344933ae1094147db72835f15d358fe55785f55a1755cb41b45de8",
+      "stderr": "",
+      "cleaned_after_verification": true
+    },
+    "live_negative_tamper": {
+      "pass": true,
+      "rejected_rc": 1,
+      "elapsed_s": 1.259,
+      "diagnostic": "<lean>/tmpny3qa4we.lean:3:61: error: Tactic `decide` proved that the proposition\n  bareCapacity 137 = 275\nis false"
+    }
+  },
+  "stats": {
+    "total_zero_mathlib_theorems": 106,
+    "by_file": {
+      "AutoImplicitCovering/BambahChowlaAndTwoSquares.lean": 9,
+      "AutoImplicitCovering/Erdos689PrimeCovering.lean": 61,
+      "AutoImplicitCovering/GhostFilterSoundness.lean": 7,
+      "AutoImplicitCovering/LiveCensus49570.lean": 4,
+      "AutoImplicitCovering/NonVacuityAndAdversarial.lean": 4,
+      "AutoImplicitCovering/Wave6KnownAndAlgebra.lean": 11,
+      "AutoImplicitCovering.lean": 0,
+      "PalomarSolution.lean": 5,
+      "Solution.lean": 5
+    },
+    "six_kernels_all_pass": true
+  },
+  "overall_pass": true
+}

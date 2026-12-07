@@ -1,0 +1,195 @@
+{
+  "engines": {
+    "python": {
+      "pass": true,
+      "elapsed_s": 1.298,
+      "digest_fnv1a64": "4c49cf42db05fd20"
+    },
+    "c11": {
+      "pass": true,
+      "compile_s": 1.063,
+      "run_s": 0.128,
+      "digest_fnv1a64": "4c49cf42db05fd20"
+    },
+    "cpp20": {
+      "pass": true,
+      "compile_s": 1.516,
+      "run_s": 0.183,
+      "digest_fnv1a64": "4c49cf42db05fd20"
+    },
+    "zig": {
+      "pass": true,
+      "compile_s": 29.926,
+      "run_s": 0.266,
+      "digest_fnv1a64": "4c49cf42db05fd20"
+    },
+    "rust_safe": {
+      "pass": true,
+      "compile_s": 2.187,
+      "run_s": 0.173,
+      "digest_fnv1a64": "4c49cf42db05fd20"
+    },
+    "x86_64_nasm_asm": {
+      "pass": true,
+      "compile_s": 1.322,
+      "run_s": 0.189,
+      "digest_fnv1a64": "4c49cf42db05fd20"
+    }
+  },
+  "mutations": [
+    {
+      "name": "M1_c11_cap_off_by_one",
+      "kind": "c",
+      "killed": true,
+      "reason": "rc=0, digest_changed=True",
+      "mutated_digest": "33e040e872d1a2c7"
+    },
+    {
+      "name": "M2_c11_laderman_sign_flip",
+      "kind": "c",
+      "killed": true,
+      "reason": "rc=1, digest_changed=True",
+      "mutated_digest": "27d1e218ed5ef603"
+    },
+    {
+      "name": "M3_asm_fnv_prime_perturb",
+      "kind": "asm",
+      "killed": true,
+      "reason": "rc=0, digest_changed=True",
+      "mutated_digest": "1857a95e5082ef5c"
+    },
+    {
+      "name": "M4_asm_sliding_cmov_bug",
+      "kind": "asm",
+      "killed": true,
+      "reason": "rc=0, digest_changed=True",
+      "mutated_digest": "08c27717905a2829"
+    },
+    {
+      "name": "M5_rust_cap_clamp_3",
+      "kind": "rust",
+      "killed": true,
+      "reason": "rc=0, digest_changed=True",
+      "mutated_digest": "80be5ceb8cc47a4a"
+    },
+    {
+      "name": "M6_rust_bc_bound_flip",
+      "kind": "rust",
+      "killed": true,
+      "reason": "rc=101, digest_changed=True",
+      "mutated_digest": "cad8a2e8475b9ff5"
+    }
+  ],
+  "overall_pass": true,
+  "reference_digest_fnv1a64": "4c49cf42db05fd20",
+  "workload_summary": {
+    "erdos689": {
+      "E3": 30,
+      "W3": 1,
+      "E4": 232,
+      "W4": 15,
+      "E5": 2692,
+      "W5": 235,
+      "E6": 36444,
+      "W6": 3917,
+      "max_bare_uncond": 136,
+      "max_p3_uncond": 166,
+      "max_p4_fail": 210,
+      "max_p5_uncond": 232,
+      "max_p6_uncond": 271,
+      "max_p6_fail": 280
+    },
+    "erdos222": {
+      "nmax": 100000,
+      "s2_count": 24029,
+      "record_count": 15,
+      "records": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          8,
+          3
+        ],
+        [
+          20,
+          25,
+          5
+        ],
+        [
+          74,
+          80,
+          6
+        ],
+        [
+          90,
+          97,
+          7
+        ],
+        [
+          185,
+          193,
+          8
+        ],
+        [
+          377,
+          386,
+          9
+        ],
+        [
+          986,
+          997,
+          11
+        ],
+        [
+          1493,
+          1508,
+          15
+        ],
+        [
+          5165,
+          5184,
+          19
+        ],
+        [
+          16109,
+          16129,
+          20
+        ],
+        [
+          16868,
+          16889,
+          21
+        ],
+        [
+          31657,
+          31681,
+          24
+        ],
+        [
+          52393,
+          52418,
+          25
+        ]
+      ],
+      "bambah_chowla_all_pass": true
+    },
+    "bilinear": {
+      "strassen_coords": 64,
+      "strassen_mismatches": 0,
+      "laderman_coords": 729,
+      "laderman_mismatches": 0
+    }
+  },
+  "six_engines_bit_exact": true,
+  "mutations_killed": 6,
+  "mutations_total": 6
+}

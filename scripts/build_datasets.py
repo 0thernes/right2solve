@@ -109,7 +109,7 @@ BYTE_BUDGETS = {
     "scorecard.json": 45 * 1024,
     "audit.json": 55 * 1024,
     "explorer.json": 65 * 1024,
-    "lts_errata.json": 25 * 1024,
+    "lts_errata.json": 45 * 1024,
     "web_forensics_baseline.json": 18 * 1024,
 }
 SOLVERS_GZ_BUDGET = 35 * 1024

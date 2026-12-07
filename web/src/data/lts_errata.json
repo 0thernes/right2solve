@@ -1,5 +1,5 @@
 {
-  "snapshot_utc": "2026-12-07T13:08:47Z",
+  "snapshot_utc": "2026-12-07T21:13:02Z",
   "handle": "0thernes",
   "author": "Alexander Stephen Donahue",
   "orcid": "0009-0006-8168-9648",
@@ -9,20 +9,152 @@
   "policy": "Zero pull requests submitted to lefttosolve2/open-math-agents; strictly sanctioned non-PR Review and infrastructure GitHub Issues validated against tools/review_vote.py.",
   "epistemic_notice": "Independent scientific & forensic audit — not peer reviewed",
   "summary": {
-    "total_issues": 31,
-    "review_reports": 24,
-    "infra_reports": 7,
+    "total_issues": 43,
+    "review_reports": 34,
+    "infra_reports": 9,
     "pull_requests_submitted": 0,
-    "frozen_monographs": 8,
+    "frozen_monographs": 16,
     "counts_by_category": {
-      "loophole": 7,
-      "settled": 12,
+      "loophole": 11,
+      "settled": 18,
       "overwrite": 4,
       "wiki_ledger": 4,
-      "infra_checker": 4
+      "infra_checker": 6
     }
   },
   "issues": [
+    {
+      "number": 224878,
+      "target_id": "tools/check.sh:61",
+      "category": "infra_checker",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T21:13:02Z",
+      "title": "[infra] tools/check.sh:61 global `autoImplicit = true` on `OMAStatements` turns unbound identifiers (`atTop`) into universal quantifiers (live exploit in `erdos-689` PR #215840)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/224878"
+    },
+    {
+      "number": 224874,
+      "target_id": "arxiv-2003.04571",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T21:12:37Z",
+      "title": "Review: arxiv-2003.04571 — formalizes only Table 1 / Appendix 1 comparison of 95 previously known unitals, not the abstract's open counting question",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/224874"
+    },
+    {
+      "number": 224868,
+      "target_id": "arxiv-2111.07595",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T21:12:15Z",
+      "title": "Review: arxiv-2111.07595 — already proved in Wei's own paper (Corollary 1.2, r = 1), as stated in the file's own reviewer note",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/224868"
+    },
+    {
+      "number": 224865,
+      "target_id": "arxiv-2309.09961",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T21:11:51Z",
+      "title": "Review: arxiv-2309.09961 — statement explicitly says `Section 3.3, two proven results of the paper`, not the abstract's open rate question",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/224865"
+    },
+    {
+      "number": 224860,
+      "target_id": "arxiv-2308.09652",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T21:11:26Z",
+      "title": "Review: arxiv-2308.09652 — statement explicitly admits `Not stated: the abstract's conjecture` and formalizes only Bernoulli Lemma `lemma: bernoulli`",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/224860"
+    },
+    {
+      "number": 224859,
+      "target_id": "arxiv-2506.15427",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T21:11:07Z",
+      "title": "Review: arxiv-2506.15427 — statement explicitly omits paper results (`Not stated`) and formalizes only already-proved Lemma `period after shifting constants`",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/224859"
+    },
+    {
+      "number": 221755,
+      "target_id": "tools/proposal_vote.py",
+      "category": "infra_checker",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T13:14:11Z",
+      "title": "[infra] Fix 60-day gate ordering in tools/proposal_vote.py (blocks /object & young maintainers) and checked/flagged split-brain in tools/review_vote.py",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221755"
+    },
+    {
+      "number": 221750,
+      "target_id": "mse-3867716",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T13:13:44Z",
+      "title": "Review: mse-3867716 — source is a soft reference request; statement only encodes finite Ramsey predicates in equality logic",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221750"
+    },
+    {
+      "number": 221746,
+      "target_id": "mse-2014146",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T13:13:22Z",
+      "title": "Review: mse-2014146 — source asks for a constructive proof without AC, but statement assumes LEM and does not forbid Classical.choice",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221746"
+    },
+    {
+      "number": 221741,
+      "target_id": "mo-208955",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T13:12:58Z",
+      "title": "Review: mo-208955 — spectral norm of nonnegative circulant matrix is classical (Davis 1979 / Perron-Frobenius)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221741"
+    },
+    {
+      "number": 221730,
+      "target_id": "mse-511808",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T13:12:12Z",
+      "title": "Review: mse-511808 — MIT OCW Brun-sieve exercise already settled by Brun (1919) and Chen (1973)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221730"
+    },
+    {
+      "number": 221713,
+      "target_id": "opg-covering-systems-with-big-moduli",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "closed",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T13:10:58Z",
+      "title": "Review: opg-covering-systems-with-big-moduli — settled by Hough (2015, Annals) and Balister et al. (2022, Inventiones)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221713"
+    },
     {
       "number": 221680,
       "target_id": "wiki-api-reuse",
@@ -367,6 +499,33 @@
   ],
   "monographs": [
     {
+      "filename": "Donahue_2026_Digraph_Block_Laplacian_Stability.pdf",
+      "title": "Digraph Block-Laplacian Spectral Stability (MO-298064 / MO-331165)",
+      "scope": "4,096 loopless + 65,536 looped 4-vertex digraphs; block-Laplacian spectral stability",
+      "source_path": "papers/digraph-block-laplacian/main.tex",
+      "bytes": 214817,
+      "sha256": "5c78287d31be8543d1e439402a3784f9d719afc946a5e709669f7aebac71f527",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_Digraph_Block_Laplacian_Stability.pdf"
+    },
+    {
+      "filename": "Donahue_2026_Finite_Field_Trace_Rank_Dichotomy.pdf",
+      "title": "Finite-Field Symmetric Matrix Trace-Rank Dichotomy",
+      "scope": "16.6M+ finite-field symmetric matrices differentially checked across native oracles",
+      "source_path": "papers/finite-field-trace-rank/main.tex",
+      "bytes": 141030,
+      "sha256": "04d5884e01f2eec2a5cc4507e1592e546edfebfc9f1b4d52768ea99d23de65b7",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_Finite_Field_Trace_Rank_Dichotomy.pdf"
+    },
+    {
+      "filename": "Donahue_2026_Formal_Errata_Sentinel.pdf",
+      "title": "Formal Errata Sentinel & Automated Static/Kernel Integrity",
+      "scope": "Sentinel verification architecture & RFC 3161 cryptographic receipt manifests",
+      "source_path": "papers/formal-errata-sentinel/main.tex",
+      "bytes": 336252,
+      "sha256": "c9c4ed04f750964376cad5adabb24df5e5c857cf08b4a84c5aa064e58f933f32",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_Formal_Errata_Sentinel.pdf"
+    },
+    {
       "filename": "Donahue_2026_Homogeneous_Kaprekar_Dichotomy_A164735_A164736.pdf",
       "title": "5D Homogeneous Kaprekar Dichotomy (OEIS A164735 / A164736)",
       "scope": "203 zero-Mathlib theorems across 6 kernels & 9 oracles; constructive 3/5-cycle g.f.",
@@ -376,22 +535,13 @@
       "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_Homogeneous_Kaprekar_Dichotomy_A164735_A164736.pdf"
     },
     {
-      "filename": "Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf",
-      "title": "Formal Errata & AME Sovereign Frontier",
-      "scope": "95-theorem 6-kernel Lean 4.35.0 core + 8/8 Mathlib OQP35 repairs + 11 engines",
-      "source_path": "errata/ame-sovereign-errata",
-      "bytes": 301358,
-      "sha256": "df3f6e9b812d018cea867097cbcd1014bfbaa92a743420f174b86371f4224644",
-      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf"
-    },
-    {
-      "filename": "Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf",
-      "title": "LTS Corpus Errata Compendium (Dec 7 Audit)",
-      "scope": "Full corpus census, wiki reuse truncation proof, and MO-474314 connectivity collapse",
-      "source_path": "papers/errata-compendium/main.tex",
-      "bytes": 186203,
-      "sha256": "c1231f7b7643e09da9dceb0da2440252906edb9e32c754278f3c6e818dadfca4",
-      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf"
+      "filename": "Donahue_2026_lts_autoimplicit_and_covering_frontier.pdf",
+      "title": "Ghost-Filter autoImplicit Soundness & Erdos #689 Primorial-Waste Obstruction",
+      "scope": "106 zero-Mathlib zero-Choice Lean theorems across 6 kernels + 6 polyglot oracles (n<=232/271) + Wave-6 audit",
+      "source_path": "research/autoimplicit-covering-frontier/paper/main.tex",
+      "bytes": 242544,
+      "sha256": "669b53610c0845440f5ec92261c1eacd2d0a862709f714e321b63c697bcd0eb1",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_autoimplicit_and_covering_frontier.pdf"
     },
     {
       "filename": "Donahue_2026_lts_causality_errata_frontier.pdf",
@@ -421,6 +571,24 @@
       "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_errata_collapse.pdf"
     },
     {
+      "filename": "Donahue_2026_lts_forensic_soundness_frontier.pdf",
+      "title": "LTS Forensic Soundness Frontier (Non-PR Checker & Corpus Audit)",
+      "scope": "Forensic soundness audit of LTS verification boundaries & constructive Lean proofs",
+      "source_path": "dist/Donahue_2026_lts_forensic_soundness_frontier.pdf",
+      "bytes": 278594,
+      "sha256": "09e2fae48adda40c65af41e539c54851415e1a60feb0037d022e34d1bf8d5cfa",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_forensic_soundness_frontier.pdf"
+    },
+    {
+      "filename": "Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf",
+      "title": "Formal Errata & AME Sovereign Frontier",
+      "scope": "95-theorem 6-kernel Lean 4.35.0 core + 8/8 Mathlib OQP35 repairs + 11 engines",
+      "source_path": "errata/ame-sovereign-errata",
+      "bytes": 301358,
+      "sha256": "df3f6e9b812d018cea867097cbcd1014bfbaa92a743420f174b86371f4224644",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf"
+    },
+    {
       "filename": "Donahue_2026_lts_formal_errata_frontier.pdf",
       "title": "7-Link Formal Errata Frontier & 110k-File Census",
       "scope": "64 zero-Mathlib Lean theorems auditing confirmed LTS proofs & corpus integrity",
@@ -430,6 +598,33 @@
       "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_formal_errata_frontier.pdf"
     },
     {
+      "filename": "Donahue_2026_lts_murakami_errata_frontier.pdf",
+      "title": "Murakami-Ushijima Gram-Discriminant Errata & Projective Stratification",
+      "scope": "6-kernel Lean 4.35.0 core exposing MO-326021, GL2 trace fibers, FPC separation & auditstatic zero-days",
+      "source_path": "https://github.com/0thernes/lts-murakami-errata-frontier",
+      "bytes": 337444,
+      "sha256": "8d6542debdc25f8e4ace86e688c32179ebfdd2ec37ccd81660ee234cd42fa14e",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_murakami_errata_frontier.pdf"
+    },
+    {
+      "filename": "Donahue_2026_lts_toctou_spectral_chain.pdf",
+      "title": "TOCTOU & Spectral Errata Chain",
+      "scope": "Zero-Mathlib formalization of TOCTOU governance drift & spectral counterexamples",
+      "source_path": "dist/Donahue_2026_lts_toctou_spectral_chain.pdf",
+      "bytes": 704729,
+      "sha256": "959828994c81a57367249ef8e02af91a451538eef495ee9c7662855818161832",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_toctou_spectral_chain.pdf"
+    },
+    {
+      "filename": "Donahue_2026_right2solve_adversarial_chain.pdf",
+      "title": "Right2Solve Adversarial Chain Monograph",
+      "scope": "Multi-link adversarial soundness audit & zero-Mathlib Lean 4 proofs",
+      "source_path": "https://github.com/0thernes/right2solve-adversarial-chain",
+      "bytes": 295092,
+      "sha256": "2a06fcb26dff492d900ad2759877378d6f53c3fd084826b534ce44e87a3d3231",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_right2solve_adversarial_chain.pdf"
+    },
+    {
       "filename": "Donahue_2026_right2solve_forensic_audit.pdf",
       "title": "Core Forensic Benchmark & Passive Web/SRE Audit",
       "scope": "227,377 theorems · 52 Rule R7 findings · 154,751 ORMEC simplex proof",
@@ -437,6 +632,15 @@
       "bytes": 726858,
       "sha256": "6d81e996973c7681e4ba29cea0bf86e39aa90e0d0d7574a8819d35e6847c732a",
       "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_right2solve_forensic_audit.pdf"
+    },
+    {
+      "filename": "Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf",
+      "title": "LTS Corpus Errata Compendium (Dec 7 Audit)",
+      "scope": "Full corpus census, wiki reuse truncation proof, and MO-474314 connectivity collapse",
+      "source_path": "papers/errata-compendium/main.tex",
+      "bytes": 186203,
+      "sha256": "c1231f7b7643e09da9dceb0da2440252906edb9e32c754278f3c6e818dadfca4",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf"
     }
   ]
 }

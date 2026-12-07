@@ -1,0 +1,57 @@
+'AutoImplicitCovering.GhostFilterSoundness.frequently_pure_iff' does not depend on any axioms
+'AutoImplicitCovering.GhostFilterSoundness.frequently_atTop_iff' depends on axioms: [propext]
+'AutoImplicitCovering.GhostFilterSoundness.unrestricted_ghost_filter_always_false' does not depend on any axioms
+'AutoImplicitCovering.GhostFilterSoundness.proper_ghost_filter_collapses_to_universal' does not depend on any axioms
+'AutoImplicitCovering.GhostFilterSoundness.ghost_filter_refuted_by_single_point' does not depend on any axioms
+'AutoImplicitCovering.GhostFilterSoundness.atTop_strictly_weaker_than_ghost_filter' depends on axioms: [propext,
+ Quot.sound]
+'AutoImplicitCovering.GhostFilterSoundness.lts_check_sh_ghost_vulnerability_and_repair' depends on axioms: [propext]
+'AutoImplicitCovering.Erdos689PrimeCovering.isPrimeB_iff' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.resCount_le_ceil' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.sum_hitCount_swap' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.twoCoverable_implies_bareCapacity_ge' depends on axioms: [propext,
+ Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.twoCoverable_implies_split_bound' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.winSum_period_invariant' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.winSum_div_mod' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.checkSlide2D_sound' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.effSum_P3_eq_winSum' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.effSum_P4_eq_winSum' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.effSum_P5_eq_winSum' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.primorial_waste_exact_constants' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.erdos689_bare_tight_137_killed_by_P3' depends on axioms: [propext,
+ Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.erdos689_full_period_210_via_P4' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Erdos689PrimeCovering.erdos689_unconditional_impossibility_1_to_232' depends on axioms: [propext,
+ Quot.sound]
+'AutoImplicitCovering.BambahChowlaAndTwoSquares.isSumTwoSqUpTo_iff' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.BambahChowlaAndTwoSquares.no_sum_two_sq_mod4_eq3' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.BambahChowlaAndTwoSquares.bambah_chowla_universal_bound' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.BambahChowlaAndTwoSquares.isExactGap_of_bool' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.BambahChowlaAndTwoSquares.erdos222_record_gaps_certified' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Wave6KnownAndAlgebra.evalBilinear_eq_of_check' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Wave6KnownAndAlgebra.strassen_7_universal_identity' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Wave6KnownAndAlgebra.laderman_23_universal_identity' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Wave6KnownAndAlgebra.interval_bound_leaves_value_undetermined' does not depend on any axioms
+'AutoImplicitCovering.Wave6KnownAndAlgebra.bernoulli_nat_ineq' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Wave6KnownAndAlgebra.periodic_shift_invariance' does not depend on any axioms
+'AutoImplicitCovering.LiveCensus49570.live_census_exact_conservation' does not depend on any axioms
+'AutoImplicitCovering.LiveCensus49570.live_census_non_open_exceeds_899_permille' does not depend on any axioms
+'AutoImplicitCovering.LiveCensus49570.top25_zero_open_skew_exceeds_twice_all_open' does not depend on any axioms
+'AutoImplicitCovering.LiveCensus49570.aist_downgrade_and_wave6_audit_totals' does not depend on any axioms
+'AutoImplicitCovering.NonVacuityAndAdversarial.nonvacuity_primes_and_filters' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.NonVacuityAndAdversarial.adversarial_erdos689_ghost_refutation' depends on axioms: [propext,
+ Quot.sound]
+'AutoImplicitCovering.NonVacuityAndAdversarial.adversarial_two_squares_checks' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.NonVacuityAndAdversarial.adversarial_primorial_thresholds' depends on axioms: [propext,
+ Quot.sound]
+'AutoImplicitCovering.Solution.target_link1_ghost_filter_soundness' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Solution.target_link2_erdos689_primorial_waste' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Solution.target_link3_bambah_chowla_and_record_gaps' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Solution.target_link4_bilinear_rank_and_wave6' depends on axioms: [propext, Quot.sound]
+'AutoImplicitCovering.Solution.target_link5_live_census_49570' does not depend on any axioms
+'Palomar.main_link1_ghost_filter_soundness' depends on axioms: [propext, Quot.sound]
+'Palomar.main_link2_erdos689_primorial_waste' depends on axioms: [propext, Quot.sound]
+'Palomar.main_link3_bambah_chowla_and_record_gaps' depends on axioms: [propext, Quot.sound]
+'Palomar.main_link4_bilinear_rank_and_wave6' depends on axioms: [propext, Quot.sound]
+'Palomar.main_link5_live_census_49570' does not depend on any axioms

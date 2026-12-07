@@ -1,0 +1,24 @@
+schema_version: "1.0"
+name: "autoimplicit-covering-frontier"
+title: "Ghost-Filter autoImplicit Soundness, Primorial-Waste Obstructions for Erdos #689, and Wave-6 LTS Forensic Audit"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+dependencies: []
+auto_implicit: false
+relaxed_auto_implicit: false
+permitted_axioms:
+  - propext
+  - Quot.sound
+classical_choice_used: false
+kernels:
+  - lean
+  - leanchecker
+  - leanchecker-paranoid
+  - con-leche
+  - con-ron
+  - nanoda_bin
+challenge_file: "PalomarChallenge.lean"
+solution_file: "PalomarSolution.lean"
+axiom_audit_file: "VerifyAxioms.lean"
