@@ -1,0 +1,509 @@
+{
+  "rust": {
+    "build_seconds": 2.76,
+    "run_seconds": 0.07,
+    "output": {
+      "engine": "rust-safe-forbid-unsafe",
+      "fixtures_scanned": 20,
+      "fixtures": [
+        {
+          "name": "E1_proof.lean",
+          "bytes": 5684,
+          "sha256": "031aa5c9063259c72022226ff19e7afd17c6a571e201d2213cdeaf3b693a457d",
+          "findings": [
+            "E1_SPURIOUS_RFL_PROOF"
+          ]
+        },
+        {
+          "name": "E1_stmt.lean",
+          "bytes": 3122,
+          "sha256": "e85d790ba87219821e2ea67babcb8019eb7e391620fac6fd4dcff3d67746e0d2",
+          "findings": [
+            "E1_TYPECLASS_SHADOWING_STMT"
+          ]
+        },
+        {
+          "name": "E2_proof.lean",
+          "bytes": 229,
+          "sha256": "6b979fa36daa727f975af0b12bd72a9261aaf0e115339d7f698639961002faed",
+          "findings": [
+            "E2_TRIVIAL_TRUE_WITNESS"
+          ]
+        },
+        {
+          "name": "E2_stmt.lean",
+          "bytes": 3295,
+          "sha256": "3d360bdae644582020fa291566e27d752dd1e6b2e38ed2c20e63e25f383a2e67",
+          "findings": [
+            "E2_PROP_CARRIER_STMT"
+          ]
+        },
+        {
+          "name": "E3_proof.lean",
+          "bytes": 311,
+          "sha256": "67aae0a0ec7f84c0ec156fae51a74445304c85dd39d63574d5ce9716a8908ada",
+          "findings": [
+            "E3_EMPTY_RELATION_REFUTATION"
+          ]
+        },
+        {
+          "name": "E3_stmt.lean",
+          "bytes": 2681,
+          "sha256": "b92ca0148c6ed86a167e50a16523eef2abddb5dc7f27533e7adb7182ce2126d3",
+          "findings": [
+            "E3_UNCONSTRAINED_UNIVERSAL_STMT"
+          ]
+        },
+        {
+          "name": "E4_proof.lean",
+          "bytes": 5894,
+          "sha256": "11a8421f3a4712daf2695880e6b219668203b5a5511cf5cf9068469972c0e6b7",
+          "findings": []
+        },
+        {
+          "name": "E4_stmt.lean",
+          "bytes": 4867,
+          "sha256": "6dd9677494c51f55205d0c08779e0ef9a3c96c7647dd6290e52f6eb96afd39a7",
+          "findings": [
+            "E4_MISSING_DIM_GUARD_STMT"
+          ]
+        },
+        {
+          "name": "E5_proof.lean",
+          "bytes": 4765,
+          "sha256": "7ed8b08014552119834932d649e1384c3f40e380bc5d82c194081d9787f5fd17",
+          "findings": [
+            "E5_MISSING_SEPARATION_STMT",
+            "E5_INDISCRETE_TWOPT_EXPLOIT"
+          ]
+        },
+        {
+          "name": "E5_stmt.lean",
+          "bytes": 7327,
+          "sha256": "485dd5fdbeb0c989cc10b128d9378c38bb1e07ae10a2f8fd22036d4f115353bb",
+          "findings": [
+            "E5_MISSING_SEPARATION_STMT"
+          ]
+        },
+        {
+          "name": "E6_proof.lean",
+          "bytes": 2517,
+          "sha256": "443821296e3c7a0bc232079cd343cc30ca5502328a0e2576502e45822b1ae55c",
+          "findings": [
+            "E6_VACUOUS_EMPTY_POLYGON_PROOF"
+          ]
+        },
+        {
+          "name": "E6_stmt.lean",
+          "bytes": 6439,
+          "sha256": "4faa674351a9d67a2009ae36ee2c60e1856abed067677d12aeaf0691ed663024",
+          "findings": [
+            "E6_MOD_PRECEDENCE_STMT"
+          ]
+        },
+        {
+          "name": "E7_abc.lean",
+          "bytes": 1690,
+          "sha256": "4eb6c9174162beb72cc868104ee71bce5fdfd07d53f8bc4ec68c983ba85e2d06",
+          "findings": [
+            "E7_INLINE_MODUS_PONENS_BYPASS"
+          ]
+        },
+        {
+          "name": "E7_bsd.lean",
+          "bytes": 1800,
+          "sha256": "6dd7f48942bbccdff44f3562af0e1f08ebbc2f0d753129ca3edb597dc6d83c8e",
+          "findings": [
+            "E7_INLINE_MODUS_PONENS_BYPASS"
+          ]
+        },
+        {
+          "name": "E7_gb.lean",
+          "bytes": 1808,
+          "sha256": "e089e35f40854aea84a33868bb26e4936690ef50df29809e81891b7a3d688121",
+          "findings": [
+            "E7_INLINE_MODUS_PONENS_BYPASS"
+          ]
+        },
+        {
+          "name": "E7_ns.lean",
+          "bytes": 3697,
+          "sha256": "9349e60d7c9f7abe843c0ef556bfbfbec4787e116811826f7012c01ff4b16778",
+          "findings": [
+            "E7_INLINE_MODUS_PONENS_BYPASS"
+          ]
+        },
+        {
+          "name": "E7_pnp.lean",
+          "bytes": 1463,
+          "sha256": "6897c81e30f8d175c8d39577246ce98f0433b38e30d522ce660a461032921891",
+          "findings": [
+            "E7_INLINE_MODUS_PONENS_BYPASS"
+          ]
+        },
+        {
+          "name": "E7_rh.lean",
+          "bytes": 1179,
+          "sha256": "c3a0b736ea0c7883713a75e79c15cff7eab7d31fc9516a2e8762e04b5e76b9f5",
+          "findings": [
+            "E7_INLINE_MODUS_PONENS_BYPASS"
+          ]
+        },
+        {
+          "name": "E7_ym.lean",
+          "bytes": 2224,
+          "sha256": "c844795231302e6eb6b89e5bdf52b9e1e538f99f3309255d8a5b44780febb706",
+          "findings": [
+            "E7_INLINE_MODUS_PONENS_BYPASS"
+          ]
+        },
+        {
+          "name": "E8_komlos.lean",
+          "bytes": 2874,
+          "sha256": "4f8f84f05903c960f3dc04114605555269ac7f2b4d342003266bdb6cd5def454",
+          "findings": [
+            "E8_PUBLISHED_INTERVAL_RESTATEMENT"
+          ]
+        }
+      ],
+      "manin": {
+        "dirichlet_exact_up_to_2000": true,
+        "linear_bounds_exact_up_to_2000": true,
+        "M_100000_coprime_grid": 6079301507,
+        "M_100000_p1_count": 12158603016
+      },
+      "finite_topologies": {
+        "n1": {
+          "total": 1,
+          "t0": 1,
+          "t1": 1,
+          "all_t1_discrete": true,
+          "connected_t1": 1
+        },
+        "n2": {
+          "total": 4,
+          "t0": 3,
+          "t1": 1,
+          "all_t1_discrete": true,
+          "connected_t1": 0
+        },
+        "n3": {
+          "total": 29,
+          "t0": 19,
+          "t1": 1,
+          "all_t1_discrete": true,
+          "connected_t1": 0
+        },
+        "n4": {
+          "total": 355,
+          "t0": 219,
+          "t1": 1,
+          "all_t1_discrete": true,
+          "connected_t1": 0
+        }
+      },
+      "holyhedron_and_sic": {
+        "punctured_square_net_area2": 24,
+        "punctured_square_valid": true,
+        "buggy_wraparound_all_3_to_200": true,
+        "qubit_sic_exact": true,
+        "hesse_qutrit_sic_exact": true
+      }
+    }
+  },
+  "zig": {
+    "build_seconds": 7.42,
+    "run_seconds": 0.04,
+    "output": {
+      "engine": "zig-0.17.1-exact",
+      "order_invariant_fo": {
+        "lts_phi_flips_on_fin2": true,
+        "exhaustive_models_checked_n2_to_n6": 50360,
+        "all_match_order_free_elimOrder": true
+      },
+      "manin": {
+        "dirichlet_exact_up_to_2000": true,
+        "linear_bounds_exact_up_to_2000": true,
+        "M_100000_coprime_grid": 6079301507,
+        "M_100000_p1_count": 12158603016
+      },
+      "hesse_qutrit_sic_exact": true
+    }
+  },
+  "c11_x86_64_asm": {
+    "build_seconds": 0.22,
+    "run_seconds": 0.05,
+    "output": {
+      "engine": "iso-c11-plus-x86_64-gas-asm",
+      "asm_parity_trials": 100000,
+      "asm_gcd_parity": true,
+      "asm_orient2d_parity": true,
+      "manin_M100_direct_coprime_grid": 6087,
+      "manin_M100_p1_count": 12176,
+      "manin_M250_p1_count": 76096,
+      "manin_direct_matches_totient_formula": true,
+      "manin_dirichlet_exact_up_to_250": true,
+      "holyhedron_net_area2": 24,
+      "holyhedron_punctured_square_asm_valid": true
+    }
+  },
+  "cpp20": {
+    "build_seconds": 0.32,
+    "run_seconds": 0.06,
+    "output": {
+      "engine": "cpp20-fo-and-cyclotomic",
+      "cyclotomic_n12_exact_m15_to_15": true,
+      "fo_lts_phi_non_invariant": true,
+      "fo_exhaustive_evals_n1_to_n5": 8564,
+      "fo_diff_color_matches_elimOrder": true,
+      "fo_three_red_matches_elimOrder": true,
+      "cauchy_schwarz_purity_10k_trials": true
+    }
+  },
+  "eshkol": {
+    "run_seconds": 0.08,
+    "parsed": {
+      "qubit_sic_d2": 1,
+      "hesse_qutrit_sic_d3": 1,
+      "manin_dirichlet_and_bounds_1_to_25": 1,
+      "manin_p1_count_M25": 800,
+      "holyhedron_punctured_square_16_orientations": 1,
+      "cyclotomic_n12_at_3_eq_531440": 1
+    },
+    "status": "ESHKOL-PASS"
+  },
+  "python_oracle": {
+    "run_seconds": 0.21,
+    "output": {
+      "engine": "python-exact-naive-oracle",
+      "order_invariant_fo": {
+        "lts_phi_flips_on_fin2": true,
+        "models_checked_n1_to_n5": 4282,
+        "all_match_elimOrder": true
+      },
+      "manin": {
+        "dirichlet_exact_up_to_1000": true,
+        "linear_bounds_exact_up_to_1000": true,
+        "M_25_p1_count": 800,
+        "M_100_direct_coprime_grid": 6087,
+        "M_100_p1_count": 12176,
+        "M_250_p1_count": 76096,
+        "M_100000_coprime_grid": 6079301507,
+        "M_100000_p1_count": 12158603016
+      },
+      "finite_topologies": {
+        "n1": {
+          "total": 1,
+          "t0": 1,
+          "t1": 1,
+          "all_t1_discrete": true,
+          "connected_t1": 1
+        },
+        "n2": {
+          "total": 4,
+          "t0": 3,
+          "t1": 1,
+          "all_t1_discrete": true,
+          "connected_t1": 0
+        },
+        "n3": {
+          "total": 29,
+          "t0": 19,
+          "t1": 1,
+          "all_t1_discrete": true,
+          "connected_t1": 0
+        },
+        "n4": {
+          "total": 355,
+          "t0": 219,
+          "t1": 1,
+          "all_t1_discrete": true,
+          "connected_t1": 0
+        }
+      },
+      "holyhedron_and_sic": {
+        "punctured_square_net_area2": 24,
+        "punctured_square_interior_ok": true,
+        "buggy_wraparound_all_3_to_200": true,
+        "qubit_sic_exact": true,
+        "hesse_qutrit_sic_exact": true,
+        "cyclotomic_n12_exact_m15_to_15": true
+      }
+    }
+  },
+  "lts_lint_patch": {
+    "run_seconds": 0.13,
+    "fixture_diagnostics": {
+      "E1_proof.lean": [],
+      "E1_stmt.lean": [
+        {
+          "rule_id": "E1-LETI-SHADOW",
+          "severity": "CRITICAL",
+          "message": "`letI := <order>; ... < ...` is silently shadowed when carrier already has a global `LT` instance (e.g., `Fin n`)."
+        }
+      ],
+      "E2_proof.lean": [],
+      "E2_stmt.lean": [
+        {
+          "rule_id": "E2-PROP-FIELD-IN-STRUCTURE",
+          "severity": "CRITICAL",
+          "message": "Structure `NumberField` stores a `: Prop` field; existential witnesses can instantiate it with `True`."
+        },
+        {
+          "rule_id": "E2-PROP-FIELD-IN-STRUCTURE",
+          "severity": "CRITICAL",
+          "message": "Structure `AnalyticGenerator` stores a `: Prop` field; existential witnesses can instantiate it with `True`."
+        }
+      ],
+      "E3_proof.lean": [],
+      "E3_stmt.lean": [
+        {
+          "rule_id": "E3-UNCONSTRAINED-UNIVERSAL-REL",
+          "severity": "CRITICAL",
+          "message": "Universally quantified structure `PhysicalModel` holds an unconstrained relation `\u2192 Prop`; `fun _ _ => False` vacuously refutes it."
+        }
+      ],
+      "E4_proof.lean": [
+        {
+          "rule_id": "E4-MISSING-DIM-LOWER-BOUND",
+          "severity": "HIGH",
+          "message": "Projective hypersurface statement permits `n = 1, d = 1` (0-dimensional singleton locus); add `2 \u2264 n`."
+        }
+      ],
+      "E4_stmt.lean": [
+        {
+          "rule_id": "E4-MISSING-DIM-LOWER-BOUND",
+          "severity": "HIGH",
+          "message": "Projective hypersurface statement permits `n = 1, d = 1` (0-dimensional singleton locus); add `2 \u2264 n`."
+        }
+      ],
+      "E5_proof.lean": [
+        {
+          "rule_id": "E5-MISSING-SEPARATION-AXIOM",
+          "severity": "HIGH",
+          "message": "`IsModelForFiniteSubgroups` lacks Hausdorff/T1 separation; indiscrete `TwoPt` (`TopologicalSpace := \u22a4`) trivially collapses it."
+        }
+      ],
+      "E5_stmt.lean": [
+        {
+          "rule_id": "E5-MISSING-SEPARATION-AXIOM",
+          "severity": "HIGH",
+          "message": "`IsModelForFiniteSubgroups` lacks Hausdorff/T1 separation; indiscrete `TwoPt` (`TopologicalSpace := \u22a4`) trivially collapses it."
+        }
+      ],
+      "E6_proof.lean": [],
+      "E6_stmt.lean": [
+        {
+          "rule_id": "E6-MOD-PRECEDENCE",
+          "severity": "HIGH",
+          "message": "Unparenthesized `... + 1 % n` parses as `... + (1 % n)` in Lean 4; use `(... + 1) % n`."
+        }
+      ],
+      "E7_abc.lean": [
+        {
+          "rule_id": "E7-BARE-MP",
+          "severity": "CRITICAL",
+          "message": "Reduction proof body is a bare modus-ponens / projection wrapper (`fun h1 h2 => h1 h2`)."
+        },
+        {
+          "rule_id": "E7-MODUS-PONENS-SHELL",
+          "severity": "CRITICAL",
+          "message": "Hypothesis H1 has modus-ponens shell shape `H2 \u2192 Target`."
+        }
+      ],
+      "E7_bsd.lean": [
+        {
+          "rule_id": "E7-BARE-MP",
+          "severity": "CRITICAL",
+          "message": "Reduction proof body is a bare modus-ponens / projection wrapper (`fun h1 h2 => h1 h2`)."
+        },
+        {
+          "rule_id": "E7-MODUS-PONENS-SHELL",
+          "severity": "CRITICAL",
+          "message": "Hypothesis H1 has modus-ponens shell shape `H2 \u2192 Target`."
+        }
+      ],
+      "E7_gb.lean": [
+        {
+          "rule_id": "E7-BARE-MP",
+          "severity": "CRITICAL",
+          "message": "Reduction proof body is a bare modus-ponens / projection wrapper (`fun h1 h2 => h1 h2`)."
+        },
+        {
+          "rule_id": "E7-MODUS-PONENS-SHELL",
+          "severity": "CRITICAL",
+          "message": "Hypothesis H1 has modus-ponens shell shape `H2 \u2192 Target`."
+        }
+      ],
+      "E7_ns.lean": [
+        {
+          "rule_id": "E7-BARE-MP",
+          "severity": "CRITICAL",
+          "message": "Reduction proof body is a bare modus-ponens / projection wrapper (`fun h1 h2 => h1 h2`)."
+        },
+        {
+          "rule_id": "E7-MODUS-PONENS-SHELL",
+          "severity": "CRITICAL",
+          "message": "Hypothesis H1 has modus-ponens shell shape `H2 \u2192 Target`."
+        }
+      ],
+      "E7_pnp.lean": [
+        {
+          "rule_id": "E7-BARE-MP",
+          "severity": "CRITICAL",
+          "message": "Reduction proof body is a bare modus-ponens / projection wrapper (`fun h1 h2 => h1 h2`)."
+        },
+        {
+          "rule_id": "E7-MODUS-PONENS-SHELL",
+          "severity": "CRITICAL",
+          "message": "Hypothesis H1 has modus-ponens shell shape `H2 \u2192 Target`."
+        }
+      ],
+      "E7_rh.lean": [
+        {
+          "rule_id": "E7-BARE-MP",
+          "severity": "CRITICAL",
+          "message": "Reduction proof body is a bare modus-ponens / projection wrapper (`fun h1 h2 => h1 h2`)."
+        },
+        {
+          "rule_id": "E7-MODUS-PONENS-SHELL",
+          "severity": "CRITICAL",
+          "message": "Hypothesis H1 has modus-ponens shell shape `H2 \u2192 Target`."
+        }
+      ],
+      "E7_ym.lean": [
+        {
+          "rule_id": "E7-BARE-MP",
+          "severity": "CRITICAL",
+          "message": "Reduction proof body is a bare modus-ponens / projection wrapper (`fun h1 h2 => h1 h2`)."
+        },
+        {
+          "rule_id": "E7-MODUS-PONENS-SHELL",
+          "severity": "CRITICAL",
+          "message": "Hypothesis H1 has modus-ponens shell shape `H2 \u2192 Target`."
+        }
+      ],
+      "E8_komlos.lean": [
+        {
+          "rule_id": "E8-KNOWN-INTERVAL-RESTATEMENT",
+          "severity": "HIGH",
+          "message": "Statement restates a known published numerical interval (`1 + \u221a2 \u2264 K* < 6.9013`) instead of an open bound."
+        }
+      ]
+    }
+  },
+  "cross_language_parity": {
+    "status": "EXACT_PARITY_VERIFIED",
+    "engines_count": 6,
+    "M_100000_p1_count": 12158603016,
+    "M_100000_coprime_grid": 6079301507,
+    "finite_topologies_OEIS_A000798": [
+      1,
+      4,
+      29,
+      355
+    ],
+    "fixtures_sha256_verified": 20,
+    "e7_millennium_bypasses_caught_by_patch": 7
+  }
+}

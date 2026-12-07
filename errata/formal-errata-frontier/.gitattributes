@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+* text=auto eol=lf
+*.lean text eol=lf
+*.rs text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.tsv text eol=lf
+*.txt text eol=lf
+*.sha256 text eol=lf
+Makefile text eol=lf
+justfile text eol=lf
+*.pdf binary
+*.png binary
+*.tsr binary
+*.ots binary
+*.tar.gz binary
+*.html text eol=lf
+*.csv text eol=lf

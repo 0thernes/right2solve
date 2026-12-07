@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lts-formal-errata-frontier"
+version = "1.0.0"
+description = "Commit-pinned formal errata audit and six-kernel zero-Mathlib Lean 4.35.0 constructive repair suite for Left to Solve (open-math-agents)."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Alexander Stephen Donahue", email = "0_0@0thernes.art"}
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

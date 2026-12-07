@@ -1,0 +1,26 @@
+{
+  "title": "Formal Errata, Constructive Repairs, and Six-Kernel Verification of Automated Mathematics Specifications in Left to Solve",
+  "description": "Commit-pinned forensic errata audit (E1-E9) of lefttosolve.com, wiki.lefttosolve.com, and github.com/lefttosolve2/open-math-agents (commit bbebac7841fa8e91f9b06d5bbee40d0da6b72319), paired with a seven-module, zero-Mathlib, zero-Classical.choice Lean 4.35.0 constructive repair suite verified across six independent Lean kernels, six compiled polyglot verifiers (Safe Rust, Zig, ISO C11, x86-64 Assembly, C++20, Eshkol), live Moonlab WASM/QGTL/QRNG quantum checks, and collegial academic errata dispatches. Not peer reviewed.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "specification errata",
+    "order-invariant first-order logic",
+    "Manin conjecture",
+    "holyhedron",
+    "SIC-POVM",
+    "Left to Solve"
+  ],
+  "notes": "Dual-licensed: code under Apache-2.0, manuscripts/PDFs/datasets/documentation under CC-BY-4.0. Independent research preprint; not peer reviewed. Assisted by AI coding/proof tools with full human direction and six-kernel machine verification."
+}

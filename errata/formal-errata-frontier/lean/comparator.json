@@ -1,0 +1,21 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "standard_challenge_module": "Challenge",
+  "standard_solution_module": "Solution",
+  "theorem_names": [
+    "Palomar.main_e1_order_invariant_collapse_tw0",
+    "Palomar.main_e2_e3_polarity_duality_and_cyclotomic",
+    "Palomar.main_e4_manin_repair_and_bounds",
+    "Palomar.main_e5_bost_topology_repair",
+    "Palomar.main_e6_holyhedron_repair",
+    "Palomar.main_e7_e8_lint_and_placeholder_soundness",
+    "Palomar.main_e9_quantum_sic_and_purity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lean_toolchain": "leanprover/lean4:v4.35.0"
+}

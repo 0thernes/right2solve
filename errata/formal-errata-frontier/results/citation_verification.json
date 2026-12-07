@@ -1,0 +1,155 @@
+{
+  "source": "Crossref REST API",
+  "entries": {
+    "grohe2000locality": {
+      "doi": "10.1145/343369.343386",
+      "title": "Locality of order-invariant first-order formulas",
+      "authors": [
+        "Martin Grohe",
+        "Thomas Schwentick"
+      ],
+      "container": "ACM Transactions on Computational Logic",
+      "volume": "1",
+      "issue": "1",
+      "page": "112-130",
+      "year": 2000,
+      "verified": true
+    },
+    "franke1989rational": {
+      "doi": "10.1007/BF01393904",
+      "title": "Rational points of bounded height on Fano varieties",
+      "authors": [
+        "Jens Franke",
+        "Yuri I. Manin",
+        "Yuri Tschinkel"
+      ],
+      "container": "Inventiones Mathematicae",
+      "volume": "95",
+      "issue": "2",
+      "page": "421-435",
+      "year": 1989,
+      "verified": true
+    },
+    "schanuel1979heights": {
+      "doi": "10.24033/bsmf.1905",
+      "title": "Heights in number fields",
+      "authors": [
+        "Stephen Hoel Schanuel"
+      ],
+      "container": "Bulletin de la Soci&amp;#233;t&amp;#233; math&amp;#233;matique de France",
+      "volume": "79",
+      "issue": "",
+      "page": "433-449",
+      "year": 1979,
+      "verified": true
+    },
+    "peyre1995hauteurs": {
+      "doi": "10.1215/S0012-7094-95-07904-6",
+      "title": "Hauteurs et mesures de Tamagawa sur les vari\u00e9t\u00e9s de Fano",
+      "authors": [
+        "Emmanuel Peyre"
+      ],
+      "container": "Duke Mathematical Journal",
+      "volume": "79",
+      "issue": "1",
+      "page": "101-218",
+      "year": 1995,
+      "verified": true
+    },
+    "lafforgue2002ktheorie": {
+      "doi": "10.1007/s002220200213",
+      "title": "K-th\u00e9orie bivariante pour les alg\u00e8bres de Banach et conjecture de Baum-Connes",
+      "authors": [
+        "Vincent Lafforgue"
+      ],
+      "container": "Inventiones mathematicae",
+      "volume": "149",
+      "issue": "1",
+      "page": "1-95",
+      "year": 2002,
+      "verified": true
+    },
+    "vinson2000holyhedra": {
+      "doi": "10.1007/s004540010033",
+      "title": "On Holyhedra",
+      "authors": [
+        "J. Vinson"
+      ],
+      "container": "Discrete &amp; Computational Geometry",
+      "volume": "24",
+      "issue": "1",
+      "page": "85-104",
+      "year": 2000,
+      "verified": true
+    },
+    "renes2004sic": {
+      "doi": "10.1063/1.1737053",
+      "title": "Symmetric informationally complete quantum measurements",
+      "authors": [
+        "Joseph M. Renes",
+        "Robin Blume-Kohout",
+        "A. J. Scott",
+        "Carlton M. Caves"
+      ],
+      "container": "Journal of Mathematical Physics",
+      "volume": "45",
+      "issue": "6",
+      "page": "2171-2180",
+      "year": 2004,
+      "verified": true
+    },
+    "scott2004multipartite": {
+      "doi": "10.1103/PhysRevA.69.052330",
+      "title": "Multipartite entanglement, quantum-error-correcting codes, and entangling power of quantum evolutions",
+      "authors": [
+        "A. J. Scott"
+      ],
+      "container": "Physical Review A",
+      "volume": "69",
+      "issue": "5",
+      "page": "",
+      "year": 2004,
+      "verified": true
+    },
+    "zauner2011quantum": {
+      "doi": "10.1142/S0219749911006776",
+      "title": "QUANTUM DESIGNS: FOUNDATIONS OF A NONCOMMUTATIVE DESIGN THEORY",
+      "authors": [
+        "GERHARD ZAUNER"
+      ],
+      "container": "International Journal of Quantum Information",
+      "volume": "09",
+      "issue": "01",
+      "page": "445-507",
+      "year": 2011,
+      "verified": true
+    },
+    "demoura2021lean4": {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "authors": [
+        "Leonardo de Moura",
+        "Sebastian Ullrich"
+      ],
+      "container": "Lecture Notes in Computer Science",
+      "volume": "",
+      "issue": "",
+      "page": "625-635",
+      "year": 2021,
+      "verified": true
+    },
+    "cliff1993dominance": {
+      "doi": "10.1037/0033-2909.114.3.494",
+      "title": "Dominance statistics: Ordinal analyses to answer ordinal questions.",
+      "authors": [
+        "Norman Cliff"
+      ],
+      "container": "Psychological Bulletin",
+      "volume": "114",
+      "issue": "3",
+      "page": "494-509",
+      "year": 1993,
+      "verified": true
+    }
+  }
+}

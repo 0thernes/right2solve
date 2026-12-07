@@ -1,0 +1,57 @@
+{
+  "cycle": 2,
+  "timestamp_utc": "2026-12-06T14:03:30Z",
+  "total_checks": 1000,
+  "passed": 997,
+  "failed": 3,
+  "links_checked": 178,
+  "links_broken": 4,
+  "by_section": {
+    "S1": 150,
+    "S2": 140,
+    "S3": 130,
+    "S4": 200,
+    "S5": 100,
+    "S6": 90,
+    "S7": 190
+  },
+  "by_r7_class": {
+    "blindspot": 1,
+    "bug": 288,
+    "concern": 46,
+    "conflict": 42,
+    "error": 274,
+    "gap": 166,
+    "hole": 19,
+    "issue": 164
+  },
+  "failures": [
+    {
+      "id": 771,
+      "section": "S6",
+      "class": "issue",
+      "target": "paper/build/main.aux:labels",
+      "description": "Compiled main.aux resolves all theorem/figure labels cleanly",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 940,
+      "section": "S7",
+      "class": "error",
+      "target": "LINK_STATUS.tsv:all",
+      "description": "All 178 internal relative Markdown links resolve",
+      "status": "FAIL",
+      "detail": "INDEX.md->lean/LTSAudit/AdversarialTests.lean; INDEX.md->lean/LTSAudit/NonVacuity.lean; INDEX.md->lean/LTSAudit.lean; README.md->dist/Donahue_2026_lts_formal_errata_frontier.pdf"
+    },
+    {
+      "id": 973,
+      "section": "S7",
+      "class": "issue",
+      "target": "md:README.md",
+      "description": "Zero broken internal links and scholarly tone",
+      "status": "FAIL",
+      "detail": "broken=1,prof=False"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+'LTSFormalErrata.OrderInvariantRepair.shadowed_semantics_every_sentence_invariant' depends on axioms: [propext,
+ Quot.sound]
+'LTSFormalErrata.OrderInvariantRepair.shadowed_phi_false_disproof_fin2' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.OrderInvariantRepair.repaired_lts_phi_not_order_invariant' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.OrderInvariantRepair.evalOrd_eq_canonModel' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.OrderInvariantRepair.evalOrd_eq_of_blockEF' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.OrderInvariantRepair.evalOrd_canon_eq_capped' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.OrderInvariantRepair.order_invariant_fo_collapse_tw0' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.PolarityCollapse.lts_hilbert12_positive_collapse' does not depend on any axioms
+'LTSFormalErrata.PolarityCollapse.lts_hilbert12_unsound_against_false_semantics' does not depend on any axioms
+'LTSFormalErrata.PolarityCollapse.lts_final_state_negative_collapse' does not depend on any axioms
+'LTSFormalErrata.PolarityCollapse.lts_final_state_refutes_even_with_unitary_model' does not depend on any axioms
+'LTSFormalErrata.PolarityCollapse.curry_howard_polarity_duality' does not depend on any axioms
+'LTSFormalErrata.PolarityCollapse.guarded_spec_non_degenerate' does not depend on any axioms
+'LTSFormalErrata.PolarityCollapse.repaired_unitary_unique_final_state' does not depend on any axioms
+'LTSFormalErrata.PolarityCollapse.cyclotomic_geom_factorization' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.PolarityCollapse.cyclotomic_eval_n12' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.ManinRepair.lts_manin_n1_singleton' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.ManinRepair.lts_manin_n1_violates_linear_growth' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.ManinRepair.coprimeGrid_eq_two_totientSum_sub_one' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.ManinRepair.p1Count_eq_four_totientSum' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.ManinRepair.dirichlet_coprime_partition' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.ManinRepair.div_sq_le_sub_div' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.ManinRepair.four_mul_coprimeGrid_ge_sq' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.ManinRepair.manin_p1_linear_growth_bounds' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.BostTopologyRepair.indiscrete_two_contractible' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.BostTopologyRepair.indiscrete_two_connected' depends on axioms: [propext]
+'LTSFormalErrata.BostTopologyRepair.indiscrete_two_not_t0' depends on axioms: [propext]
+'LTSFormalErrata.BostTopologyRepair.indiscrete_two_not_hausdorff' depends on axioms: [propext]
+'LTSFormalErrata.BostTopologyRepair.finite_t1_singleton_open' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.BostTopologyRepair.finite_t1_implies_discrete' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.BostTopologyRepair.finite_t1_implies_hausdorff' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.BostTopologyRepair.finite_t1_connected_card_le_one' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.HolyhedronRepair.buggy_guard_admits_wraparound' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.HolyhedronRepair.repaired_guard_excludes_wraparound' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.HolyhedronRepair.lts_holyhedron_buggy_vacuous' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.HolyhedronRepair.repaired_punctured_face_exists' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.LintAndPlaceholderSoundness.lts_lint_bypassed_by_inline_mp' depends on axioms: [propext]
+'LTSFormalErrata.LintAndPlaceholderSoundness.repaired_lint_rejects_all_inline_mp' depends on axioms: [propext]
+'LTSFormalErrata.LintAndPlaceholderSoundness.repaired_lint_rejects_disguised_inline_mp' depends on axioms: [propext]
+'LTSFormalErrata.LintAndPlaceholderSoundness.repaired_lint_admits_genuine_reduction' does not depend on any axioms
+'LTSFormalErrata.LintAndPlaceholderSoundness.mp_reduction_zero_deductive_gain' does not depend on any axioms
+'LTSFormalErrata.LintAndPlaceholderSoundness.guarded_placeholder_pins_unique_value' does not depend on any axioms
+'LTSFormalErrata.QuantumAuditBridge.qubit_sic_unit_norm' depends on axioms: [propext]
+'LTSFormalErrata.QuantumAuditBridge.qubit_sic_equiangular' depends on axioms: [propext]
+'LTSFormalErrata.QuantumAuditBridge.qubit_sic_completeness' depends on axioms: [propext]
+'LTSFormalErrata.QuantumAuditBridge.hesse_sic_norm' depends on axioms: [propext]
+'LTSFormalErrata.QuantumAuditBridge.hesse_sic_equiangular' depends on axioms: [propext]
+'LTSFormalErrata.QuantumAuditBridge.hesse_sic_completeness' depends on axioms: [propext]
+'LTSFormalErrata.QuantumAuditBridge.cauchy_schwarz_purity_floor' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.QuantumAuditBridge.bell_reduced_purity_saturates_floor' does not depend on any axioms
+'LTSFormalErrata.NonVacuity.link1_concrete_collapse_witness' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.NonVacuity.discrete_one_t1_connected' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.AdversarialTests.adv_e1_order_flip' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.AdversarialTests.adv_e3_constant_map_not_unitary' does not depend on any axioms
+'LTSFormalErrata.AdversarialTests.adv_e5_t1_fin2_not_connected' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.AdversarialTests.adv_e6_wraparound_cases' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.AdversarialTests.adv_e7_oceanswave_caught' does not depend on any axioms
+'Palomar.main_e1_order_invariant_collapse_tw0' depends on axioms: [propext, Quot.sound]
+'Palomar.main_e2_e3_polarity_duality_and_cyclotomic' depends on axioms: [propext, Quot.sound]
+'Palomar.main_e4_manin_repair_and_bounds' depends on axioms: [propext, Quot.sound]
+'Palomar.main_e5_bost_topology_repair' depends on axioms: [propext, Quot.sound]
+'Palomar.main_e6_holyhedron_repair' depends on axioms: [propext, Quot.sound]
+'Palomar.main_e7_e8_lint_and_placeholder_soundness' depends on axioms: [propext]
+'Palomar.main_e9_quantum_sic_and_purity' depends on axioms: [propext, Quot.sound]

@@ -4,6 +4,7 @@ All notable changes to `0thernes/right2solve` are documented here following Keep
 
 ## [Unreleased]
 
+- **Pillar III — Seven-Link Formal Errata Frontier & 110,149-File Whole-Corpus Census (`errata/formal-errata-frontier/`):** Integrated 64 additional zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 theorems (`172` total across Pillars I–III, strictly `[propext, Quot.sound]`, 6/6 independent kernels verified), 6 polyglot engines (Safe Rust `#![forbid(unsafe_code)]`, Zig 0.17.1, ISO C11 + x86-64 GAS Assembly `100,000`-trial parity, C++20, native Eshkol `-r`, Python oracle), live Tsotchke Moonlab WASM, QGTL differential geometry, & 64-batch paired QRNG controls (`1.28M` trials), a comment/string/guillemet-safe whole-corpus census over `110,149` Lean files (`1,311` inline Modus Ponens reductions across `840` unique problems; `0/47,836` real-code `native_decide`/`sorry`/`axiom`; `226/229` unguarded `placeholders.json`), 11-page companion AMS-LaTeX monograph [`dist/Donahue_2026_lts_formal_errata_frontier.pdf`](dist/Donahue_2026_lts_formal_errata_frontier.pdf) + clean-room [`dist/arxiv_submission_formal_errata_frontier.tar.gz`](dist/arxiv_submission_formal_errata_frontier.tar.gz), 17 passing `pytest` tests, 3×1,000 hardening cycles (Cycle 3: `1,000/1,000`), and deduplicated non-PR `Checker:` / `review-report.yml` dispatches.
 - Live Vercel production deployment & rollback drill, `right2solve.com` custom-domain DNS cutover, Software Heritage SWHID / Zenodo DOI minting, and `0thernes-research-archive` registration.
 
 ## [1.1.0] - 2026-12-07

@@ -1,0 +1,21 @@
+{
+  "engine": "Tsotchke QGTL (differential_geometry.c, MIT)",
+  "epistemic_label": "numerical_approximation",
+  "qubit_sic_cp1": {
+    "pairs_verified": 6,
+    "exact_geodesic_rad": 0.955316618124509,
+    "max_abs_error": 4.441e-16
+  },
+  "hesse_qutrit_sic_cp2": {
+    "pairs_verified": 36,
+    "exact_geodesic_rad": 1.047197551196598,
+    "max_abs_error": 2.22e-16
+  },
+  "bloch_geodesic_metric": {
+    "points_sampled": 21,
+    "g_tt_mean": 0.249999997896,
+    "g_tt_exact": 0.25,
+    "max_abs_error": 6.862e-09
+  },
+  "status": "PASS"
+}

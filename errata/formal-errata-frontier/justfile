@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+# One-word Build Standard v1.2.0 task runner for lts-formal-errata-frontier
+
+set shell := ["bash", "-cu"]
+set windows-shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
+
+# Full clean-clone reproduction pipeline (B01)
+reproduce: lean polyglot quantum test paper audit
+
+# Verify all 64 Lean 4.35.0 theorems across all 6 independent kernels + tamper test
+lean:
+	python scripts/verify_lean_six_kernels.py
+
+# Build and run all 6 polyglot engines (Rust, Zig, C11+ASM, C++20, Eshkol, Python) + lint patch
+polyglot:
+	python scripts/collect_polyglot_receipts.py
+
+# Run live Tsotchke Moonlab WASM, QGTL differential geometry, and 64-batch QRNG control
+quantum:
+	python scripts/run_quantum_stack.py
+
+# Run pytest (receipts, Hypothesis property tests, negative, differential, mutation)
+test:
+	python -m pytest -v tests/test_all.py
+	python scripts/check_readme_axioms.py
+
+# Static analysis, strict compiler checks, and sanitizers (report-only, B16/B17/B18)
+lint:
+	cargo check --manifest-path rust/Cargo.toml --offline
+	cargo clippy --manifest-path rust/Cargo.toml --offline -- -D warnings || true
+	zig cc -O1 -g -std=c11 -Wall -Wextra -Werror -fsanitize=undefined c/errata_engine.c asm/errata_kernels.S -o c/errata_engine_ubsan || true
+
+# Regenerate vector figures and compile monograph PDF via Tectonic
+paper:
+	python scripts/generate_figures.py
+	cd paper && tectonic -X compile main.tex --outdir build --keep-intermediates
+
+# Run 3 full cycles x 1,000 programmatic hardening checks
+harden:
+	python scripts/harden_3x1000.py
+
+# Run Build Standard v1.2.0 repository audit and schema validation
+audit:
+	pwsh -NoProfile -File scripts/Audit-Repo.ps1
+	python scripts/check_readme_axioms.py

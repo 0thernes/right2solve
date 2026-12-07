@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for the Build Standard for LLMs v1.2.0. Read by scripts/Audit-Repo.ps1.
+standard: "1.2.0"
+name: "lts-formal-errata-frontier"
+description: "Commit-pinned forensic errata audit (E1–E9) of Left to Solve paired with a 7-link, zero-Mathlib, zero-Classical.choice Lean 4.35.0 constructive repair suite verified across 6 independent kernels, 6 polyglot engines, and live Tsotchke Moonlab/QGTL/QRNG controls."
+owner: "0thernes"
+year: 2026
+project_type: research
+stack: [python, rust, c-cpp, zig, node, other]
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A01: {status: done, evidence: "README.md"}
+  A02: {status: done, evidence: "README.md shields.io badge ribbon"}
+  A03: {status: done, evidence: "README.md Quickstart + examples/quickstart_verify.py"}
+  A04: {status: done, evidence: "README.md Usage Examples"}
+  A05: {status: done, evidence: "README.md + docs/media/social-preview.png + paper/figures/fig1..4.png"}
+  A06: {status: done, evidence: "LICENSE (Apache-2.0) + LICENSE-DOCS (CC-BY-4.0)"}
+  A07: {status: done, evidence: "CHANGELOG.md"}
+  A08: {status: done, evidence: "VERSION (1.0.0) + pyproject.toml + CITATION.cff + rust/Cargo.toml"}
+  A09: {status: done, evidence: "tests/test_all.py"}
+  A10: {status: done, evidence: ".github/workflows/ci.yml"}
+  A11: {status: done, evidence: ".github/workflows/release.yml (tags: v*)"}
+  A12: {status: done, evidence: ".gitignore"}
+  A13: {status: done, evidence: ".gitattributes + .editorconfig"}
+  A14: {status: done, evidence: "CONTRIBUTING.md"}
+  A15: {status: done, evidence: "CODE_OF_CONDUCT.md"}
+  A16: {status: done, evidence: "SECURITY.md"}
+  A17: {status: done, evidence: "SUPPORT.md"}
+  A18: {status: done, evidence: ".github/ISSUE_TEMPLATE/{bug_report,erratum_report,config}.yml"}
+  A19: {status: done, evidence: "README.md metadata + .zenodo.json keywords"}
+  A20: {status: done, evidence: "docs/architecture.md + docs/verification.md + docs/run-log.md"}
+  A21: {status: done, evidence: "docs/adr/0001-zero-mathlib-zero-choice-six-kernels.md + docs/adr/0002-epistemic-layer-isolation.md"}
+  A22: {status: done, evidence: "CITATION.cff"}
+  A23: {status: done, evidence: "Git history on main with Alexander Stephen Donahue <0_0@0thernes.art>"}
+  A24: {status: done, evidence: ".gitignore excludes binaries, .venv, .lake, target, build"}
+  A25: {status: done, evidence: ".github/workflows/ci.yml (ubuntu-latest + windows-latest)"}
+  A26: {status: done, evidence: "docs/media/social-preview.png"}
+  A27: {status: done, evidence: ".github/workflows/pages.yml + docs/site/index.html"}
+  A28: {status: done, evidence: "pyproject.toml + rust/Cargo.toml + lean/lakefile.toml"}
+  A29: {status: done, evidence: "ROADMAP.md"}
+  A30: {status: done, evidence: ".github/labels.tsv (all 10 R7 finding classes including blindspot)"}
+  A31: {status: done, evidence: "justfile"}
+  A32: {status: done, evidence: "AGENTS.md + CLAUDE.md + GEMINI.md + .cursor/rules/build-standard.mdc + llms.txt + llms-full.txt"}
+  A33: {status: done, evidence: ".env.example"}
+  A34: {status: n/a, note: "Research artifact and offline verification suite; no long-running service."}
+  A35: {status: done, evidence: "docs/operations.md (git bundle + archive mirror guidance)"}
+  A36: {status: n/a, note: "Static research repository and GitHub Pages site; no server deployment."}
+  A37: {status: n/a, note: "No marketing performance budgets claimed; empirical run timings logged in docs/run-log.md."}
+  A38: {status: done, evidence: "docs/site/index.html semantic landmarks and Okabe-Ito high-contrast palette"}
+  A39: {status: done, evidence: "THIRD_PARTY_NOTICES.md"}
+  A40: {status: done, evidence: "docs/ai.md (no runtime AI model shipped; authoring AI provenance and $0 runtime budget disclosed)"}
+  A41: {status: done, evidence: "UPGRADING.md"}
+  A42: {status: done, evidence: "README.md (status: active)"}
+  A43: {status: done, evidence: "examples/quickstart_verify.py"}
+  A44: {status: done, evidence: "docs/faq.md + docs/glossary.md"}
+  A45: {status: n/a, note: "No personal data collected, stored, or processed."}
+  B01: {status: done, evidence: "justfile (reproduce target)"}
+  B02: {status: done, evidence: "lean/lean-toolchain + lean/lake-manifest.json + rust/Cargo.lock"}
+  B03: {status: done, evidence: "Deterministic exact integer arithmetic, fixed seeds, and SHA-256 manifests"}
+  B04: {status: done, evidence: "CLAIMS.md"}
+  B05: {status: done, evidence: "tests/test_all.py + lean/VerifyAxioms.lean + scripts/collect_polyglot_receipts.py"}
+  B06: {status: done, evidence: "scripts/verify_lean_six_kernels.py negative tamper test + tests/test_all.py comment/guillemet trap tests"}
+  B07: {status: done, evidence: "tests/test_all.py + HARDENING_LOG.md regression coverage"}
+  B08: {status: done, evidence: "data/lts_evidence/errata_corpus.json + results/*.json frozen golden receipts"}
+  B09: {status: n/a, note: "No external network API or wire protocol exposed."}
+  B10: {status: done, evidence: "tests/test_all.py Hypothesis property-based tests (4 mathematical invariants)"}
+  B11: {status: done, evidence: "scripts/collect_polyglot_receipts.py (6-language exact differential parity)"}
+  B12: {status: done, evidence: "reference/naive_oracle.py"}
+  B13: {status: done, evidence: "tests/test_all.py explicit mutation tests (Lean tamper, lint patch, Hesse SIC)"}
+  B14: {status: done, evidence: "tests/test_all.py order-permutation and orientation-reversal metamorphic invariants"}
+  B15: {status: done, evidence: "c/fuzz_errata.c (LLVM libFuzzer) + c/errata_engine.c 100k-trial ASM/C11 parity fuzzer"}
+  B16: {status: done, evidence: ".github/workflows/ci.yml (-fsanitize=address,undefined)"}
+  B17: {status: done, evidence: ".github/workflows/ci.yml (ruff, cargo clippy report-only)"}
+  B18: {status: done, evidence: ".github/workflows/ci.yml (mypy, -Wall -Wextra -Werror, cargo check)"}
+  B19: {status: n/a, note: "Single-threaded deterministic engines; no shared-memory concurrency."}
+  B20: {status: done, evidence: "results/moonlab_receipt.json (err <= 4.996e-16) + results/qgtl_receipt.json (err <= 4.441e-16)"}
+  B21: {status: n/a, note: "No distributed service; negative inputs and tampered certificates tested in B06."}
+  B22: {status: done, evidence: "lean/ (64 Lean 4.35.0 theorems verified across 6 independent kernels with 0 Classical.choice)"}
+  B23: {status: done, evidence: "spec/PolarityAndLint.tla (TLA+ model of GuardedSpec polarity isolation and AST lint automaton)"}
+  B24: {status: done, evidence: "Lean 4.35.0 + Safe Rust (#![forbid(unsafe_code)])"}
+  B25: {status: done, evidence: "c/cbmc_errata.c (CBMC bounded model checking harness for orient2d, gcd, punctured square)"}
+  B26: {status: n/a, note: "No speed claims made; empirical run times recorded transparently in docs/run-log.md."}
+  B27: {status: n/a, note: "No performance tracking claims."}
+  B28: {status: done, evidence: "Exact deterministic combinatorics + 100k ASM/C11 parity trials + 64-batch paired QRNG vs xorshift64* seeds"}
+  B29: {status: done, evidence: "scripts/run_quantum_stack.py (paired sign-flip permutation p-values -> NULL_EQUIVALENCE_CONFIRMED)"}
+  B30: {status: done, evidence: "results/qrng_statistical_report.json (bootstrap 95% CI + Cliff's delta effect size)"}
+  B31: {status: done, evidence: "results/qrng_statistical_report.json (Holm-Bonferroni multiple-comparison adjusted p-values)"}
+  B32: {status: done, evidence: "docs/preregistration.md"}
+  B33: {status: n/a, note: "No ML model trained or evaluated."}
+  B34: {status: n/a, note: "No runtime LLM component; citation and axiom drift verified by automated scripts."}
+  B35: {status: done, evidence: ".github/workflows/ci.yml (gitleaks + pip check report-only)"}
+  B36: {status: done, evidence: "docs/threat-model.md"}
+  B37: {status: done, evidence: ".github/workflows/release.yml (SHA256SUMS) + CHECKSUMS.sha256"}
+  B38: {status: done, evidence: ".github/workflows/release.yml (attest-build-provenance)"}
+  B39: {status: done, evidence: "data/MANIFEST.sha256"}
+  B40: {status: done, evidence: "docs/run-log.md + HARDENING_LOG.md"}
+  B41: {status: done, evidence: "LIMITATIONS.md"}
+  B42: {status: done, evidence: "CLAIMS.md (explicit refutation criteria for every claim)"}
+  B43: {status: done, evidence: "REPLICATION.md"}
+  B44: {status: done, evidence: "REPLICATION.md independent replication log table"}
+  B45: {status: done, evidence: "docs/reviews/red-team-audit.md + docs/reviews/TEN_PASS_REVIEW.md"}

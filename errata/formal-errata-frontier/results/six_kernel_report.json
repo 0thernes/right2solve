@@ -1,0 +1,49 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "zero_mathlib": true,
+  "classical_choice_forbidden": true,
+  "kernels": {
+    "lean4_primary": {
+      "status": "PASS",
+      "build_seconds": 1.8,
+      "axioms_seconds": 2.06,
+      "audited_theorems": 64,
+      "observed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "leanchecker": {
+      "status": "PASS",
+      "seconds": 84.73
+    },
+    "leanchecker_paranoid": {
+      "status": "PASS",
+      "seconds": 100.85
+    },
+    "nanoda_bin": {
+      "status": "PASS",
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "seconds": 4.25
+    },
+    "con_leche": {
+      "status": "PASS",
+      "seconds": 1.5
+    },
+    "con_ron": {
+      "status": "PASS",
+      "seconds": 0.99
+    }
+  },
+  "export_bytes": 17020966,
+  "export_roots": 16,
+  "export_seconds": 1.93,
+  "negative_tamper_test": {
+    "status": "PASS",
+    "rejected_rc": 1,
+    "diagnostic_excerpt": "<stdin>:2:135: error: Tactic `rfl` failed: The left-hand side"
+  }
+}

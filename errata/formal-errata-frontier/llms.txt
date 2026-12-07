@@ -1,0 +1,20 @@
+# lts-formal-errata-frontier (v1.0.0)
+> Commit-pinned forensic errata audit (E1-E9) of Left to Solve (`open-math-agents@bbebac78`) paired with a 7-link, zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 constructive repair suite verified across 6 independent Lean kernels and 6 compiled/executed polyglot engines.
+
+## Author & Status
+- Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID `0009-0006-8168-9648`; `0_0@0thernes.art`)
+- Status: Independent research preprint; not peer reviewed; `0 / 1,900` grand open conjectures retired.
+- License: Code `Apache-2.0`; monograph/datasets/docs `CC-BY-4.0`.
+
+## Key Files
+- [README.md](README.md): Overview, quickstart, and verbatim 6-kernel `#print axioms` output
+- [CLAIMS.md](CLAIMS.md): Claim ledger (`C01`–`C12`) with explicit falsification criteria
+- [LIMITATIONS.md](LIMITATIONS.md): Scope boundaries and real-vs-metaphor disclosures
+- [lean/PalomarSolution.lean](lean/PalomarSolution.lean): 7 flagship theorems (`0` `Classical.choice`, `0` Mathlib)
+- [lean/STATEMENT_FIDELITY.md](lean/STATEMENT_FIDELITY.md): Line-by-line mapping from LTS statements to repairs
+- [scripts/verify_lean_six_kernels.py](scripts/verify_lean_six_kernels.py): Runs all 6 Lean 4.35.0 kernels + tamper test
+- [scripts/collect_polyglot_receipts.py](scripts/collect_polyglot_receipts.py): Runs Rust, Zig, C11+ASM, C++20, Eshkol, Python
+- [scripts/lts_lint_patch.py](scripts/lts_lint_patch.py): Tested upstream hardening patch for `open-math-agents/tools/lint.py`
+- [scripts/run_quantum_stack.py](scripts/run_quantum_stack.py): Live Moonlab WASM, QGTL, and 64-batch QRNG control
+- [outreach/README.md](outreach/README.md): Collegial errata issue drafts & dry-run dispatcher
+- [dist/Donahue_2026_lts_formal_errata_frontier.pdf](dist/Donahue_2026_lts_formal_errata_frontier.pdf): 11-page AMS-LaTeX monograph

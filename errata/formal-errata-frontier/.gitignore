@@ -1,0 +1,55 @@
+# Local audit mirrors and temporary caches (NEVER commit third-party repos)
+.tmp_audit/
+*.tmp
+*.bak
+
+# Lean 4 build caches
+lean/.lake/build/
+lean/.lake/packages/
+
+# Rust build artifacts
+rust/target/
+
+# Zig caches and binaries
+zig/.zig-cache/
+zig/zig-out/
+zig/*.exe
+zig/*.pdb
+zig/*.obj
+zig/lts_zig_oracle
+
+# C / C++ / Assembly / Stack build outputs
+c/*.exe
+c/*.o
+c/*.obj
+cpp/*.exe
+cpp/*.o
+cpp/*.obj
+asm/*.o
+asm/*.obj
+stack/*.exe
+stack/*.o
+stack/*.obj
+stack/errata_qgtl
+stack/errata_qrng
+
+# Python / pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# LaTeX build intermediates (frozen PDF is tracked in dist/)
+paper/build/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS / Editor
+.DS_Store
+Thumbs.db

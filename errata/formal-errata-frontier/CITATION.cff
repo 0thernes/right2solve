@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this forensic errata audit, Lean 4.35.0 constructive repair suite, or polyglot verification artifacts, please cite it as below."
+title: "Formal Errata, Constructive Repairs, and Six-Kernel Verification of Automated Mathematics Specifications in Left to Solve"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/lts-formal-errata-frontier"
+url: "https://0thernes.art"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "errata"
+  - "order-invariant first-order logic"
+  - "Ehrenfeucht-Fraisse games"
+  - "Manin conjecture"
+  - "finite topology"
+  - "holyhedra"
+  - "SIC-POVM"
+  - "Left to Solve"

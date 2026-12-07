@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0.0",
+  "captured_utc": "2026-12-07T12:33:30Z",
+  "upstream_repo": "https://github.com/lefttosolve2/open-math-agents",
+  "pinned_commit": "bbebac7841fa8e91f9b06d5bbee40d0da6b72319",
+  "live_api_solved_snapshot_2026_12_07": {
+    "total_live": 48926,
+    "by_outcome_live": {
+      "open": 3093,
+      "pending": 16324,
+      "misstated": 1927,
+      "known": 8341,
+      "warmup": 82,
+      "step": 19159
+    },
+    "local_snapshot_count": 42934,
+    "local_snapshot_by_outcome": {
+      "open": 3093,
+      "pending": 12839,
+      "misstated": 1926,
+      "known": 8130,
+      "warmup": 82,
+      "step": 16864
+    }
+  },
+  "live_review_ledgers_2026_12_07": {
+    "open_review_confirmed": 3099,
+    "open_review_flagged": 2167,
+    "open_review_known": 4569,
+    "community_review_flagged": 243,
+    "community_review_known": 557,
+    "community_review_checked": 38
+  },
+  "full_tar_lexer_audit": {
+    "total_lean_files_scanned": 110149,
+    "proofs_scanned": 47836,
+    "reductions_scanned": 23506,
+    "statements_scanned": 38807,
+    "elapsed_seconds": 526.62,
+    "real_code_native_decide_count": 0,
+    "real_code_sorry_admit_unsafe_axiom_count": 0,
+    "honest_falsification_note": "Naive regex scans match 867 occurrences of native_decide inside comments/docstrings/identifiers; our comment/string/guillemet-safe Lean 4 lexer proves 0 / 47,836 merged proofs invoke native_decide, sorry, admit, unsafe, or custom axioms in executable code."
+  },
+  "e7_inline_modus_ponens_census": {
+    "total_mp_reductions": 1311,
+    "share_of_all_reductions_pct": 5.58,
+    "unique_root_problems_polluted": 840,
+    "top_authors_by_file_header": [
+      {
+        "handle": "unknown",
+        "count": 533
+      },
+      {
+        "handle": "Oceanswave",
+        "count": 458
+      },
+      {
+        "handle": "dogaozden",
+        "count": 237
+      },
+      {
+        "handle": "mattdorman",
+        "count": 5
+      },
+      {
+        "handle": "mucoucah",
+        "count": 4
+      },
+      {
+        "handle": "LordMike",
+        "count": 3
+      },
+      {
+        "handle": "adammcarter",
+        "count": 3
+      },
+      {
+        "handle": "Ehdunhackme",
+        "count": 3
+      },
+      {
+        "handle": "marcusbuffett",
+        "count": 3
+      },
+      {
+        "handle": "sturdy4days",
+        "count": 3
+      },
+      {
+        "handle": "jeongminl",
+        "count": 2
+      },
+      {
+        "handle": "Pixelstorm44",
+        "count": 2
+      },
+      {
+        "handle": "AlfredMelson",
+        "count": 2
+      },
+      {
+        "handle": "yuka30240",
+        "count": 2
+      },
+      {
+        "handle": "doga",
+        "count": 2
+      },
+      {
+        "handle": "green-notes",
+        "count": 2
+      },
+      {
+        "handle": "wispiANt",
+        "count": 2
+      },
+      {
+        "handle": "dogaozd",
+        "count": 2
+      },
+      {
+        "handle": "IvanWest33",
+        "count": 2
+      },
+      {
+        "handle": "Cameron-Lyons",
+        "count": 1
+      }
+    ],
+    "top_polluted_problems": [
+      {
+        "problem_id": "Erdos1052.erdos_1052",
+        "mp_reduction_count": 249
+      },
+      {
+        "problem_id": "Erdos101.erdos_101",
+        "mp_reduction_count": 21
+      },
+      {
+        "problem_id": "Arxiv.0805.3777.isGenericRank_of_le_critical",
+        "mp_reduction_count": 13
+      },
+      {
+        "problem_id": "Erdos1182.erdos_1182.variants.small_values",
+        "mp_reduction_count": 8
+      },
+      {
+        "problem_id": "Erdos64.erdos_64",
+        "mp_reduction_count": 7
+      },
+      {
+        "problem_id": "erdos-634",
+        "mp_reduction_count": 7
+      },
+      {
+        "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD",
+        "mp_reduction_count": 6
+      },
+      {
+        "problem_id": "Erdos19.erdos_19",
+        "mp_reduction_count": 5
+      },
+      {
+        "problem_id": "Erdos564.erdos_564",
+        "mp_reduction_count": 4
+      },
+      {
+        "problem_id": "Erdos713.erdos_713.parts.i",
+        "mp_reduction_count": 4
+      },
+      {
+        "problem_id": "Arxiv.2607.08366.min_modulus",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "BealConjecture.beal_conjecture",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "CongruentNumber.Tunnell_even",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos1083.erdos_1083",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos1087.erdos_1087",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos1160.erdos_1160.variants.sum",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos1206.erdos_1206.parts.i",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos126.erdos_126.variants.isLittleO",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos173.erdos_173",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos367.erdos_367.parts.i",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos425.erdos_425.parts.ii",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos663.erdos_663",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos749.erdos_749",
+        "mp_reduction_count": 3
+      },
+      {
+        "problem_id": "Erdos75.erdos_75",
+        "mp_reduction_count": 3
+      }
+    ]
+  },
+  "e8_unguarded_placeholders_census": {
+    "total_placeholders_json_entries": 229,
+    "guarded_by_upstream_lint_py": 3,
+    "unguarded_count": 226,
+    "unguarded_pct": 98.69,
+    "unflagged_solved_placeholder_proofs_count": 37,
+    "unflagged_solved_placeholder_ids": [
+      "Constant1a.mem_Ico_c1a",
+      "Constant1a.mem_Ioc_c1a",
+      "Erdos1063.erdos_1063.better_upper",
+      "Erdos1130.erdos_1130.parts.ii",
+      "Erdos1182.erdos_1182.parts.i",
+      "Erdos1189.erdos_1189.parts.iii",
+      "Erdos160.erdos_160.better_lower",
+      "Erdos160.erdos_160.better_upper",
+      "Erdos168.erdos_168.parts.i",
+      "Erdos174.erdos_174",
+      "Erdos282.erdos_282.variants.general",
+      "Erdos321.erdos_321.variants.isBigO",
+      "Erdos321.erdos_321.variants.isTheta",
+      "Erdos332.erdos_332",
+      "Erdos338.erdos_338",
+      "Erdos357.erdos_357.parts.ii.bigO_version",
+      "Erdos357.erdos_357.parts.ii.littleO_version",
+      "Erdos357.erdos_357.variants.monotone.parts.ii.bigO_version",
+      "Erdos357.erdos_357.variants.monotone.parts.ii.bigO_version_symm",
+      "Erdos357.erdos_357.variants.monotone.parts.ii.littleO_version",
+      "Erdos36.erdos_36.variants.lower",
+      "Erdos36.erdos_36.variants.upper",
+      "Erdos507.erdos_507.lower",
+      "Erdos569.erdos_569",
+      "Erdos593.erdos_593",
+      "Erdos710.erdos_710",
+      "Erdos878.erdos_878.parts.iv",
+      "Erdos878.erdos_878.parts.v",
+      "Erdos963.erdos_963.parts.i",
+      "Erdos975.erdos_975.variants.quadratic",
+      "Green14.green_14_variant_2r2",
+      "Green22.green_22",
+      "Green25.green_25.upper",
+      "Green31.green_31.upper",
+      "Green31.green_31.variants.upper_eventually",
+      "Green35.green_35.lower",
+      "SquarePacking.least_fifteen_circle_packing_in_circle"
+    ]
+  },
+  "lts_profile_0thernes_status_2026_12_07": {
+    "profile_url": "https://lefttosolve.com/a/0thernes",
+    "http_status": 200,
+    "account_mechanism": "GitHub handle attribution (no separate signup on lefttosolve.com; /a/<github-handle> activates automatically via GitHub issues/PRs on lefttosolve2/open-math-agents)",
+    "existing_open_issues_by_0thernes": [
+      194711
+    ]
+  }
+}

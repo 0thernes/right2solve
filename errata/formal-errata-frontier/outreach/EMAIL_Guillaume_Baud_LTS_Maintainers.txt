@@ -1,0 +1,24 @@
+Subject: Constructive Forensic Errata & Hardening Patch for lefttosolve2/open-math-agents (commit bbebac78)
+
+Dear Guillaume Baud and the Left to Solve team,
+
+I admire the ambition of Left to Solve (`lefttosolve.com`, `wiki.lefttosolve.com`, and `lefttosolve2/open-math-agents`) as an open testbed for automated Lean 4 theorem proving.
+
+While auditing `open-math-agents` at commit `bbebac7841fa8e91f9b06d5bbee40d0da6b72319` (110,747 tracked files), I identified eight concrete, unreviewed specification and linter defects (`E1`-`E8`) alongside an external-repo erratum (`E9`), and built a companion open-source repair suite and monograph (`https://github.com/0thernes/lts-formal-errata-frontier`):
+
+1. E1 (`opg-order-invariant-queries.lean:38`): `letI := order; xs 0 < xs 1` is shadowed by global `Fin.instLT`, making every sentence order-invariant by `rfl`. Under repaired semantics, the k=0 case is actually true (constructively proved via Ehrenfeucht-Fraisse games in zero-Mathlib Lean 4.35.0).
+2. E2 & E3 (`wpc-hilbert-twelfth-problem`, `wpc-final-state-conjecture`): Unconstrained `: Prop` data fields in existential/universal structures allow 229B `True.intro` solves and 311B `fun _ _ => False` refutations.
+3. E4 (`wp-manin-conjecture`): Missing `2 <= n` permits n=1, d=1 (0-dimensional singleton). Repaired `n=2, d=1` (P^1 in P^2) yields exact totient counts and proved non-asymptotic linear bounds.
+4. E5 (`wp-bost-conjecture`): Missing `T1Space`/`T2Space` permits indiscrete `TwoPt`. Constructively proved every finite connected T1 space has cardinality <= 1.
+5. E6 (`wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron`): `j + 1 % n != i` parses as `j + (1 % n) != i`, making all n>=3 polygons empty. Repaired `(j + 1) % n != i` + explicit 2D integer punctured-face witness.
+6. E7 (`tools/lint.py` L621-685): Inline-expanded `H1 := P -> T_inline`, `H2 := P`, `fun h1 h2 => h1 h2` bypasses the name-only check on 24 live `@Oceanswave` reductions spanning 5 of the 7 Clay Millennium Problems.
+7. E8 (`data/placeholders.json`, `aist-optimal-komlos-constant`, `/papers` 404 link): Only 3 of 229 placeholders are hardcoded in `FORMULA_BY_PERSON_ONLY`, and `/papers` links to a 404 `proofs/opg-alexas-conjecture-on-primality.lean`.
+
+I have prepared a tested Python hardening patch for `tools/lint.py` (`scripts/lts_lint_patch.py`) and four focused, collegial GitHub issue drafts (`outreach/ISSUE_*.md`). I would be glad to open these issues and submit a clean pull request for `tools/lint.py` at your convenience.
+
+Warm regards,
+Alexander Stephen Donahue
+Independent Researcher, Spokane, WA, USA
+ORCID: 0009-0006-8168-9648
+Email: 0_0@0thernes.art
+Web: https://0thernes.art

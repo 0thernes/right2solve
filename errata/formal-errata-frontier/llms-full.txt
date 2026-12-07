@@ -1,0 +1,28 @@
+# lts-formal-errata-frontier — Full Machine-Readable Context (`llms-full.txt`)
+
+## 1. Audited Target & Provenance
+- Repository: `https://github.com/lefttosolve2/open-math-agents`
+- Pinned Commit SHA: `bbebac7841fa8e91f9b06d5bbee40d0da6b72319` (`110,747` files: `47,836` proofs, `38,808` statements, `23,506` reductions)
+- Live Wiki Snapshot: `https://wiki.lefttosolve.com` commit `bbb6516520f25cab040f7d79443838f3ec29202c` (`1,087,530` decls, `42,732` problems)
+- Locked Fixtures: `data/lts_evidence/fixtures/*.lean` (20 verbatim Apache-2.0 files, SHA-256 locked in `data/lts_evidence/errata_corpus.json`)
+
+## 2. Nine Verified Errata (`E1`–`E9`) and Seven Linked Zero-Choice Lean 4.35.0 Modules
+1. **Link 1 (`E1`, `bug`, Critical) — `lean/LTSFormalErrata/OrderInvariantRepair.lean`:**
+   `statements/opg-order-invariant-queries.lean:38` uses `letI := order; xs 0 < xs 1`, shadowed by global `Fin.instLT`. Proves `shadowed_phi_false_disproof_fin2`, refutes `IsOrderInvariant ltsPhi` under explicit `FinLinOrd`, and proves `order_invariant_fo_collapse_tw0` via constructive Ehrenfeucht–Fraïssé games (`T(q) = 2^(q+1) - 1`) and explicit `elimOrder c φ` synthesis for all `c, φ, n, col, ord` on treewidth-0 graphs.
+2. **Link 2 (`E2` `hole`, `E3` `hole`, Critical) — `lean/LTSFormalErrata/PolarityCollapse.lean`:**
+   Proves `lts_hilbert12_positive_collapse`, `lts_final_state_negative_collapse`, `curry_howard_polarity_duality`, `guarded_spec_non_degenerate`, `repaired_unitary_unique_final_state`, and exact $\mathbb{Z}[x]$ cyclotomic factorizations `cyclotomic_geom_factorization` and `cyclotomic_eval_n12`.
+3. **Link 3 (`E4`, `bug`, High) — `lean/LTSFormalErrata/ManinRepair.lean`:**
+   Proves `n=1` singleton degeneracy (`lts_manin_n1_violates_linear_growth`), exact Dirichlet divisor partition `dirichlet_coprime_partition` ($\sum_{d=1}^M \mathrm{coprimeGrid}(\lfloor M/d\rfloor) = M^2$), exact floor telescoping `div_sq_le_sub_div`, exact projective count `p1Count_eq_four_totientSum` ($4\sum_{k=1}^M \varphi(k)$), and non-asymptotic linear growth bounds `manin_p1_linear_growth_bounds` ($M^2+4 \le 2 N(M^2)$ and $N(M^2) \le 2M^2+2$).
+4. **Link 4 (`E5`, `gap`, High) — `lean/LTSFormalErrata/BostTopologyRepair.lean`:**
+   Proves indiscrete `TwoPt` contractibility & non-$T_0$ status, `finite_t1_implies_discrete`, `finite_t1_implies_hausdorff`, and `finite_t1_connected_card_le_one` for all $n \in \mathbb{N}$.
+5. **Link 5 (`E6`, `bug`, High) — `lean/LTSFormalErrata/HolyhedronRepair.lean`:**
+   Proves `lts_holyhedron_buggy_vacuous` ($\forall n \ge 3$) under `j + 1 % n ≠ i`, `repaired_guard_excludes_wraparound`, and constructive 2D integer punctured face witness `squareWithSquareHole` (`repaired_punctured_face_exists`, net double area `24`).
+6. **Link 6 (`E7` `hole` Critical, `E8` `error` High) — `lean/LTSFormalErrata/LintAndPlaceholderSoundness.lean`:**
+   Audits 24 live `@Oceanswave` inline modus-ponens reductions on 5/7 Clay Millennium Problems and 229 `data/placeholders.json` entries; proves `lts_lint_bypassed_by_inline_mp`, `mp_reduction_zero_deductive_gain`, `repaired_lint_rejects_disguised_inline_mp`, and `guarded_placeholder_pins_unique_value`; ships tested `scripts/lts_lint_patch.py`.
+7. **Link 7 (`E9`, `error`, Medium) — `lean/LTSFormalErrata/QuantumAuditBridge.lean`:**
+   Documents 8 unflagged LTS-flagged OEIS proofs in `KoaOkano/Theorems-My-Chat-PRoved` and empty `/physics`; upgrades qubit ($d=2$) and Hesse qutrit ($d=3$, over $\mathbb{Z}[\omega]$) SIC-POVMs + Cauchy–Schwarz purity floor to 0-Mathlib, 0-`Classical.choice`, 6-kernel Lean 4.35.0.
+
+## 3. Verification Receipts Summary
+- **Lean 4.35.0 Six Kernels (`results/six_kernel_report.json`):** 64 theorems audited; observed axioms strictly `["propext", "Quot.sound"]` (`0` `Classical.choice`); all 6 kernels (`lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `nanoda_bin`, `con-leche --verified`, `con-ron --verified`) PASS + negative tamper test PASS.
+- **Six Polyglot Engines (`results/polyglot_receipts.json`):** Safe Rust (`#![forbid(unsafe_code)]`), Zig 0.17.1, ISO C11 + x86-64 GAS Assembly (100k parity trials), C++20, Eshkol (`eshkol-run -r`), Exact Python oracle — 100% exact parity (`M=100k` count `12,158,603,016`; OEIS A000798 `[1, 4, 29, 355]`; 20/20 SHA-256 fixture hashes verified).
+- **Quantum & Statistical Cross-Checks:** Moonlab WASM (`5.00e-16` SIC error, Bell purity `0.5`), QGTL (`2.22e-16` $\CP^2$ geodesic error), pre-registered 64-batch QRNG vs `xorshift64*` control ($p_{\mathrm{Holm}} = 0.7615$, null equivalence retained, 0 FO violations across 1.28M trials).

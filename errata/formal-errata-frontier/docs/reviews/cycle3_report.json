@@ -1,0 +1,29 @@
+{
+  "cycle": 3,
+  "timestamp_utc": "2026-12-07T12:39:29Z",
+  "total_checks": 1000,
+  "passed": 1000,
+  "failed": 0,
+  "links_checked": 195,
+  "links_broken": 0,
+  "by_section": {
+    "S1": 150,
+    "S2": 140,
+    "S3": 130,
+    "S4": 200,
+    "S5": 100,
+    "S6": 90,
+    "S7": 190
+  },
+  "by_r7_class": {
+    "blindspot": 1,
+    "bug": 293,
+    "concern": 50,
+    "conflict": 42,
+    "error": 270,
+    "gap": 154,
+    "hole": 19,
+    "issue": 171
+  },
+  "failures": []
+}

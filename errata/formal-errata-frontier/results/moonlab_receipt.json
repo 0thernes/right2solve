@@ -1,0 +1,51 @@
+{
+  "engine": "Tsotchke Moonlab WASM (MIT, pinned SHA-256)",
+  "epistemic_label": "numerical_approximation",
+  "pinned_sha256": {
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "qubit_sic_povm": {
+    "gram_matrix": [
+      [
+        1,
+        0.333333333333333,
+        0.333333333333333,
+        0.333333333333333
+      ],
+      [
+        0.333333333333333,
+        1,
+        0.333333333333334,
+        0.333333333333333
+      ],
+      [
+        0.333333333333333,
+        0.333333333333334,
+        1,
+        0.333333333333333
+      ],
+      [
+        0.333333333333333,
+        0.333333333333333,
+        0.333333333333333,
+        1
+      ]
+    ],
+    "max_diag_error_from_1": 0,
+    "max_offdiag_error_from_one_third": 4.996e-16,
+    "povm_completeness_max_error": 2.22e-16
+  },
+  "bell_state_purity": {
+    "tr_rho_A_sq": 0.5,
+    "tr_rho_B_sq": 0.5,
+    "exact_floor_1_over_d": 0.5
+  },
+  "four_qubit_scott_purity_check": {
+    "ghz_2qubit_avg_purity": 0.5,
+    "cluster_2qubit_avg_purity": 0.333333333333,
+    "cauchy_schwarz_2qubit_floor": 0.25,
+    "all_subsystems_satisfy_floor": true
+  },
+  "status": "PASS"
+}

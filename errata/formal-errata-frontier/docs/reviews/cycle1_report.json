@@ -1,0 +1,237 @@
+{
+  "cycle": 1,
+  "timestamp_utc": "2026-12-06T14:00:05Z",
+  "total_checks": 1000,
+  "passed": 977,
+  "failed": 23,
+  "links_checked": 175,
+  "links_broken": 1,
+  "by_section": {
+    "S1": 150,
+    "S2": 140,
+    "S3": 130,
+    "S4": 200,
+    "S5": 100,
+    "S6": 90,
+    "S7": 190
+  },
+  "by_r7_class": {
+    "blindspot": 2,
+    "bug": 290,
+    "concern": 45,
+    "conflict": 46,
+    "error": 271,
+    "gap": 165,
+    "hole": 19,
+    "issue": 162
+  },
+  "failures": [
+    {
+      "id": 37,
+      "section": "S1",
+      "class": "conflict",
+      "target": "docs/reviews/red-team-audit.md",
+      "description": "UTF-8, zero NUL, zero LLC, zero template/local-path/stale-sibling tokens",
+      "status": "FAIL",
+      "detail": "utf8=True,nul=False,llc=False,ph=False,local_path=False,stale=True"
+    },
+    {
+      "id": 38,
+      "section": "S1",
+      "class": "blindspot",
+      "target": "docs/reviews/TEN_PASS_REVIEW.md",
+      "description": "UTF-8, zero NUL, zero LLC, zero template/local-path/stale-sibling tokens",
+      "status": "FAIL",
+      "detail": "utf8=True,nul=False,llc=True,ph=False,local_path=False,stale=False"
+    },
+    {
+      "id": 54,
+      "section": "S1",
+      "class": "conflict",
+      "target": "lean/LTSAudit/AdversarialTests.lean",
+      "description": "UTF-8, zero NUL, zero LLC, zero template/local-path/stale-sibling tokens",
+      "status": "FAIL",
+      "detail": "utf8=True,nul=False,llc=False,ph=False,local_path=False,stale=True"
+    },
+    {
+      "id": 55,
+      "section": "S1",
+      "class": "conflict",
+      "target": "lean/LTSAudit/NonVacuity.lean",
+      "description": "UTF-8, zero NUL, zero LLC, zero template/local-path/stale-sibling tokens",
+      "status": "FAIL",
+      "detail": "utf8=True,nul=False,llc=False,ph=False,local_path=False,stale=True"
+    },
+    {
+      "id": 56,
+      "section": "S1",
+      "class": "conflict",
+      "target": "lean/LTSAudit.lean",
+      "description": "UTF-8, zero NUL, zero LLC, zero template/local-path/stale-sibling tokens",
+      "status": "FAIL",
+      "detail": "utf8=True,nul=False,llc=False,ph=False,local_path=False,stale=True"
+    },
+    {
+      "id": 409,
+      "section": "S3",
+      "class": "hole",
+      "target": "lint:E1_stmt.lean",
+      "description": "Lint patch triggers E1-TYPECLASS-SHADOWING",
+      "status": "FAIL",
+      "detail": "['E1-LETI-SHADOW']"
+    },
+    {
+      "id": 410,
+      "section": "S3",
+      "class": "hole",
+      "target": "lint:E2_stmt.lean",
+      "description": "Lint patch triggers E2-PROP-CARRIER-STRUCT",
+      "status": "FAIL",
+      "detail": "['E2-PROP-FIELD-IN-STRUCTURE', 'E2-PROP-FIELD-IN-STRUCTURE']"
+    },
+    {
+      "id": 411,
+      "section": "S3",
+      "class": "hole",
+      "target": "lint:E3_stmt.lean",
+      "description": "Lint patch triggers E3-UNCONSTRAINED-PROP-MODEL",
+      "status": "FAIL",
+      "detail": "['E3-UNCONSTRAINED-UNIVERSAL-REL']"
+    },
+    {
+      "id": 416,
+      "section": "S3",
+      "class": "hole",
+      "target": "lint:E8_alexa_stmt.lean",
+      "description": "Lint patch triggers E8-UNGUARDED-PLACEHOLDER",
+      "status": "FAIL",
+      "detail": "[]"
+    },
+    {
+      "id": 419,
+      "section": "S3",
+      "class": "bug",
+      "target": "lint:string_literal_trap",
+      "description": "Zero false positives on lexical trap",
+      "status": "FAIL",
+      "detail": "[LintDiagnostic(rule_id='E6-MOD-PRECEDENCE', severity='HIGH', message='Unparenthesized `... + 1 % n` parses as `... + (1 % n)` in Lean 4; use `(... + 1) % n`.')]"
+    },
+    {
+      "id": 635,
+      "section": "S5",
+      "class": "bug",
+      "target": "moonlab:sha256",
+      "description": "Moonlab WASM binary pinned SHA-256 matches vendor file",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 748,
+      "section": "S6",
+      "class": "conflict",
+      "target": "tex:value:12,158,603,016",
+      "description": "Monograph matches frozen receipt for Manin M=100,000 p1Count",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 749,
+      "section": "S6",
+      "class": "conflict",
+      "target": "tex:value:6,079,301,507",
+      "description": "Monograph matches frozen receipt for Manin M=100,000 coprimeGrid",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 750,
+      "section": "S6",
+      "class": "conflict",
+      "target": "tex:value:0.60792812",
+      "description": "Monograph matches frozen receipt for QRNG mean coprime density",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 751,
+      "section": "S6",
+      "class": "conflict",
+      "target": "tex:value:0.60713125",
+      "description": "Monograph matches frozen receipt for PRNG mean coprime density",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 752,
+      "section": "S6",
+      "class": "conflict",
+      "target": "tex:value:0.761524",
+      "description": "Monograph matches frozen receipt for Holm-Bonferroni p-value",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 753,
+      "section": "S6",
+      "class": "conflict",
+      "target": "tex:value:17,020,966",
+      "description": "Monograph matches frozen receipt for leanexport byte size",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 770,
+      "section": "S6",
+      "class": "issue",
+      "target": "paper/build/main.log:overfull",
+      "description": "Zero Overfull \\hbox warnings in TeX log",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 771,
+      "section": "S6",
+      "class": "issue",
+      "target": "paper/build/main.log:undef",
+      "description": "Zero undefined references or citations in TeX log",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 939,
+      "section": "S7",
+      "class": "error",
+      "target": "LINK_STATUS.tsv:all",
+      "description": "All 175 internal relative Markdown links resolve",
+      "status": "FAIL",
+      "detail": "README.md->dist/Donahue_2026_lts_formal_errata_frontier.pdf"
+    },
+    {
+      "id": 972,
+      "section": "S7",
+      "class": "issue",
+      "target": "md:README.md",
+      "description": "Zero broken internal links and scholarly tone",
+      "status": "FAIL",
+      "detail": "broken=1,prof=False"
+    },
+    {
+      "id": 988,
+      "section": "S7",
+      "class": "gap",
+      "target": "LIMITATIONS.md:epistemic",
+      "description": "LIMITATIONS.md states 0/1,900 open conjectures and not peer reviewed",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": 998,
+      "section": "S7",
+      "class": "gap",
+      "target": "LIMITATIONS.md:epistemic#19",
+      "description": "LIMITATIONS.md states 0/1,900 open conjectures and not peer reviewed",
+      "status": "FAIL",
+      "detail": ""
+    }
+  ]
+}

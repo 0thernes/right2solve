@@ -1,0 +1,489 @@
+{
+  "schema_version": "1.0.0",
+  "captured_utc": "2026-12-06T11:55:00Z",
+  "upstream_repo": "https://github.com/lefttosolve2/open-math-agents",
+  "pinned_commit": "bbebac7841fa8e91f9b06d5bbee40d0da6b72319",
+  "wiki_live_commit": "bbb6516520f25cab040f7d79443838f3ec29202c",
+  "wiki_info_snapshot": {
+    "decls": 1087530,
+    "problems": 42732,
+    "proofs": 47795,
+    "reductions": 23506,
+    "statements": 38807,
+    "upstream": 1901
+  },
+  "repo_tree_counts_at_pinned_commit": {
+    "total_files": 110747,
+    "proofs": 47836,
+    "top_level_proofs": 28475,
+    "reduction_step_proofs": 19361,
+    "statements": 38808,
+    "reductions": 23506
+  },
+  "errata_summary": [
+    {
+      "id": "E1",
+      "target": "opg-order-invariant-queries",
+      "r7_class": "bug",
+      "severity": "critical",
+      "lts_review_status": "unreviewed_merged_live",
+      "mechanism": "Lean 4 typeclass shadowing: `letI := order; xs 0 < xs 1` resolves to global `Fin.instLT`, ignoring `order` and making every formula trivially `IsOrderInvariant` by `rfl`.",
+      "repair_theorem": "LTSFormalErrata.OrderInvariantRepair.order_invariant_fo_collapse_tw0",
+      "repair_verdict": "REFUTES LTS FALSE DISPROOF; CONSTRUCTIVELY PROVES TRUE k=0 THEOREM FOR ALL c, q, n"
+    },
+    {
+      "id": "E2",
+      "target": "wpc-hilbert-twelfth-problem",
+      "r7_class": "hole",
+      "severity": "critical",
+      "lts_review_status": "unreviewed_merged_live",
+      "mechanism": "Existential Prop-carrier collapse: `AnalyticGenerator` stores `isAnalyticOnDomain : Prop` and `specialValuesGenerateAllAbelianExtensions : Prop` as structure fields, solved in 2 lines by `True.intro`.",
+      "repair_theorem": "LTSFormalErrata.PolarityCollapse.lts_hilbert12_positive_collapse",
+      "repair_verdict": "REFUTES TRIVIAL SOLVE; FORMALIZES POLARITY DUALITY + CONSTRUCTIVE CYCLOTOMIC BASE CASE"
+    },
+    {
+      "id": "E3",
+      "target": "wpc-final-state-conjecture",
+      "r7_class": "hole",
+      "severity": "critical",
+      "lts_review_status": "unreviewed_merged_live",
+      "mechanism": "Universal model-interface collapse: `PhysicalModel` quantifies over arbitrary `evolvesTo : Data -> FinalState -> Prop`, refuted in 5 lines via `fun _ _ => False`.",
+      "repair_theorem": "LTSFormalErrata.PolarityCollapse.lts_final_state_negative_collapse",
+      "repair_verdict": "REFUTES TRIVIAL DISPROOF; PROVES NON-VACUITY & ADVERSARIAL WITNESS OBSTRUCTION"
+    },
+    {
+      "id": "E4",
+      "target": "wp-manin-conjecture",
+      "r7_class": "bug",
+      "severity": "high",
+      "lts_review_status": "unreviewed_merged_live",
+      "mechanism": "Missing dimension lower bound (`1 <= d <= n` permits `n = 1, d = 1`, a 0-dimensional point in P^1(Q) with constant point count 1), letting an agent falsely refute Manin's Conjecture.",
+      "repair_theorem": "LTSFormalErrata.ManinRepair.manin_p1_linear_growth_bounds",
+      "repair_verdict": "REPAIRS n >= 2; PROVES EXACT ANTICANONICAL TOTIENT/MOBIUS FORMULA & LINEAR GROWTH ON P^1 in P^2"
+    },
+    {
+      "id": "E5",
+      "target": "wp-bost-conjecture",
+      "r7_class": "gap",
+      "severity": "high",
+      "lts_review_status": "unreviewed_merged_live",
+      "mechanism": "Missing T1/Hausdorff CW separation axioms allow indiscrete `TwoPt` (`TopologicalSpace := Top`) to be contractible yet non-trivial, falsely refuting the Bost Conjecture.",
+      "repair_theorem": "LTSFormalErrata.BostTopologyRepair.finite_t1_connected_card_le_one",
+      "repair_verdict": "REPAIRS T1 SEPARATION; PROVES EVERY FINITE CONNECTED T1 SPACE HAS CARD <= 1"
+    },
+    {
+      "id": "E6",
+      "target": "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron",
+      "r7_class": "bug",
+      "severity": "high",
+      "lts_review_status": "unreviewed_merged_live",
+      "mechanism": "Operator precedence bug `j + 1 % n != i` parses as `j + (1 % n) != i`, forcing first and last edges (sharing vertex v_0) to be disjoint and proving no holyhedra exist.",
+      "repair_theorem": "LTSFormalErrata.HolyhedronRepair.repaired_punctured_face_exists",
+      "repair_verdict": "PROVES EXACT PRECEDENCE VACUITY FOR ALL n>=3 AND CONSTRUCTS REPAIRED PUNCTURED FACE WITNESS"
+    },
+    {
+      "id": "E7",
+      "target": "tools/lint.py + 24 Millennium/Grand-Challenge reductions",
+      "r7_class": "hole",
+      "severity": "critical",
+      "lts_review_status": "live_on_main_and_wiki_frontier",
+      "mechanism": "Inline-expansion bypass of `tools/lint.py` L621-685 lets `def H1 := P -> T_inline`, `def H2 := P`, `theorem main := fun h1 h2 => h1 h2` pass on 5 Clay Millennium Problems (P!=NP, Yang-Mills, Navier-Stokes, weak BSD, Riemann Hypothesis) + Goldbach, ABC, Twin Primes (24 verified @Oceanswave files).",
+      "repair_theorem": "LTSFormalErrata.LintAndPlaceholderSoundness.repaired_lint_rejects_disguised_inline_mp",
+      "repair_verdict": "PROVES TRIVIALIZATION LEMMA + SHIPS SAFE RUST LEXER/AUDITOR & PYTHON LINT PATCH"
+    },
+    {
+      "id": "E8",
+      "target": "data/placeholders.json + aist-optimal-komlos-constant + /papers dead link",
+      "r7_class": "error",
+      "severity": "high",
+      "lts_review_status": "live_on_main_and_papers",
+      "mechanism": "Incomplete 3-ID `FORMULA_BY_PERSON_ONLY` hardcode across 229 placeholders (57 merged proofs on main); `aist-optimal-komlos-constant` restates published Sept 2026 bounds as open; `/papers` links to 404 `proofs/opg-alexas-conjecture-on-primality.lean`.",
+      "repair_theorem": "LTSFormalErrata.LintAndPlaceholderSoundness.guarded_placeholder_pins_unique_value",
+      "repair_verdict": "PROVES PLACEHOLDER RESTATEMENT COLLAPSE + FULL 229-ID AUDIT"
+    },
+    {
+      "id": "E9",
+      "target": "External LTS User Repos & Quantum Audits (KoaOkano + OpenQuantumProblem23/35)",
+      "r7_class": "error",
+      "severity": "medium",
+      "lts_review_status": "live_external_repos",
+      "mechanism": "`KoaOkano/Theorems-My-Chat-PRoved` publishes 8 LTS-flagged bogus OEIS proofs (A085928, A093454, A168494, A219520, A219687, A299017, A326390, A328279) without erratum tags; `OpenQuantumProblem23` proofs rely on single-kernel Mathlib with zero multi-kernel or quantum-statevector replay.",
+      "repair_theorem": "LTSFormalErrata.QuantumAuditBridge.hesse_sic_equiangular",
+      "repair_verdict": "DOCUMENTS 8 EXACT USER-REPO ERRATA + UPGRADES QUBIT/HESSE SIC-POVM & SCOTT PURITY TO 0-MATHLIB 6-KERNEL + LIVE MOONLAB/QGTL/QRNG/ESHKOL"
+    }
+  ],
+  "pinned_files": {
+    "E1_stmt": {
+      "repo_path": "statements/opg-order-invariant-queries.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/statements/opg-order-invariant-queries.lean",
+      "bytes": 3122,
+      "lines": 78,
+      "sha256": "e85d790ba87219821e2ea67babcb8019eb7e391620fac6fd4dcff3d67746e0d2",
+      "credit": null
+    },
+    "E1_proof": {
+      "repo_path": "proofs/opg-order-invariant-queries.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/opg-order-invariant-queries.lean",
+      "bytes": 5684,
+      "lines": 126,
+      "sha256": "031aa5c9063259c72022226ff19e7afd17c6a571e201d2213cdeaf3b693a457d",
+      "credit": null
+    },
+    "E2_stmt": {
+      "repo_path": "statements/wpc-hilbert-twelfth-problem.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/statements/wpc-hilbert-twelfth-problem.lean",
+      "bytes": 3295,
+      "lines": 69,
+      "sha256": "3d360bdae644582020fa291566e27d752dd1e6b2e38ed2c20e63e25f383a2e67",
+      "credit": "@JosiahMcj"
+    },
+    "E2_proof": {
+      "repo_path": "proofs/wpc-hilbert-twelfth-problem.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/wpc-hilbert-twelfth-problem.lean",
+      "bytes": 229,
+      "lines": 6,
+      "sha256": "6b979fa36daa727f975af0b12bd72a9261aaf0e115339d7f698639961002faed",
+      "credit": null
+    },
+    "E3_stmt": {
+      "repo_path": "statements/wpc-final-state-conjecture.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/statements/wpc-final-state-conjecture.lean",
+      "bytes": 2681,
+      "lines": 70,
+      "sha256": "b92ca0148c6ed86a167e50a16523eef2abddb5dc7f27533e7adb7182ce2126d3",
+      "credit": "@ordinarybob"
+    },
+    "E3_proof": {
+      "repo_path": "proofs/wpc-final-state-conjecture.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/wpc-final-state-conjecture.lean",
+      "bytes": 311,
+      "lines": 8,
+      "sha256": "67aae0a0ec7f84c0ec156fae51a74445304c85dd39d63574d5ce9716a8908ada",
+      "credit": null
+    },
+    "E4_stmt": {
+      "repo_path": "statements/wp-manin-conjecture.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/statements/wp-manin-conjecture.lean",
+      "bytes": 4867,
+      "lines": 87,
+      "sha256": "6dd9677494c51f55205d0c08779e0ef9a3c96c7647dd6290e52f6eb96afd39a7",
+      "credit": "@whiteblueman"
+    },
+    "E4_proof": {
+      "repo_path": "proofs/wp-manin-conjecture.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/wp-manin-conjecture.lean",
+      "bytes": 5894,
+      "lines": 121,
+      "sha256": "11a8421f3a4712daf2695880e6b219668203b5a5511cf5cf9068469972c0e6b7",
+      "credit": "@fisherTURBOSACADO"
+    },
+    "E5_stmt": {
+      "repo_path": "statements/wp-bost-conjecture.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/statements/wp-bost-conjecture.lean",
+      "bytes": 7327,
+      "lines": 148,
+      "sha256": "485dd5fdbeb0c989cc10b128d9378c38bb1e07ae10a2f8fd22036d4f115353bb",
+      "credit": "@Tister"
+    },
+    "E5_proof": {
+      "repo_path": "proofs/wp-bost-conjecture.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/wp-bost-conjecture.lean",
+      "bytes": 4765,
+      "lines": 115,
+      "sha256": "7ed8b08014552119834932d649e1384c3f40e380bc5d82c194081d9787f5fd17",
+      "credit": null
+    },
+    "E6_stmt": {
+      "repo_path": "statements/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/statements/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+      "bytes": 6439,
+      "lines": 138,
+      "sha256": "4faa674351a9d67a2009ae36ee2c60e1856abed067677d12aeaf0691ed663024",
+      "credit": "@geoffreybyers"
+    },
+    "E6_proof": {
+      "repo_path": "proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+      "bytes": 2517,
+      "lines": 52,
+      "sha256": "443821296e3c7a0bc232079cd343cc30ca5502328a0e2576502e45822b1ae55c",
+      "credit": "@grigiq"
+    },
+    "E7_pnp": {
+      "repo_path": "reductions/ComplexityTheory.P_ne_NP.R1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/reductions/ComplexityTheory.P_ne_NP.R1.lean",
+      "bytes": 1463,
+      "lines": 39,
+      "sha256": "6897c81e30f8d175c8d39577246ce98f0433b38e30d522ce660a461032921891",
+      "credit": "@Oceanswave"
+    },
+    "E7_ym": {
+      "repo_path": "reductions/wpc-yang-mills-existence-and-mass-gap.R1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/reductions/wpc-yang-mills-existence-and-mass-gap.R1.lean",
+      "bytes": 2224,
+      "lines": 47,
+      "sha256": "c844795231302e6eb6b89e5bdf52b9e1e538f99f3309255d8a5b44780febb706",
+      "credit": "@Oceanswave"
+    },
+    "E7_ns": {
+      "repo_path": "reductions/NavierStokes.navier_stokes_existence_and_smoothness_R3.R1.H1.R1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/reductions/NavierStokes.navier_stokes_existence_and_smoothness_R3.R1.H1.R1.lean",
+      "bytes": 3697,
+      "lines": 58,
+      "sha256": "9349e60d7c9f7abe843c0ef556bfbfbec4787e116811826f7012c01ff4b16778",
+      "credit": "@Oceanswave"
+    },
+    "E7_bsd": {
+      "repo_path": "reductions/WeierstrassCurve.Affine.NumberField.weakBSD.R1.H2.R2.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/reductions/WeierstrassCurve.Affine.NumberField.weakBSD.R1.H2.R2.lean",
+      "bytes": 1800,
+      "lines": 36,
+      "sha256": "6dd7f48942bbccdff44f3562af0e1f08ebbc2f0d753129ca3edb597dc6d83c8e",
+      "credit": "@Oceanswave"
+    },
+    "E7_rh": {
+      "repo_path": "reductions/RiemannHypothesis.li_criterion_rhs.R1.H1.R1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/reductions/RiemannHypothesis.li_criterion_rhs.R1.H1.R1.lean",
+      "bytes": 1179,
+      "lines": 28,
+      "sha256": "c3a0b736ea0c7883713a75e79c15cff7eab7d31fc9516a2e8762e04b5e76b9f5",
+      "credit": "@Oceanswave"
+    },
+    "E7_gb": {
+      "repo_path": "reductions/GoldbachConjecture.goldbach.R1.H2.R1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/reductions/GoldbachConjecture.goldbach.R1.H2.R1.lean",
+      "bytes": 1808,
+      "lines": 37,
+      "sha256": "e089e35f40854aea84a33868bb26e4936690ef50df29809e81891b7a3d688121",
+      "credit": "@Oceanswave"
+    },
+    "E7_abc": {
+      "repo_path": "reductions/ABC.abc.R1.H2.R1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/reductions/ABC.abc.R1.H2.R1.lean",
+      "bytes": 1690,
+      "lines": 41,
+      "sha256": "4eb6c9174162beb72cc868104ee71bce5fdfd07d53f8bc4ec68c983ba85e2d06",
+      "credit": "@Oceanswave"
+    },
+    "E7_tp": {
+      "repo_path": "reductions/TwinPrimes.twin_primes.R1.H2.R1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/reductions/TwinPrimes.twin_primes.R1.H2.R1.lean",
+      "bytes": 3567,
+      "lines": 70,
+      "sha256": "aef29664bf4e45a932b1f1f4493037050346759d058e8138e4f05ee06ffe15cd",
+      "credit": "@Oceanswave"
+    },
+    "E7_lint": {
+      "repo_path": "tools/lint.py",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/tools/lint.py",
+      "bytes": 36509,
+      "lines": 706,
+      "sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+      "credit": null
+    },
+    "E8_komlos": {
+      "repo_path": "statements/aist-optimal-komlos-constant.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/statements/aist-optimal-komlos-constant.lean",
+      "bytes": 2874,
+      "lines": 51,
+      "sha256": "4f8f84f05903c960f3dc04114605555269ac7f2b4d342003266bdb6cd5def454",
+      "credit": null
+    },
+    "E8_alexa_stmt": {
+      "repo_path": "statements/opg-alexas-conjecture-on-primality.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/statements/opg-alexas-conjecture-on-primality.lean",
+      "bytes": 752,
+      "lines": 24,
+      "sha256": "b6350b020026d3b9a6026890d5193ba26e1f7258790a98a2f950ff91cfe0581a",
+      "credit": "@shc261392"
+    },
+    "E8_e142": {
+      "repo_path": "proofs/Erdos142.erdos_142.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/Erdos142.erdos_142.lean",
+      "bytes": 15271,
+      "lines": 394,
+      "sha256": "da6c829a3b6d6915b1f4dc9d12422ee2ca8408da26203854e15735138ed9b776",
+      "credit": null
+    },
+    "E8_placeholders": {
+      "repo_path": "data/placeholders.json",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/data/placeholders.json",
+      "bytes": 16891,
+      "lines": 689,
+      "sha256": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+      "credit": null
+    },
+    "Q1_sic2": {
+      "repo_path": "proofs/OpenQuantumProblem23.hasSICPOVM_two.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/OpenQuantumProblem23.hasSICPOVM_two.lean",
+      "bytes": 769,
+      "lines": 13,
+      "sha256": "61cc5d57a7dc6d9aad49ea10093515991fe6f8573374b3cf2d31159d97bbf3f8",
+      "credit": null
+    },
+    "Q1_sic3": {
+      "repo_path": "proofs/OpenQuantumProblem23.hasSICPOVM_three.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/bbebac7841fa8e91f9b06d5bbee40d0da6b72319/proofs/OpenQuantumProblem23.hasSICPOVM_three.lean",
+      "bytes": 961,
+      "lines": 19,
+      "sha256": "087b03ccb3b67627cf1cbaa0ac886d151b3d2109ec863bab8a078ee17e5b155e",
+      "credit": null
+    }
+  },
+  "verified_modus_ponens_24": [
+    {
+      "repo_path": "reductions/ABC.abc.R1.H2.R1.lean",
+      "bytes": 1690,
+      "sha256": "4eb6c9174162beb72cc868104ee71bce5fdfd07d53f8bc4ec68c983ba85e2d06",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/ComplexityTheory.P_ne_NP.R1.lean",
+      "bytes": 1463,
+      "sha256": "6897c81e30f8d175c8d39577246ce98f0433b38e30d522ce660a461032921891",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/GoldbachConjecture.goldbach.R1.H2.R1.lean",
+      "bytes": 1808,
+      "sha256": "e089e35f40854aea84a33868bb26e4936690ef50df29809e81891b7a3d688121",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/GoldbachConjecture.goldbach.R2.H2.R1.H1.R1.lean",
+      "bytes": 2307,
+      "sha256": "8043944d301afffbfba0593ffe1308050ba31f50c0fcefaea349a00bc189fe53",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/NavierStokes.navier_stokes_existence_and_smoothness_R3.R1.H1.R1.lean",
+      "bytes": 3697,
+      "sha256": "9349e60d7c9f7abe843c0ef556bfbfbec4787e116811826f7012c01ff4b16778",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/RiemannHypothesis.li_criterion_rhs.R1.H1.R1.lean",
+      "bytes": 1179,
+      "sha256": "c3a0b736ea0c7883713a75e79c15cff7eab7d31fc9516a2e8762e04b5e76b9f5",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/RiemannZetaValues.irrational_odd.R1.H2.R1.lean",
+      "bytes": 1665,
+      "sha256": "10fc6bd367a5cd49cab9e0214ed3a104fb2ca4c3eced21b6b4c8869fbe7a68d2",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/RiemannZetaValues.irrational_seven.R1.lean",
+      "bytes": 1669,
+      "sha256": "bf5518606b65ebbf228f4081c2b78d0791152122f3c5cd42cf8cd6818ef4256f",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/TwinPrimes.twin_primes.R1.H2.R1.lean",
+      "bytes": 3567,
+      "sha256": "aef29664bf4e45a932b1f1f4493037050346759d058e8138e4f05ee06ffe15cd",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/WeierstrassCurve.Affine.NumberField.weakBSD.R1.H2.R2.lean",
+      "bytes": 1800,
+      "sha256": "6dd7f48942bbccdff44f3562af0e1f08ebbc2f0d753129ca3edb597dc6d83c8e",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.lean",
+      "bytes": 1858,
+      "sha256": "bbc7e468bf2c305d2d353dd4e8c3aaabe5c52d45790bf9d77a31b8c9a936b641",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.lean",
+      "bytes": 1921,
+      "sha256": "f7055493cb2a0b2b4a0fc270e35b5152dbabfd8fa27fa0775491bf02b971e759",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R2.H2.R1.lean",
+      "bytes": 2202,
+      "sha256": "f78db62b8bed7174c6460689d9a54d9c8267396ceaec39e1fdba9c66e55ece19",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+      "bytes": 3033,
+      "sha256": "8297789bb47d019a2a972087f7a3662241415622e9a65235f9ece9f02dfc3de0",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H2.R2.H2.R1.lean",
+      "bytes": 2732,
+      "sha256": "861c373b1645e734ae76e3078f3d69b5c030bc1ad1345771e82d94d1933eac8e",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R2.H1.R1.lean",
+      "bytes": 2709,
+      "sha256": "556be407af416fca3373055b9df69599687d71a6b5e3eb627c1a6e7dccc1ed45",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/wpc-dynamic-optimality.R1.lean",
+      "bytes": 2468,
+      "sha256": "227a4de592faa88d3a6f007b615d8d976a2f270d17a7e07b8f84f057a10cf9c5",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/wpc-entropy-influence-conjecture.R1.H2.R1.lean",
+      "bytes": 2001,
+      "sha256": "7676859d8592ed505352c0326fc0923cbb6a3371ab3382e03943e3b8ed7a839b",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/wpc-illumination-conjecture.R1.H2.R1.lean",
+      "bytes": 2046,
+      "sha256": "310bf8f4aa74caaf4db59f0074f403650f3a6330fa791b0509f9958e878b43cd",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/wpc-log-rank-conjecture.R1.lean",
+      "bytes": 1485,
+      "sha256": "d28ca5d3bed008b7ff28c11466b11b437240cd6205a3525d0000f14c019fa721",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/wpc-omv-conjecture.R1.lean",
+      "bytes": 1583,
+      "sha256": "d5e4185391780e447fbf933ac6ac8f1992a24baaa3ad09b5a43a41cd6fcf2e51",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/wpc-restriction-conjecture.R1.H2.R1.lean",
+      "bytes": 2624,
+      "sha256": "3583e2887dba4428fb9b65b30bcc7d81e8148176b0e0b7480adb521a6ae81f7c",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/wpc-smale-6-central-configurations.R1.H2.R1.lean",
+      "bytes": 1460,
+      "sha256": "1b36d000aab49e7c571ed8ee729067992faf62ea97e2fc1854d275df1ab2df6c",
+      "literal_fun_h1_h2_mp": true
+    },
+    {
+      "repo_path": "reductions/wpc-yang-mills-existence-and-mass-gap.R1.lean",
+      "bytes": 2224,
+      "sha256": "c844795231302e6eb6b89e5bdf52b9e1e538f99f3309255d8a5b44780febb706",
+      "literal_fun_h1_h2_mp": true
+    }
+  ],
+  "koaokano_flagged_oeis": [
+    "A085928",
+    "A093454",
+    "A168494",
+    "A219520",
+    "A219687",
+    "A299017",
+    "A326390",
+    "A328279"
+  ]
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright (c) 2026 Alexander Stephen Donahue -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LTS Formal Errata Frontier — Formal Verification &amp; Constructive Repairs</title>
+  <meta name="description" content="Commit-pinned forensic errata audit (E1–E9) of Left to Solve paired with a 7-link, zero-Mathlib, zero-Classical.choice Lean 4.35.0 constructive repair suite verified across 6 independent kernels and 6 polyglot engines.">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #171f27;
+      --border: #2a3642;
+      --text: #eef2f6;
+      --muted: #a6b4c2;
+      --blue: #56b4e9;
+      --orange: #e69f00;
+      --green: #009e73;
+      --vermillion: #d55e00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover, a:focus { text-decoration: underline; }
+    header, main, footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem;
+    }
+    header { border-bottom: 1px solid var(--border); }
+    .kicker {
+      color: var(--orange);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0.35rem 0 0.5rem; font-size: 2rem; line-height: 1.2; }
+    .subtitle { color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .badge.ok { border-color: var(--green); color: #7ae0c1; }
+    .badge.warn { border-color: var(--orange); color: #f6ca65; }
+    .notice {
+      background: var(--surface);
+      border-left: 4px solid var(--orange);
+      padding: 0.9rem 1rem;
+      margin: 1.25rem 0;
+      border-radius: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    .metric { font-size: 1.6rem; font-weight: 700; color: var(--blue); }
+    .label { font-size: 0.85rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--orange); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #10161c;
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="kicker">Independent Formal Verification &amp; Errata Monograph</div>
+    <h1>LTS Formal Errata Frontier</h1>
+    <p class="subtitle">
+      Commit-pinned forensic errata audit (<code>E1</code>–<code>E9</code>) of Left to Solve paired with a seven-link,
+      zero-Mathlib, zero-<code>Classical.choice</code> Lean 4.35.0 constructive repair suite verified across six independent
+      kernels and six polyglot verification engines.
+    </p>
+    <div class="badges" aria-label="Verification status badges">
+      <span class="badge ok">6 / 6 Independent Lean Kernels PASS</span>
+      <span class="badge ok">0 Classical.choice · 64 Theorems</span>
+      <span class="badge ok">6 / 6 Polyglot Engines PASS</span>
+      <span class="badge ok">20 / 20 SHA-256 Pinned Fixtures</span>
+      <span class="badge warn">Not Peer Reviewed · 0 / 1,900 Grand Conjectures Retired</span>
+    </div>
+  </header>
+
+  <main role="main">
+    <section class="notice" aria-label="Epistemic notice">
+      <strong>Epistemic Boundary:</strong> Author: Alexander Stephen Donahue (ORCID
+      <a href="https://orcid.org/0009-0006-8168-9648">0009-0006-8168-9648</a>, Independent Researcher, Spokane, WA, USA).
+      This work is an independent preprint (<strong>not peer reviewed</strong>). It does not resolve any of the ~1,900 open grand
+      conjectures cataloged on Left to Solve; every formal repair proves a strictly scoped theorem documented in
+      <code>lean/STATEMENT_FIDELITY.md</code>, <code>CLAIMS.md</code>, and <code>LIMITATIONS.md</code>.
+    </section>
+
+    <section aria-label="Key verification metrics">
+      <div class="grid">
+        <div class="card">
+          <div class="metric">64 / 64</div>
+          <div class="label">Lean 4.35.0 theorems audited strictly within <code>[propext, Quot.sound]</code></div>
+        </div>
+        <div class="card">
+          <div class="metric">17.02 MB</div>
+          <div class="label">Exported dependency cone independently re-checked by <code>nanoda_bin</code></div>
+        </div>
+        <div class="card">
+          <div class="metric">12,158,603,016</div>
+          <div class="label">Exact <code>p1Count(100,000)</code> parity across Rust, Zig, C11+ASM, and Python</div>
+        </div>
+        <div class="card">
+          <div class="metric">11 / 11</div>
+          <div class="label">Monograph bibliography DOIs live-verified via Crossref REST API</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Audited errata summary">
+      <h2>Audited Errata &amp; Constructive Repairs (<code>E1</code>–<code>E9</code>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">R7 Class</th>
+            <th scope="col">Pinned LTS Target</th>
+            <th scope="col">Constructive Repair &amp; Witness</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>E1</code></td><td><code>bug</code></td>
+            <td><code>opg-order-invariant-queries</code> (<code>Fin.instLT</code> shadowing)</td>
+            <td>Constructive Ehrenfeucht–Fra&iuml;ss&eacute; game <code>T(q)=2^(q+1)-1</code> + explicit <code>elimOrder</code></td>
+          </tr>
+          <tr>
+            <td><code>E2</code>–<code>E3</code></td><td><code>hole</code></td>
+            <td><code>wpc-hilbert-twelfth-problem</code> &amp; <code>wpc-final-state-conjecture</code></td>
+            <td>Curry–Howard polarity collapse duality + exact <code>&#x2124;[x]</code> cyclotomics + <code>UnitaryEvolutionModel</code></td>
+          </tr>
+          <tr>
+            <td><code>E4</code></td><td><code>bug</code></td>
+            <td><code>wp-manin-conjecture</code> (<code>n = 1</code> singleton degeneracy)</td>
+            <td>Exact Dirichlet coprime partition + <code>N(M^2) = 4 &Sigma;&phi;(k)</code> linear growth bounds</td>
+          </tr>
+          <tr>
+            <td><code>E5</code></td><td><code>gap</code></td>
+            <td><code>wp-bost-conjecture</code> (indiscrete <code>TwoPt</code> non-<code>T0</code>)</td>
+            <td>Finite <code>T1</code> &rArr; discrete &rArr; Hausdorff &rArr; connected card &le; 1; OEIS A000798</td>
+          </tr>
+          <tr>
+            <td><code>E6</code></td><td><code>bug</code></td>
+            <td><code>wp-...-holyhedron</code> (<code>j + 1 % n</code> precedence vacuity)</td>
+            <td>Vacuity theorem (&forall; n &ge; 3) + constructive 2D punctured square (net double-area 24)</td>
+          </tr>
+          <tr>
+            <td><code>E7</code>–<code>E8</code></td><td><code>hole</code> / <code>error</code></td>
+            <td><code>tools/lint.py</code> (24 live MP reductions; 226/229 unguarded placeholders)</td>
+            <td>AST lint soundness theorems + <code>scripts/lts_lint_patch.py</code> + Safe Rust Lean 4 lexer</td>
+          </tr>
+          <tr>
+            <td><code>E9</code></td><td><code>error</code></td>
+            <td><code>KoaOkano</code> 8 unflagged OEIS proofs; <code>/physics</code> empty</td>
+            <td>Exact <code>d=2,3</code> SIC-POVMs + purity floor + Moonlab WASM, QGTL, &amp; 64-batch QRNG control</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-label="Repository links">
+      <h2>Artifacts &amp; Reproduction</h2>
+      <p>
+        Clone <a href="https://github.com/0thernes/lts-formal-errata-frontier">github.com/0thernes/lts-formal-errata-frontier</a>
+        and execute <code>just reproduce</code> or <code>python examples/quickstart_verify.py</code>. All frozen receipts,
+        the 11-page AMS-LaTeX monograph PDF, the clean-room arXiv tarball, collegial outreach dispatches, and SHA-256
+        manifests are versioned directly in the repository.
+      </p>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>
+      Code licensed under Apache-2.0; monograph, figures, data, and documentation licensed under CC-BY-4.0.
+      Contact: <a href="mailto:0_0@0thernes.art">0_0@0thernes.art</a> · <a href="https://0thernes.art">0thernes.art</a>.
+    </p>
+  </footer>
+</body>
+</html>

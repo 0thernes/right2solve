@@ -1,0 +1,309 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-\do\/\do\.\do\:\do\,\do\=}
+\makeatother
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\FO}{\mathrm{FO}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\ord}{\mathrm{ord}}
+\renewcommand{\_}{\textunderscore\allowbreak}
+\DeclareRobustCommand{\code}[1]{{\normalfont\footnotesize\ttfamily #1}}
+
+\title[Formal Errata and Six-Kernel Repairs for Left to Solve]{%
+Formal Errata, Constructive Repairs, and Six-Kernel Verification of Automated Mathematics Specifications in Left to Solve}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Code licensed under Apache-2.0; manuscript, datasets, and documentation under CC-BY-4.0. Independent research preprint; not peer reviewed.}
+
+\date{December 6, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Large-scale automated theorem-proving platforms aggregate tens of thousands of AI-authored formal statements, reductions, and proofs in Lean~4, where subtle specification defects can turn open problems into trivial tautologies or vacuous contradictions while passing standard typechecking. We present a reproducible, SHA-256-locked, commit-pinned three-site forensic errata audit of \emph{Left to Solve} (\code{lefttosolve.com}, \code{wiki.lefttosolve.com} at commit \code{bbb65165}, and \code{github.com/\allowbreak{}lefttosolve2/\allowbreak{}open-\allowbreak{}math-\allowbreak{}agents} at commit \code{bbebac78}, comprising $110{,}747$ tracked files), documenting nine concrete, unreviewed errata (\code{E1}--\code{E9}) spanning typeclass shadowing, Curry--Howard polarity collapse, missing dimension and separation guards, modulo operator-precedence vacuity, an inline-expanded modus-ponens linter bypass affecting $24$ live reductions across five of the seven Clay Millennium Problems, incomplete placeholder guards, and external user repository propagation.
+
+Rather than issuing purely negative critiques, we pair every erratum class with a linked, zero-Mathlib, zero-\code{Classical.choice} Lean~4.35.0 constructive repair suite (\code{LTSFormalErrata}, $64$ audited theorems strictly within \code{[propext, Quot.sound]}), independently re-checked across all six Lean~4.35.0 kernels (\code{lean}, \code{leanchecker -\allowbreak{}-\allowbreak{}fresh}, \code{leanchecker-\allowbreak{}paranoid -\allowbreak{}-\allowbreak{}fresh}, \code{nanoda\_bin}, \code{con-\allowbreak{}leche -\allowbreak{}-\allowbreak{}verified}, and \code{con-\allowbreak{}ron -\allowbreak{}-\allowbreak{}verified}) plus a live negative tamper check. Highlights include: (i)~a full constructive Ehrenfeucht--Fra\"iss\'e back-and-forth game and explicit formula synthesizer \code{elimOrder} flipping Left to Solve's spurious $k=0$ disproof of order-invariant first-order logic into a positive collapse theorem for all color counts~$c$, quantifier ranks~$q$, and finite linear orders; (ii)~an exact Dirichlet divisor-lattice partition $\sum_{d=1}^M \mathrm{coprimeGrid}(\lfloor M/d\rfloor) = M^2$ yielding non-asymptotic linear anticanonical bounds for $\PP^1 \subset \PP^2$; (iii)~a constructive proof that every finite $T_1$ space is discrete and every finite connected $T_1$ space has cardinality at most~$1$; (iv)~a constructive $2\mathrm{D}$ integer-coordinate punctured polygonal face witness repairing the holyhedron precedence bug; (v)~a formal soundness proof and tested upstream patch for \code{tools/\allowbreak{}lint.py}; and (vi)~zero-Mathlib exact proofs of the qubit ($d=2$) and Hesse qutrit ($d=3$, over $\Z[\omega]$) SIC-POVMs and Cauchy--Schwarz purity floor. All mathematical claims are cross-checked at $100\%$ exact parity across six compiled or executed computational engines (Safe Rust, Zig~0.17.1, ISO~C11 with hand-written x86-64 assembly, C++20, Eshkol, and Python), supplemented by numerical statevector and differential-geometry checks (Moonlab WASM and QGTL) and a pre-registered $64$-batch paired statistical control.
+\end{abstract}
+
+\maketitle
+
+\noindent\fbox{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\footnotesize\textbf{Epistemic Boundaries \& AI-Assistance Disclosure.}
+This work is an \emph{independent research preprint; it has not been peer reviewed}.
+It resolves $0$ of the $1{,}900$ grand open conjectures catalogued in Left to Solve; every formal repair establishes an explicitly scoped mathematical theorem (e.g., treewidth~$0$ for \code{E1}, $\PP^1 \subset \PP^2$ for \code{E4}, finite $T_1$ spaces for \code{E5}, $2\mathrm{D}$ punctured faces for \code{E6}, and $d \in \{2,3\}$ SIC-POVMs for \code{E9}) without claiming general open cases.
+AI coding and proof-engineering assistants were used during forensic scripting, proof engineering, and drafting under full human direction; all formal correctness rests exclusively on six independent Lean~4.35.0 kernel executions and reproducible offline tests.
+Computational checks are strictly partitioned into: (a)~\emph{machine-checked theorems} (Lean~4.35.0, six kernels), (b)~\emph{exact executable parity checks} (Rust, Zig, C11+ASM, C++20, Eshkol, Python), (c)~\emph{numerical approximations} (Moonlab WASM, QGTL), and (d)~\emph{classical PRNG statistical control} (\code{quantum\_rng} mixer vs.\ \code{xorshift64*}, explicitly \emph{not} quantum hardware).
+}}
+
+\vspace{0.6em}
+
+\section{Introduction and Three-Site Forensic Methodology}
+
+Interactive theorem provers such as Lean~4 \cite{demoura2021lean4} provide extraordinarily strong guarantees that a proof term inhabits its stated type. When automated reasoning agents generate both the \emph{formalization} of a mathematical conjecture and its \emph{proof} at repository scale, however, the primary trust bottleneck shifts from proof checking to \emph{specification fidelity}. A single shadowed typeclass instance, an unconstrained \code{Prop} field inside a \code{structure}, an omitted dimension or separation axiom, a missing pair of parentheses around a modulo operator, or a name-only reduction linter allows a machine-checked proof to ``prove'' or ``refute'' a famous conjecture without engaging the underlying mathematics.
+
+We audited the three-site \emph{Left to Solve} (LTS) ecosystem \cite{lts_open_math_agents}:
+\begin{enumerate}
+  \item The public web catalog \url{https://lefttosolve.com} (including \code{/\allowbreak{}papers} and \code{/\allowbreak{}physics}),
+  \item The live declaration wiki \url{https://wiki.lefttosolve.com} (queried at commit \code{bbb6516520f25cab040f7d79443838f3ec29202c}, indexing $1{,}087{,}530$ declarations, $42{,}732$ problems, $47{,}795$ proofs, $38{,}807$ statements, and $23{,}506$ reductions), and
+  \item The canonical Apache-2.0 repository \url{https://github.com/lefttosolve2/open-math-agents}, pinned at commit \code{bbebac7841fa8e91f9b06d5bbee40d0da6b72319} ($110{,}747$ files: $47{,}836$ proofs, $38{,}808$ statements, $23{,}506$ reductions), together with linked external contributor repositories.
+\end{enumerate}
+
+Every audited LTS artifact is locked verbatim under \code{data/\allowbreak{}lts\_evidence/\allowbreak{}fixtures/\allowbreak{}} ($20$ Apache-2.0 files) with cryptographic SHA-256 digests recorded in \code{data/\allowbreak{}lts\_evidence/\allowbreak{}errata\_corpus.json} and continuously verified by our zero-\code{unsafe} Rust scanner and \code{pytest} suite. Following a collegial, constructive scientific standard, we classify every finding under a strict ten-class defect taxonomy (\code{bug}, \code{error}, \code{issue}, \code{problem}, \code{concern}, \code{dilemma}, \code{conflict}, \code{gap}, \code{hole}, \code{blindspot}), pair each finding with a machine-checked constructive mathematical repair in Lean~4.35.0, and ship ready-to-submit upstream patches and courteous erratum reports under \code{outreach/\allowbreak{}}.
+
+\section{Forensic Taxonomy of Audited Errata (\code{E1}--\code{E9})}
+
+Table~\ref{tab:errata-summary} summarizes all nine verified errata at commit \code{bbebac78}, and Figure~\ref{fig:taxonomy} visualizes their severity distribution alongside the repository scale. Notably, errata \code{E1}--\code{E6} were unreviewed and live on \code{main} at audit time, while \code{E7} spans $24$ live reductions by contributor \code{@Oceanswave} targeting five of the seven Clay Millennium Problems (\code{P != NP}, Yang--Mills existence and mass gap, Navier--Stokes existence and smoothness, Weak Birch--Swinnerton-Dyer [eight files], and the Riemann Hypothesis) plus Goldbach, ABC, and Twin Primes.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of verified errata (\code{E1}--\code{E9}) at \code{open-\allowbreak{}math-\allowbreak{}agents@bbebac78} and linked zero-Mathlib, zero-\code{Classical.choice} constructive repairs in \code{LTSFormalErrata}.}
+\label{tab:errata-summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{7.1cm}@{}}
+\toprule
+\textbf{ID} & \textbf{R7} & \textbf{Sev.} & \textbf{LTS Target} & \textbf{Defect Mechanism \& Constructive Repair} \\
+\midrule
+\code{E1} & \code{bug} & Crit. & \code{opg-\allowbreak{}order-\allowbreak{}invariant-\allowbreak{}queries} & \code{letI := order; xs 0 < xs 1} shadowed by \code{Fin.instLT}; Link~1 flips false $k=0$ disproof into constructive EF collapse for all $c,q,n$. \\
+\code{E2} & \code{hole} & Crit. & \code{wpc-\allowbreak{}hilbert-\allowbreak{}twelfth-\allowbreak{}problem} & \code{AnalyticGenerator} stores \code{: Prop} fields (229\,B \code{True.intro} solve); Link~2 formalizes polarity collapse \& $\Z[x]$ cyclotomic factorizations. \\
+\code{E3} & \code{hole} & Crit. & \code{wpc-\allowbreak{}final-\allowbreak{}state-\allowbreak{}conjecture} & Unconstrained \code{evolvesTo} in universal \code{PhysicalModel} (311\,B \code{False} refutation); Link~2 proves polarity duality \& \code{UnitaryEvolutionModel}. \\
+\code{E4} & \code{bug} & High & \code{wp-\allowbreak{}manin-\allowbreak{}conjecture} & \code{1 <= d <= n} omits \code{2 <= n}, admitting $0$-dim singleton $V(X_0)\subset \PP^1$; Link~3 proves exact totient count \& linear bounds on $\PP^1\subset \PP^2$. \\
+\code{E5} & \code{gap} & High & \code{wp-\allowbreak{}bost-\allowbreak{}conjecture} & Omitted $T_1$/Hausdorff axiom admits indiscrete \code{TwoPt}; Link~4 proves finite $T_1 \Rightarrow$ discrete $\Rightarrow$ connected card $\le 1$. \\
+\code{E6} & \code{bug} & High & \code{wp-\allowbreak{}...-\allowbreak{}holyhedron} & \code{j + 1 \% n != i} parses as \code{j + (1 \% n) != i} (vacuous $\forall n \ge 3$); Link~5 constructs repaired $2\mathrm{D}$ punctured face witness. \\
+\code{E7} & \code{hole} & Crit. & \code{tools/\allowbreak{}lint.py} + 24 files & Inline-expanded \code{H1 := P -\allowbreak{}> T\_inline}, \code{fun h1 h2 => h1 h2} bypasses name-only lint on 5/7 Clay Millennium Problems; Link~6 + lint patch. \\
+\code{E8} & \code{error} & High & \code{placeholders.json}, Koml\'os & Only 3/229 placeholders guarded; Koml\'os restates published interval; \code{/\allowbreak{}papers} links to 404 \code{opg-\allowbreak{}alexas-\allowbreak{}conjecture}. Link~6 guards uniqueness. \\
+\code{E9} & \code{error} & Med. & Ext.\ repos \& \code{/\allowbreak{}physics} & 8 unflagged bogus OEIS proofs in \code{KoaOkano} repo; \code{/\allowbreak{}physics} empty; Link~7 upgrades $d=2,3$ SIC-POVM \& purity floor to 6 kernels + Moonlab/QGTL. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_errata_taxonomy.pdf}
+  \caption{Forensic overview of the audited Left to Solve ecosystem at \code{open-\allowbreak{}math-\allowbreak{}agents@bbebac78}: (a)~R7 classification and severity across errata \code{E1}--\code{E9}; (b)~corpus scale across $110{,}747$ tracked files, $229$ placeholder problems ($57$ with merged proofs on \code{main}), and $24$ live inline modus-ponens reductions.}
+  \label{fig:taxonomy}
+\end{figure}
+\FloatBarrier
+
+\section{Link 1 (\code{E1}): Typeclass Shadowing and Constructive Order-Invariant FO Collapse at Treewidth $0$}
+
+In \code{statements/\allowbreak{}opg-\allowbreak{}order-\allowbreak{}invariant-\allowbreak{}queries.lean} (line~38), the ordered interpretation of the binary relation symbol \code{.less} on vertex type \code{Fin n} is written as
+\begin{center}
+  \code{| .less, xs => letI := order; xs 0 < xs 1}
+\end{center}
+Because \code{Fin n} already carries the global typeclass instance \code{Fin.instLT} in Lean~4's core library, instance synthesis resolves \code{<} via \code{Fin.instLT} rather than the local \code{letI := order} binding. Consequently, the evaluated truth value is completely independent of \code{order}, every sentence satisfies \code{IsOrderInvariant} by reflexivity (\code{rfl}), and \code{proofs/\allowbreak{}opg-\allowbreak{}order-\allowbreak{}invariant-\allowbreak{}queries.lean} exploits the non-order-invariant sentence $\varphi_{\mathrm{LTS}} := \exists x\,\exists y,\, (x < y \wedge \mathrm{color}_0(x))$ on the $2$-vertex edgeless graph ($k = 0$) to falsely refute the order-invariant first-order collapse problem of Grohe and Schwentick \cite{grohe2000locality}.
+
+In \code{LTSFormalErrata.OrderInvariantRepair} ($1{,}891$ lines, zero Mathlib, zero \code{Classical.choice}), we pass explicit strict linear orders \code{FinLinOrd n} without typeclass synthesis, formally reproduce LTS's bug (\code{shadowed\_phi\_false\_disproof\_fin2}), refute order-invariance of $\varphi_{\mathrm{LTS}}$ under the repaired semantics (\code{repaired\_lts\_phi\_not\_order\_invariant}, witnessing a flip between ascending \code{stdLinOrd 2} and descending \code{revLinOrd 2}), and then completely flip LTS's false disproof into a positive constructive theorem for \emph{every} treewidth-$0$ graph:
+
+\begin{theorem}[Constructive Order-Invariant FO Collapse at Treewidth $0$; \code{order\_invariant\_fo\_collapse\_tw0}]
+\label{thm:ef-collapse}
+For every color count $c \in \N$ and every first-order sentence $\varphi \in \FO(<, P_0, \dots, P_{c-1})$ of quantifier rank $q = \mathrm{qrank}(\varphi)$, there is an explicitly synthesized order-free sentence $\mathrm{elimOrder}(c, \varphi) \in \FO(P_0, \dots, P_{c-1})$ such that whenever $\varphi$ is order-invariant across all finite linear orders on edgeless $c$-colored graphs, for every $n \in \N$, every coloring $\mathrm{col} : \mathrm{Fin}\,n \to \mathrm{Fin}\,c \to \mathrm{Bool}$, and every strict linear order $\ord : \mathrm{FinLinOrd}\,n$,
+\[
+  \mathrm{evalOrd}(\mathrm{col}, \ord.\mathrm{lt}, \emptyset, \varphi)
+  \;=\;
+  \mathrm{evalPure}(\mathrm{col}, \emptyset, \mathrm{elimOrder}(c, \varphi)).
+\]
+\end{theorem}
+
+\begin{proof}[Proof architecture (machine-checked in Lean~4.35.0)]
+We proceed constructively in four stages without \code{Classical.choice}:
+(1)~Encode each vertex's atomic color profile as an index $t \in \mathrm{Fin}(2^c)$ and build an explicit color-preserving bijection (\code{toCanon}, \code{fromCanon}) mapping any finite $c$-colored set to a canonical color-sorted block linear order whose blocks have sizes $\mathrm{cnt}(t) = \mathrm{colorCount}(\mathrm{col}, t)$. By order-invariance and isomorphism invariance (\code{evalOrd\_eq\_canonModel}), evaluating $\varphi$ under any $\ord$ equals evaluating $\varphi$ on this canonical block model.
+(2)~Define the Ehrenfeucht--Fra\"iss\'e threshold $T(q) = 2^{q+1} - 1$ satisfying $T(q+1) = 2T(q) + 1$, and define the $q$-round back-and-forth game relation \code{BlockEF} tracking exact distances up to $T(q)$ between pebbles and block endpoints inside each of the $2^c$ blocks.
+(3)~Prove the constructive forth step (\code{blockEF\_forth}) via explicit finite predecessor/successor search (\code{bestPredList}, \code{bestSuccList}) and interval splitting (\code{interval\_step}), yielding \code{evalOrd\_eq\_of\_blockEF} and hence equivalence between $\mathrm{cnt}$ and its threshold-capped profile $\mathrm{capCounts}(T(q), \mathrm{cnt})(t) = \min(\mathrm{cnt}(t), T(q))$.
+(4)~Synthesize $\mathrm{elimOrder}(c, \varphi)$ as the finite order-free disjunction of counting sentences $\mathrm{profileSentence}(c, T(q), \sigma)$ over all capped profiles $\sigma \in \{0,\dots,T(q)\}^{2^c}$ on which $\varphi$ evaluates to \code{true} on the canonical finite model of size $\sum_t \sigma(t)$.
+\end{proof}
+
+\begin{remark}[Honest scope boundary]
+Theorem~\ref{thm:ef-collapse} completely resolves the treewidth-$0$ (edgeless) case that LTS falsely claimed to refute; it does \emph{not} claim the open general bounded-treewidth ($k \ge 1$) case of Grohe--Schwentick \cite{grohe2000locality}.
+\end{remark}
+
+\section{Link 2 (\code{E2}, \code{E3}): Curry--Howard Polarity Collapse and Cyclotomic Base Identities}
+
+Errata \code{E2} (\code{wpc-\allowbreak{}hilbert-\allowbreak{}twelfth-\allowbreak{}problem}, 229\,B proof) and \code{E3} (\code{wpc-\allowbreak{}final-\allowbreak{}state-\allowbreak{}conjecture}, 311\,B disproof) exhibit dual manifestations of a single Curry--Howard specification defect: placing unconstrained \code{Prop} fields inside a structure whose quantifier polarity hands control to the adversary.
+\begin{itemize}
+  \item \textbf{Positive polarity (\code{E2}):} \code{AnalyticGenerator} stores two \code{Prop} fields (\code{isAnalytic\allowbreak{}OnDomain} and \code{specialValues\allowbreak{}Generate\allowbreak{}AllAbelian\allowbreak{}Extensions}); an existential prover instantiates both with \code{True} (\code{lts\_hilbert12\_positive\_collapse}, zero axioms).
+  \item \textbf{Negative polarity (\code{E3}):} \code{PhysicalModel} is universally quantified over an unconstrained relation \code{evolvesTo : Data -\allowbreak{}> FinalState -\allowbreak{}> Prop}; a refuter sets \code{evolvesTo := fun \_ \_ => False} (\code{lts\_final\_state\_negative\_collapse}, zero axioms).
+\end{itemize}
+
+In \code{LTSFormalErrata.PolarityCollapse}, we prove the general \code{curry\_howard\_polarity\_duality} theorem, show that fixing an external semantic predicate equipped with a constructive witness pair (\code{GuardedSpec}) rules out both vacuous \code{True} and vacuous \code{False} degeneration (\code{guarded\_spec\_non\_degenerate}), and formalize \code{UnitaryEvolutionModel} to obstruct empty-relation collapse. As a constructive algebraic anchor for \code{E2} (Kronecker--Weber abelian extensions of $\Q$), we build dense univariate integer polynomials \code{IntPoly} from scratch and prove:
+
+\begin{theorem}[Constructive Cyclotomic Factorizations over $\Z{[x]}$; \code{cyclotomic\_geom\_factorization}, \code{cyclotomic\_eval\_n12}]
+For every $n \in \N$ and $x \in \Z$, $(x - 1)\sum_{k=0}^{n-1} x^k = x^n - 1$. Moreover, the explicit cyclotomic polynomials $\Phi_d \in \Z[x]$ satisfy exact polynomial identities $\prod_{d \mid n} \Phi_d(x) = x^n - 1$ for $n \in \{2, 3, 4, 6, 8, 12\}$ directly in the kernel.
+\end{theorem}
+
+\section{Link 3 (\code{E4}): Manin Conjecture Dimension Degeneracy and $\PP^1 \subset \PP^2$ Repair}
+
+In \code{statements/\allowbreak{}wp-\allowbreak{}manin-\allowbreak{}conjecture.lean}, smooth Fano hypersurfaces $V(F) \subset \PP^n$ of degree $d$ are constrained only by $1 \le d \le n$, omitting the ambient dimension lower bound $n \ge 2$. Setting $n = 1, d = 1, F(X_0, X_1) = X_0$ produces a $0$-dimensional singleton $\{[0:1]\} \subset \PP^1(\Q)$ whose rational point count is identically~$1$ for all $B \ge 1$ (\code{lts\_manin\_n1\_singleton}, \code{lts\_manin\_n1\_violates\_linear\_growth}), enabling a spurious refutation of Manin's Conjecture \cite{franke1989rational,peyre1995hauteurs}.
+
+Restoring $n \ge 2$ makes the minimum degree-$1$ case $V(X_0) \cong \PP^1 \subset \PP^2$, with anticanonical height $H_{-K}([a:b]) = \max(|a|, |b|)^2 \le M^2 = B$. In \code{LTSFormalErrata.ManinRepair}, we formalize exact primitive point counting \code{p1Count}, Euler's totient sum $\Phi(M) = \sum_{k=1}^M \varphi(k)$, and the positive coprime lattice $\mathrm{coprimeGrid}(M) = |\{(a,b) \in \{1,\dots,M\}^2 : \gcd(a,b)=1\}|$, proving:
+
+\begin{theorem}[Exact Anticanonical Point Count, Dirichlet Partition, and Linear Growth on $\PP^1 \subset \PP^2$]
+\label{thm:manin}
+For every $M \in \N$:
+\begin{enumerate}
+  \item \emph{Exact Dirichlet Divisor Lattice Partition (\code{dirichlet\_coprime\_partition}):}
+  \[
+    \sum_{d=1}^{M} \mathrm{coprimeGrid}\!\left(\left\lfloor \frac{M}{d} \right\rfloor\right) \;=\; M^2.
+  \]
+  \item \emph{Exact Integer Telescoping Floor Lemma (\code{div\_sq\_le\_sub\_div}):} For all $N \in \N$ and $d \ge 2$,
+  \[
+    \left\lfloor \frac{N}{d^2} \right\rfloor + \left\lfloor \frac{N}{d} \right\rfloor \;\le\; \left\lfloor \frac{N}{d-1} \right\rfloor.
+  \]
+  \item \emph{Exact Totient Identity and Non-Asymptotic Linear Growth (\code{p1Count\_eq\_four\_totientSum}, \code{manin\_p1\_linear\_growth\_bounds}):} For all $M \ge 1$ (anticanonical bound $B = M^2$),
+  \[
+    N_{\PP^1,-K}(M^2) = 4\sum_{k=1}^{M} \varphi(k), \qquad
+    \frac{1}{2} M^2 + 2 \;\le\; N_{\PP^1,-K}(M^2) \;\le\; 2 M^2 + 2.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The non-asymptotic bounds in Theorem~\ref{thm:manin} tightly frame Schanuel's asymptotic $N_{\PP^1,-K}(B) \sim \frac{12}{\pi^2} B \approx 1.215854\,B$ \cite{schanuel1979heights}, as shown in Figure~\ref{fig:manin-holy}(a). At $M = 100{,}000$ ($B = 10^{10}$), our Safe Rust, Zig, and exact Python oracles agree identically on $N_{\PP^1,-K}(10^{10}) = 12{,}158{,}603{,}016$ (ratio $1.2158603016$, within $5 \times 10^{-6}$ of $12/\pi^2$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_manin_and_holyhedron.pdf}
+  \caption{(a)~\code{E4} repair: exact anticanonical ratio $N_{\PP^1,-K}(M^2)/M^2 = 4\Phi(M)/M^2$ converging to Schanuel's constant $12/\pi^2 \approx 1.2159$ inside our Lean-proved non-asymptotic bounds, contrasted against LTS's $n=1$ singleton $1/M^2 \to 0$. (b)~\code{E6} repair: constructive $2\mathrm{D}$ integer-coordinate punctured polygonal face witness (\code{squareWithSquareHole}, net double-area~$24$) highlighting the wrap-around edge pair $(e_0, e_3)$ sharing $v_0=(0,0)$.}
+  \label{fig:manin-holy}
+\end{figure}
+\FloatBarrier
+
+\section{Link 4 (\code{E5}): Separation Obstruction in the Bost Conjecture}
+
+In \code{statements/\allowbreak{}wp-\allowbreak{}bost-\allowbreak{}conjecture.lean}, the classifying-space predicate \code{IsModelForFiniteSubgroups} (required for the Baum--Connes / Bost assembly map \cite{lafforgue2002ktheorie}) omits Hausdorff or $T_1$ separation. As a result, \code{proofs/\allowbreak{}wp-\allowbreak{}bost-\allowbreak{}conjecture.lean} instantiates a two-point space \code{TwoPt} with the indiscrete topology (\code{TopologicalSpace := Top}), which is contractible yet has cardinality~$2$.
+
+In \code{LTSFormalErrata.BostTopologyRepair}, we formalize finite topologies \code{FinTopo n} constructively and prove both the indiscrete failure and the general separation obstruction:
+
+\begin{theorem}[Constructive Finite $T_1$ Discreteness and Connectedness Obstruction]
+\label{thm:bost}
+For the indiscrete two-point space, every map into \code{indiscreteTopo 2} is continuous (\code{indiscrete\_two\_contractible}), yet \code{indiscreteTopo 2} fails even $T_0$ separation (\code{indiscrete\_two\_not\_t0}). Conversely, for every $n \in \N$ and every finite topological space $\tau : \mathrm{FinTopo}\,n$:
+\begin{enumerate}
+  \item If $\tau$ is $T_1$, then $\tau$ is discrete (\code{finite\_t1\_implies\_discrete}) and Hausdorff (\code{finite\_t1\_implies\_hausdorff}).
+  \item If $\tau$ is both $T_1$ and connected, then $n \le 1$ (\code{finite\_t1\_connected\_card\_le\_one}).
+\end{enumerate}
+\end{theorem}
+
+Independent exhaustive enumeration in Safe Rust and exact Python over all finite topologies on $\mathrm{Fin}\,n$ for $n = 1,2,3,4$ reproduces OEIS~A000798 identically ($1, 4, 29, 355$ total topologies), confirming that exactly $1$ topology per $n$ is $T_1$ (the discrete topology) and $0$ connected $T_1$ topologies exist for $n \in \{2,3,4\}$.
+
+\section{Link 5 (\code{E6}): Operator-Precedence Vacuity in Holyhedra}
+
+In \code{statements/\allowbreak{}wp-\allowbreak{}what-\allowbreak{}is-\allowbreak{}the-\allowbreak{}lowest-\allowbreak{}number-\allowbreak{}of-\allowbreak{}faces-\allowbreak{}possible-\allowbreak{}for-\allowbreak{}a-\allowbreak{}holyhedron.lean}, the polygon non-adjacency guard is written \code{j + 1 \% n != i}. Because \code{\%} binds more tightly than \code{+} in Lean~4, this parses as \code{j + (1 \% n) != i}. For every $n \ge 3$, $1 \bmod n = 1$, so taking $(i, j) = (0, n - 1)$ satisfies $0 \ne n - 1$, $(0 + 1) \bmod n = 1 \ne n - 1$, and $(n - 1) + 1 = n \ne 0$. Hence edges $e_0 = (v_0, v_1)$ and $e_{n-1} = (v_{n-1}, v_0)$—which share vertex $v_0$—are required to be disjoint, making \code{BuggySimplePolygon} empty for every $n \ge 3$ and vacuously refuting the existence of holyhedra (contradicting Vinson \cite{vinson2000holyhedra}).
+
+In \code{LTSFormalErrata.\allowbreak{}HolyhedronRepair}, we prove universal vacuity under the buggy precedence (\code{lts\_holyhedron\_buggy\_vacuous}), verify that parenthesizing \code{(j + 1) \% n != i} excludes $(0, n - 1)$ for every $n \ge 3$ (\code{repaired\_guard\_excludes\_wraparound}), and constructively verify an integer-coordinate $2\mathrm{D}$ punctured polygonal face (\code{squareWith\allowbreak{}SquareHole}, Figure~\ref{fig:manin-holy}(b)): outer CCW square $[(0,0),(4,0),(4,4),(0,4)]$ (signed double-area~$32$) punctured by strictly interior CCW hole $[(1,1),(3,1),(3,3),(1,3)]$ (signed double-area~$8$, net double-area~$24 > 0$, all $16$ outer-edge/hole-vertex \code{orient2D} determinants strictly positive, and $0$ boundary intersections), cross-checked via hand-written x86-64 assembly \code{orient2d\_i64\_asm}.
+
+\section{Link 6 (\code{E7}, \code{E8}): Inline Modus-Ponens Lint Bypass and Placeholder Guards}
+
+The repository linter \code{open-\allowbreak{}math-\allowbreak{}agents/\allowbreak{}tools/\allowbreak{}lint.py} (lines~621--685) prevents trivial reduction loops by forbidding hypotheses \code{H1} and \code{H2} from mentioning the target identifier name. However, inline-expanding the target statement into
+\[
+  \mathrm{def}\ H_1 : \mathrm{Prop} := P \to T_{\mathrm{inline}}, \qquad
+  \mathrm{def}\ H_2 : \mathrm{Prop} := P, \qquad
+  \mathrm{theorem}\ \mathrm{main} := \mathrm{fun}\ h_1\ h_2 \Rightarrow h_1\ h_2
+\]
+bypasses the name-only check completely. Our audit verified $24$ live \code{@Oceanswave} reductions on \code{main} using this exact pattern—including five of the seven Clay Millennium Problems (\code{P != NP}, Yang--Mills, Navier--Stokes, Weak BSD [eight files], and the Riemann Hypothesis) plus Goldbach, ABC, and Twin Primes. Likewise, \code{tools/\allowbreak{}lint.py} line~418 hardcodes only $3$ of $229$ placeholder IDs in \code{data/\allowbreak{}placeholders.json} ($57$ of which already have merged proofs on \code{main}), while \code{statements/\allowbreak{}aist-\allowbreak{}optimal-\allowbreak{}komlos-\allowbreak{}constant.lean} restates a known published interval ($1 + \sqrt{2} \le K^* < 6.9013$) rather than an open bound, and \code{lefttosolve.com/\allowbreak{}papers} links to a dead $404$ file (\code{proofs/\allowbreak{}opg-\allowbreak{}alexas-\allowbreak{}conjecture-\allowbreak{}on-\allowbreak{}primality.lean}).
+
+In \code{LTSFormalErrata.LintAndPlaceholderSoundness}, we prove:
+\begin{enumerate}
+  \item \code{lts\_lint\_bypassed\_by\_inline\_mp}: every inline modus-ponens reduction passes the name-only linter;
+  \item \code{mp\_reduction\_zero\_deductive\_gain}: whenever $P$ holds, $(P \to T) \leftrightarrow T$, confirming zero deductive progress;
+  \item \code{repaired\_lint\_rejects\_disguised\_inline\_mp}: combining structural sub-AST containment of $T_{\mathrm{inline}}$ with bare proof-body detection rejects \emph{both} bare \code{fun h1 h2 => h1 h2} and disguised multi-step wrappers while still admitting genuine non-circular reductions (\code{repaired\_lint\_admits\_genuine\_reduction});
+  \item \code{guarded\_placeholder\_pins\_unique\_value}: binding placeholder answers to an externally specified unique defining predicate prevents restatement collapse.
+\end{enumerate}
+We ship a tested upstream patch (\code{scripts/\allowbreak{}lts\_lint\_patch.py}) with a nested-comment and guillemet-identifier-aware Lean~4 lexer that catches $100\%$ of the audited \code{E1}--\code{E8} fixtures with zero false positives on clean reductions.
+
+\section{Link 7 (\code{E9}): Zero-Mathlib Quantum SIC-POVMs, Purity Floor, and Classical Control}
+
+At audit time, \code{lefttosolve.com/\allowbreak{}physics} reported zero results (\code{content/\allowbreak{}physics/\allowbreak{}results.json = []}), while existing Mathlib proofs of \code{OpenQuantumProblem23} ($d=2,3$ SIC-POVMs \cite{renes2004sic,zauner2011quantum}) relied on single-kernel classical Mathlib. Additionally, external contributor repository \code{KoaOkano/\allowbreak{}Theorems-\allowbreak{}My-\allowbreak{}Chat-\allowbreak{}PRoved} publishes eight LTS-flagged bogus OEIS proofs (\code{A085928}, \code{A093454}, \code{A168494}, \code{A219520}, \code{A219687}, \code{A299017}, \code{A326390}, \code{A328279}) without erratum notices.
+
+In \code{LTSFormalErrata.QuantumAuditBridge}, we upgrade the qubit ($d=2$) and Hesse qutrit ($d=3$) SIC-POVMs and the Cauchy--Schwarz purity floor underlying Scott's entanglement measure \cite{scott2004multipartite} to zero-Mathlib, zero-\code{Classical.choice}, six-kernel exact algebraic proofs:
+
+\begin{theorem}[Zero-Mathlib Qubit and Hesse Qutrit SIC-POVMs and Exact Purity Floor]
+\label{thm:quantum}
+The following three results hold constructively in \code{LTSFormalErrata.\allowbreak{}QuantumAuditBridge}:
+\begin{enumerate}
+  \item \emph{Qubit ($d=2$) Tetrahedron} (\code{qubit\_sic\_equiangular}, \code{qubit\_sic\_completeness}): The four Bloch vectors $v_i \in \{\pm 1\}^3$ satisfy $\|v_i\|^2 = 3$, $\sum_{i=0}^3 v_i = 0$, and the scaled overlap $3 + v_i\cdot v_j = 6|\langle\psi_i|\psi_j\rangle|^2$ equals $6$ when $i=j$ and $2$ when $i\ne j$ ($|\langle\psi_i|\psi_j\rangle|^2 = \frac{1}{3}$).
+  \item \emph{Hesse Qutrit ($d=3$) over $\Z[\omega]$ (\code{hesse\_sic\_equiangular}, \code{hesse\_sic\_completeness}):} Over the Eisenstein integer ring $\Z[\omega]$ ($\omega^2 + \omega + 1 = 0$), the nine Hesse fiducial vectors $v_0, \dots, v_8 \in (\Z[\omega])^3$ satisfy $\langle v_i | v_i \rangle = 2$, $|\langle v_i | v_j \rangle|^2$ equals $4$ if $i=j$ and $1$ if $i\ne j$ ($|\langle\psi_i|\psi_j\rangle|^2 = \frac{1}{4}$), and $\sum_{i=0}^8 |v_i\rangle\langle v_i| = 6 I_3$.
+  \item \emph{Cauchy--Schwarz Purity Floor (\code{cauchy\_schwarz\_purity\_floor}):} For every integer spectrum $p_1, \dots, p_d \in \Z$, $(\sum_i p_i)^2 \le d \sum_i p_i^2$ (hence $\Tr(\rho^2) \ge 1/d$), saturated identically by the maximally mixed Bell-pair reduction $[1, 1]$.
+\end{enumerate}
+\end{theorem}
+
+Independent numerical cross-checks (strictly outside the Lean trust base, tagged \code{numerical\_approximation}) confirm Theorem~\ref{thm:quantum} to IEEE-754 machine precision (Figure~\ref{fig:quantum}):
+\begin{itemize}
+  \item \textbf{Moonlab WASM:} Live statevector simulation verifies all $16$ qubit SIC-POVM fidelities (max off-diagonal error $5.00 \times 10^{-16}$ from $1/3$), POVM completeness error $2.22 \times 10^{-16}$, Bell reduced purity $\Tr(\rho_A^2) = 0.500000000000000$, and $4$-qubit GHZ ($0.5000$) and cluster ($0.3333$) $2$-qubit average purities above the $1/4$ Cauchy--Schwarz floor.
+  \item \textbf{QGTL Differential Geometry:} Linked against unmodified MIT \code{differential\_geometry.c}, verifies all $6$ qubit SIC geodesic distances in $\CP^1$ ($\arccos(1/\sqrt{3})$, max error $4.44 \times 10^{-16}$), all $36$ Hesse qutrit geodesic distances in $\CP^2$ ($\pi/3$, max error $2.22 \times 10^{-16}$), and Bloch metric $g_{tt}(\theta) = 0.25$ (max error $6.86 \times 10^{-9}$).
+  \item \textbf{Pre-Registered Paired Classical PRNG Control (\code{docs/\allowbreak{}preregistration.md}):} Across $B = 64$ independent paired batches of $N = 10{,}000$ trials ($640{,}000$ pairs per generator), Tsotchke's classical 64-bit mixer (\code{quantum\_rng}, mean coprime rate $0.607928$) and \code{xorshift64*} ($0.607131$) are statistically indistinguishable from each other (Holm-adjusted \cite{holm1979simple} two-sided permutation $p = 0.7615$, Cliff's $\delta = +0.147$ \cite{cliff1993dominance}, $95\%$ bootstrap CI $[-0.000978, +0.002563]$) and from Schanuel's $6/\pi^2 = 0.607927$ ($p_{\mathrm{Holm}} = 0.9990$ and $0.5207$), with $0$ order-invariant FO violations across $1{,}280{,}000$ randomized $n=8$ trials.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_quantum_sic_and_qrng.pdf}
+  \caption{(a)~\code{E9}: exact $9\times 9$ Hesse qutrit SIC-POVM overlap matrix $|\langle\psi_i|\psi_j\rangle|^2$ proved over $\Z[\omega]$ in six Lean kernels and cross-checked in $\CP^2$ via QGTL ($\pi/3$ geodesic, error $2.2\times 10^{-16}$). (b)~Pre-registered $64$-batch paired classical control comparing Tsotchke's \code{quantum\_rng} mixer against \code{xorshift64*} around $6/\pi^2$ (null equivalence retained, $p_{\mathrm{Holm}} = 0.7615$).}
+  \label{fig:quantum}
+\end{figure}
+\FloatBarrier
+
+\section{Six-Kernel Verification, Polyglot Parity, and Collegial Outreach}
+
+Figure~\ref{fig:kernels} summarizes the end-to-end verification architecture. All $64$ exported theorems across \code{LTSFormalErrata}, \code{Solution}, and \code{PalomarSolution} compile with zero Mathlib dependencies and zero \code{Classical.choice} (\code{VerifyAxioms.lean} observes strictly \code{[propext, Quot.sound]}), and pass all six independent Lean~4.35.0 kernels:
+\begin{enumerate}
+  \item Primary Lean~4.35.0 kernel (\code{lake build}, $1.80$\,s; \code{VerifyAxioms.lean}, $2.06$\,s),
+  \item Independent C++ \code{leanchecker -\allowbreak{}-\allowbreak{}fresh PalomarSolution} ($84.73$\,s),
+  \item Paranoid C++ \code{leanchecker-\allowbreak{}paranoid -\allowbreak{}-\allowbreak{}fresh PalomarSolution} ($100.85$\,s),
+  \item Independent Rust kernel \code{nanoda\_bin} over the $17.02$\,MB \code{leanexport} transitive cone of $16$ roots with \code{permitted\_axioms = ["propext", "Quot.sound"]} ($4.25$\,s),
+  \item Verified kernel \code{con-\allowbreak{}leche -\allowbreak{}-\allowbreak{}verified} ($1.50$\,s), and
+  \item Verified kernel \code{con-\allowbreak{}ron -\allowbreak{}-\allowbreak{}verified} ($0.99$\,s),
+\end{enumerate}
+accompanied by a live negative tamper test confirming the Lean kernel rejects a planted false \code{IsOrderInvariant ltsPhi} proof (\code{rc = 1}), plus $15$ passing \code{pytest} / Hypothesis property-based / mutation tests. Independently, six compiled or executed computational engines—Safe Rust (\code{\#![forbid(unsafe\_code)]}), Zig~0.17.1, ISO~C11 linked with hand-written x86-64 GAS assembly ($100{,}000$ randomized parity trials), C++20, native Eshkol (\code{eshkol-\allowbreak{}run -\allowbreak{}r}), and an exact Python oracle—achieve $100\%$ exact parity across all mathematical invariants and verify all $20$ pinned SHA-256 fixture hashes.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_six_kernel_polyglot.pdf}
+  \caption{End-to-end multi-kernel and polyglot verification benchmarks from live receipts: (a)~wall-clock timings across all six independent Lean~4.35.0 kernels with zero \code{Classical.choice}; (b)~execution runtimes across all six independent polyglot verification engines confirming $100\%$ exact parity.}
+  \label{fig:kernels}
+\end{figure}
+\FloatBarrier
+
+\subsection*{Falsifiability, Limitations, and Collegial Outreach}
+Every claim in this monograph is falsifiable offline via single-command scripts (\code{scripts/\allowbreak{}verify\_lean\_six\_kernels.py}, \code{scripts/\allowbreak{}collect\_polyglot\_receipts.py}, \code{scripts/\allowbreak{}run\_quantum\_stack.py}, and \code{pytest}). Key limitations are explicit: our Lean repairs resolve specific base regimes ($k=0$ treewidth, $\PP^1 \subset \PP^2$, finite $T_1$ spaces, $2\mathrm{D}$ punctured faces, $d=2,3$ SIC-POVMs) rather than the corresponding open general conjectures, and our snapshot of \code{open-\allowbreak{}math-\allowbreak{}agents} is pinned to commit \code{bbebac78} (later upstream PRs may remediate individual files). Under \code{outreach/\allowbreak{}}, we provide polite, commit-pinned, technically reproducible erratum dispatches and our tested \code{tools/\allowbreak{}lint.py} patch for the Left to Solve maintainers and external repository authors, prepared for human review prior to public dispatch.
+
+\begingroup\raggedright
+\bibliographystyle{amsplain}
+\bibliography{references}
+\endgroup
+
+\end{document}
