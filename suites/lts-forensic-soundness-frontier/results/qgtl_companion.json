@@ -1,0 +1,11 @@
+{
+  "companion": "qgtl-differential-geometry-classical-outside-lean",
+  "library": "third_party/qgtl (MIT, classical C differential_geometry.c)",
+  "regular_cone_orbit_order3": true,
+  "qgtl_metric_trace_dim5": 5.000000,
+  "qgtl_dist_x0_x1": 2.828427,
+  "qgtl_dist_x1_x2": 2.828427,
+  "qgtl_dist_x2_x0": 2.828427,
+  "equilateral_isometry_ok": true,
+  "all_passed": true
+}

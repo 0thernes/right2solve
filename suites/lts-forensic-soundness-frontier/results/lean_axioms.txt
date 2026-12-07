@@ -1,0 +1,68 @@
+'LtsFrontier.SoundnessMetatheory.prefix_truncation_equates_contradictions' depends on axioms: [propext]
+'LtsFrontier.SoundnessMetatheory.prefix_truncation_collapses_dag' depends on axioms: [propext]
+'LtsFrontier.SoundnessMetatheory.unqualified_name_capture_unsound' does not depend on any axioms
+'LtsFrontier.SoundnessMetatheory.oeis_a217494_ne_a217500' does not depend on any axioms
+'LtsFrontier.SoundnessMetatheory.qualified_name_matching_sound' depends on axioms: [propext]
+'LtsFrontier.SoundnessMetatheory.disjunctive_disproof_from_right_branch' does not depend on any axioms
+'LtsFrontier.SoundnessMetatheory.disjunctive_disproof_leaves_headline_true' does not depend on any axioms
+'LtsFrontier.SoundnessMetatheory.autoImplicit_flips_truth_value' does not depend on any axioms
+'LtsFrontier.SoundnessMetatheory.four_soundness_obstructions_unified' depends on axioms: [propext]
+'LtsFrontier.Mo474314Refutation.graphR_regular_7' depends on axioms: [propext]
+'LtsFrontier.Mo474314Refutation.graphR_edge_count' depends on axioms: [propext]
+'LtsFrontier.Mo474314Refutation.graphR_four_colorable' depends on axioms: [propext]
+'LtsFrontier.Mo474314Refutation.graphR_not_three_colorable' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Mo474314Refutation.graphR_seven_connected' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Mo474314Refutation.graphR_not_eight_connected' depends on axioms: [propext]
+'LtsFrontier.Mo474314Refutation.graphG_min_degree_ge_7' depends on axioms: [propext]
+'LtsFrontier.Mo474314Refutation.graphG_edge_count' depends on axioms: [propext]
+'LtsFrontier.Mo474314Refutation.graphG_has_K6' depends on axioms: [propext]
+'LtsFrontier.Mo474314Refutation.graphG_not_five_colorable' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Mo474314Refutation.graphG_cut3_separates_inl6_inr6' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Mo474314Refutation.graphG_not_four_connected' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Mo474314Refutation.graphG_not_seven_connected' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Mo474314Refutation.graphG_three_connected' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Mo474314Refutation.mo474314_complete_connectivity_refutation' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCore.adjRS_global_laws' does not depend on any axioms
+'LtsFrontier.KaprekarCore.isBalancedRS_iff' does not depend on any axioms
+'LtsFrontier.KaprekarCore.kapStep_balancedHist' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCore.kapStep_matches_kaprekarInt_495' does not depend on any axioms
+'LtsFrontier.KaprekarCore.kapStep_matches_kaprekarInt_6174' does not depend on any axioms
+'LtsFrontier.KaprekarCore.kapStep_matches_kaprekarInt_5digit_4cycles' does not depend on any axioms
+'LtsFrontier.KaprekarCore.kapStep_matches_kaprekarInt_8digit_3cycle' does not depend on any axioms
+'LtsFrontier.KaprekarHomogeneous.homogStep_mass_conserved' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarHomogeneous.homogStep_u_monotone' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarHomogeneous.homogStep_regular_cone' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarHomogeneous.homogStep_regular_cone_order3' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarHomogeneous.homogStep_second_lyapunov' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarHomogeneous.homogStep_period2_family' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarHomogeneous.homogStep_periodic_on_u_le_v4_period_2_or_3' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.kapStep_shift_eNZ_e36' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.kapStep_shift_e36' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.fiveFam_exact_period5' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.fiveFam_complete_orbit_disjointness' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.F5_gf_identity' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.F5_reduced_gf_identity' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.F5_chai_wah_wu_order9_recurrence' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.F5_initial_values_match_A164736' does not depend on any axioms
+'LtsFrontier.KaprekarCycles.unbal3_exact_period3' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.unbal3_orbit_disjoint' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.bal3Canon_exact_period3' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.bal3_exists_unique_canon' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.bal3Canon_orbit_disjoint' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.F3_kauers_koutschan_gf_identity' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.F3_chai_wah_wu_order23_recurrence' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.F3_initial_values_match_A164735' does not depend on any axioms
+'LtsFrontier.KaprekarCycles.sevenFam_exact_period7' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.KaprekarCycles.fiveDigit_fourCycles_exact' depends on axioms: [propext]
+'LtsFrontier.Solution.challenge_soundness_obstructions' depends on axioms: [propext]
+'LtsFrontier.Solution.challenge_mo474314_refutation' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Solution.challenge_homogeneous_period_dichotomy' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Solution.challenge_oeis_a164736_five_cycles' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Solution.challenge_oeis_a164735_three_cycles' depends on axioms: [propext, Quot.sound]
+'LtsFrontier.Solution.challenge_seven_and_four_cycles' depends on axioms: [propext, Quot.sound]
+'Palomar.palomar_1_four_soundness_obstructions' depends on axioms: [propext]
+'Palomar.palomar_2_mo474314_exact_connectivity_collapse' depends on axioms: [propext, Quot.sound]
+'Palomar.palomar_3_homogeneous_kaprekar_unbounded_period_dichotomy' depends on axioms: [propext, Quot.sound]
+'Palomar.palomar_4_oeis_a164736_six_families_and_order9_recurrence' depends on axioms: [propext, Quot.sound]
+'Palomar.palomar_5_oeis_a164735_three_cycles_and_degree23_gf' depends on axioms: [propext, Quot.sound]
+'Palomar.palomar_6_infinite_seven_cycle_family' depends on axioms: [propext, Quot.sound]

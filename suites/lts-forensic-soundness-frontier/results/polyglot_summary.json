@@ -1,0 +1,34 @@
+{
+  "oracles": {
+    "rust": {
+      "pass": true,
+      "test_s": 1.129,
+      "clippy_s": 0.729,
+      "run_s": 7.008
+    },
+    "zig": {
+      "pass": true,
+      "build_s": 16.27,
+      "run_s": 1.485
+    },
+    "c11_x86_64_asm": {
+      "pass": true,
+      "elapsed_s": 84.446
+    },
+    "cpp20": {
+      "pass": true,
+      "build_s": 3.499,
+      "run_s": 0.13
+    },
+    "eshkol": {
+      "pass": true,
+      "elapsed_s": 0.3
+    },
+    "classical_third_party_companion": {
+      "pass": true,
+      "build_s": 8.099,
+      "run_s": 0.598
+    }
+  },
+  "all_passed": true
+}

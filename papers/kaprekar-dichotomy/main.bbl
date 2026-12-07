@@ -1,0 +1,39 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {Lean} 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, Springer, 2021, pp.~625--635.
+
+\bibitem{kaprekar1955property}
+Dattatreya~Ramchandra Kaprekar, \emph{An interesting property of the number
+  6174}, Scripta Mathematica \textbf{21} (1955), 244--245.
+
+\bibitem{kauers2023dfinite}
+Manuel Kauers and Christoph Koutschan, \emph{Some {D}-finite and some possibly
+  {D}-finite sequences in the {OEIS}}, Journal of Integer Sequences \textbf{26}
+  (2023), Article 23.4.5.
+
+\bibitem{oeisA164735}
+Joseph Myers, \emph{{OEIS} sequence {A164735}: Number of $n$-digit cycles of
+  length 3 under the {Kaprekar} map {A151949}}, The On-Line Encyclopedia of
+  Integer Sequences, \url{https://oeis.org/A164735}, 2009.
+
+\bibitem{oeisA164736}
+\bysame, \emph{{OEIS} sequence {A164736}: Number of $n$-digit cycles of length
+  5 under the {Kaprekar} map {A151949}}, The On-Line Encyclopedia of Integer
+  Sequences, \url{https://oeis.org/A164736}, 2009.
+
+\bibitem{oeisA151949}
+N.~J.~A. Sloane, \emph{{OEIS} sequence {A151949}: Image of $n$ under the
+  {Kaprekar} map}, The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A151949}, 2009.
+
+\end{thebibliography}

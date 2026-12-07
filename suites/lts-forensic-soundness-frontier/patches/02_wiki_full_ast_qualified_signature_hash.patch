@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+# Constructive upstream fix for wiki.lefttosolve.com reuse indexer.
+# Eliminates both audited collision classes:
+#   1. 353/1,036 prefix-truncation collisions (removes ~950-char cutoff)
+#   2. 43/73 unqualified-identifier namespace captures (hashes fully-qualified decl closure)
+
+--- /dev/null
++++ b/indexer/qualified_signature_hash.py
+@@ -0,0 +1,68 @@
++#!/usr/bin/env python3
++"""Collision-free full-body + qualified-dependency signature hasher for wiki.lefttosolve.com."""
++from __future__ import annotations
++
++import hashlib
++import json
++from dataclasses import dataclass
++
++
++@dataclass(frozen=True)
++class ElaboratedDeclRef:
++    module_name: str      # e.g., "Mathlib.Data.Nat.Digits" or "Statements.OEIS.A217494"
++    full_name: str        # Fully qualified Lean Name (never bare unqualified identifier)
++    body_sha256: str      # SHA-256 of the referenced declaration's elaborated kernel Expr
++
++
++@dataclass(frozen=True)
++class ElaboratedTheoremSig:
++    problem_id: str
++    theorem_full_name: str
++    full_expr_sexpr: str                  # FULL kernel Expr S-expression (ZERO truncation!)
++    const_refs: tuple[ElaboratedDeclRef, ...]
++
++
++def canonical_reuse_digest(sig: ElaboratedTheoremSig) -> str:
++    """Compute a collision-free SHA-256 digest over the full elaborated theorem type
++    and every transitively referenced constant's qualified name and body digest.
++
++    Guarantees:
++    - Two theorems diverging past char 950 (e.g., oeis-a164735 at char 1,086) NEVER collide.
++    - Two theorems with identical surface text referencing different local definitions
++      sharing an unqualified name (e.g., oeis-a217494 vs oeis-a217500) NEVER collide.
++    """
++    if not sig.full_expr_sexpr.strip():
++        raise ValueError("Empty theorem type expression")
++    payload = {
++        "schema": "lts-wiki-reuse-digest-v2-full-qualified",
++        "expr_len": len(sig.full_expr_sexpr),
++        "full_expr": sig.full_expr_sexpr,
++        "const_refs": sorted(
++            [
++                {
++                    "module": r.module_name,
++                    "name": r.full_name,
++                    "body_sha256": r.body_sha256,
++                }
++                for r in sig.const_refs
++            ],
++            key=lambda x: (x["module"], x["name"], x["body_sha256"]),
++        ),
++    }
++    canonical_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
++    return hashlib.sha256(canonical_bytes).hexdigest()
++
++
++def verify_reuse_edge_in_lean(source_module: str, source_decl: str, target_type: str) -> str:
++    """Emit a minimal Lean snippet whose successful compilation is REQUIRED before marking
++    any wiki reuse edge `ok = true` or counting it toward `openNeeded = 0`."""
++    return (
++        f"import {source_module}\n"
++        "set_option autoImplicit false\n"
++        f"example : ({target_type}) := {source_decl}\n"
++    )

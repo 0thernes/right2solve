@@ -1,0 +1,4716 @@
+[
+  {
+    "problemId": "mo-499750",
+    "title": "An odd prime p for which the last two base-p digits of k sum to at least p",
+    "openNeeded": 0,
+    "ready": 2,
+    "leaves": [
+      {
+        "node": "mo-499750.R4.H1",
+        "problemId": "mo-499750",
+        "declIds": [
+          847883
+        ],
+        "name": "OMA.R_mo_499750_R4.H1",
+        "file": "reductions/mo-499750.R4.lean",
+        "statement": "\u2200 n : \u2115, 2 ^ 1617 \u2264 n \u2192 \u2203 p : \u2115, p.Prime \u2227 n < p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+        "ready": true,
+        "reuseOpenId": 847883,
+        "sameStatement": [
+          {
+            "node": "oeis-a094960.R3.H1",
+            "problemId": "oeis-a094960"
+          },
+          {
+            "node": "oeis-a239622.R1.H1",
+            "problemId": "oeis-a239622"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "mo-499750.R4.H2",
+        "problemId": "mo-499750",
+        "declIds": [
+          847884
+        ],
+        "name": "OMA.R_mo_499750_R4.H2",
+        "file": "reductions/mo-499750.R4.lean",
+        "statement": "\u2200 n : \u2115, 2082 \u2264 n \u2192 n < 2 ^ 1617 \u2192 \u2203 p : \u2115, p.Prime \u2227 n \u2264 5 * p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+        "ready": true,
+        "reuseOpenId": 847884,
+        "sameStatement": [
+          {
+            "node": "oeis-a094960.R3.H2",
+            "problemId": "oeis-a094960"
+          },
+          {
+            "node": "oeis-a239622.R1.H2",
+            "problemId": "oeis-a239622"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "mo-499750.R4"
+    ],
+    "activity": 10,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 10,
+      "solved": 3,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "erdos-558",
+    "title": "Erd\u0151s Problem 558",
+    "openNeeded": 0,
+    "ready": 2,
+    "leaves": [
+      {
+        "node": "erdos-558.R2.H2",
+        "problemId": "erdos-558",
+        "declIds": [
+          841871
+        ],
+        "name": "OMA.R_erdos_558_R2.H2",
+        "file": "reductions/erdos-558.R2.lean",
+        "statement": "(fun k : \u2115 => (R k 2 2 : \u211d)) ~[atTop] (fun k : \u2115 => (k : \u211d) ^ 2)",
+        "ready": true,
+        "reuseOpenId": 841871,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "erdos-558.R2.H3",
+        "problemId": "erdos-558",
+        "declIds": [
+          841872
+        ],
+        "name": "OMA.R_erdos_558_R2.H3",
+        "file": "reductions/erdos-558.R2.lean",
+        "statement": "(fun k : \u2115 => (R k 3 3 : \u211d)) ~[atTop] (fun k : \u2115 => (k : \u211d) ^ 3)",
+        "ready": true,
+        "reuseOpenId": 841872,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "erdos-558.R2"
+    ],
+    "activity": 9,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 7,
+      "solved": 5,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a094960",
+    "title": "A094960: k such that the derivative of the k-th Bernoulli polynomial has integer coefficients",
+    "openNeeded": 0,
+    "ready": 2,
+    "leaves": [
+      {
+        "node": "oeis-a094960.R3.H1",
+        "problemId": "oeis-a094960",
+        "declIds": [
+          861700
+        ],
+        "name": "OMA.R_oeis_a094960_R3.H1",
+        "file": "reductions/oeis-a094960.R3.lean",
+        "statement": "\u2200 n : \u2115, 2 ^ 1617 \u2264 n \u2192 \u2203 p : \u2115, p.Prime \u2227 n < p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+        "ready": true,
+        "reuseOpenId": 861700,
+        "sameStatement": [
+          {
+            "node": "mo-499750.R4.H1",
+            "problemId": "mo-499750"
+          },
+          {
+            "node": "oeis-a239622.R1.H1",
+            "problemId": "oeis-a239622"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a094960.R3.H2",
+        "problemId": "oeis-a094960",
+        "declIds": [
+          861701
+        ],
+        "name": "OMA.R_oeis_a094960_R3.H2",
+        "file": "reductions/oeis-a094960.R3.lean",
+        "statement": "\u2200 n : \u2115, 2082 \u2264 n \u2192 n < 2 ^ 1617 \u2192 \u2203 p : \u2115, p.Prime \u2227 n \u2264 5 * p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+        "ready": true,
+        "reuseOpenId": 861701,
+        "sameStatement": [
+          {
+            "node": "mo-499750.R4.H2",
+            "problemId": "mo-499750"
+          },
+          {
+            "node": "oeis-a239622.R1.H2",
+            "problemId": "oeis-a239622"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a094960.R3"
+    ],
+    "activity": 4,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 4,
+      "solved": 1,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a239622",
+    "title": "A239622: Conjecturally, the irregular triangle of numbers k such that prime(n)^2 is the largest squared prime divisor of binomial(2k,k).",
+    "openNeeded": 0,
+    "ready": 2,
+    "leaves": [
+      {
+        "node": "oeis-a239622.R1.H1",
+        "problemId": "oeis-a239622",
+        "declIds": [
+          870652
+        ],
+        "name": "OMA.R_oeis_a239622_R1.H1",
+        "file": "reductions/oeis-a239622.R1.lean",
+        "statement": "\u2200 n : \u2115, 2 ^ 1617 \u2264 n \u2192 \u2203 p : \u2115, p.Prime \u2227 n < p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+        "ready": true,
+        "reuseOpenId": 870652,
+        "sameStatement": [
+          {
+            "node": "mo-499750.R4.H1",
+            "problemId": "mo-499750"
+          },
+          {
+            "node": "oeis-a094960.R3.H1",
+            "problemId": "oeis-a094960"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a239622.R1.H2",
+        "problemId": "oeis-a239622",
+        "declIds": [
+          870653
+        ],
+        "name": "OMA.R_oeis_a239622_R1.H2",
+        "file": "reductions/oeis-a239622.R1.lean",
+        "statement": "\u2200 n : \u2115, 2082 \u2264 n \u2192 n < 2 ^ 1617 \u2192 \u2203 p : \u2115, p.Prime \u2227 n \u2264 5 * p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+        "ready": true,
+        "reuseOpenId": 870653,
+        "sameStatement": [
+          {
+            "node": "mo-499750.R4.H2",
+            "problemId": "mo-499750"
+          },
+          {
+            "node": "oeis-a094960.R3.H2",
+            "problemId": "oeis-a094960"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a239622.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Erdos101.erdos_101",
+    "title": "Erd\u0151s Problem 101",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R1.H3.R1.H3",
+        "problemId": "Erdos101.erdos_101",
+        "declIds": [
+          704278
+        ],
+        "name": "OMA.R_Erdos101_erdos_101_R3_H2_R1_H2_R3_H2_R1_H3_R1.H3",
+        "file": "reductions/Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R1.H3.R1.lean",
+        "statement": "(\u2200 (c : \u211d) (S : Set \u211d\u00b2), (\u2200 p \u2208 S, p 0 = c) \u2192 Collinear \u211d S) \u2192 (\u2200 (c : \u211d) (S : Set \u211d\u00b2), (\u2200 p \u2208 S, p 1 = c) \u2192 Collinear \u211d S) \u2192 (\u2200 K : \u2115, \u2200 \u03b7 : \u211d, 0 < \u03b7 \u2192 \u2203 N : \u2115, \u2200 V B : Finset \u211d\u00b2, N \u2264 V.card \u2192 Disjoint V B \u2192 NonCollinearFor 5 ((V \u222a B : Finset \u211d\u00b2) : Set \u211d\u00b2) \u2192 B.card ^ 2 \u2264 K * V.card \u2192 (\u2200 a \u2208 B, \u2200 b \u2208 B, a \u2260 b \u2192 (V.filter (fun p => p \u2208 line[\u211d, a, b])).card \u2264 2) \u2192 (\u2200 p \u2208 V, \u2203 a \u2208 B, \u2203 b \u2208 B, \u2203 c \u2208 B, \u2203 d \u2208 B, a \u2260 b \u2227 a \u2260 c \u2227 a \u2260 d \u2227 b \u2260 c \u2227 b \u2260 d \u2227 c \u2260 d \u2227 line[\u211d, a, b] \u2260 line[\u211d, c, d] \u2227 p \u2208 line[\u211d, a, b] \u2227 p \u2208 line[\u211d, c, d]) \u2192 \u2200 V0 V1 V2 V3 : Finset \u211d\u00b2, V0 \u2286 V \u2227 V1 \u2286 V \u2227 V2 \u2286 V \u2227 V3 \u2286 V \u2192 Disjoint V0 V1 \u2227 Disjoint V0 V2 \u2227 Disjoint V0 V3 \u2227 Disjoint V1 V2 \u2227 Disjoint V1 V3 \u2227 Disjoint V2 V3 \u2192 \u03b7 * (V.card : \u211d) \u2264 V0.card \u2192 \u03b7 * (V.card : \u211d) \u2264 V1.card \u2192 \u03b7 * (V.card : \u211d) \u2264 V2.card \u2192 \u03b7 * (V.card : \u211d) \u2264 V3.card \u2192 \u2200 A' : Finset (AffineSubspace \u211d \u211d\u00b2), \u03b7 * (V.card : \u211d) ^ 2 \u2264 A'.card \u2192 (\u2200 L \u2208 A', L \u2208 linesWithPointsFor 4 (V : Set \u211d\u00b2) \u2227 (V0.filter (fun p => p \u2208 L)).card = 1 \u2227 (V1.filter (fun p => p \u2208 L",
+        "ready": true,
+        "reuseOpenId": 704278,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Erdos101.erdos_101.R3",
+      "Erdos101.erdos_101.R3.H2.R1",
+      "Erdos101.erdos_101.R3.H2.R1.H2.R3",
+      "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R1",
+      "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R1.H3.R1"
+    ],
+    "activity": 3014,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 1424,
+      "solved": 1728,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "SumnerUniversalTournamentConjecture.sumner_conjecture",
+    "title": "Sumner's universal tournament conjecture (1971).",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3",
+        "problemId": "SumnerUniversalTournamentConjecture.sumner_conjecture",
+        "declIds": [
+          831671
+        ],
+        "name": "OMA.R_SumnerUniversalTournamentConjecture_sumner_conjecture_R1.H3",
+        "file": "reductions/SumnerUniversalTournamentConjecture.sumner_conjecture.R1.lean",
+        "statement": "\u2200 (n : \u2115), 9 \u2264 n \u2192 \u2200 {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj], Fintype.card W = n \u2192 IsOrientedTree D \u2192 (\u00ac \u2203 u v : W, D.Adj u v \u2227 \u2203 A : Finset W, u \u2209 A \u2227 v \u2209 A \u2227 (\u2200 x \u2208 A, (Finset.univ.filter (fun z : W => D.Adj z x)).card = 1) \u2227 (\u2200 y : W, y \u2260 u \u2192 y \u2260 v \u2192 y \u2209 A \u2192 (Finset.univ.filter (fun z : W => D.Adj y z)).card = 1) \u2227 (\u2200 x \u2208 A, \u2200 y : W, y \u2260 u \u2192 y \u2260 v \u2192 y \u2209 A \u2192 \u00ac D.Adj x y \u2227 \u00ac D.Adj y x)) \u2192 4 < (Finset.univ.filter (fun w : W => (Finset.univ.filter (fun z : W => D.Adj w z \u2228 D.Adj z w)).card = 1)).card \u2192 n < 3 * (Finset.univ.filter (fun w : W => (Finset.univ.filter (fun z : W => D.Adj w z \u2228 D.Adj z w)).card = 1)).card \u2192 4 \u2264 n - (Finset.univ.filter (fun w : W => (Finset.univ.filter (fun z : W => D.Adj w z \u2228 D.Adj z w)).card = 1)).card \u2192 \u2200 {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel G.Adj], Fintype.card V = 2 * n - 2 \u2192 G.IsTournament \u2192 (\u2200 S : Finset V, S.card \u2264 1 \u2192 \u2200 V1 : Finset V, Disjoint S V1 \u2192 V1.Nonempty \u2192 (S \u222a V1) \u2260 Finset.u",
+        "ready": true,
+        "reuseOpenId": 831671,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "SumnerUniversalTournamentConjecture.sumner_conjecture.R1"
+    ],
+    "activity": 28,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 31,
+      "solved": 9,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Erdos20.erdos_20",
+    "title": "Erd\u0151s Problem 20",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Erdos20.erdos_20.R1.H2.R1.H1.R1.H1.R2.H1",
+        "problemId": "Erdos20.erdos_20",
+        "declIds": [
+          782117
+        ],
+        "name": "OMA.R_Erdos20_erdos_20_R1_H2_R1_H1_R1_H1_R2.H1",
+        "file": "reductions/Erdos20.erdos_20.R1.H2.R1.H1.R1.H1.R2.lean",
+        "statement": "let problem {J : Type} [Fintype J] [DecidableEq J] (a b c e : J) : Prop := let T := \u03a3 d : J \u2192 \u2115, (\u2200 j, Fin (d j)) \u2192 \u2102 let one : T := \u27e8fun _ => 1, fun _ => 1\u27e9 let zero : T := \u27e8fun _ => 1, fun _ => 0\u27e9 let mul (X Y : T) : T := \u27e8fun j => X.1 j * Y.1 j, fun z => X.2 (fun j => (finProdFinEquiv.symm (z j)).1) * Y.2 (fun j => (finProdFinEquiv.symm (z j)).2)\u27e9 let add (X Y : T) : T := \u27e8fun j => X.1 j + Y.1 j, fun z => if h : \u2200 j, (z j : \u2115) < X.1 j then X.2 (fun j => \u27e8z j, h j\u27e9) else if h' : \u2200 j, X.1 j \u2264 z j then Y.2 (fun j => \u27e8z j - X.1 j, by have : (z j : \u2115) < X.1 j + Y.1 j := (z j).2 have := h' j omega\u27e9) else 0\u27e9 let res (Y X : T) := \u2203 A : \u2200 j, Matrix (Fin (Y.1 j)) (Fin (X.1 j)) \u2102, \u2200 y, Y.2 y = \u2211 z, (\u220f j, A j (y j) (z j)) * X.2 z let wire (a b : J) : T := \u27e8fun j => if j = a \u2228 j = b then 2 else 1, fun z => if (z a : \u2115) = z b then 1 else 0\u27e9 let power (X : T) (n : \u2115) := Nat.rec one (fun _ Z => mul Z X) n let copies (X : T) (c : \u2115) := Nat.rec zero (fun _ Z => add Z X) c let U := mul (wire a b) (wir",
+        "ready": true,
+        "reuseOpenId": 782117,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Erdos20.erdos_20.R1",
+      "Erdos20.erdos_20.R1.H2.R1",
+      "Erdos20.erdos_20.R1.H2.R1.H1.R1",
+      "Erdos20.erdos_20.R1.H2.R1.H1.R1.H1.R2",
+      "Erdos20.erdos_20.R1.H2.R1.H1.R1.H2.R1"
+    ],
+    "activity": 26,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 14,
+      "solved": 14,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum",
+    "title": "Banach's problem \u2013 is there an ergodic system with simple Lebesgue spectrum?",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum.R1.H1.R1.H1.R1.H2.R1.H1",
+        "problemId": "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum",
+        "declIds": [
+          894733
+        ],
+        "name": "OMA.R_wp_banach_s_problem_is_there_an_ergodic_system_with_simple_lebesgue_spectrum_R1_H1_R1_H1_R1_H2_R1.H1",
+        "file": "reductions/wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum.R1.H1.R1.H1.R1.H2.R1.lean",
+        "statement": "let U:=UnitAddCircle;let T:=U\u00d7U\u00d7U;let \u03bc:=AddCircle.haarAddCircle (T:=(1:\u211d));let \u03bd:=\u03bc.prod (\u03bc.prod \u03bc) let D:=fun(f g:T\u2192\u2102)=>Real.sqrt (\u222bx,\u2016f x-g x\u2016^2 \u2202\u03bd) let M:=fun (w:U\u2192U)(k:\u2124)(x:T)=>(x.1+k \u2022 w x.2.1,x.2) \u2200 (n:\u2115)(\u03c4:Fin n\u2192Fin n), let S:=fun(v:Fin n\u2192T\u2192\u2102)(p:Fin n\u2192U\u2192\u211d)(V:\u211d\u2192\u211d)(o l u:\u211d)=>\u2203 (I:Type)(_:Fintype I)(j:I\u2192\u2124)(A:I\u2192U\u00d7U\u2192\u2102)(G:I\u2192U\u2192\u211d\u2192\u2102)(t:I\u2192I)(c:I\u2192Fin n)(f:I\u2192C(U,\u211d))(r:\u211d)(h:Periodic V 1), Injective j\u2227(\u2200 i,j i\u22600)\u2227o\u2264l\u2227u\u2264o+1\u2227l\u2264u\u22270<r\u2227ContDiff \u211d \u221e V\u2227(\u2200 x\u2208Icc (l-2*r) (u+2*r),0<deriv V x)\u2227 (\u2200 i, Continuous (A i)\u2227ContDiff \u211d \u221e (fun y:\u211d\u00d7\u211d=>A i (y.1,y.2))\u2227(\u2200 x y,\u2016A i (x,y)\u2016=\u2016A i (x,0)\u2016)\u2227(\u2200 a (x:\u211d),x\u2208Ioc o (o+1)\u2192A i (x,a)=G i a x)\u2227(\u2200 a,ContDiff \u211d 2 (G i a))\u2227Continuous (G i).uncurry\u2227Continuous (fun y:U\u00d7\u211d=>deriv (G i y.1) y.2)\u2227ContDiff \u211d \u221e (fun y:\u211d\u00d7\u211d=>G i y.2 y.1)\u2227(\u2200 a,support (G i a)\u2286Ioc l u)\u2227(\u2200 a x,\u2016G i a x\u2016=\u2016G i 0 x\u2016)\u2227j (t i)= -j i\u2227(\u2200 y,A (t i) y=conj (A i y))\u2227(\u2200 a x,G (t i) a x=conj (G i a x))\u2227c (t i)=\u03c4 (c i)\u2227(\u2200 z,0\u2264f i z)\u2227Measure.map (fun y:U\u00d7U=>j i \u2022 (h.lift y.1:U)) ((\u03bc.prod \u03bc).withDensity fun y=>E",
+        "ready": true,
+        "reuseOpenId": 894733,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum.R1",
+      "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum.R1.H1.R1",
+      "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum.R1.H1.R1.H1.R1",
+      "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum.R1.H1.R1.H1.R1.H1.R1",
+      "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum.R1.H1.R1.H1.R1.H2.R1"
+    ],
+    "activity": 22,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 11,
+      "solved": 11,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "ComplexityTheory.P_ne_NP",
+    "title": "P \u2260 NP",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "ComplexityTheory.P_ne_NP.R1.H2.R2.H2",
+        "problemId": "ComplexityTheory.P_ne_NP",
+        "declIds": [
+          694755
+        ],
+        "name": "OMA.R_ComplexityTheory_P_ne_NP_R1_H2_R2.H2",
+        "file": "reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.lean",
+        "statement": "let Lit := Bool \u00d7 \u2115 let Clause := Lit \u00d7 Lit \u00d7 Lit let unary : List Bool \u2192 Option (\u2115 \u00d7 List Bool) := List.rec none (fun b rest more => bif b then more.map (fun p => (p.1+1,p.2)) else some (0,rest)) let lit : List Bool \u2192 Option (Lit \u00d7 List Bool) | [] => none | p :: rest => (unary rest).map (fun a => ((p,a.1),a.2)) let clause : List Bool \u2192 Option (Clause \u00d7 List Bool) := fun bits => do let (a,rest) \u2190 lit bits let (b,rest) \u2190 lit rest let (c,rest) \u2190 lit rest some ((a,b,c),rest) let formula : \u2115 \u2192 List Bool \u2192 Option (List Clause) := Nat.rec (fun bits => if bits.isEmpty then some [] else none) (fun _ previous bits => if bits.isEmpty then some [] else do let (c,rest) \u2190 clause bits let cs \u2190 previous rest some (c::cs)) let R := fun (p : List Bool \u00d7 List Bool) => decide (p.2.length = p.1.length+1) && match formula p.1.length p.1 with | none => false | some cs => let value := fun (l : Lit) => p.2[l.2]?.getD false == l.1 cs.all (fun c => decide (c.1.2 < p.1.length+1) && decide (c.2.1.2 < p.1.length+1",
+        "ready": true,
+        "reuseOpenId": 694755,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "ComplexityTheory.P_ne_NP.R1",
+      "ComplexityTheory.P_ne_NP.R1.H2.R2"
+    ],
+    "activity": 20,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 13,
+      "solved": 10,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "FlintCooksonHills.cookson_hills_series_converges",
+    "title": "Convergence of the Flint Hills and Cookson Hills series \u2014 cookson hills series converges",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "FlintCooksonHills.cookson_hills_series_converges.R1.H1.R1.H3",
+        "problemId": "FlintCooksonHills.cookson_hills_series_converges",
+        "declIds": [
+          810290
+        ],
+        "name": "OMA.R_FlintCooksonHills_cookson_hills_series_converges_R1_H1_R1.H3",
+        "file": "reductions/FlintCooksonHills.cookson_hills_series_converges.R1.H1.R1.lean",
+        "statement": "\u2200 \u03bd : \u211d, 2 < \u03bd \u2192 \u2200 (\u03b8 A B C \u03c3 : \u211a) (\u03b7 \u03b5 F : \u211d) (m : \u2115), let K : \u2115 := \u230a(C : \u211d) ^ m\u230b\u208a let w : \u211d := ((B : \u211d) ^ m)\u207b\u00b9 let v : \u211d := 2 * K * (\u03b8 : \u211d) ^ m * w (0 < (\u03b8 : \u211d) \u2227 (\u03b8 : \u211d) < A \u2227 (A : \u211d) < B \u2227 (B : \u211d) < 1 \u2227 1 < (C : \u211d) \u2227 (B : \u211d) < 1 / C \u2227 (B : \u211d) < C * \u03b8 \u2227 (C : \u211d) * \u03b8 < 1 \u2227 0 < \u03b7 \u2227 \u03b7 < 1 \u2227 0 < \u03b5 \u2227 \u03b5 \u2264 1/2 \u2227 \u03b5 < \u03bd * ((A : \u211d) * (1-\u03b7) - \u03b8) - (1 - \u03b8) \u2227 2 / (\u03b8 : \u211d) < F \u2227 \u03bd / F < \u03b5 / 3 \u2227 1 \u2264 m \u2227 ((Real.log 4 + 4) * F * m + 2 * Real.log 2) / v + 100 * K / w < \u03b5 / 3 \u2227 2 < Real.log 2 / 4 * (\u03b7^2 * (K : \u211d) * (\u03b8 : \u211d)^m / ((m+1 : \u211d) * v * (A : \u211d)^m)) \u2227 0 < (\u03c3 : \u211d) \u2227 (1 + 3 * (\u03c3 : \u211d))^(m+1) * (1/2 : \u211d) < 1 \u2227 (1 + 3 * (\u03c3 : \u211d))^m * (K * (\u03b8 : \u211d)^m) < 1 \u2227 (1 + (\u03c3 : \u211d)) * \u03b8 < 1) \u2192 let S := (\u03b8 : \u211d) + Real.log 4 + Real.log (2*K) + \u03bd + Real.log (200*K) let X := max 1 (((Real.log 4 + 4) * m + S) / (\u03b5/3)) let D := 2 * (m+2 : \u211d)^(m+2) * (1 + (m+2 : \u211d) / \u03c3)^(m+2) * (max 1 (max v (1 / \u03b8) / min w 1))^(m+1) \u2200 (p : \u2115 \u2192 \u2124) (q : \u2115 \u2192 \u2115), let wt := fun i : \u2115 => (Nat.ceil (Real.log (q i)) : \u211d) (\u2200 i < m, 2 \u2264 q i \u2227 p i \u2260",
+        "ready": true,
+        "reuseOpenId": 810290,
+        "sameStatement": [
+          {
+            "node": "FlintCooksonHills.flint_hills_series_converges.R1.H1.R1.H3.R1.H1",
+            "problemId": "FlintCooksonHills.flint_hills_series_converges"
+          },
+          {
+            "node": "FlintCooksonHills.flint_hills_series_converges.R1.H1.R1.H3",
+            "problemId": "FlintCooksonHills.flint_hills_series_converges"
+          },
+          {
+            "node": "FlintCooksonHills.flint_hills_series_converges.R2.H1",
+            "problemId": "FlintCooksonHills.flint_hills_series_converges"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      }
+    ],
+    "via": [
+      "FlintCooksonHills.cookson_hills_series_converges.R1",
+      "FlintCooksonHills.cookson_hills_series_converges.R1.H1.R1"
+    ],
+    "activity": 9,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 4,
+      "solved": 5,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "FlintCooksonHills.flint_hills_series_converges",
+    "title": "Convergence of the Flint Hills and Cookson Hills series \u2014 flint hills series converges",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "FlintCooksonHills.flint_hills_series_converges.R1.H1.R1.H3",
+        "problemId": "FlintCooksonHills.flint_hills_series_converges",
+        "declIds": [
+          810369
+        ],
+        "name": "OMA.R_FlintCooksonHills_flint_hills_series_converges_R1_H1_R1.H3",
+        "file": "reductions/FlintCooksonHills.flint_hills_series_converges.R1.H1.R1.lean",
+        "statement": "\u2200 \u03bd : \u211d, 2 < \u03bd \u2192 \u2200 (\u03b8 A B C \u03c3 : \u211a) (\u03b7 \u03b5 F : \u211d) (m : \u2115), let K : \u2115 := \u230a(C : \u211d) ^ m\u230b\u208a let w : \u211d := ((B : \u211d) ^ m)\u207b\u00b9 let v : \u211d := 2 * K * (\u03b8 : \u211d) ^ m * w (0 < (\u03b8 : \u211d) \u2227 (\u03b8 : \u211d) < A \u2227 (A : \u211d) < B \u2227 (B : \u211d) < 1 \u2227 1 < (C : \u211d) \u2227 (B : \u211d) < 1 / C \u2227 (B : \u211d) < C * \u03b8 \u2227 (C : \u211d) * \u03b8 < 1 \u2227 0 < \u03b7 \u2227 \u03b7 < 1 \u2227 0 < \u03b5 \u2227 \u03b5 \u2264 1/2 \u2227 \u03b5 < \u03bd * ((A : \u211d) * (1-\u03b7) - \u03b8) - (1 - \u03b8) \u2227 2 / (\u03b8 : \u211d) < F \u2227 \u03bd / F < \u03b5 / 3 \u2227 1 \u2264 m \u2227 ((Real.log 4 + 4) * F * m + 2 * Real.log 2) / v + 100 * K / w < \u03b5 / 3 \u2227 2 < Real.log 2 / 4 * (\u03b7^2 * (K : \u211d) * (\u03b8 : \u211d)^m / ((m+1 : \u211d) * v * (A : \u211d)^m)) \u2227 0 < (\u03c3 : \u211d) \u2227 (1 + 3 * (\u03c3 : \u211d))^(m+1) * (1/2 : \u211d) < 1 \u2227 (1 + 3 * (\u03c3 : \u211d))^m * (K * (\u03b8 : \u211d)^m) < 1 \u2227 (1 + (\u03c3 : \u211d)) * \u03b8 < 1) \u2192 let S := (\u03b8 : \u211d) + Real.log 4 + Real.log (2*K) + \u03bd + Real.log (200*K) let X := max 1 (((Real.log 4 + 4) * m + S) / (\u03b5/3)) let D := 2 * (m+2 : \u211d)^(m+2) * (1 + (m+2 : \u211d) / \u03c3)^(m+2) * (max 1 (max v (1 / \u03b8) / min w 1))^(m+1) \u2200 (p : \u2115 \u2192 \u2124) (q : \u2115 \u2192 \u2115), let wt := fun i : \u2115 => (Nat.ceil (Real.log (q i)) : \u211d) (\u2200 i < m, 2 \u2264 q i \u2227 p i \u2260",
+        "ready": true,
+        "reuseOpenId": 810369,
+        "sameStatement": [
+          {
+            "node": "FlintCooksonHills.cookson_hills_series_converges.R1.H1.R1.H3.R1.H1",
+            "problemId": "FlintCooksonHills.cookson_hills_series_converges"
+          },
+          {
+            "node": "FlintCooksonHills.cookson_hills_series_converges.R1.H1.R1.H3",
+            "problemId": "FlintCooksonHills.cookson_hills_series_converges"
+          },
+          {
+            "node": "FlintCooksonHills.cookson_hills_series_converges.R2.H1",
+            "problemId": "FlintCooksonHills.cookson_hills_series_converges"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      }
+    ],
+    "via": [
+      "FlintCooksonHills.flint_hills_series_converges.R1",
+      "FlintCooksonHills.flint_hills_series_converges.R1.H1.R1"
+    ],
+    "activity": 9,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 4,
+      "solved": 5,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Arxiv.2605.02731.dean_conjecture",
+    "title": "Conjecture 1.1 (Dean, 1988).",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Arxiv.2605.02731.dean_conjecture.R1.H3.R1.H1",
+        "problemId": "Arxiv.2605.02731.dean_conjecture",
+        "declIds": [
+          690695
+        ],
+        "name": "OMA.R_Arxiv_2605_02731_dean_conjecture_R1_H3_R1.H1",
+        "file": "reductions/Arxiv.2605.02731.dean_conjecture.R1.H3.R1.lean",
+        "statement": "\u2200 {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj], G.Connected \u2192 6 \u2264 G.minDegree \u2192 \u2203 m \u2208 G.cycleLengths, 6 \u2223 m",
+        "ready": true,
+        "reuseOpenId": 690695,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Arxiv.2605.02731.dean_conjecture.R1",
+      "Arxiv.2605.02731.dean_conjecture.R1.H3.R1"
+    ],
+    "activity": 7,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 2,
+      "solved": 5,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "opg-seymours-r-graph-conjecture",
+    "title": "Seymour's r-graph conjecture",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "opg-seymours-r-graph-conjecture.R2.H1",
+        "problemId": "opg-seymours-r-graph-conjecture",
+        "declIds": [
+          1088050
+        ],
+        "name": "OMA.R_opg_seymours_r_graph_conjecture_R2.H1",
+        "file": "reductions/opg-seymours-r-graph-conjecture.R2.lean",
+        "statement": "by classical exact \u2200 (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] (p : E \u2192 V \u00d7 V) (k : \u2115), let I := fun e x => (p e).1 = x \u2228 (p e).2 = x let J := fun e x y => ((p e).1 = x \u2227 (p e).2 = y) \u2228 ((p e).1 = y \u2227 (p e).2 = x) let P := fun (s : Finset E) (c : E \u2192 Fin k) => \u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 (\u2203 x, I i x \u2227 I j x) \u2192 c i \u2260 c j let M := fun (s : Finset E) (c : E \u2192 Fin k) x a => \u2200 i \u2208 s, I i x \u2192 c i \u2260 a let C := fun (s : Finset E) (c : E \u2192 Fin k) (U : Finset V) => @Nat.rec (fun _ => Finset V) U (fun _ X => X \u222a Finset.univ.filter fun v => \u2203 i \u2208 s, \u2203 u \u2208 X, J i v u \u2227 \u2203 w \u2208 X, M s c w (c i)) (Fintype.card V) let A := fun (s : Finset E) (c : E \u2192 Fin k) a b (X : Finset V) => X \u222a Finset.univ.filter fun v => \u2203 (x : \u2115 \u2192 V) (g : \u2115 \u2192 E) (m : \u2115), (\u2200 i \u2264 m, \u2200 j \u2264 m, x i = x j \u2192 i = j) \u2227 (\u2200 l, 1 \u2264 l \u2192 l \u2264 m \u2192 g l \u2208 s \u2227 (c (g l) = a \u2228 c (g l) = b) \u2227 J (g l) (x l) (x (l-1))) \u2227 x 0 \u2208 X \u2227 x m \u2208 X \u2227 (\u2200 l, 0 < l \u2192 l < m \u2192 x l \u2209 X) \u2227 \u2203 l, 0 < l \u2227 l < m \u2227 x l = v let T := fun (s : Finset E) (c : E \u2192 Fin k)",
+        "ready": true,
+        "reuseOpenId": 1088050,
+        "sameStatement": [
+          {
+            "node": "opg-goldbergs-conjecture.R2.H1",
+            "problemId": "opg-goldbergs-conjecture"
+          },
+          {
+            "node": "wp-goldberg-seymour-conjecture.R2.H1",
+            "problemId": "wp-goldberg-seymour-conjecture"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "opg-seymours-r-graph-conjecture.R2"
+    ],
+    "activity": 6,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 5,
+      "solved": 2,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a164735",
+    "title": "A164735: Number of n-digit cycles of length 3 under the Kaprekar map A151949.",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a164735.R1.H2",
+        "problemId": "oeis-a164735",
+        "declIds": [
+          865363
+        ],
+        "name": "OMA.R_oeis_a164735_R1.H2",
+        "file": "reductions/oeis-a164735.R1.lean",
+        "statement": "\u2200 n : \u2115, let W (ds : List \u2115) := if 8 \u2264 n then ds.foldr (fun d (next : \u2115 \u2192 \u2115) m => \u2211 i \u2208 Finset.range (m+1), if d \u2223 i then next (m-i) else 0) (fun m => if m=0 then 1 else 0) (n-8) else 0 let output (h : Fin 10 \u2192 \u2115) := let ds := (\u2211 i : Fin 10, Multiset.replicate (h i) i.val).sort (\u00b7 \u2264 \u00b7) Nat.ofDigits 10 ds - Nat.ofDigits 10 ds.reverse let step (h : Fin 10 \u2192 \u2115) (i : Fin 10) := (Nat.digits 10 (output h)).count i.val let live (h : Fin 10 \u2192 \u2115) := step (step (step h))=h \u2227 step h\u2260h \u2227 numDigits (output (step (step h)))=n \u2227 numDigits (output h)=n \u2227 numDigits (output (step h))=n let ind (i j : \u2115) : \u2124 := if j=i then 1 else 0 let cor (H L i : \u2115) := ind i (10-H) - ind i (9-H) + ind i (L-1) - ind i L let sig (H L : \u2115) (i : Fin 4) := cor H L (9-(i.val+1)) - cor H L (i.val+1) let domain (h : Fin 10 \u2192 \u2115) := (fun i : Fin 4 => (h \u27e89-(i.val+1),by omega\u27e9 : \u2124) - h \u27e8i.val+1,by omega\u27e9) \u2208 (Finset.Icc 1 9).biUnion (fun H => (Finset.Icc 1 H).image (sig H)) \u2227 (-2 : \u2124) \u2264 (h 9 : \u2124) - h 0 let balanced (h : Fin 10 \u2192 \u2115",
+        "ready": true,
+        "reuseOpenId": 865363,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a164735.R1"
+    ],
+    "activity": 5,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 2,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a217494",
+    "title": "A217494: Primes of the form 2*n^2 + 34*n + 15.",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a217494.R1.H1",
+        "problemId": "oeis-a217494",
+        "declIds": [
+          867747
+        ],
+        "name": "OMA.R_oeis_a217494_R1.H1",
+        "file": "reductions/oeis-a217494.R1.lean",
+        "statement": "\u2200 n : \u2115, (f n).Prime \u2192 f n % 3 = 1 \u2192 \u00ac (2 ^ f n - 1).Prime",
+        "ready": true,
+        "reuseOpenId": 867747,
+        "sameStatement": [
+          {
+            "node": "oeis-a217498.R1.H1",
+            "problemId": "oeis-a217498"
+          },
+          {
+            "node": "oeis-a217621.R1.H1",
+            "problemId": "oeis-a217621"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a217494.R1"
+    ],
+    "activity": 5,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 4,
+      "solved": 2,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "opg-goldbergs-conjecture",
+    "title": "Goldberg's conjecture",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "opg-goldbergs-conjecture.R2.H1",
+        "problemId": "opg-goldbergs-conjecture",
+        "declIds": [
+          1088040
+        ],
+        "name": "OMA.R_opg_goldbergs_conjecture_R2.H1",
+        "file": "reductions/opg-goldbergs-conjecture.R2.lean",
+        "statement": "by classical exact \u2200 (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] (p : E \u2192 V \u00d7 V) (k : \u2115), let I := fun e x => (p e).1 = x \u2228 (p e).2 = x let J := fun e x y => ((p e).1 = x \u2227 (p e).2 = y) \u2228 ((p e).1 = y \u2227 (p e).2 = x) let P := fun (s : Finset E) (c : E \u2192 Fin k) => \u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 (\u2203 x, I i x \u2227 I j x) \u2192 c i \u2260 c j let M := fun (s : Finset E) (c : E \u2192 Fin k) x a => \u2200 i \u2208 s, I i x \u2192 c i \u2260 a let C := fun (s : Finset E) (c : E \u2192 Fin k) (U : Finset V) => @Nat.rec (fun _ => Finset V) U (fun _ X => X \u222a Finset.univ.filter fun v => \u2203 i \u2208 s, \u2203 u \u2208 X, J i v u \u2227 \u2203 w \u2208 X, M s c w (c i)) (Fintype.card V) let A := fun (s : Finset E) (c : E \u2192 Fin k) a b (X : Finset V) => X \u222a Finset.univ.filter fun v => \u2203 (x : \u2115 \u2192 V) (g : \u2115 \u2192 E) (m : \u2115), (\u2200 i \u2264 m, \u2200 j \u2264 m, x i = x j \u2192 i = j) \u2227 (\u2200 l, 1 \u2264 l \u2192 l \u2264 m \u2192 g l \u2208 s \u2227 (c (g l) = a \u2228 c (g l) = b) \u2227 J (g l) (x l) (x (l-1))) \u2227 x 0 \u2208 X \u2227 x m \u2208 X \u2227 (\u2200 l, 0 < l \u2192 l < m \u2192 x l \u2209 X) \u2227 \u2203 l, 0 < l \u2227 l < m \u2227 x l = v let T := fun (s : Finset E) (c : E \u2192 Fin k)",
+        "ready": true,
+        "reuseOpenId": 1088040,
+        "sameStatement": [
+          {
+            "node": "opg-seymours-r-graph-conjecture.R2.H1",
+            "problemId": "opg-seymours-r-graph-conjecture"
+          },
+          {
+            "node": "wp-goldberg-seymour-conjecture.R2.H1",
+            "problemId": "wp-goldberg-seymour-conjecture"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "opg-goldbergs-conjecture.R2"
+    ],
+    "activity": 5,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 2,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "wp-goldberg-seymour-conjecture",
+    "title": "Goldberg\u2013Seymour conjecture",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "wp-goldberg-seymour-conjecture.R2.H1",
+        "problemId": "wp-goldberg-seymour-conjecture",
+        "declIds": [
+          1088056
+        ],
+        "name": "OMA.R_wp_goldberg_seymour_conjecture_R2.H1",
+        "file": "reductions/wp-goldberg-seymour-conjecture.R2.lean",
+        "statement": "by classical exact \u2200 (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] (p : E \u2192 V \u00d7 V) (k : \u2115), let I := fun e x => (p e).1 = x \u2228 (p e).2 = x let J := fun e x y => ((p e).1 = x \u2227 (p e).2 = y) \u2228 ((p e).1 = y \u2227 (p e).2 = x) let P := fun (s : Finset E) (c : E \u2192 Fin k) => \u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 (\u2203 x, I i x \u2227 I j x) \u2192 c i \u2260 c j let M := fun (s : Finset E) (c : E \u2192 Fin k) x a => \u2200 i \u2208 s, I i x \u2192 c i \u2260 a let C := fun (s : Finset E) (c : E \u2192 Fin k) (U : Finset V) => @Nat.rec (fun _ => Finset V) U (fun _ X => X \u222a Finset.univ.filter fun v => \u2203 i \u2208 s, \u2203 u \u2208 X, J i v u \u2227 \u2203 w \u2208 X, M s c w (c i)) (Fintype.card V) let A := fun (s : Finset E) (c : E \u2192 Fin k) a b (X : Finset V) => X \u222a Finset.univ.filter fun v => \u2203 (x : \u2115 \u2192 V) (g : \u2115 \u2192 E) (m : \u2115), (\u2200 i \u2264 m, \u2200 j \u2264 m, x i = x j \u2192 i = j) \u2227 (\u2200 l, 1 \u2264 l \u2192 l \u2264 m \u2192 g l \u2208 s \u2227 (c (g l) = a \u2228 c (g l) = b) \u2227 J (g l) (x l) (x (l-1))) \u2227 x 0 \u2208 X \u2227 x m \u2208 X \u2227 (\u2200 l, 0 < l \u2192 l < m \u2192 x l \u2209 X) \u2227 \u2203 l, 0 < l \u2227 l < m \u2227 x l = v let T := fun (s : Finset E) (c : E \u2192 Fin k)",
+        "ready": true,
+        "reuseOpenId": 1088056,
+        "sameStatement": [
+          {
+            "node": "opg-goldbergs-conjecture.R2.H1",
+            "problemId": "opg-goldbergs-conjecture"
+          },
+          {
+            "node": "opg-seymours-r-graph-conjecture.R2.H1",
+            "problemId": "opg-seymours-r-graph-conjecture"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "wp-goldberg-seymour-conjecture.R2"
+    ],
+    "activity": 5,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 2,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a167161",
+    "title": "OEIS A167161: The Catapult Sequence",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a167161.R1.H2",
+        "problemId": "oeis-a167161",
+        "declIds": [
+          865441
+        ],
+        "name": "OMA.R_oeis_a167161_R1.H2",
+        "file": "reductions/oeis-a167161.R1.lean",
+        "statement": "Function.Surjective a",
+        "ready": true,
+        "reuseOpenId": 865441,
+        "sameStatement": [
+          {
+            "node": "OeisA181391.conjecture",
+            "problemId": "OeisA181391.conjecture"
+          },
+          {
+            "node": "OeisA5132.conjecture",
+            "problemId": "OeisA5132.conjecture"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a167161.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 2,
+      "solved": 1,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a217498",
+    "title": "A217498: Primes of the form 2*n^2 + 58*n + 27.",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a217498.R1.H1",
+        "problemId": "oeis-a217498",
+        "declIds": [
+          867770
+        ],
+        "name": "OMA.R_oeis_a217498_R1.H1",
+        "file": "reductions/oeis-a217498.R1.lean",
+        "statement": "\u2200 n : \u2115, (f n).Prime \u2192 f n % 3 = 1 \u2192 \u00ac (2 ^ f n - 1).Prime",
+        "ready": true,
+        "reuseOpenId": 867770,
+        "sameStatement": [
+          {
+            "node": "oeis-a217494.R1.H1",
+            "problemId": "oeis-a217494"
+          },
+          {
+            "node": "oeis-a217621.R1.H1",
+            "problemId": "oeis-a217621"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a217498.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 2,
+      "solved": 1,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a217500",
+    "title": "A217500: Primes of the form 2*n^2 + 74*n + 35.",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a217500.R1.H2",
+        "problemId": "oeis-a217500",
+        "declIds": [
+          867788
+        ],
+        "name": "OMA.R_oeis_a217500_R1.H2",
+        "file": "reductions/oeis-a217500.R1.lean",
+        "statement": "\u2200 n : \u2115, (f n).Prime \u2192 f n % 3 = 2 \u2192 \u00ac (2 * f n + 1).Prime \u2192 \u00ac (2 ^ f n - 1).Prime",
+        "ready": true,
+        "reuseOpenId": 867788,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a217500.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 2,
+      "solved": 1,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a217621",
+    "title": "A217621: Primes of the form 2*n^2 + 90*n + 43.",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a217621.R1.H1",
+        "problemId": "oeis-a217621",
+        "declIds": [
+          867817
+        ],
+        "name": "OMA.R_oeis_a217621_R1.H1",
+        "file": "reductions/oeis-a217621.R1.lean",
+        "statement": "\u2200 n : \u2115, (f n).Prime \u2192 f n % 3 = 1 \u2192 \u00ac (2 ^ f n - 1).Prime",
+        "ready": true,
+        "reuseOpenId": 867817,
+        "sameStatement": [
+          {
+            "node": "oeis-a217494.R1.H1",
+            "problemId": "oeis-a217494"
+          },
+          {
+            "node": "oeis-a217498.R1.H1",
+            "problemId": "oeis-a217498"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a217621.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 2,
+      "solved": 1,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a336431",
+    "title": "A336431: Practical numbers and generalized polygonal numbers",
+    "openNeeded": 0,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a336431.R1.H1",
+        "problemId": "oeis-a336431",
+        "declIds": [
+          880397
+        ],
+        "name": "OMA.R_oeis_a336431_R1.H1",
+        "file": "reductions/oeis-a336431.R1.lean",
+        "statement": "conjectureOne",
+        "ready": true,
+        "reuseOpenId": 880397,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a336431.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 2,
+      "solved": 1,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "ABC.abc.variants.lt_constant_mul",
+    "title": "*abc* conjecture \u2014 lt constant mul",
+    "openNeeded": 1,
+    "ready": 3,
+    "leaves": [
+      {
+        "node": "ABC.abc.variants.lt_constant_mul.R1.H1",
+        "problemId": "ABC.abc.variants.lt_constant_mul",
+        "declIds": [
+          687508
+        ],
+        "name": "OMA.R_ABC_abc_variants_lt_constant_mul_R1.H1",
+        "file": "reductions/ABC.abc.variants.lt_constant_mul.R1.lean",
+        "statement": "\u2200 S : Finset \u2115, {p : \u2115 \u00d7 \u2115 | 0 < p.1 \u2227 0 < p.2 \u2227 p.1.Coprime p.2 \u2227 (p.1 * p.2 * (p.1 + p.2)).primeFactors \u2286 S}.Finite",
+        "ready": true,
+        "reuseOpenId": 687508,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "ABC.abc.variants.lt_constant_mul.R1.H2.R1.H1",
+        "problemId": "ABC.abc.variants.lt_constant_mul",
+        "declIds": [
+          687502
+        ],
+        "name": "OMA.R_ABC_abc_variants_lt_constant_mul_R1_H2_R1.H1",
+        "file": "reductions/ABC.abc.variants.lt_constant_mul.R1.H2.R1.lean",
+        "statement": "\u2200 (X z : \u2115) (Y : \u2124), 0 < z \u2192 X.Coprime z \u2192 Y ^ 2 + 27 * (z : \u2124) ^ 2 = 4 * (X : \u2124) ^ 3 \u2192 (\u2203 r s t : \u2124, r + s + t = 0 \u2227 r * s + s * t + t * r = -3 * (X : \u2124) \u2227 r * s * t = Y) \u2192 \u2203 a b : \u2115, 0 < a \u2227 0 < b \u2227 a.Coprime b \u2227 X = a ^ 2 + a * b + b ^ 2 \u2227 z = a * b * (a + b)",
+        "ready": true,
+        "reuseOpenId": 687502,
+        "sameStatement": [
+          {
+            "node": "ABC.abc.R1.H2.R2.H1",
+            "problemId": "ABC.abc"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "ABC.abc.variants.lt_constant_mul.R1.H2.R1.H2",
+        "problemId": "ABC.abc.variants.lt_constant_mul",
+        "declIds": [
+          687503
+        ],
+        "name": "OMA.R_ABC_abc_variants_lt_constant_mul_R1_H2_R1.H2",
+        "file": "reductions/ABC.abc.variants.lt_constant_mul.R1.H2.R1.lean",
+        "statement": "\u2200 a b c : \u2115, 0 < a \u2192 0 < b \u2192 0 < c \u2192 ({a, b, c} : Set \u2115).Pairwise Nat.Coprime \u2192 a + b = c \u2192 \u2203 A B C : \u2115, 0 < A \u2227 0 < B \u2227 0 < C \u2227 ({A, B, C} : Set \u2115).Pairwise Nat.Coprime \u2227 A + B = C \u2227 A = a ^ 4 \u2227 C = c ^ 4 \u2227 16 \u2223 A * B * C \u2227 ABC.radical (A * B * C) \u2264 4 * c ^ 3 * ABC.radical (a * b * c)",
+        "ready": true,
+        "reuseOpenId": 687503,
+        "sameStatement": [
+          {
+            "node": "ABC.abc.R2.H1",
+            "problemId": "ABC.abc"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "ABC.abc.variants.lt_constant_mul.R1.H2.R1.H3",
+        "problemId": "ABC.abc.variants.lt_constant_mul",
+        "declIds": [
+          687504
+        ],
+        "name": "OMA.R_ABC_abc_variants_lt_constant_mul_R1_H2_R1.H3",
+        "file": "reductions/ABC.abc.variants.lt_constant_mul.R1.H2.R1.lean",
+        "statement": "\u2200 \u03b4 : \u211d, 0 < \u03b4 \u2192 \u2203 M : \u2115, \u2200 A B C : \u2115, 0 < A \u2192 0 < B \u2192 0 < C \u2192 ({A, B, C} : Set \u2115).Pairwise Nat.Coprime \u2192 A + B = C \u2192 (\u2203 u : \u2115, A = u ^ 4) \u2192 (\u2203 v : \u2115, C = v ^ 4) \u2192 16 \u2223 A * B * C \u2192 (ABC.radical (A * B * C) : \u211d) ^ (1 + \u03b4) < C \u2192 C \u2264 M",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "ABC.abc.R1.H2.R2.H3",
+            "problemId": "ABC.abc"
+          },
+          {
+            "node": "ABC.abc.R2.H2",
+            "problemId": "ABC.abc"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "ABC.abc.variants.lt_constant_mul.R1",
+      "ABC.abc.variants.lt_constant_mul.R1.H2.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 5,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Erdos1082.erdos_1082.parts.i",
+    "title": "Erd\u0151s Problem 1082 \u2014 i",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H1",
+        "problemId": "Erdos1082.erdos_1082.parts.i",
+        "declIds": [
+          766038
+        ],
+        "name": "OMA.R_Erdos1082_erdos_1082_parts_i_R1_H2_R1.H1",
+        "file": "reductions/Erdos1082.erdos_1082.parts.i.R1.H2.R1.lean",
+        "statement": "\u2200 A : Finset \u211d\u00b2, NonTrilinear (A:Set \u211d\u00b2) \u2192 A.card=2*distinctDistances A+2 \u2192 5\u2264distinctDistances A \u2192 (\u2200 (c : \u211d\u00b2) (r : \u211d), 3*(A.filter (fun z => dist z c=r)).card\u22644*distinctDistances A+2) \u2192 (let k := fun b : \u211d\u00b2\u00d7\u211d\u00b2 => (A.filter fun p => dist p b.1=dist p b.2).card 3*A.card+(A.offDiag.filter fun b => k b=0).card \u2264 (A.offDiag.filter fun b => k b=2).card) \u2192 (\u2200 (T : Finset Circle) (G : Subgroup Circle) (m : \u2115) (P : Finset \u2102) (f : \u2102\u2192\u211d\u00b2) (s : \u211d), (G:Set Circle)=T \u2192 2 \u2264 m \u2192 m.Coprime T.card \u2192 0<s \u2192 (\u2200 x y, dist (f x) (f y)=s*dist x y) \u2192 (\u2200 z\u2208T, f (z:\u2102)\u2208A) \u2192 (\u2200 p\u2208P, f p\u2208A) \u2192 (\u2200 p\u2208P, p\u22600 \u2227 \u2016p\u2016\u22601) \u2192 Set.InjOn (fun p : \u2102 => \u2016p\u2016) (P:Set \u2102) \u2192 P.card*T.card+(2*min m 9)*P.card \u2264 2*distinctDistances A+(2*min m 9)*P.card*P.card) \u2192 \u2200 M\u2208distanceSet A, (\u2200 d\u2208distanceSet A, d\u2264M) \u2192 (\u2203 B\u2286A, A.card/2\u2264B.card \u2227 \u2200 x\u2208B, \u2200 y\u2208B, dist x y<M) \u2192 (\u2203 d\u2208distanceSet A, A.card+2\u2264distanceMultiplicity A d) \u2192 (\u2203 a b c d e f : A, [a,b,c,d,e,f].Nodup \u2227 dist a.1 b.1=M \u2227 dist c.1 d.1=M \u2227 dist e.1 f.1=M) \u2192 \u2203 x\u2208A, \u2203 y\u2208A.erase x, \u2203 d\u2208di",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H2.R1.H3",
+        "problemId": "Erdos1082.erdos_1082.parts.i",
+        "declIds": [
+          766009
+        ],
+        "name": "OMA.R_Erdos1082_erdos_1082_parts_i_R1_H2_R1_H2_R1.H3",
+        "file": "reductions/Erdos1082.erdos_1082.parts.i.R1.H2.R1.H2.R1.lean",
+        "statement": "\u2200 A : Finset \u211d\u00b2, NonTrilinear (A:Set \u211d\u00b2) \u2192 A.card=2*distinctDistances A+2 \u2192 5\u2264distinctDistances A \u2192 (\u2200 (c : \u211d\u00b2) (r : \u211d), 3*(A.filter (fun z => dist z c=r)).card\u22644*distinctDistances A+2) \u2192 (let k := fun b : \u211d\u00b2\u00d7\u211d\u00b2 => (A.filter fun p => dist p b.1=dist p b.2).card (9*A.card-30)+(A.offDiag.filter fun b => k b=0).card \u2264 (A.offDiag.filter fun b => k b=2).card) \u2192 (\u2200 (T : Finset Circle) (G : Subgroup Circle) (m : \u2115) (P : Finset \u2102) (f : \u2102\u2192\u211d\u00b2) (s : \u211d), (G:Set Circle)=T \u2192 2 \u2264 m \u2192 m.Coprime T.card \u2192 0<s \u2192 (\u2200 x y, dist (f x) (f y)=s*dist x y) \u2192 (\u2200 z\u2208T, f (z:\u2102)\u2208A) \u2192 (\u2200 p\u2208P, f p\u2208A) \u2192 (\u2200 p\u2208P, p\u22600 \u2227 \u2016p\u2016\u22601) \u2192 Set.InjOn (fun p : \u2102 => \u2016p\u2016) (P:Set \u2102) \u2192 P.card*T.card+(2*min m 9)*P.card \u2264 2*distinctDistances A+(2*min m 9)*P.card*P.card) \u2192 \u2200 M\u2208distanceSet A, (\u2200 d\u2208distanceSet A, d\u2264M) \u2192 (\u2203 B\u2286A, A.card/2\u2264B.card \u2227 \u2200 x\u2208B, \u2200 y\u2208B, dist x y<M) \u2192 (\u2203 d\u2208(distanceSet A).erase M, A.card+4\u2264distanceMultiplicity A d) \u2192 distanceMultiplicity A M\u22645 \u2192 (\u2203 a b c d e : A, [a,b,c,d,e].Nodup \u2227 dist a.1 b.1=M \u2227 dist b.1 c.1=M \u2227 dist c",
+        "ready": true,
+        "reuseOpenId": 766009,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Erdos1082.erdos_1082.parts.i.R1",
+      "Erdos1082.erdos_1082.parts.i.R1.H2.R1",
+      "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H2.R1",
+      "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H4.R1",
+      "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H4.R1.H2.R1",
+      "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H4.R1.H2.R1.H1.R1",
+      "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H4.R1.H2.R1.H2.R1",
+      "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H4.R1.H2.R1.H3.R1",
+      "Erdos1082.erdos_1082.parts.i.R1.H2.R1.H4.R1.H2.R1.H4.R1"
+    ],
+    "activity": 38,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 18,
+      "solved": 24,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Constant14.c14_upper_bound",
+    "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable \u2014 c14 upper bound",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+        "problemId": "Constant14.c14_upper_bound",
+        "declIds": [
+          696761
+        ],
+        "name": "OMA.R_Constant14_c14_upper_bound_R1_H2_R1_H1_R1_H1_R1_H1_R1.H2",
+        "file": "reductions/Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+        "statement": "let ev (V : Type) (m : V \u2192 V \u2192 Prop) {n : \u2115} (e : Fin n \u2192 V) (\u03c6 : SetTheorySemisentence n) : Prop := let tv {k} (e : Fin k \u2192 V) : Semiterm \u2112\u209b\u2091\u209c Empty k \u2192 V := @Semiterm.rec \u2112\u209b\u2091\u209c Empty k (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) let rl {k j} (r : Language.Set.Rel j) (v : Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) (e : Fin k \u2192 V) : Prop := @Language.Set.Rel.rec (fun j _ => (Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) \u2192 Prop) (fun w => tv e (w 0) = tv e (w 1)) (fun w => m (tv e (w 0)) (tv e (w 1))) j r v @Semiformula.rec \u2112\u209b\u2091\u209c Empty (fun k _ => (Fin k \u2192 V) \u2192 Prop) (fun _ => True) (fun _ => False) (fun r v e => rl r v e) (fun r v e => \u00ac rl r v e) (fun _ _ a b e => a e \u2227 b e) (fun _ _ a b e => a e \u2228 b e) (fun _ a e => \u2200 d, a (d :> e)) (fun _ a e => \u2203 d, a (d :> e)) n \u03c6 e \u2200 (V : Type) (m : V \u2192 V \u2192 Prop), (\u2200 \u03c8 \u2208 \ud835\udded\ud835\uddd9, ev V m Fin.elim0 \u03c8) \u2192 \u2200 \u03c6S : SetTheorySemisentence 1, let S (X : V) := ev V m ![X] \u03c6S let P (x : V) := \u2203 X, S X \u2227 m x X (\u2200 X, S X \u2192 \u2200 u v, m v X \u2192 m u v \u2192 m u X) \u2192 (\u2200 X Y, S X \u2192 S Y \u2192 X = Y \u2228 m",
+        "ready": true,
+        "reuseOpenId": 696761,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "Constant14.c14_upper_bound.R1.H2.R1.H2",
+        "problemId": "Constant14.c14_upper_bound",
+        "declIds": [
+          696980
+        ],
+        "name": "OMA.R_Constant14_c14_upper_bound_R1_H2_R1.H2",
+        "file": "reductions/Constant14.c14_upper_bound.R1.H2.R1.lean",
+        "statement": "\u2203 (M : BusyBeaver.Machine (Fin 2) (Fin 230)) (P : SetTheorySentence \u2192 SetTheorySentence), (M.IsHalting \u2192 Entailment.Provable \ud835\udded\ud835\uddd9 \u22a5) \u2227 (\u2200 \u03c6, Entailment.Provable \ud835\udded\ud835\uddd9 \u03c6 \u2192 Entailment.Provable \ud835\udded\ud835\uddd9 (P \u03c6)) \u2227 (\u2200 \u03c6 \u03c8, Entailment.Provable \ud835\udded\ud835\uddd9 (P (\u03c6 \ud83e\udc52 \u03c8) \ud83e\udc52 (P \u03c6 \ud83e\udc52 P \u03c8))) \u2227 (\u2200 \u03c6, Entailment.Provable \ud835\udded\ud835\uddd9 (P \u03c6 \ud83e\udc52 P (P \u03c6))) \u2227 (\u2203 G, Entailment.Provable \ud835\udded\ud835\uddd9 (G \ud83e\udc58 \u223cP G)) \u2227 Entailment.Provable \ud835\udded\ud835\uddd9 (\u223cConstant14.halts M \ud83e\udc52 \u223cP \u22a5)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Constant14.c14_upper_bound.R1",
+      "Constant14.c14_upper_bound.R1.H2.R1",
+      "Constant14.c14_upper_bound.R1.H2.R1.H1.R1",
+      "Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1.R1",
+      "Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1.R1.H1.R1"
+    ],
+    "activity": 9,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 6,
+      "solved": 4,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Constant14.c14_le_20",
+    "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable \u2014 c14 le 20",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Constant14.c14_le_20.R1.H1.R1.H1.R1.H1.R1.H1",
+        "problemId": "Constant14.c14_le_20",
+        "declIds": [
+          695750
+        ],
+        "name": "OMA.R_Constant14_c14_le_20_R1_H1_R1_H1_R1_H1_R1.H1",
+        "file": "reductions/Constant14.c14_le_20.R1.H1.R1.H1.R1.H1.R1.lean",
+        "statement": "let ev (V : Type) (m : V \u2192 V \u2192 Prop) {n : \u2115} (e : Fin n \u2192 V) (\u03c6 : SetTheorySemisentence n) : Prop := let tv {k} (e : Fin k \u2192 V) : Semiterm \u2112\u209b\u2091\u209c Empty k \u2192 V := @Semiterm.rec \u2112\u209b\u2091\u209c Empty k (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) let rl {k j} (r : Language.Set.Rel j) (v : Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) (e : Fin k \u2192 V) : Prop := @Language.Set.Rel.rec (fun j _ => (Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) \u2192 Prop) (fun w => tv e (w 0) = tv e (w 1)) (fun w => m (tv e (w 0)) (tv e (w 1))) j r v @Semiformula.rec \u2112\u209b\u2091\u209c Empty (fun k _ => (Fin k \u2192 V) \u2192 Prop) (fun _ => True) (fun _ => False) (fun r v e => rl r v e) (fun r v e => \u00ac rl r v e) (fun _ _ a b e => a e \u2227 b e) (fun _ _ a b e => a e \u2228 b e) (fun _ a e => \u2200 d, a (d :> e)) (fun _ a e => \u2203 d, a (d :> e)) n \u03c6 e \u2203 \u03c6Op : SetTheorySemisentence 4, \u2200 (V : Type) (m : V \u2192 V \u2192 Prop), (\u2200 \u03c8 \u2208 \ud835\udded\ud835\uddd9, ev V m Fin.elim0 \u03c8) \u2192 let tr (X : V) := \u2200 u v, m v X \u2192 m u v \u2192 m u X let lt (R a b : V) := \u2203 q, m q R \u2227 ev V m ![q, a, b] kpair.dfn let wo (X R : V) := (\u2200 q, m",
+        "ready": true,
+        "reuseOpenId": 695750,
+        "sameStatement": [
+          {
+            "node": "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_432"
+          },
+          {
+            "node": "Constant14.c14_le_748.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_748"
+          },
+          {
+            "node": "Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_upper_bound_improved"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "Constant14.c14_le_20.R1.H2",
+        "problemId": "Constant14.c14_le_20",
+        "declIds": [
+          695970
+        ],
+        "name": "OMA.R_Constant14_c14_le_20_R1.H2",
+        "file": "reductions/Constant14.c14_le_20.R1.lean",
+        "statement": "\u2203 (n : \u2115) (_ : NeZero n) (M : Machine (Fin 2) (Fin n)), n \u2264 20 \u2227 \u00ac M.IsHalting \u2227 \ud835\udded\ud835\uddd9 \u22ac \u223cConstant14.halts M",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Constant14.c14_le_20.R1",
+      "Constant14.c14_le_20.R1.H1.R1",
+      "Constant14.c14_le_20.R1.H1.R1.H1.R1",
+      "Constant14.c14_le_20.R1.H1.R1.H1.R1.H1.R1"
+    ],
+    "activity": 7,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 5,
+      "solved": 3,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Constant14.c14_upper_bound_improved",
+    "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable \u2014 c14 upper bound improved",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1.H1.R1.H1",
+        "problemId": "Constant14.c14_upper_bound_improved",
+        "declIds": [
+          697011
+        ],
+        "name": "OMA.R_Constant14_c14_upper_bound_improved_R1_H1_R1_H1_R1_H1_R1.H1",
+        "file": "reductions/Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1.H1.R1.lean",
+        "statement": "let ev (V : Type) (m : V \u2192 V \u2192 Prop) {n : \u2115} (e : Fin n \u2192 V) (\u03c6 : SetTheorySemisentence n) : Prop := let tv {k} (e : Fin k \u2192 V) : Semiterm \u2112\u209b\u2091\u209c Empty k \u2192 V := @Semiterm.rec \u2112\u209b\u2091\u209c Empty k (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) let rl {k j} (r : Language.Set.Rel j) (v : Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) (e : Fin k \u2192 V) : Prop := @Language.Set.Rel.rec (fun j _ => (Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) \u2192 Prop) (fun w => tv e (w 0) = tv e (w 1)) (fun w => m (tv e (w 0)) (tv e (w 1))) j r v @Semiformula.rec \u2112\u209b\u2091\u209c Empty (fun k _ => (Fin k \u2192 V) \u2192 Prop) (fun _ => True) (fun _ => False) (fun r v e => rl r v e) (fun r v e => \u00ac rl r v e) (fun _ _ a b e => a e \u2227 b e) (fun _ _ a b e => a e \u2228 b e) (fun _ a e => \u2200 d, a (d :> e)) (fun _ a e => \u2203 d, a (d :> e)) n \u03c6 e \u2203 \u03c6Op : SetTheorySemisentence 4, \u2200 (V : Type) (m : V \u2192 V \u2192 Prop), (\u2200 \u03c8 \u2208 \ud835\udded\ud835\uddd9, ev V m Fin.elim0 \u03c8) \u2192 let tr (X : V) := \u2200 u v, m v X \u2192 m u v \u2192 m u X let lt (R a b : V) := \u2203 q, m q R \u2227 ev V m ![q, a, b] kpair.dfn let wo (X R : V) := (\u2200 q, m",
+        "ready": true,
+        "reuseOpenId": 697011,
+        "sameStatement": [
+          {
+            "node": "Constant14.c14_le_20.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_20"
+          },
+          {
+            "node": "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_432"
+          },
+          {
+            "node": "Constant14.c14_le_748.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_748"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "Constant14.c14_upper_bound_improved.R1.H2",
+        "problemId": "Constant14.c14_upper_bound_improved",
+        "declIds": [
+          697231
+        ],
+        "name": "OMA.R_Constant14_c14_upper_bound_improved_R1.H2",
+        "file": "reductions/Constant14.c14_upper_bound_improved.R1.lean",
+        "statement": "\u2203 (n : \u2115) (_ : NeZero n) (M : Machine (Fin 2) (Fin n)), n \u2264 229 \u2227 \u00ac M.IsHalting \u2227 \ud835\udded\ud835\uddd9 \u22ac \u223cConstant14.halts M",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Constant14.c14_upper_bound_improved.R1",
+      "Constant14.c14_upper_bound_improved.R1.H1.R1",
+      "Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1",
+      "Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1.H1.R1"
+    ],
+    "activity": 7,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 5,
+      "solved": 3,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Erdos936.erdos_936.variants.factorial_add_one",
+    "title": "Erd\u0151s Problem 936 \u2014 factorial add one",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.H1",
+        "problemId": "Erdos936.erdos_936.variants.factorial_add_one",
+        "declIds": [
+          807877
+        ],
+        "name": "OMA.R_Erdos936_erdos_936_variants_factorial_add_one_R1_H3_R1.H1",
+        "file": "reductions/Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.lean",
+        "statement": "\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 K : \u211d, \u2200 a b c : \u2115, 0 < a \u2192 0 < b \u2192 0 < c \u2192 ({a, b, c} : Set \u2115).Pairwise Nat.Coprime \u2192 a + b = c \u2192 (c : \u211d) < K * ((\u220f p \u2208 (a * b * c).primeFactors, p : \u2115) : \u211d) ^ (1 + \u03b5)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "Erdos935.erdos_935.parts.iii.R1.H2.R1.H2.R1.H1",
+            "problemId": "Erdos935.erdos_935.parts.iii"
+          },
+          {
+            "node": "Erdos936.erdos_936.variants.factorial_sub_one.R1.H3.R1.H1",
+            "problemId": "Erdos936.erdos_936.variants.factorial_sub_one"
+          },
+          {
+            "node": "Erdos936.erdos_936.variants.two_pow_add_one.R3.H1",
+            "problemId": "Erdos936.erdos_936.variants.two_pow_add_one"
+          },
+          {
+            "node": "Hall.weak_hall_conjecture.R2.H1",
+            "problemId": "Hall.weak_hall_conjecture"
+          }
+        ],
+        "sameStatementTotal": 4,
+        "claim": null
+      },
+      {
+        "node": "Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.H2",
+        "problemId": "Erdos936.erdos_936.variants.factorial_add_one",
+        "declIds": [
+          807878
+        ],
+        "name": "OMA.R_Erdos936_erdos_936_variants_factorial_add_one_R1_H3_R1.H2",
+        "file": "reductions/Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.lean",
+        "statement": "\u2200 x y : \u2115, x \u2260 0 \u2192 y \u2260 0 \u2192 \u220f p \u2208 (x * y).primeFactors, p \u2264 (\u220f p \u2208 x.primeFactors, p) * \u220f p \u2208 y.primeFactors, p",
+        "ready": true,
+        "reuseOpenId": 807878,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Erdos936.erdos_936.variants.factorial_add_one.R1",
+      "Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1"
+    ],
+    "activity": 5,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 3,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Erdos936.erdos_936.variants.factorial_sub_one",
+    "title": "Erd\u0151s Problem 936 \u2014 factorial sub one",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Erdos936.erdos_936.variants.factorial_sub_one.R1.H3.R1.H1",
+        "problemId": "Erdos936.erdos_936.variants.factorial_sub_one",
+        "declIds": [
+          807886
+        ],
+        "name": "OMA.R_Erdos936_erdos_936_variants_factorial_sub_one_R1_H3_R1.H1",
+        "file": "reductions/Erdos936.erdos_936.variants.factorial_sub_one.R1.H3.R1.lean",
+        "statement": "\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 K : \u211d, \u2200 a b c : \u2115, 0 < a \u2192 0 < b \u2192 0 < c \u2192 ({a, b, c} : Set \u2115).Pairwise Nat.Coprime \u2192 a + b = c \u2192 (c : \u211d) < K * ((\u220f p \u2208 (a * b * c).primeFactors, p : \u2115) : \u211d) ^ (1 + \u03b5)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "Erdos935.erdos_935.parts.iii.R1.H2.R1.H2.R1.H1",
+            "problemId": "Erdos935.erdos_935.parts.iii"
+          },
+          {
+            "node": "Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.H1",
+            "problemId": "Erdos936.erdos_936.variants.factorial_add_one"
+          },
+          {
+            "node": "Erdos936.erdos_936.variants.two_pow_add_one.R3.H1",
+            "problemId": "Erdos936.erdos_936.variants.two_pow_add_one"
+          },
+          {
+            "node": "Hall.weak_hall_conjecture.R2.H1",
+            "problemId": "Hall.weak_hall_conjecture"
+          }
+        ],
+        "sameStatementTotal": 4,
+        "claim": null
+      },
+      {
+        "node": "Erdos936.erdos_936.variants.factorial_sub_one.R1.H3.R1.H3",
+        "problemId": "Erdos936.erdos_936.variants.factorial_sub_one",
+        "declIds": [
+          807888
+        ],
+        "name": "OMA.R_Erdos936_erdos_936_variants_factorial_sub_one_R1_H3_R1.H3",
+        "file": "reductions/Erdos936.erdos_936.variants.factorial_sub_one.R1.H3.R1.lean",
+        "statement": "\u2200 n : \u2115, \u220f p \u2208 n.factorial.primeFactors, p \u2264 primorial n",
+        "ready": true,
+        "reuseOpenId": 807888,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Erdos936.erdos_936.variants.factorial_sub_one.R1",
+      "Erdos936.erdos_936.variants.factorial_sub_one.R1.H3.R1"
+    ],
+    "activity": 5,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 3,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a066888",
+    "title": "A066888: Number of primes p between triangular numbers T(n) < p <= T(n+1).",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a066888.R1.H1",
+        "problemId": "oeis-a066888",
+        "declIds": [
+          856763
+        ],
+        "name": "OMA.R_oeis_a066888_R1.H1",
+        "file": "reductions/oeis-a066888.R1.lean",
+        "statement": "\u2200 n : \u2115, n \u2264 40 \u2192 (0 < n \u2192 0 < a n)",
+        "ready": true,
+        "reuseOpenId": 856763,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a066888.R1.H2",
+        "problemId": "oeis-a066888",
+        "declIds": [
+          856764
+        ],
+        "name": "OMA.R_oeis_a066888_R1.H2",
+        "file": "reductions/oeis-a066888.R1.lean",
+        "statement": "\u2200 n : \u2115, 40 < n \u2192 (0 < n \u2192 0 < a n)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a343391.R1.H2",
+            "problemId": "oeis-a343391"
+          },
+          {
+            "node": "oeis-a390799.R1.H2",
+            "problemId": "oeis-a390799"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a066888.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 5,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a275678",
+    "title": "A275678: Number of ordered ways to write n as 4^k*(1+4*x^2+y^2) + z^2, where k,x,y,z are nonnegative integers with x <= y.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a275678.R1.H1",
+        "problemId": "oeis-a275678",
+        "declIds": [
+          875063
+        ],
+        "name": "OMA.R_oeis_a275678_R1.H1",
+        "file": "reductions/oeis-a275678.R1.lean",
+        "statement": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 875063,
+        "sameStatement": [
+          {
+            "node": "oeis-a280472.R1.H1",
+            "problemId": "oeis-a280472"
+          },
+          {
+            "node": "oeis-a308641.R1.H1",
+            "problemId": "oeis-a308641"
+          },
+          {
+            "node": "oeis-a308644.R1.H1",
+            "problemId": "oeis-a308644"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "oeis-a275678.R1.H2",
+        "problemId": "oeis-a275678",
+        "declIds": [
+          875064
+        ],
+        "name": "OMA.R_oeis_a275678_R1.H2",
+        "file": "reductions/oeis-a275678.R1.lean",
+        "statement": "\u2200 n : \u2115, 10000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a262985.R1.H2",
+            "problemId": "oeis-a262985"
+          },
+          {
+            "node": "oeis-a280472.R1.H2",
+            "problemId": "oeis-a280472"
+          },
+          {
+            "node": "oeis-a281543.R1.H2",
+            "problemId": "oeis-a281543"
+          },
+          {
+            "node": "oeis-a303821.R1.H2",
+            "problemId": "oeis-a303821"
+          },
+          {
+            "node": "oeis-a306460.R1.H2",
+            "problemId": "oeis-a306460"
+          }
+        ],
+        "sameStatementTotal": 9,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a275678.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 6,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a357377",
+    "title": "OEIS A357377: least unused number whose difference from the previous term is not a substring",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a357377.R1.H1",
+        "problemId": "oeis-a357377",
+        "declIds": [
+          884062
+        ],
+        "name": "OMA.R_oeis_a357377_R1.H1",
+        "file": "reductions/oeis-a357377.R1.lean",
+        "statement": "(Set.BijOn a {n | 1 \u2264 n} {m | 1 \u2264 m})",
+        "ready": true,
+        "reuseOpenId": 884062,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a357377.R1.H2",
+        "problemId": "oeis-a357377",
+        "declIds": [
+          884063
+        ],
+        "name": "OMA.R_oeis_a357377_R1.H2",
+        "file": "reductions/oeis-a357377.R1.lean",
+        "statement": "({n | a n = n} = ({0, 1, 20, 24, 43, 115} : Set \u2115))",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a357377.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 5,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a076043",
+    "title": "A076043: a(1)=2; for n>1, a(n) is the smallest squarefree number (greater than 1)",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a076043.R1.H1",
+        "problemId": "oeis-a076043",
+        "declIds": [
+          858030
+        ],
+        "name": "OMA.R_oeis_a076043_R1.H1",
+        "file": "reductions/oeis-a076043.R1.lean",
+        "statement": "\u2203 a : \u2115 \u2192 \u2115, IsGreedy a",
+        "ready": true,
+        "reuseOpenId": 858030,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a076043.R1.H2",
+        "problemId": "oeis-a076043",
+        "declIds": [
+          858031
+        ],
+        "name": "OMA.R_oeis_a076043_R1.H2",
+        "file": "reductions/oeis-a076043.R1.lean",
+        "statement": "\u2200 a : \u2115 \u2192 \u2115, IsGreedy a \u2192 \u2200 m : \u2115, 38 < m \u2192 Squarefree m \u2192 \u2203 n : \u2115, 1 \u2264 n \u2227 a n = m",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a076043.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a141832",
+    "title": "OEIS A141832: integers n > 1 with A141822(n) = 2 (Zaremba's conjecture)",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a141832.R1.H1",
+        "problemId": "oeis-a141832",
+        "declIds": [
+          864628
+        ],
+        "name": "OMA.R_oeis_a141832_R1.H1",
+        "file": "reductions/oeis-a141832.R1.lean",
+        "statement": "\u2200 n : \u2115, 2 \u2264 n \u2192 n \u2264 150 \u2192 \u2203 k : \u2115, 1 \u2264 k \u2227 k < n \u2227 Nat.Coprime k n \u2227 (quots n k).foldr max 0 \u2264 5",
+        "ready": true,
+        "reuseOpenId": 864628,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a141832.R1.H2",
+        "problemId": "oeis-a141832",
+        "declIds": [
+          864629
+        ],
+        "name": "OMA.R_oeis_a141832_R1.H2",
+        "file": "reductions/oeis-a141832.R1.lean",
+        "statement": "\u2200 n : \u2115, 150 < n \u2192 \u2203 k : \u2115, 1 \u2264 k \u2227 k < n \u2227 Nat.Coprime k n \u2227 (quots n k).foldr max 0 \u2264 5",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a195901.R1.H2",
+            "problemId": "oeis-a195901"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a141832.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a209254",
+    "title": "A209254: Number of ways to write 2n-1 = p+q with q practical, p and p^4+q^4 both prime.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a209254.R1.H1",
+        "problemId": "oeis-a209254",
+        "declIds": [
+          867028
+        ],
+        "name": "OMA.R_oeis_a209254_R1.H1",
+        "file": "reductions/oeis-a209254.R1.lean",
+        "statement": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 867028,
+        "sameStatement": [
+          {
+            "node": "oeis-a241844.R1.H1",
+            "problemId": "oeis-a241844"
+          },
+          {
+            "node": "oeis-a242748.R1.H1",
+            "problemId": "oeis-a242748"
+          },
+          {
+            "node": "oeis-a262311.R1.H1",
+            "problemId": "oeis-a262311"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "oeis-a209254.R1.H2",
+        "problemId": "oeis-a209254",
+        "declIds": [
+          867029
+        ],
+        "name": "OMA.R_oeis_a209254_R1.H2",
+        "file": "reductions/oeis-a209254.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a210480.R1.H2",
+            "problemId": "oeis-a210480"
+          },
+          {
+            "node": "oeis-a211165.R1.H2",
+            "problemId": "oeis-a211165"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a209254.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a210480",
+    "title": "A210480: Number of primes p<n with p-1 and p+1 both practical, and n-p prime or practical.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a210480.R1.H1",
+        "problemId": "oeis-a210480",
+        "declIds": [
+          867099
+        ],
+        "name": "OMA.R_oeis_a210480_R1.H1",
+        "file": "reductions/oeis-a210480.R1.lean",
+        "statement": "\u2200 n : \u2115, 3 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 867099,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a210480.R1.H2",
+        "problemId": "oeis-a210480",
+        "declIds": [
+          867100
+        ],
+        "name": "OMA.R_oeis_a210480_R1.H2",
+        "file": "reductions/oeis-a210480.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209254.R1.H2",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a211165.R1.H2",
+            "problemId": "oeis-a211165"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a210480.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a211190",
+    "title": "A211190: Number of ways to write 2n = p+2q+3r with p,q,r terms of A210479.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a211190.R1.H1",
+        "problemId": "oeis-a211190",
+        "declIds": [
+          867154
+        ],
+        "name": "OMA.R_oeis_a211190_R1.H1",
+        "file": "reductions/oeis-a211190.R1.lean",
+        "statement": "\u2200 n : \u2115, 8 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 867154,
+        "sameStatement": [
+          {
+            "node": "oeis-a237130.R1.H1",
+            "problemId": "oeis-a237130"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "oeis-a211190.R1.H2",
+        "problemId": "oeis-a211190",
+        "declIds": [
+          867155
+        ],
+        "name": "OMA.R_oeis_a211190_R1.H2",
+        "file": "reductions/oeis-a211190.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209254.R1.H2",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a210480.R1.H2",
+            "problemId": "oeis-a210480"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a211190.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a223088",
+    "title": "OEIS A223088: trajectory of 82 under the map n -> A006368(n)",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a223088.R1.H1",
+        "problemId": "oeis-a223088",
+        "declIds": [
+          868278
+        ],
+        "name": "OMA.R_oeis_a223088_R1.H1",
+        "file": "reductions/oeis-a223088.R1.lean",
+        "statement": "\u2200 n : \u2115, n \u2264 300 \u2192 2 \u2264 n \u2192 a n \u2260 a 1",
+        "ready": true,
+        "reuseOpenId": 868278,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a223088.R1.H2",
+        "problemId": "oeis-a223088",
+        "declIds": [
+          868279
+        ],
+        "name": "OMA.R_oeis_a223088_R1.H2",
+        "file": "reductions/oeis-a223088.R1.lean",
+        "statement": "\u2200 n : \u2115, 300 < n \u2192 2 \u2264 n \u2192 a n \u2260 a 1",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a223087.R1.H2",
+            "problemId": "oeis-a223087"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a223088.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a233359",
+    "title": "A233359: a(n) = |{0 < k < n: L(k) + q(n-k) is prime}|, where L(k) is the k-th Lucas number (A000204), and q(.) is the strict partition function (A000009).",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a233359.R1.H1",
+        "problemId": "oeis-a233359",
+        "declIds": [
+          869518
+        ],
+        "name": "OMA.R_oeis_a233359_R1.H1",
+        "file": "reductions/oeis-a233359.R1.lean",
+        "statement": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 1000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 869518,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a233359.R1.H2",
+        "problemId": "oeis-a233359",
+        "declIds": [
+          869519
+        ],
+        "name": "OMA.R_oeis_a233359_R1.H2",
+        "file": "reductions/oeis-a233359.R1.lean",
+        "statement": "\u2200 n : \u2115, 1000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a210452.R1.H2",
+            "problemId": "oeis-a210452"
+          },
+          {
+            "node": "oeis-a210533.R1.H2",
+            "problemId": "oeis-a210533"
+          },
+          {
+            "node": "oeis-a233390.R1.H2",
+            "problemId": "oeis-a233390"
+          },
+          {
+            "node": "oeis-a235682.R1.H2",
+            "problemId": "oeis-a235682"
+          },
+          {
+            "node": "oeis-a235924.R1.H2",
+            "problemId": "oeis-a235924"
+          }
+        ],
+        "sameStatementTotal": 15,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a233359.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a236569",
+    "title": "OEIS A236569: least term p of A236568 with 2n - p prime",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a236569.R1.H1",
+        "problemId": "oeis-a236569",
+        "declIds": [
+          870036
+        ],
+        "name": "OMA.R_oeis_a236569_R1.H1",
+        "file": "reductions/oeis-a236569.R1.lean",
+        "statement": "\u2200 n : \u2115, 2 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 870036,
+        "sameStatement": [
+          {
+            "node": "oeis-a209312.R1.H1",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a238643.R1.H1",
+            "problemId": "oeis-a238643"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a236569.R1.H2",
+        "problemId": "oeis-a236569",
+        "declIds": [
+          870037
+        ],
+        "name": "OMA.R_oeis_a236569_R1.H2",
+        "file": "reductions/oeis-a236569.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209254.R1.H2",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a210480.R1.H2",
+            "problemId": "oeis-a210480"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a236569.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a237130",
+    "title": "A237130: Number of ordered ways to write n = k + m with k > 0 and m > 0 such that both {3*k - 1, 3*k + 1} and {phi(m) - 1, phi(m) + 1} are twin prime pairs, where phi(.) is Euler's totient function.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a237130.R1.H1",
+        "problemId": "oeis-a237130",
+        "declIds": [
+          870057
+        ],
+        "name": "OMA.R_oeis_a237130_R1.H1",
+        "file": "reductions/oeis-a237130.R1.lean",
+        "statement": "\u2200 n : \u2115, 8 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 870057,
+        "sameStatement": [
+          {
+            "node": "oeis-a211190.R1.H1",
+            "problemId": "oeis-a211190"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "oeis-a237130.R1.H2",
+        "problemId": "oeis-a237130",
+        "declIds": [
+          870058
+        ],
+        "name": "OMA.R_oeis_a237130_R1.H2",
+        "file": "reductions/oeis-a237130.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209254.R1.H2",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a210480.R1.H2",
+            "problemId": "oeis-a210480"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a237130.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a238643",
+    "title": "A238643: Number of primes p <= n such that 2*pi(p) - (-1)^n and p*n +((-1)^n - 3)/2 are both prime, where pi(x) is the number of primes not exceeding x.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a238643.R1.H1",
+        "problemId": "oeis-a238643",
+        "declIds": [
+          870342
+        ],
+        "name": "OMA.R_oeis_a238643_R1.H1",
+        "file": "reductions/oeis-a238643.R1.lean",
+        "statement": "\u2200 n : \u2115, 2 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 870342,
+        "sameStatement": [
+          {
+            "node": "oeis-a209312.R1.H1",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a236569.R1.H1",
+            "problemId": "oeis-a236569"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a238643.R1.H2",
+        "problemId": "oeis-a238643",
+        "declIds": [
+          870343
+        ],
+        "name": "OMA.R_oeis_a238643_R1.H2",
+        "file": "reductions/oeis-a238643.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209254.R1.H2",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a210480.R1.H2",
+            "problemId": "oeis-a210480"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a238643.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a241844",
+    "title": "A241844: Number of ordered ways to write n = k + m with k > 0 and m > 0 such that L(k) + m is prime, where L(k) is the k-th Lucas number.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a241844.R1.H1",
+        "problemId": "oeis-a241844",
+        "declIds": [
+          870906
+        ],
+        "name": "OMA.R_oeis_a241844_R1.H1",
+        "file": "reductions/oeis-a241844.R1.lean",
+        "statement": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 870906,
+        "sameStatement": [
+          {
+            "node": "oeis-a209254.R1.H1",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a242748.R1.H1",
+            "problemId": "oeis-a242748"
+          },
+          {
+            "node": "oeis-a262311.R1.H1",
+            "problemId": "oeis-a262311"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "oeis-a241844.R1.H2",
+        "problemId": "oeis-a241844",
+        "declIds": [
+          870907
+        ],
+        "name": "OMA.R_oeis_a241844_R1.H2",
+        "file": "reductions/oeis-a241844.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209254.R1.H2",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a210480.R1.H2",
+            "problemId": "oeis-a210480"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a241844.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a242748",
+    "title": "A242748: Number of ordered ways to write n = k + m with 0 < k <= m such that k is a primitive root modulo prime(k) and m is a primitive root modulo prime(m).",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a242748.R1.H1",
+        "problemId": "oeis-a242748",
+        "declIds": [
+          871021
+        ],
+        "name": "OMA.R_oeis_a242748_R1.H1",
+        "file": "reductions/oeis-a242748.R1.lean",
+        "statement": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 871021,
+        "sameStatement": [
+          {
+            "node": "oeis-a209254.R1.H1",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a241844.R1.H1",
+            "problemId": "oeis-a241844"
+          },
+          {
+            "node": "oeis-a262311.R1.H1",
+            "problemId": "oeis-a262311"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "oeis-a242748.R1.H2",
+        "problemId": "oeis-a242748",
+        "declIds": [
+          871022
+        ],
+        "name": "OMA.R_oeis_a242748_R1.H2",
+        "file": "reductions/oeis-a242748.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209254.R1.H2",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a210480.R1.H2",
+            "problemId": "oeis-a210480"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a242748.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a254617",
+    "title": "A254617: Least positive integer m such that A254574(m) = n.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a254617.R1.H1",
+        "problemId": "oeis-a254617",
+        "declIds": [
+          872212
+        ],
+        "name": "OMA.R_oeis_a254617_R1.H1",
+        "file": "reductions/oeis-a254617.R1.lean",
+        "statement": "\u2200 n : \u2115, n \u2264 100 \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+        "ready": true,
+        "reuseOpenId": 872212,
+        "sameStatement": [
+          {
+            "node": "oeis-a254677.R1.H1",
+            "problemId": "oeis-a254677"
+          },
+          {
+            "node": "oeis-a254680.R1.H1",
+            "problemId": "oeis-a254680"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a254617.R1.H2",
+        "problemId": "oeis-a254617",
+        "declIds": [
+          872213
+        ],
+        "name": "OMA.R_oeis_a254617_R1.H2",
+        "file": "reductions/oeis-a254617.R1.lean",
+        "statement": "\u2200 n : \u2115, 100 < n \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a254677.R1.H2",
+            "problemId": "oeis-a254677"
+          },
+          {
+            "node": "oeis-a254680.R1.H2",
+            "problemId": "oeis-a254680"
+          },
+          {
+            "node": "oeis-a255160.R1.H2",
+            "problemId": "oeis-a255160"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a254617.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a254677",
+    "title": "A254677: Least positive integer m with A160325(m) = n.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a254677.R1.H1",
+        "problemId": "oeis-a254677",
+        "declIds": [
+          872218
+        ],
+        "name": "OMA.R_oeis_a254677_R1.H1",
+        "file": "reductions/oeis-a254677.R1.lean",
+        "statement": "\u2200 n : \u2115, n \u2264 100 \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+        "ready": true,
+        "reuseOpenId": 872218,
+        "sameStatement": [
+          {
+            "node": "oeis-a254617.R1.H1",
+            "problemId": "oeis-a254617"
+          },
+          {
+            "node": "oeis-a254680.R1.H1",
+            "problemId": "oeis-a254680"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a254677.R1.H2",
+        "problemId": "oeis-a254677",
+        "declIds": [
+          872219
+        ],
+        "name": "OMA.R_oeis_a254677_R1.H2",
+        "file": "reductions/oeis-a254677.R1.lean",
+        "statement": "\u2200 n : \u2115, 100 < n \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a254617.R1.H2",
+            "problemId": "oeis-a254617"
+          },
+          {
+            "node": "oeis-a254680.R1.H2",
+            "problemId": "oeis-a254680"
+          },
+          {
+            "node": "oeis-a255160.R1.H2",
+            "problemId": "oeis-a255160"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a254677.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a254680",
+    "title": "A254680: Least positive integer m with A254661(m) = n.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a254680.R1.H1",
+        "problemId": "oeis-a254680",
+        "declIds": [
+          872221
+        ],
+        "name": "OMA.R_oeis_a254680_R1.H1",
+        "file": "reductions/oeis-a254680.R1.lean",
+        "statement": "\u2200 n : \u2115, n \u2264 100 \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+        "ready": true,
+        "reuseOpenId": 872221,
+        "sameStatement": [
+          {
+            "node": "oeis-a254617.R1.H1",
+            "problemId": "oeis-a254617"
+          },
+          {
+            "node": "oeis-a254677.R1.H1",
+            "problemId": "oeis-a254677"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a254680.R1.H2",
+        "problemId": "oeis-a254680",
+        "declIds": [
+          872222
+        ],
+        "name": "OMA.R_oeis_a254680_R1.H2",
+        "file": "reductions/oeis-a254680.R1.lean",
+        "statement": "\u2200 n : \u2115, 100 < n \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a254617.R1.H2",
+            "problemId": "oeis-a254617"
+          },
+          {
+            "node": "oeis-a254677.R1.H2",
+            "problemId": "oeis-a254677"
+          },
+          {
+            "node": "oeis-a255160.R1.H2",
+            "problemId": "oeis-a255160"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a254680.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a256224",
+    "title": "OEIS A256224: permutation conjecture",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a256224.R1.H1",
+        "problemId": "oeis-a256224",
+        "declIds": [
+          872308
+        ],
+        "name": "OMA.R_oeis_a256224_R1.H1",
+        "file": "reductions/oeis-a256224.R1.lean",
+        "statement": "\u2200 m : \u2115, 1 \u2264 m \u2192 m \u2264 100 \u2192 \u2203 n : \u2115, 1 \u2264 n \u2227 a n = m",
+        "ready": true,
+        "reuseOpenId": 872308,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a256224.R1.H2",
+        "problemId": "oeis-a256224",
+        "declIds": [
+          872309
+        ],
+        "name": "OMA.R_oeis_a256224_R1.H2",
+        "file": "reductions/oeis-a256224.R1.lean",
+        "statement": "\u2200 m : \u2115, 100 < m \u2192 \u2203 n : \u2115, 1 \u2264 n \u2227 a n = m",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a335315.R1.H2",
+            "problemId": "oeis-a335315"
+          },
+          {
+            "node": "oeis-a392155.R1.H2",
+            "problemId": "oeis-a392155"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a256224.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a262311",
+    "title": "A262311: Number of ordered ways to write n = x^2 + y^2 + phi(z^2) (0 <= x <= y and z > 0) with y or z prime, where phi(.) is Euler's totient function given by A000010.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a262311.R1.H1",
+        "problemId": "oeis-a262311",
+        "declIds": [
+          873531
+        ],
+        "name": "OMA.R_oeis_a262311_R1.H1",
+        "file": "reductions/oeis-a262311.R1.lean",
+        "statement": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 873531,
+        "sameStatement": [
+          {
+            "node": "oeis-a209254.R1.H1",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a241844.R1.H1",
+            "problemId": "oeis-a241844"
+          },
+          {
+            "node": "oeis-a242748.R1.H1",
+            "problemId": "oeis-a242748"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "oeis-a262311.R1.H2",
+        "problemId": "oeis-a262311",
+        "declIds": [
+          873532
+        ],
+        "name": "OMA.R_oeis_a262311_R1.H2",
+        "file": "reductions/oeis-a262311.R1.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a154263.R1.H2",
+            "problemId": "oeis-a154263"
+          },
+          {
+            "node": "oeis-a209254.R1.H2",
+            "problemId": "oeis-a209254"
+          },
+          {
+            "node": "oeis-a209312.R1.H2",
+            "problemId": "oeis-a209312"
+          },
+          {
+            "node": "oeis-a209315.R1.H2",
+            "problemId": "oeis-a209315"
+          },
+          {
+            "node": "oeis-a210480.R1.H2",
+            "problemId": "oeis-a210480"
+          }
+        ],
+        "sameStatementTotal": 21,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a262311.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a269519",
+    "title": "OEIS A269519: A bound on almost all record prime gaps for 7 modulo 8",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a269519.R1.H1",
+        "problemId": "oeis-a269519",
+        "declIds": [
+          874269
+        ],
+        "name": "OMA.R_oeis_a269519_R1.H1",
+        "file": "reductions/oeis-a269519.R1.lean",
+        "statement": "{q : \u2115 | RecordEnding q}.Infinite",
+        "ready": true,
+        "reuseOpenId": 874269,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a269519.R1.H2",
+        "problemId": "oeis-a269519",
+        "declIds": [
+          874270
+        ],
+        "name": "OMA.R_oeis_a269519_R1.H2",
+        "file": "reductions/oeis-a269519.R1.lean",
+        "statement": "Filter.Tendsto (fun N : \u2115 => (goodCount N : \u211d) / N) Filter.atTop (nhds 1)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a269513.R1.H2",
+            "problemId": "oeis-a269513"
+          },
+          {
+            "node": "oeis-a269420.R1.H2",
+            "problemId": "oeis-a269420"
+          },
+          {
+            "node": "oeis-a269424.R1.H2",
+            "problemId": "oeis-a269424"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a269519.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a280472",
+    "title": "A280472: Number of ways to write n as the sum of an octagonal number (A000567), a second octagonal number (A045944), and a strict partition number (A000009).",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a280472.R1.H1",
+        "problemId": "oeis-a280472",
+        "declIds": [
+          875460
+        ],
+        "name": "OMA.R_oeis_a280472_R1.H1",
+        "file": "reductions/oeis-a280472.R1.lean",
+        "statement": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 875460,
+        "sameStatement": [
+          {
+            "node": "oeis-a275678.R1.H1",
+            "problemId": "oeis-a275678"
+          },
+          {
+            "node": "oeis-a308641.R1.H1",
+            "problemId": "oeis-a308641"
+          },
+          {
+            "node": "oeis-a308644.R1.H1",
+            "problemId": "oeis-a308644"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "oeis-a280472.R1.H2",
+        "problemId": "oeis-a280472",
+        "declIds": [
+          875461
+        ],
+        "name": "OMA.R_oeis_a280472_R1.H2",
+        "file": "reductions/oeis-a280472.R1.lean",
+        "statement": "\u2200 n : \u2115, 10000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a262985.R1.H2",
+            "problemId": "oeis-a262985"
+          },
+          {
+            "node": "oeis-a275678.R1.H2",
+            "problemId": "oeis-a275678"
+          },
+          {
+            "node": "oeis-a281543.R1.H2",
+            "problemId": "oeis-a281543"
+          },
+          {
+            "node": "oeis-a303821.R1.H2",
+            "problemId": "oeis-a303821"
+          },
+          {
+            "node": "oeis-a306460.R1.H2",
+            "problemId": "oeis-a306460"
+          }
+        ],
+        "sameStatementTotal": 9,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a280472.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a308342",
+    "title": "A308342: Number of ways to write 2*n as phi(x^2) + phi(y^2) + phi(z^2), where x,y,z are positive integers with x <= y <= z, and phi(.) is Euler's totient function (A000010).",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a308342.R1.H1",
+        "problemId": "oeis-a308342",
+        "declIds": [
+          878349
+        ],
+        "name": "OMA.R_oeis_a308342_R1.H1",
+        "file": "reductions/oeis-a308342.R1.lean",
+        "statement": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 878349,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a308342.R1.H2",
+        "problemId": "oeis-a308342",
+        "declIds": [
+          878350
+        ],
+        "name": "OMA.R_oeis_a308342_R1.H2",
+        "file": "reductions/oeis-a308342.R1.lean",
+        "statement": "\u2200 n : \u2115, 10000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a262985.R1.H2",
+            "problemId": "oeis-a262985"
+          },
+          {
+            "node": "oeis-a275678.R1.H2",
+            "problemId": "oeis-a275678"
+          },
+          {
+            "node": "oeis-a280472.R1.H2",
+            "problemId": "oeis-a280472"
+          },
+          {
+            "node": "oeis-a281543.R1.H2",
+            "problemId": "oeis-a281543"
+          },
+          {
+            "node": "oeis-a303821.R1.H2",
+            "problemId": "oeis-a303821"
+          }
+        ],
+        "sameStatementTotal": 9,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a308342.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a308641",
+    "title": "A308641: Number of ways to write n as (2^a*5^b)^2 + c*(3*c+1)/2 + d*(3*d+1)/2, where a and b are nonnegative integers, and c and d are integers with c*(3*c+1)/2 <= d*(3*d+1)/2.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a308641.R1.H1",
+        "problemId": "oeis-a308641",
+        "declIds": [
+          878429
+        ],
+        "name": "OMA.R_oeis_a308641_R1.H1",
+        "file": "reductions/oeis-a308641.R1.lean",
+        "statement": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 878429,
+        "sameStatement": [
+          {
+            "node": "oeis-a275678.R1.H1",
+            "problemId": "oeis-a275678"
+          },
+          {
+            "node": "oeis-a280472.R1.H1",
+            "problemId": "oeis-a280472"
+          },
+          {
+            "node": "oeis-a308644.R1.H1",
+            "problemId": "oeis-a308644"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "oeis-a308641.R1.H2",
+        "problemId": "oeis-a308641",
+        "declIds": [
+          878430
+        ],
+        "name": "OMA.R_oeis_a308641_R1.H2",
+        "file": "reductions/oeis-a308641.R1.lean",
+        "statement": "\u2200 n : \u2115, 10000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a262985.R1.H2",
+            "problemId": "oeis-a262985"
+          },
+          {
+            "node": "oeis-a275678.R1.H2",
+            "problemId": "oeis-a275678"
+          },
+          {
+            "node": "oeis-a280472.R1.H2",
+            "problemId": "oeis-a280472"
+          },
+          {
+            "node": "oeis-a281543.R1.H2",
+            "problemId": "oeis-a281543"
+          },
+          {
+            "node": "oeis-a303821.R1.H2",
+            "problemId": "oeis-a303821"
+          }
+        ],
+        "sameStatementTotal": 9,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a308641.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a308644",
+    "title": "A308644: Number of ways to write n as (3^a*5^b)^2 + c*(3c+1)/2 + d*(7d+1)/2, where a and b are nonnegative integers, and c and d are integers.",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a308644.R1.H1",
+        "problemId": "oeis-a308644",
+        "declIds": [
+          878432
+        ],
+        "name": "OMA.R_oeis_a308644_R1.H1",
+        "file": "reductions/oeis-a308644.R1.lean",
+        "statement": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 878432,
+        "sameStatement": [
+          {
+            "node": "oeis-a275678.R1.H1",
+            "problemId": "oeis-a275678"
+          },
+          {
+            "node": "oeis-a280472.R1.H1",
+            "problemId": "oeis-a280472"
+          },
+          {
+            "node": "oeis-a308641.R1.H1",
+            "problemId": "oeis-a308641"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "oeis-a308644.R1.H2",
+        "problemId": "oeis-a308644",
+        "declIds": [
+          878433
+        ],
+        "name": "OMA.R_oeis_a308644_R1.H2",
+        "file": "reductions/oeis-a308644.R1.lean",
+        "statement": "\u2200 n : \u2115, 10000 < n \u2192 0 < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a262985.R1.H2",
+            "problemId": "oeis-a262985"
+          },
+          {
+            "node": "oeis-a275678.R1.H2",
+            "problemId": "oeis-a275678"
+          },
+          {
+            "node": "oeis-a280472.R1.H2",
+            "problemId": "oeis-a280472"
+          },
+          {
+            "node": "oeis-a281543.R1.H2",
+            "problemId": "oeis-a281543"
+          },
+          {
+            "node": "oeis-a303821.R1.H2",
+            "problemId": "oeis-a303821"
+          }
+        ],
+        "sameStatementTotal": 9,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a308644.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a332878",
+    "title": "OEIS A332878: least unused number divisible by 1 + Omega of the previous term",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a332878.R1.H1",
+        "problemId": "oeis-a332878",
+        "declIds": [
+          880032
+        ],
+        "name": "OMA.R_oeis_a332878_R1.H1",
+        "file": "reductions/oeis-a332878.R1.lean",
+        "statement": "Set.BijOn a {n | 1 \u2264 n} {m | 1 \u2264 m}",
+        "ready": true,
+        "reuseOpenId": 880032,
+        "sameStatement": [
+          {
+            "node": "oeis-a356430.R1.H1",
+            "problemId": "oeis-a356430"
+          },
+          {
+            "node": "oeis-a357377.R2.H1",
+            "problemId": "oeis-a357377"
+          },
+          {
+            "node": "oeis-a266121",
+            "problemId": "oeis-a266121"
+          },
+          {
+            "node": "oeis-a275603",
+            "problemId": "oeis-a275603"
+          },
+          {
+            "node": "oeis-a275604",
+            "problemId": "oeis-a275604"
+          }
+        ],
+        "sameStatementTotal": 18,
+        "claim": null
+      },
+      {
+        "node": "oeis-a332878.R1.H2",
+        "problemId": "oeis-a332878",
+        "declIds": [
+          880033
+        ],
+        "name": "OMA.R_oeis_a332878_R1.H2",
+        "file": "reductions/oeis-a332878.R1.lean",
+        "statement": "(\u2200 i j : \u2115, 1 \u2264 i \u2192 1 \u2264 j \u2192 (a i).Prime \u2192 (a j).Prime \u2192 a i < a j \u2192 i < j) \u2227 (\u2200 p k : \u2115, p.Prime \u2192 2 < p \u2192 2 \u2264 k \u2192 (a k = p \u2194 a (k - 1) = 2 ^ (p - 1))) \u2227 (\u2200 p k : \u2115, p.Prime \u2192 2 < p \u2192 2 \u2264 k \u2192 a k = p \u2192 a (k + 1) = 2 * p)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a332878.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a360209",
+    "title": "OEIS A360209: sharing a factor with a(n-2) + a(n-1) but not with a(n-2)",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a360209.R1.H1",
+        "problemId": "oeis-a360209",
+        "declIds": [
+          884547
+        ],
+        "name": "OMA.R_oeis_a360209_R1.H1",
+        "file": "reductions/oeis-a360209.R1.lean",
+        "statement": "\u2200 k : \u2115, 1 \u2264 k \u2192 \u2203 n : \u2115, 1 \u2264 n \u2227 a n = k",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a364969",
+            "problemId": "oeis-a364969"
+          },
+          {
+            "node": "oeis-a386482",
+            "problemId": "oeis-a386482"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a360209.R1.H2",
+        "problemId": "oeis-a360209",
+        "declIds": [
+          884548
+        ],
+        "name": "OMA.R_oeis_a360209_R1.H2",
+        "file": "reductions/oeis-a360209.R1.lean",
+        "statement": "\u2200 k : \u2115, 0 < next (terms k) \u2227 next (terms k) \u2209 terms k",
+        "ready": true,
+        "reuseOpenId": 884548,
+        "sameStatement": [
+          {
+            "node": "oeis-a373323.R1.H2",
+            "problemId": "oeis-a373323"
+          },
+          {
+            "node": "oeis-a379441.R1.H1",
+            "problemId": "oeis-a379441"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a360209.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a373323",
+    "title": "OEIS A373323: least novel k with primorial kernel of i*j*k and an omega constraint",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a373323.R1.H1",
+        "problemId": "oeis-a373323",
+        "declIds": [
+          886200
+        ],
+        "name": "OMA.R_oeis_a373323_R1.H1",
+        "file": "reductions/oeis-a373323.R1.lean",
+        "statement": "(\u2200 m : \u2115, 1 \u2264 m \u2192 \u2203 n : \u2115, 1 \u2264 n \u2227 a n = m) \u2227 \u2200 m n : \u2115, 1 \u2264 m \u2192 m < n \u2192 (a m).Prime \u2192 (a n).Prime \u2192 a m < a n",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a373323.R1.H2",
+        "problemId": "oeis-a373323",
+        "declIds": [
+          886201
+        ],
+        "name": "OMA.R_oeis_a373323_R1.H2",
+        "file": "reductions/oeis-a373323.R1.lean",
+        "statement": "\u2200 k : \u2115, 0 < next (terms k) \u2227 next (terms k) \u2209 terms k",
+        "ready": true,
+        "reuseOpenId": 886201,
+        "sameStatement": [
+          {
+            "node": "oeis-a360209.R1.H2",
+            "problemId": "oeis-a360209"
+          },
+          {
+            "node": "oeis-a379441.R1.H1",
+            "problemId": "oeis-a379441"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a373323.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 3,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "OpenQuantumProblem35.ame_11_6_open",
+    "title": "Open Quantum Problem 35: existence of absolutely maximally entangled pure states \u2014 ame 11 6 open",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "OpenQuantumProblem35.ame_11_6_open.R1.H1",
+        "problemId": "OpenQuantumProblem35.ame_11_6_open",
+        "declIds": [
+          827532
+        ],
+        "name": "OMA.R_OpenQuantumProblem35_ame_11_6_open_R1.H1",
+        "file": "reductions/OpenQuantumProblem35.ame_11_6_open.R1.lean",
+        "statement": "\u2203 \u03c8 : StateVector 11 6, IsNormalized \u03c8 \u2227 \u2200 (a b : Config 11 6), let wt := (Finset.univ.filter fun j : Fin 11 => (a j).1 \u2260 0 \u2228 (b j).1 \u2260 0).card 1 \u2264 wt \u2192 wt \u2264 5 \u2192 \u2211 x : Config 11 6, star (\u03c8 x) * (\u220f j : Fin 11, Complex.exp (2 * Real.pi * Complex.I * (((b j).1 * (x j).1 : \u2115) : \u2102) / (6 : \u2102))) * \u03c8 (fun j => \u27e8((x j).1 + (a j).1) % 6, Nat.mod_lt _ (by decide)\u27e9) = 0",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "OpenQuantumProblem35.ame_11_6_open.R1.H2",
+        "problemId": "OpenQuantumProblem35.ame_11_6_open",
+        "declIds": [
+          827533
+        ],
+        "name": "OMA.R_OpenQuantumProblem35_ame_11_6_open_R1.H2",
+        "file": "reductions/OpenQuantumProblem35.ame_11_6_open.R1.lean",
+        "statement": "\u2200 (n d m : \u2115) (hd : 2 \u2264 d) (hm : m \u2264 n) (\u03c8 : StateVector n d), IsNormalized \u03c8 \u2192 (\u2200 (a b : Config m d), (\u2203 i : Fin m, (a i).1 \u2260 0 \u2228 (b i).1 \u2260 0) \u2192 \u2211 x : Config n d, star (\u03c8 x) * (\u220f i : Fin m, Complex.exp (2 * Real.pi * Complex.I * (((b i).1 * (x (leftIndex hm i)).1 : \u2115) : \u2102) / (d : \u2102))) * \u03c8 (fun j => if hj : j.1 < m then \u27e8((x j).1 + (a \u27e8j.1, hj\u27e9).1) % d, Nat.mod_lt _ (by omega)\u27e9 else x j) = 0) \u2192 HasMaximallyMixedFirstReduction (n := n) (d := d) m hm \u03c8",
+        "ready": true,
+        "reuseOpenId": 827533,
+        "sameStatement": [
+          {
+            "node": "OpenQuantumProblem35.ame_8_6_open.R1.H2",
+            "problemId": "OpenQuantumProblem35.ame_8_6_open"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      }
+    ],
+    "via": [
+      "OpenQuantumProblem35.ame_11_6_open.R1"
+    ],
+    "activity": 1,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 2,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "OpenQuantumProblem35.ame_8_6_open",
+    "title": "Open Quantum Problem 35: existence of absolutely maximally entangled pure states \u2014 ame 8 6 open",
+    "openNeeded": 1,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "OpenQuantumProblem35.ame_8_6_open.R1.H1",
+        "problemId": "OpenQuantumProblem35.ame_8_6_open",
+        "declIds": [
+          827572
+        ],
+        "name": "OMA.R_OpenQuantumProblem35_ame_8_6_open_R1.H1",
+        "file": "reductions/OpenQuantumProblem35.ame_8_6_open.R1.lean",
+        "statement": "\u2203 \u03c8 : StateVector 8 6, IsNormalized \u03c8 \u2227 \u2200 (a b : Config 8 6), let wt := (Finset.univ.filter fun j : Fin 8 => (a j).1 \u2260 0 \u2228 (b j).1 \u2260 0).card 1 \u2264 wt \u2192 wt \u2264 4 \u2192 \u2211 x : Config 8 6, star (\u03c8 x) * (\u220f j : Fin 8, Complex.exp (2 * Real.pi * Complex.I * (((b j).1 * (x j).1 : \u2115) : \u2102) / (6 : \u2102))) * \u03c8 (fun j => \u27e8((x j).1 + (a j).1) % 6, Nat.mod_lt _ (by decide)\u27e9) = 0",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "OpenQuantumProblem35.ame_8_6_open.R1.H2",
+        "problemId": "OpenQuantumProblem35.ame_8_6_open",
+        "declIds": [
+          827573
+        ],
+        "name": "OMA.R_OpenQuantumProblem35_ame_8_6_open_R1.H2",
+        "file": "reductions/OpenQuantumProblem35.ame_8_6_open.R1.lean",
+        "statement": "\u2200 (n d m : \u2115) (hd : 2 \u2264 d) (hm : m \u2264 n) (\u03c8 : StateVector n d), IsNormalized \u03c8 \u2192 (\u2200 (a b : Config m d), (\u2203 i : Fin m, (a i).1 \u2260 0 \u2228 (b i).1 \u2260 0) \u2192 \u2211 x : Config n d, star (\u03c8 x) * (\u220f i : Fin m, Complex.exp (2 * Real.pi * Complex.I * (((b i).1 * (x (leftIndex hm i)).1 : \u2115) : \u2102) / (d : \u2102))) * \u03c8 (fun j => if hj : j.1 < m then \u27e8((x j).1 + (a \u27e8j.1, hj\u27e9).1) % d, Nat.mod_lt _ (by omega)\u27e9 else x j) = 0) \u2192 HasMaximallyMixedFirstReduction (n := n) (d := d) m hm \u03c8",
+        "ready": true,
+        "reuseOpenId": 827573,
+        "sameStatement": [
+          {
+            "node": "OpenQuantumProblem35.ame_11_6_open.R1.H2",
+            "problemId": "OpenQuantumProblem35.ame_11_6_open"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      }
+    ],
+    "via": [
+      "OpenQuantumProblem35.ame_8_6_open.R1"
+    ],
+    "activity": 1,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 2,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "arxiv-2608.04760",
+    "title": "arxiv-2608.04760",
+    "openNeeded": 2,
+    "ready": 2,
+    "leaves": [
+      {
+        "node": "arxiv-2608.04760.R2.H1",
+        "problemId": "arxiv-2608.04760",
+        "declIds": [
+          840686
+        ],
+        "name": "OMA.R_arxiv_2608_04760_R2.H1",
+        "file": "reductions/arxiv-2608.04760.R2.lean",
+        "statement": "\u2200 (A : Finset \u2115) (l : \u2115), 7 < A.card \u2192 0 \u2208 A \u2192 l \u2208 A \u2192 (\u2200 a \u2208 A, a \u2264 l) \u2192 A.gcd id = 1 \u2192 2 * A.card \u2264 l + 2 \u2192 (\u2200 a \u2208 A, a \u2260 l \u2192 a + 4 < 2 * A.card) \u2192 3 * A.card - 7 \u2264 (OMA.S_arxiv_2608_04760.restrictedSumset A).card",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1.H3.R1.H1",
+        "problemId": "arxiv-2608.04760",
+        "declIds": [
+          1096210
+        ],
+        "name": "OMA.R_arxiv_2608_04760_R2_H2_R2_H4_R1_H2_R1_H3_R1.H1",
+        "file": "reductions/arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1.H3.R1.lean",
+        "statement": "\u2200 a : \u2115 \u2192 \u2115, StrictMonoOn a (Set.Iio 8) \u2192 a 0 = 0 \u2192 (Finset.range 8).gcd a = 1 \u2192 14 \u2264 a 7 \u2192 ((\u00ac (a 1 + a 2 = a 3) \u2227 \u00ac (a 1 + a 3 = a 5) \u2227 \u00ac (a 1 + a 4 = a 7)) \u2228 (\u00ac (a 1 + a 2 = a 3) \u2227 a 1 + a 3 = a 5 \u2227 \u00ac (a 1 + a 4 = a 7)) \u2228 (\u00ac (a 1 + a 2 = a 3) \u2227 \u00ac (a 1 + a 3 = a 5) \u2227 a 1 + a 4 = a 7) \u2228 (a 1 + a 2 = a 3 \u2227 a 1 + a 4 = a 7)) \u2192 17 \u2264 (restrictedSumset ((Finset.range 8).image a)).card",
+        "ready": true,
+        "reuseOpenId": 1096210,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1.H3.R1.H4",
+        "problemId": "arxiv-2608.04760",
+        "declIds": [
+          1096213
+        ],
+        "name": "OMA.R_arxiv_2608_04760_R2_H2_R2_H4_R1_H2_R1_H3_R1.H4",
+        "file": "reductions/arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1.H3.R1.lean",
+        "statement": "\u2200 a : \u2115 \u2192 \u2115, StrictMonoOn a (Set.Iio 9) \u2192 a 0 = 0 \u2192 (Finset.range 9).gcd a = 1 \u2192 16 \u2264 a 8 \u2192 ((a 1 + a 2 = a 3 \u2227 \u00ac (a 1 + a 3 = a 4) \u2227 a 1 + a 4 = a 5 \u2227 a 1 + a 6 = a 7)) \u2192 20 \u2264 (restrictedSumset ((Finset.range 9).image a)).card",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "arxiv-2402.01471.R3.H4.R1.H2.R1.H3.R1.H4",
+            "problemId": "arxiv-2402.01471"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1.H4.R1.H2",
+        "problemId": "arxiv-2608.04760",
+        "declIds": [
+          1096216
+        ],
+        "name": "OMA.R_arxiv_2608_04760_R2_H2_R2_H4_R1_H2_R1_H4_R1.H2",
+        "file": "reductions/arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1.H4.R1.lean",
+        "statement": "\u2200 a : \u2115 \u2192 \u2115, StrictMonoOn a (Set.Iio 9) \u2192 a 0 = 0 \u2192 (Finset.range 9).gcd a = 1 \u2192 16 \u2264 a 8 \u2192 ((a 1 + a 2 = a 3 \u2227 \u00ac (a 1 + a 3 = a 4) \u2227 \u00ac (a 1 + a 4 = a 5) \u2227 a 1 + a 6 = a 7)) \u2192 20 \u2264 (restrictedSumset ((Finset.range 9).image a)).card",
+        "ready": true,
+        "reuseOpenId": 1096216,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "arxiv-2608.04760.R2",
+      "arxiv-2608.04760.R2.H2.R2",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H1.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H1.R1.H2.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H1.R1.H3.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H1.R1.H4.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H1.R1.H4.R1.H1.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1.H3.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H2.R1.H4.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H3.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H3.R1.H3.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H3.R1.H4.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H4.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H4.R1.H3.R1",
+      "arxiv-2608.04760.R2.H2.R2.H4.R1.H4.R1.H4.R1"
+    ],
+    "activity": 58,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 21,
+      "solved": 40,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "RiemannHypothesis.lagarias_criterion_rhs",
+    "title": "RiemannHypothesis",
+    "openNeeded": 2,
+    "ready": 2,
+    "leaves": [
+      {
+        "node": "RiemannHypothesis.lagarias_criterion_rhs.R1.H1",
+        "problemId": "RiemannHypothesis.lagarias_criterion_rhs",
+        "declIds": [
+          830467
+        ],
+        "name": "OMA.R_RiemannHypothesis_lagarias_criterion_rhs_R1.H1",
+        "file": "reductions/RiemannHypothesis.lagarias_criterion_rhs.R1.lean",
+        "statement": "RiemannHypothesis",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "DensityHypothesis.density_hypothesis_zeta_zeros.R1.H1",
+            "problemId": "DensityHypothesis.density_hypothesis_zeta_zeros"
+          },
+          {
+            "node": "Erdos233.erdos_233.variants.upper_bound_unconditional.R1.H1",
+            "problemId": "Erdos233.erdos_233.variants.upper_bound_unconditional"
+          },
+          {
+            "node": "Erdos462.erdos_462.R1.H1",
+            "problemId": "Erdos462.erdos_462"
+          },
+          {
+            "node": "Mills.mem_Ioo.R1.H1",
+            "problemId": "Mills.mem_Ioo"
+          },
+          {
+            "node": "OeisA38098.conjecture1.R1.H1",
+            "problemId": "OeisA38098.conjecture1"
+          }
+        ],
+        "sameStatementTotal": 11,
+        "claim": null
+      },
+      {
+        "node": "RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H1",
+        "problemId": "RiemannHypothesis.lagarias_criterion_rhs",
+        "declIds": [
+          830451
+        ],
+        "name": "OMA.R_RiemannHypothesis_lagarias_criterion_rhs_R1_H2_R1.H1",
+        "file": "reductions/RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.lean",
+        "statement": "\u2200 n : \u2115, n \u2260 0 \u2192 n \u2264 5040 \u2192 (\u03c3 1 n * 55440) ^ 28 * 55440 < (\u03c3 1 55440 * n) ^ 28 * n",
+        "ready": true,
+        "reuseOpenId": 830451,
+        "sameStatement": [
+          {
+            "node": "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H2",
+            "problemId": "RiemannHypothesis.lagarias_criterion"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H2",
+        "problemId": "RiemannHypothesis.lagarias_criterion_rhs",
+        "declIds": [
+          830452
+        ],
+        "name": "OMA.R_RiemannHypothesis_lagarias_criterion_rhs_R1_H2_R1.H2",
+        "file": "reductions/RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.lean",
+        "statement": "\u2200 n : \u2115, 5040 < n \u2192 n < 131072 \u2192 4 \u2264 n.primeFactors.card \u2192 (\u03c3 1 n : \u211d) < exp eulerMascheroniConstant * n * log (log n)",
+        "ready": true,
+        "reuseOpenId": 830452,
+        "sameStatement": [
+          {
+            "node": "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H3",
+            "problemId": "RiemannHypothesis.lagarias_criterion"
+          },
+          {
+            "node": "RiemannHypothesis.robin_criterion.R1.H1.R2.H2",
+            "problemId": "RiemannHypothesis.robin_criterion"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H3",
+        "problemId": "RiemannHypothesis.lagarias_criterion_rhs",
+        "declIds": [
+          830453
+        ],
+        "name": "OMA.R_RiemannHypothesis_lagarias_criterion_rhs_R1_H2_R1.H3",
+        "file": "reductions/RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.lean",
+        "statement": "RiemannHypothesis \u2192 \u2200 m : \u2115, 5040 < m \u2192 4 \u2264 m.primeFactors.card \u2192 (\u2203 e : \u211d, 0 < e \u2227 e \u2264 (1 : \u211d) / 28 \u2227 \u2200 k : \u2115, 0 < k \u2192 (\u03c3 1 k : \u211d) / k / (k : \u211d) ^ e \u2264 (\u03c3 1 m : \u211d) / m / (m : \u211d) ^ e) \u2192 (\u03c3 1 m : \u211d) < exp eulerMascheroniConstant * m * log (log m)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4",
+            "problemId": "RiemannHypothesis.lagarias_criterion"
+          },
+          {
+            "node": "RiemannHypothesis.robin_criterion.R1.H1.R2.H3",
+            "problemId": "RiemannHypothesis.robin_criterion"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "RiemannHypothesis.lagarias_criterion_rhs.R1",
+      "RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 5,
+      "solved": 1,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "RiemannHypothesis.robin_criterion",
+    "title": "Robin's Criterion",
+    "openNeeded": 2,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "RiemannHypothesis.robin_criterion.R1.H1.R2.H2",
+        "problemId": "RiemannHypothesis.robin_criterion",
+        "declIds": [
+          830511
+        ],
+        "name": "OMA.R_RiemannHypothesis_robin_criterion_R1_H1_R2.H2",
+        "file": "reductions/RiemannHypothesis.robin_criterion.R1.H1.R2.lean",
+        "statement": "\u2200 n : \u2115, 5040 < n \u2192 n < 131072 \u2192 4 \u2264 n.primeFactors.card \u2192 (\u03c3 1 n : \u211d) < exp eulerMascheroniConstant * n * log (log n)",
+        "ready": true,
+        "reuseOpenId": 830511,
+        "sameStatement": [
+          {
+            "node": "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H3",
+            "problemId": "RiemannHypothesis.lagarias_criterion"
+          },
+          {
+            "node": "RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H2",
+            "problemId": "RiemannHypothesis.lagarias_criterion_rhs"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "RiemannHypothesis.robin_criterion.R1.H1.R2.H3",
+        "problemId": "RiemannHypothesis.robin_criterion",
+        "declIds": [
+          830512
+        ],
+        "name": "OMA.R_RiemannHypothesis_robin_criterion_R1_H1_R2.H3",
+        "file": "reductions/RiemannHypothesis.robin_criterion.R1.H1.R2.lean",
+        "statement": "RiemannHypothesis \u2192 \u2200 m : \u2115, 5040 < m \u2192 4 \u2264 m.primeFactors.card \u2192 (\u2203 e : \u211d, 0 < e \u2227 e \u2264 (1 : \u211d) / 28 \u2227 \u2200 k : \u2115, 0 < k \u2192 (\u03c3 1 k : \u211d) / k / (k : \u211d) ^ e \u2264 (\u03c3 1 m : \u211d) / m / (m : \u211d) ^ e) \u2192 (\u03c3 1 m : \u211d) < exp eulerMascheroniConstant * m * log (log m)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4",
+            "problemId": "RiemannHypothesis.lagarias_criterion"
+          },
+          {
+            "node": "RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H3",
+            "problemId": "RiemannHypothesis.lagarias_criterion_rhs"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "RiemannHypothesis.robin_criterion.R1.H2",
+        "problemId": "RiemannHypothesis.robin_criterion",
+        "declIds": [
+          830527
+        ],
+        "name": "OMA.R_RiemannHypothesis_robin_criterion_R1.H2",
+        "file": "reductions/RiemannHypothesis.robin_criterion.R1.lean",
+        "statement": "(\u2200 n > 5040, \u03c3 1 n < (exp eulerMascheroniConstant) * n * log (log n)) \u2192 RiemannHypothesis",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "RiemannHypothesis.robin_criterion.R1",
+      "RiemannHypothesis.robin_criterion.R1.H1.R2"
+    ],
+    "activity": 13,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 9,
+      "solved": 7,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Constant14.c14_le_748",
+    "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable \u2014 c14 le 748",
+    "openNeeded": 2,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Constant14.c14_le_748.R1.H1.R1.H1.R1.H1.R1.H1",
+        "problemId": "Constant14.c14_le_748",
+        "declIds": [
+          696263
+        ],
+        "name": "OMA.R_Constant14_c14_le_748_R1_H1_R1_H1_R1_H1_R1.H1",
+        "file": "reductions/Constant14.c14_le_748.R1.H1.R1.H1.R1.H1.R1.lean",
+        "statement": "let ev (V : Type) (m : V \u2192 V \u2192 Prop) {n : \u2115} (e : Fin n \u2192 V) (\u03c6 : SetTheorySemisentence n) : Prop := let tv {k} (e : Fin k \u2192 V) : Semiterm \u2112\u209b\u2091\u209c Empty k \u2192 V := @Semiterm.rec \u2112\u209b\u2091\u209c Empty k (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) let rl {k j} (r : Language.Set.Rel j) (v : Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) (e : Fin k \u2192 V) : Prop := @Language.Set.Rel.rec (fun j _ => (Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) \u2192 Prop) (fun w => tv e (w 0) = tv e (w 1)) (fun w => m (tv e (w 0)) (tv e (w 1))) j r v @Semiformula.rec \u2112\u209b\u2091\u209c Empty (fun k _ => (Fin k \u2192 V) \u2192 Prop) (fun _ => True) (fun _ => False) (fun r v e => rl r v e) (fun r v e => \u00ac rl r v e) (fun _ _ a b e => a e \u2227 b e) (fun _ _ a b e => a e \u2228 b e) (fun _ a e => \u2200 d, a (d :> e)) (fun _ a e => \u2203 d, a (d :> e)) n \u03c6 e \u2203 \u03c6Op : SetTheorySemisentence 4, \u2200 (V : Type) (m : V \u2192 V \u2192 Prop), (\u2200 \u03c8 \u2208 \ud835\udded\ud835\uddd9, ev V m Fin.elim0 \u03c8) \u2192 let tr (X : V) := \u2200 u v, m v X \u2192 m u v \u2192 m u X let lt (R a b : V) := \u2203 q, m q R \u2227 ev V m ![q, a, b] kpair.dfn let wo (X R : V) := (\u2200 q, m",
+        "ready": true,
+        "reuseOpenId": 696263,
+        "sameStatement": [
+          {
+            "node": "Constant14.c14_le_20.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_20"
+          },
+          {
+            "node": "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_432"
+          },
+          {
+            "node": "Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_upper_bound_improved"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "Constant14.c14_le_748.R1.H3.R1.H1",
+        "problemId": "Constant14.c14_le_748",
+        "declIds": [
+          696482
+        ],
+        "name": "OMA.R_Constant14_c14_le_748_R1_H3_R1.H1",
+        "file": "reductions/Constant14.c14_le_748.R1.H3.R1.lean",
+        "statement": "\u2203 (M\u2080 : BusyBeaver.Machine (Fin 2) (Fin 230)) (P : SetTheorySentence \u2192 SetTheorySentence), (M\u2080.IsHalting \u2192 Entailment.Provable \ud835\udded\ud835\uddd9 \u22a5) \u2227 (\u2200 \u03c6, Entailment.Provable \ud835\udded\ud835\uddd9 \u03c6 \u2192 Entailment.Provable \ud835\udded\ud835\uddd9 (P \u03c6)) \u2227 (\u2200 \u03c6 \u03c8, Entailment.Provable \ud835\udded\ud835\uddd9 (P (\u03c6 \ud83e\udc52 \u03c8) \ud83e\udc52 (P \u03c6 \ud83e\udc52 P \u03c8))) \u2227 (\u2200 \u03c6, Entailment.Provable \ud835\udded\ud835\uddd9 (P \u03c6 \ud83e\udc52 P (P \u03c6))) \u2227 (\u2200 \u03c8, \u2203 L, Entailment.Provable \ud835\udded\ud835\uddd9 (L \ud83e\udc58 (P L \ud83e\udc52 \u03c8))) \u2227 Entailment.Provable \ud835\udded\ud835\uddd9 (P \u22a5 \ud83e\udc52 Constant14.halts M\u2080)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "Constant14.c14_le_432.R1.H3.R1.H1",
+            "problemId": "Constant14.c14_le_432"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "Constant14.c14_le_748.R1.H3.R1.H2",
+        "problemId": "Constant14.c14_le_748",
+        "declIds": [
+          696483
+        ],
+        "name": "OMA.R_Constant14_c14_le_748_R1_H3_R1.H2",
+        "file": "reductions/Constant14.c14_le_748.R1.H3.R1.lean",
+        "statement": "\u2200 (k N : \u2115) [NeZero k] [NeZero N] (hk : k \u2264 N) (M\u2080 : BusyBeaver.Machine (Fin 2) (Fin k)), Entailment.Provable \ud835\udded\ud835\uddd9 (Constant14.halts M\u2080 \ud83e\udc52 Constant14.halts (fun (q : Fin N) (s : Fin 2) => if h : q.val < k then (M\u2080 \u27e8q.val, h\u27e9 s).map (fun p => (p.1.map (Fin.castLE hk), p.2)) else none))",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "Constant14.c14_le_432.R1.H3.R1.H2",
+            "problemId": "Constant14.c14_le_432"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Constant14.c14_le_748.R1",
+      "Constant14.c14_le_748.R1.H1.R1",
+      "Constant14.c14_le_748.R1.H1.R1.H1.R1",
+      "Constant14.c14_le_748.R1.H1.R1.H1.R1.H1.R1",
+      "Constant14.c14_le_748.R1.H3.R1"
+    ],
+    "activity": 10,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 10,
+      "solved": 4,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "Constant14.c14_le_432",
+    "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable \u2014 c14 le 432",
+    "openNeeded": 2,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1.R1.H1",
+        "problemId": "Constant14.c14_le_432",
+        "declIds": [
+          695972
+        ],
+        "name": "OMA.R_Constant14_c14_le_432_R1_H1_R1_H1_R1_H1_R1.H1",
+        "file": "reductions/Constant14.c14_le_432.R1.H1.R1.H1.R1.H1.R1.lean",
+        "statement": "let ev (V : Type) (m : V \u2192 V \u2192 Prop) {n : \u2115} (e : Fin n \u2192 V) (\u03c6 : SetTheorySemisentence n) : Prop := let tv {k} (e : Fin k \u2192 V) : Semiterm \u2112\u209b\u2091\u209c Empty k \u2192 V := @Semiterm.rec \u2112\u209b\u2091\u209c Empty k (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) let rl {k j} (r : Language.Set.Rel j) (v : Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) (e : Fin k \u2192 V) : Prop := @Language.Set.Rel.rec (fun j _ => (Fin j \u2192 Semiterm \u2112\u209b\u2091\u209c Empty k) \u2192 Prop) (fun w => tv e (w 0) = tv e (w 1)) (fun w => m (tv e (w 0)) (tv e (w 1))) j r v @Semiformula.rec \u2112\u209b\u2091\u209c Empty (fun k _ => (Fin k \u2192 V) \u2192 Prop) (fun _ => True) (fun _ => False) (fun r v e => rl r v e) (fun r v e => \u00ac rl r v e) (fun _ _ a b e => a e \u2227 b e) (fun _ _ a b e => a e \u2228 b e) (fun _ a e => \u2200 d, a (d :> e)) (fun _ a e => \u2203 d, a (d :> e)) n \u03c6 e \u2203 \u03c6Op : SetTheorySemisentence 4, \u2200 (V : Type) (m : V \u2192 V \u2192 Prop), (\u2200 \u03c8 \u2208 \ud835\udded\ud835\uddd9, ev V m Fin.elim0 \u03c8) \u2192 let tr (X : V) := \u2200 u v, m v X \u2192 m u v \u2192 m u X let lt (R a b : V) := \u2203 q, m q R \u2227 ev V m ![q, a, b] kpair.dfn let wo (X R : V) := (\u2200 q, m",
+        "ready": true,
+        "reuseOpenId": 695972,
+        "sameStatement": [
+          {
+            "node": "Constant14.c14_le_20.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_20"
+          },
+          {
+            "node": "Constant14.c14_le_748.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_le_748"
+          },
+          {
+            "node": "Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1.H1.R1.H1",
+            "problemId": "Constant14.c14_upper_bound_improved"
+          }
+        ],
+        "sameStatementTotal": 3,
+        "claim": null
+      },
+      {
+        "node": "Constant14.c14_le_432.R1.H3.R1.H1",
+        "problemId": "Constant14.c14_le_432",
+        "declIds": [
+          696191
+        ],
+        "name": "OMA.R_Constant14_c14_le_432_R1_H3_R1.H1",
+        "file": "reductions/Constant14.c14_le_432.R1.H3.R1.lean",
+        "statement": "\u2203 (M\u2080 : BusyBeaver.Machine (Fin 2) (Fin 230)) (P : SetTheorySentence \u2192 SetTheorySentence), (M\u2080.IsHalting \u2192 Entailment.Provable \ud835\udded\ud835\uddd9 \u22a5) \u2227 (\u2200 \u03c6, Entailment.Provable \ud835\udded\ud835\uddd9 \u03c6 \u2192 Entailment.Provable \ud835\udded\ud835\uddd9 (P \u03c6)) \u2227 (\u2200 \u03c6 \u03c8, Entailment.Provable \ud835\udded\ud835\uddd9 (P (\u03c6 \ud83e\udc52 \u03c8) \ud83e\udc52 (P \u03c6 \ud83e\udc52 P \u03c8))) \u2227 (\u2200 \u03c6, Entailment.Provable \ud835\udded\ud835\uddd9 (P \u03c6 \ud83e\udc52 P (P \u03c6))) \u2227 (\u2200 \u03c8, \u2203 L, Entailment.Provable \ud835\udded\ud835\uddd9 (L \ud83e\udc58 (P L \ud83e\udc52 \u03c8))) \u2227 Entailment.Provable \ud835\udded\ud835\uddd9 (P \u22a5 \ud83e\udc52 Constant14.halts M\u2080)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "Constant14.c14_le_748.R1.H3.R1.H1",
+            "problemId": "Constant14.c14_le_748"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "Constant14.c14_le_432.R1.H3.R1.H2",
+        "problemId": "Constant14.c14_le_432",
+        "declIds": [
+          696192
+        ],
+        "name": "OMA.R_Constant14_c14_le_432_R1_H3_R1.H2",
+        "file": "reductions/Constant14.c14_le_432.R1.H3.R1.lean",
+        "statement": "\u2200 (k N : \u2115) [NeZero k] [NeZero N] (hk : k \u2264 N) (M\u2080 : BusyBeaver.Machine (Fin 2) (Fin k)), Entailment.Provable \ud835\udded\ud835\uddd9 (Constant14.halts M\u2080 \ud83e\udc52 Constant14.halts (fun (q : Fin N) (s : Fin 2) => if h : q.val < k then (M\u2080 \u27e8q.val, h\u27e9 s).map (fun p => (p.1.map (Fin.castLE hk), p.2)) else none))",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "Constant14.c14_le_748.R1.H3.R1.H2",
+            "problemId": "Constant14.c14_le_748"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      }
+    ],
+    "via": [
+      "Constant14.c14_le_432.R1",
+      "Constant14.c14_le_432.R1.H1.R1",
+      "Constant14.c14_le_432.R1.H1.R1.H1.R1",
+      "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1.R1",
+      "Constant14.c14_le_432.R1.H3.R1"
+    ],
+    "activity": 9,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 7,
+      "solved": 4,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a209312",
+    "title": "A209312: Number of practical numbers p<n with n-p and n+p both prime or both practical.",
+    "openNeeded": 2,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a209312.R1.H1",
+        "problemId": "oeis-a209312",
+        "declIds": [
+          867059
+        ],
+        "name": "OMA.R_oeis_a209312_R1.H1",
+        "file": "reductions/oeis-a209312.R1.lean",
+        "statement": "\u2200 n : \u2115, 2 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+        "ready": true,
+        "reuseOpenId": 867059,
+        "sameStatement": [
+          {
+            "node": "oeis-a236569.R1.H1",
+            "problemId": "oeis-a236569"
+          },
+          {
+            "node": "oeis-a238643.R1.H1",
+            "problemId": "oeis-a238643"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a209312.R1.H2.R2.H1",
+        "problemId": "oeis-a209312",
+        "declIds": [
+          867056
+        ],
+        "name": "OMA.R_oeis_a209312_R1_H2_R2.H1",
+        "file": "reductions/oeis-a209312.R1.H2.R2.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 Odd n \u2192 \u00ac (Practical (n - 1) \u2227 Practical (n + 1)) \u2192 \u2203 p : \u2115, Practical p \u2227 Even p \u2227 p < n \u2227 (n - p).Prime \u2227 (n + p).Prime",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a209312.R1.H2.R2.H2",
+        "problemId": "oeis-a209312",
+        "declIds": [
+          867057
+        ],
+        "name": "OMA.R_oeis_a209312_R1_H2_R2.H2",
+        "file": "reductions/oeis-a209312.R1.H2.R2.lean",
+        "statement": "\u2200 n : \u2115, 3000 < n \u2192 Even n \u2192 \u00ac (\u2203 m t : \u2115, Practical m \u2227 2 \u2264 t \u2227 t \u2264 \u2211 d \u2208 m.divisors, d \u2227 n = m * t) \u2192 \u00ac ((n - 1).Prime \u2227 (n + 1).Prime) \u2192 \u2203 p : \u2115, Practical p \u2227 Even p \u2227 p < n \u2227 Practical (n - p) \u2227 Practical (n + p)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a209312.R1",
+      "oeis-a209312.R1.H2.R2"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 5,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a094739",
+    "title": "OEIS A094739: numbers with a unique partition into three squares, not divisible by 4",
+    "openNeeded": 2,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a094739.R1.H1",
+        "problemId": "oeis-a094739",
+        "declIds": [
+          861561
+        ],
+        "name": "OMA.R_oeis_a094739_R1.H1",
+        "file": "reductions/oeis-a094739.R1.lean",
+        "statement": "\u2200 n : \u2115, (\u2200 a b : \u2115, n \u2260 4 ^ a * (8 * b + 7)) \u2192 \u2203 x y z : \u2115, x ^ 2 + y ^ 2 + z ^ 2 = n",
+        "ready": true,
+        "reuseOpenId": 861561,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a094739.R1.H2",
+        "problemId": "oeis-a094739",
+        "declIds": [
+          861562
+        ],
+        "name": "OMA.R_oeis_a094739_R1.H2",
+        "file": "reductions/oeis-a094739.R1.lean",
+        "statement": "\u2200 p k x y z : \u2115, p.Prime \u2192 p \u2260 2 \u2192 0 < k \u2192 x ^ 2 + y ^ 2 + z ^ 2 = k \u2192 \u2203 u v w : \u2115, u ^ 2 + v ^ 2 + w ^ 2 = p ^ 2 * k \u2227 \u00ac (p \u2223 u \u2227 p \u2223 v \u2227 p \u2223 w)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a094739.R1.H3",
+        "problemId": "oeis-a094739",
+        "declIds": [
+          861563
+        ],
+        "name": "OMA.R_oeis_a094739_R1.H3",
+        "file": "reductions/oeis-a094739.R1.lean",
+        "statement": "\u2200 m : \u2115, Squarefree m \u2192 427 < m \u2192 m % 8 \u2260 7 \u2192 \u2203 a b c a' b' c' : \u2115, a \u2264 b \u2227 b \u2264 c \u2227 a ^ 2 + b ^ 2 + c ^ 2 = m \u2227 a' \u2264 b' \u2227 b' \u2264 c' \u2227 a' ^ 2 + b' ^ 2 + c' ^ 2 = m \u2227 (a, b, c) \u2260 (a', b', c')",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a094739.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 4,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a379441",
+    "title": "OEIS A379441: smallest unused number sharing a factor, with prime exponents differing by one",
+    "openNeeded": 2,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a379441.R1.H1",
+        "problemId": "oeis-a379441",
+        "declIds": [
+          887775
+        ],
+        "name": "OMA.R_oeis_a379441_R1.H1",
+        "file": "reductions/oeis-a379441.R1.lean",
+        "statement": "\u2200 k : \u2115, 0 < next (terms k) \u2227 next (terms k) \u2209 terms k",
+        "ready": true,
+        "reuseOpenId": 887775,
+        "sameStatement": [
+          {
+            "node": "oeis-a360209.R1.H2",
+            "problemId": "oeis-a360209"
+          },
+          {
+            "node": "oeis-a373323.R1.H2",
+            "problemId": "oeis-a373323"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      },
+      {
+        "node": "oeis-a379441.R1.H2",
+        "problemId": "oeis-a379441",
+        "declIds": [
+          887776
+        ],
+        "name": "OMA.R_oeis_a379441_R1.H2",
+        "file": "reductions/oeis-a379441.R1.lean",
+        "statement": "\u2200 n : \u2115, 1 \u2264 n \u2192 (a n).Prime \u2192 2 < a n \u2192 a (n - 1) = a n ^ 2 \u2227 a (n + 1) = 2 * a n ^ 2",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a379441.R1.H3",
+        "problemId": "oeis-a379441",
+        "declIds": [
+          887777
+        ],
+        "name": "OMA.R_oeis_a379441_R1.H3",
+        "file": "reductions/oeis-a379441.R1.lean",
+        "statement": "\u2200 m : \u2115, 1 \u2264 m \u2192 \u2203 n : \u2115, 1 \u2264 n \u2227 a n = m",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a266121.R1.H2",
+            "problemId": "oeis-a266121"
+          },
+          {
+            "node": "oeis-a303462.R1.H2",
+            "problemId": "oeis-a303462"
+          },
+          {
+            "node": "oeis-a352968.R1.H2",
+            "problemId": "oeis-a352968"
+          },
+          {
+            "node": "oeis-a359256.R1.H2",
+            "problemId": "oeis-a359256"
+          },
+          {
+            "node": "oeis-a362855.R1.H2",
+            "problemId": "oeis-a362855"
+          }
+        ],
+        "sameStatementTotal": 13,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a379441.R1"
+    ],
+    "activity": 2,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 4,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "AlspachConjecture.alspach_conjecture",
+    "title": "Alspach's conjecture (1981), proved by Bryant, Horsley and Pettersson (2014).",
+    "openNeeded": 3,
+    "ready": 4,
+    "leaves": [
+      {
+        "node": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H3",
+        "problemId": "AlspachConjecture.alspach_conjecture",
+        "declIds": [
+          688252
+        ],
+        "name": "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H3_R1_H2_R1_H3_R1_H1_R1.H3",
+        "file": "reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.lean",
+        "statement": "\u2200 (n : \u2115), Even n \u2192 16 \u2264 n \u2192 \u2200 [NeZero n], let G := fun w : \u2115 => circulantGraph (G := Fin n) {d | d.val \u2208 (if w=5 \u2228 w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)} let R := fun (g : SimpleGraph (Fin n)) (m : Multiset \u2115) => \u2203 C : Multiset (Cycle g), IsCycleDecomposition g C \u2227 lengths C=m let r := Multiset.replicate (\u03b1 := \u2115) \u2200 (w x y z l : \u2115) (E : Multiset \u2115), (17\u2264n \u2227 l=1) \u2192 3 \u2264 w \u2227 w \u2264 3 \u2192 2*w+1 \u2264 n \u2192 (w=7 \u2192 20 \u2264 n) \u2192 (l=0 \u2228 w=3 \u2227 l=1) \u2192 E.card \u2264 1 \u2192 (\u2200 k\u2208E, 6 \u2264 k \u2227 k<n) \u2192 (w=5 \u2192 E=0 \u2192 x%10\u22605 \u2228 y\u22600 \u2228 2\u2264z) \u2192 let m := r x 3+r y 4+r z 5+E+r l n; m.sum=w*n \u2192 R (G w) m",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H3.R1.H1.R1.H3",
+            "problemId": "AlspachConjecture.alspach_conjecture.variants.even"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H1",
+        "problemId": "AlspachConjecture.alspach_conjecture",
+        "declIds": [
+          688254
+        ],
+        "name": "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H3_R1_H2_R1_H3_R1_H3_R1.H1",
+        "file": "reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.lean",
+        "statement": "\u2200 (n : \u2115), Even n \u2192 16 \u2264 n \u2192 \u2200 [NeZero n], let G := fun w : \u2115 => circulantGraph (G := Fin n) {d | d.val \u2208 (if w=5 \u2228 w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)} let R := fun (g : SimpleGraph (Fin n)) (m : Multiset \u2115) => \u2203 C : Multiset (Cycle g), IsCycleDecomposition g C \u2227 lengths C=m let r := Multiset.replicate (\u03b1 := \u2115) \u2200 (w x y z l : \u2115) (E : Multiset \u2115), 5 \u2264 w \u2227 w \u2264 5 \u2192 2*w+1 \u2264 n \u2192 (w=7 \u2192 20 \u2264 n) \u2192 (l=0 \u2228 w=3 \u2227 l=1) \u2192 E.card \u2264 1 \u2192 (\u2200 k\u2208E, 6 \u2264 k \u2227 k<n) \u2192 (w=5 \u2192 E=0 \u2192 x%10\u22605 \u2228 y\u22600 \u2228 2\u2264z) \u2192 let m := r x 3+r y 4+r z 5+E+r l n; m.sum=w*n \u2192 R (G w) m",
+        "ready": true,
+        "reuseOpenId": 688254,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3",
+        "problemId": "AlspachConjecture.alspach_conjecture",
+        "declIds": [
+          688256
+        ],
+        "name": "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H3_R1_H2_R1_H3_R1_H3_R1.H3",
+        "file": "reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.lean",
+        "statement": "\u2200 (n : \u2115), Even n \u2192 16 \u2264 n \u2192 \u2200 [NeZero n], let G := fun w : \u2115 => circulantGraph (G := Fin n) {d | d.val \u2208 (if w=5 \u2228 w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)} let R := fun (g : SimpleGraph (Fin n)) (m : Multiset \u2115) => \u2203 C : Multiset (Cycle g), IsCycleDecomposition g C \u2227 lengths C=m let r := Multiset.replicate (\u03b1 := \u2115) \u2200 (w x y z l : \u2115) (E : Multiset \u2115), 7 \u2264 w \u2227 w \u2264 7 \u2192 2*w+1 \u2264 n \u2192 (w=7 \u2192 20 \u2264 n) \u2192 (l=0 \u2228 w=3 \u2227 l=1) \u2192 E.card \u2264 1 \u2192 (\u2200 k\u2208E, 6 \u2264 k \u2227 k<n) \u2192 (w=5 \u2192 E=0 \u2192 x%10\u22605 \u2228 y\u22600 \u2228 2\u2264z) \u2192 let m := r x 3+r y 4+r z 5+E+r l n; m.sum=w*n \u2192 R (G w) m",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H3.R1.H3.R1.H3",
+            "problemId": "AlspachConjecture.alspach_conjecture.variants.even"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H3",
+        "problemId": "AlspachConjecture.alspach_conjecture",
+        "declIds": [
+          688272
+        ],
+        "name": "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H3_R1_H2_R1_H4_R1_H2_R1.H3",
+        "file": "reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.lean",
+        "statement": "\u2200 (n : \u2115), Even n \u2192 16 \u2264 n \u2192 \u2200 [NeZero n], let K := completeGraph (Fin n) let G := fun w : \u2115 => circulantGraph (G := Fin n) {d | d.val \u2208 (if w=5 \u2228 w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)} let R := fun (g : SimpleGraph (Fin n)) (m : Multiset \u2115) => \u2203 C : Multiset (Cycle g), IsCycleDecomposition g C \u2227 lengths C=m let r := Multiset.replicate (\u03b1 := \u2115) let F := fun w (b : Multiset \u2115) => \u2203 J : K.Subgraph, J.IsPerfectMatching \u2227 G w \u2264 K \\ J.spanningCoe \u2227 R ((K \\ J.spanningCoe) \\ G w) b \u2200 w t q h : \u2115, w=6 \u2192 2\u2264h \u2192 w+3*t+4*q+h=n/2-1 \u2192 \u00ac(n=26 \u2227 w=7 \u2227 t=1 \u2227 h=2) \u2192 (\u00ac(w=4 \u2227 t=1 \u2227 q=0 \u2227 h=3) \u2227 \u00ac(w=7 \u2227 t=1 \u2227 q=0 \u2227 h=3) \u2227 \u00ac(w=6 \u2227 t=0 \u2227 q=0)) \u2192 F w (r (t*n) 3+r (q*n) 4+r (0*n) 5+r h n)",
+        "ready": true,
+        "reuseOpenId": 688272,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H4",
+        "problemId": "AlspachConjecture.alspach_conjecture",
+        "declIds": [
+          688278
+        ],
+        "name": "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H3_R1_H2_R1_H4_R1_H3_R1.H4",
+        "file": "reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.lean",
+        "statement": "\u2200 (n : \u2115), Even n \u2192 16 \u2264 n \u2192 \u2200 [NeZero n], let K := completeGraph (Fin n) let G := fun w : \u2115 => circulantGraph (G := Fin n) {d | d.val \u2208 (if w=5 \u2228 w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)} let R := fun (g : SimpleGraph (Fin n)) (m : Multiset \u2115) => \u2203 C : Multiset (Cycle g), IsCycleDecomposition g C \u2227 lengths C=m let r := Multiset.replicate (\u03b1 := \u2115) let F := fun w (b : Multiset \u2115) => \u2203 J : K.Subgraph, J.IsPerfectMatching \u2227 G w \u2264 K \\ J.spanningCoe \u2227 R ((K \\ J.spanningCoe) \\ G w) b \u2200 w s h : \u2115, 8\u2264w \u2192 w\u22648 \u2192 2\u2264h \u2192 w+5*s+h=n/2-1 \u2192 \u00ac(w=6 \u2227 s=0) \u2192 \u00ac(w=8 \u2227 s=1) \u2192 F w (r (0*n) 3+r (0*n) 4+r (s*n) 5+r h n)",
+        "ready": true,
+        "reuseOpenId": 688278,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H1",
+        "problemId": "AlspachConjecture.alspach_conjecture",
+        "declIds": [
+          688280
+        ],
+        "name": "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H3_R1_H2_R1_H4_R1_H4_R1.H1",
+        "file": "reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.lean",
+        "statement": "\u2200 (n : \u2115), Even n \u2192 16 \u2264 n \u2192 \u2200 [NeZero n], let K := completeGraph (Fin n) let G := fun w : \u2115 => circulantGraph (G := Fin n) {d | d.val \u2208 (if w=5 \u2228 w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)} let R := fun (g : SimpleGraph (Fin n)) (m : Multiset \u2115) => \u2203 C : Multiset (Cycle g), IsCycleDecomposition g C \u2227 lengths C=m let r := Multiset.replicate (\u03b1 := \u2115) let F := fun w (b : Multiset \u2115) => \u2203 J : K.Subgraph, J.IsPerfectMatching \u2227 G w \u2264 K \\ J.spanningCoe \u2227 R ((K \\ J.spanningCoe) \\ G w) b \u2200 h : \u2115, 2\u2264h \u2192 6+h=n/2-1 \u2192 F 6 (r (0*n) 3+r (0*n) 4+r (0*n) 5+r h n)",
+        "ready": true,
+        "reuseOpenId": 688280,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H2",
+        "problemId": "AlspachConjecture.alspach_conjecture",
+        "declIds": [
+          688281
+        ],
+        "name": "OMA.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H3_R1_H2_R1_H4_R1_H4_R1.H2",
+        "file": "reductions/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.lean",
+        "statement": "\u2200 (n : \u2115), Even n \u2192 16 \u2264 n \u2192 \u2200 [NeZero n], let K := completeGraph (Fin n) let G := fun w : \u2115 => circulantGraph (G := Fin n) {d | d.val \u2208 (if w=5 \u2228 w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)} let R := fun (g : SimpleGraph (Fin n)) (m : Multiset \u2115) => \u2203 C : Multiset (Cycle g), IsCycleDecomposition g C \u2227 lengths C=m let r := Multiset.replicate (\u03b1 := \u2115) let F := fun w (b : Multiset \u2115) => \u2203 J : K.Subgraph, J.IsPerfectMatching \u2227 G w \u2264 K \\ J.spanningCoe \u2227 R ((K \\ J.spanningCoe) \\ G w) b \u2200 h : \u2115, 2\u2264h \u2192 8+5+h=n/2-1 \u2192 F 8 (r (0*n) 3+r (0*n) 4+r (1*n) 5+r h n)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1.H4.R1.H2",
+            "problemId": "AlspachConjecture.alspach_conjecture.variants.even"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      }
+    ],
+    "via": [
+      "AlspachConjecture.alspach_conjecture.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H2.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H2.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1",
+      "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1"
+    ],
+    "activity": 93,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 27,
+      "solved": 65,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "PartitionParity.ahlgren.odd",
+    "title": "Parities of partition numbers \u2014 odd",
+    "openNeeded": 4,
+    "ready": 2,
+    "leaves": [
+      {
+        "node": "PartitionParity.ahlgren.odd.R1.H1.R1.H1",
+        "problemId": "PartitionParity.ahlgren.odd",
+        "declIds": [
+          827741
+        ],
+        "name": "OMA.R_PartitionParity_ahlgren_odd_R1_H1_R1.H1",
+        "file": "reductions/PartitionParity.ahlgren.odd.R1.H1.R1.lean",
+        "statement": "let pent : PowerSeries (ZMod 2) := PowerSeries.mk fun m => if \u2203 k : \u2124, 2 * (m : \u2124) = k * (3 * k - 1) then 1 else 0 \u2200 m : \u2115, PowerSeries.coeff m (pent ^ 3) = if \u2203 j : \u2115, 2 * m = j * (j + 1) then 1 else 0",
+        "ready": true,
+        "reuseOpenId": 827741,
+        "sameStatement": [
+          {
+            "node": "PartitionParity.ahlgren.even.R1.H2.R1.H1",
+            "problemId": "PartitionParity.ahlgren.even"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "PartitionParity.ahlgren.odd.R1.H1.R1.H2",
+        "problemId": "PartitionParity.ahlgren.odd",
+        "declIds": [
+          827742
+        ],
+        "name": "OMA.R_PartitionParity_ahlgren_odd_R1_H1_R1.H2",
+        "file": "reductions/PartitionParity.ahlgren.odd.R1.H1.R1.lean",
+        "statement": "\u2200 (A B r\u2080 : \u2115), 3 \u2264 A \u2192 1 \u2264 B \u2192 r\u2080 < 2 ^ A * 3 ^ B \u2192 \u2203 n : \u2115, n \u2261 r\u2080 [MOD 2 ^ A * 3 ^ B] \u2227 Odd (Nat.partitionNumber n)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "PartitionParity.ahlgren.odd.R1.H1.R1.H3",
+        "problemId": "PartitionParity.ahlgren.odd",
+        "declIds": [
+          827743
+        ],
+        "name": "OMA.R_PartitionParity_ahlgren_odd_R1_H1_R1.H3",
+        "file": "reductions/PartitionParity.ahlgren.odd.R1.H1.R1.lean",
+        "statement": "let pent : PowerSeries (ZMod 2) := PowerSeries.mk fun m => if \u2203 k : \u2124, 2 * (m : \u2124) = k * (3 * k - 1) then 1 else 0 let delta : PowerSeries (ZMod 2) := PowerSeries.X * pent ^ 24 \u2200 (A B u r\u2080 : \u2115), 3 \u2264 A \u2192 1 \u2264 B \u2192 1 < u \u2192 u.Coprime 6 \u2192 let M := 2 ^ A * 3 ^ B * u r\u2080 < M \u2192 \u2203 (K L : \u2115) (k : \u2124) (F : CuspForm (\u2191(CongruenceSubgroup.Gamma1 L) : Subgroup (GL (Fin 2) \u211d)) k) (b : \u2115 \u2192 \u2124), 0 < L \u2227 (\u2200 m : \u2115, (UpperHalfPlane.qExpansion 1 F).coeff m = (b m : \u2102)) \u2227 (\u2200 N : \u2115, 1 \u2264 N \u2192 (b (N - 1) : ZMod 2) = PowerSeries.coeff N ((PowerSeries.mk fun m => if m % (24 * M) = 24 * r\u2080 then (Nat.partitionNumber (r\u2080 + M * (m / (24 * M))) : ZMod 2) else 0) * ((PowerSeries.mk fun m => if 24 * M \u2223 m then PowerSeries.coeff (m / (24 * M)) delta else 0) ^ (2 ^ K)))) \u2227 (\u2203 m\u2080 : \u2115, 1 \u2264 m\u2080 \u2227 Odd (b m\u2080))",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "PartitionParity.ahlgren.odd.R1.H2.R1.H1",
+        "problemId": "PartitionParity.ahlgren.odd",
+        "declIds": [
+          827754
+        ],
+        "name": "OMA.R_PartitionParity_ahlgren_odd_R1_H2_R1.H1",
+        "file": "reductions/PartitionParity.ahlgren.odd.R1.H2.R1.lean",
+        "statement": "let pent : PowerSeries (ZMod 2) := PowerSeries.mk fun m => if \u2203 k : \u2124, 2 * (m : \u2124) = k * (3 * k - 1) then 1 else 0 \u2200 m : \u2115, PowerSeries.coeff m (pent ^ 3) = if \u2203 j : \u2115, 2 * m = j * (j + 1) then 1 else 0",
+        "ready": true,
+        "reuseOpenId": 827754,
+        "sameStatement": [
+          {
+            "node": "PartitionParity.ahlgren.even.R1.H2.R1.H1",
+            "problemId": "PartitionParity.ahlgren.even"
+          }
+        ],
+        "sameStatementTotal": 1,
+        "claim": null
+      },
+      {
+        "node": "PartitionParity.ahlgren.odd.R1.H2.R1.H2",
+        "problemId": "PartitionParity.ahlgren.odd",
+        "declIds": [
+          827755
+        ],
+        "name": "OMA.R_PartitionParity_ahlgren_odd_R1_H2_R1.H2",
+        "file": "reductions/PartitionParity.ahlgren.odd.R1.H2.R1.lean",
+        "statement": "let pent : PowerSeries (ZMod 2) := PowerSeries.mk fun m => if \u2203 k : \u2124, 2 * (m : \u2124) = k * (3 * k - 1) then 1 else 0 let delta : PowerSeries (ZMod 2) := PowerSeries.X * pent ^ 24 \u2200 (r\u2080 t : \u2115), 0 < t \u2192 r\u2080 < t \u2192 \u2203 (K L : \u2115) (k : \u2124) (F : CuspForm (\u2191(CongruenceSubgroup.Gamma1 L) : Subgroup (GL (Fin 2) \u211d)) k) (b : \u2115 \u2192 \u2124), 0 < L \u2227 (\u2200 m : \u2115, (UpperHalfPlane.qExpansion 1 F).coeff m = (b m : \u2102)) \u2227 (\u2200 M : \u2115, 1 \u2264 M \u2192 (b (M - 1) : ZMod 2) = PowerSeries.coeff M ((PowerSeries.mk fun m => if m % (24 * t) = 24 * r\u2080 then (Nat.partitionNumber (r\u2080 + t * (m / (24 * t))) : ZMod 2) else 0) * ((PowerSeries.mk fun m => if 24 * t \u2223 m then PowerSeries.coeff (m / (24 * t)) delta else 0) ^ (2 ^ K)))) \u2227 ((\u2203 m\u2080 : \u2115, 1 \u2264 m\u2080 \u2227 Odd (b m\u2080)) \u2192 {q : \u2115 | Squarefree q \u2227 \u2203 y : \u2115, 0 < y \u2227 Odd (b (q * y ^ 2))}.Infinite)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "PartitionParity.ahlgren.odd.R1.H2.R1.H3",
+        "problemId": "PartitionParity.ahlgren.odd",
+        "declIds": [
+          827756
+        ],
+        "name": "OMA.R_PartitionParity_ahlgren_odd_R1_H2_R1.H3",
+        "file": "reductions/PartitionParity.ahlgren.odd.R1.H2.R1.lean",
+        "statement": "\u2200 (L : \u2115), 0 < L \u2192 \u2200 (k : \u2124) (F : CuspForm (\u2191(CongruenceSubgroup.Gamma1 L) : Subgroup (GL (Fin 2) \u211d)) k) (b : \u2115 \u2192 \u2124), (\u2200 m : \u2115, (UpperHalfPlane.qExpansion 1 F).coeff m = (b m : \u2102)) \u2192 {q : \u2115 | Squarefree q \u2227 \u2203 y : \u2115, 0 < y \u2227 Odd (b (q * y ^ 2))}.Infinite \u2192 \u2203 (r\u2081 : \u2115) (c\u2080 : \u211d), 1 \u2264 r\u2081 \u2227 0 < c\u2080 \u2227 \u2200\u1da0 Y : \u211d in atTop, c\u2080 * Y / Real.log Y \u2264 ({p : \u2115 | (p : \u211d) \u2264 Y \u2227 Nat.Prime p \u2227 Odd (b (r\u2081 * p))}.ncard : \u211d)",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      }
+    ],
+    "via": [
+      "PartitionParity.ahlgren.odd.R1",
+      "PartitionParity.ahlgren.odd.R1.H1.R1",
+      "PartitionParity.ahlgren.odd.R1.H2.R1"
+    ],
+    "activity": 3,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 8,
+      "solved": 0,
+      "closed": false
+    }
+  },
+  {
+    "problemId": "oeis-a014197",
+    "title": "A014197: Number of positive integers m with Euler's totient phi(m) = n",
+    "openNeeded": 5,
+    "ready": 1,
+    "leaves": [
+      {
+        "node": "oeis-a014197.R1.H1.R1.H2.R1.H1",
+        "problemId": "oeis-a014197",
+        "declIds": [
+          853457
+        ],
+        "name": "OMA.R_oeis_a014197_R1_H1_R1_H2_R1.H1",
+        "file": "reductions/oeis-a014197.R1.H1.R1.H2.R1.lean",
+        "statement": "\u2200 x : \u2115, 0 < x \u2192 1806 ^ 2 \u2223 x \u2192 8 \u2223 x \u2192 (\u2200 p \u2208 ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List \u2115), p \u2223 x \u2192 p ^ 2 \u2223 x) \u2192 \u00ac 5 \u2223 x \u2192 \u2203 y : \u2115, 0 < y \u2227 y \u2260 x \u2227 y.totient = x.totient",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a014197.R1.H1.R1.H2.R1.H2",
+        "problemId": "oeis-a014197",
+        "declIds": [
+          853458
+        ],
+        "name": "OMA.R_oeis_a014197_R1_H1_R1_H2_R1.H2",
+        "file": "reductions/oeis-a014197.R1.H1.R1.H2.R1.lean",
+        "statement": "\u2200 x : \u2115, 0 < x \u2192 1806 ^ 2 \u2223 x \u2192 8 \u2223 x \u2192 (\u2200 p \u2208 ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List \u2115), p \u2223 x \u2192 p ^ 2 \u2223 x) \u2192 5 \u2223 x \u2192 \u00ac 11 \u2223 x \u2192 \u2203 y : \u2115, 0 < y \u2227 y \u2260 x \u2227 y.totient = x.totient",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a014197.R1.H1.R1.H2.R1.H3",
+        "problemId": "oeis-a014197",
+        "declIds": [
+          853459
+        ],
+        "name": "OMA.R_oeis_a014197_R1_H1_R1_H2_R1.H3",
+        "file": "reductions/oeis-a014197.R1.H1.R1.H2.R1.lean",
+        "statement": "\u2200 x : \u2115, 0 < x \u2192 1806 ^ 2 \u2223 x \u2192 8 \u2223 x \u2192 (\u2200 p \u2208 ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List \u2115), p \u2223 x \u2192 p ^ 2 \u2223 x) \u2192 5 \u2223 x \u2192 11 \u2223 x \u2192 \u00ac 11 ^ 2 \u2223 x \u2192 \u2203 y : \u2115, 0 < y \u2227 y \u2260 x \u2227 y.totient = x.totient",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a014197.R1.H1.R1.H2.R1.H4",
+        "problemId": "oeis-a014197",
+        "declIds": [
+          853460
+        ],
+        "name": "OMA.R_oeis_a014197_R1_H1_R1_H2_R1.H4",
+        "file": "reductions/oeis-a014197.R1.H1.R1.H2.R1.lean",
+        "statement": "\u2200 x : \u2115, 0 < x \u2192 1806 ^ 2 \u2223 x \u2192 8 \u2223 x \u2192 (\u2200 p \u2208 ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List \u2115), p \u2223 x \u2192 p ^ 2 \u2223 x) \u2192 5 \u2223 x \u2192 11 ^ 2 \u2223 x \u2192 \u2203 y : \u2115, 0 < y \u2227 y \u2260 x \u2227 y.totient = x.totient",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a014197.R1.H2.R1.H1",
+        "problemId": "oeis-a014197",
+        "declIds": [
+          853465
+        ],
+        "name": "OMA.R_oeis_a014197_R1_H2_R1.H1",
+        "file": "reductions/oeis-a014197.R1.H2.R1.lean",
+        "statement": "\u2200 x p : \u2115, 0 < x \u2192 1806 ^ 2 \u2223 x \u2192 \u00ac 8 \u2223 x \u2192 p \u2208 ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List \u2115) \u2192 p \u2223 x \u2192 \u00ac p ^ 2 \u2223 x \u2192 \u2203 y : \u2115, 0 < y \u2227 y \u2260 x \u2227 y.totient = x.totient",
+        "ready": true,
+        "reuseOpenId": 853465,
+        "sameStatement": [],
+        "sameStatementTotal": 0,
+        "claim": null
+      },
+      {
+        "node": "oeis-a014197.R1.H2.R1.H2",
+        "problemId": "oeis-a014197",
+        "declIds": [
+          853466
+        ],
+        "name": "OMA.R_oeis_a014197_R1_H2_R1.H2",
+        "file": "reductions/oeis-a014197.R1.H2.R1.lean",
+        "statement": "\u2200 x : \u2115, 0 < x \u2192 1806 ^ 2 \u2223 x \u2192 \u00ac 8 \u2223 x \u2192 (\u2200 p \u2208 ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List \u2115), p \u2223 x \u2192 p ^ 2 \u2223 x) \u2192 \u2203 y : \u2115, 0 < y \u2227 y \u2260 x \u2227 y.totient = x.totient",
+        "ready": false,
+        "reuseOpenId": null,
+        "sameStatement": [
+          {
+            "node": "oeis-a007374.R1.H2.R1.H2",
+            "problemId": "oeis-a007374"
+          },
+          {
+            "node": "oeis-a014573.R1.H2.R1.H2",
+            "problemId": "oeis-a014573"
+          }
+        ],
+        "sameStatementTotal": 2,
+        "claim": null
+      }
+    ],
+    "via": [
+      "oeis-a014197.R1",
+      "oeis-a014197.R1.H1.R1",
+      "oeis-a014197.R1.H1.R1.H2.R1",
+      "oeis-a014197.R1.H2.R1"
+    ],
+    "activity": 6,
+    "reduced": true,
+    "settled": false,
+    "disproved": false,
+    "progress": {
+      "open": 10,
+      "solved": 1,
+      "closed": false
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "oracle": "safe-rust-no-unsafe-zero-deps",
+  "max_width_exhausted": 35,
+  "differential_int_samples": 100000,
+  "differential_mismatches": 0,
+  "total_output_candidates_checked": 4868562,
+  "a164735_exact_match": true,
+  "a164736_exact_match": true,
+  "four_cycles_exact_match": true,
+  "six_cycles_all_zero": true,
+  "seven_cycles_exact_match": true,
+  "a164735_counts_1_to_35": [0, 0, 0, 0, 0, 0, 0, 1, 0, 4, 0, 10, 0, 20, 0, 36, 0, 60, 1, 94, 4, 141, 10, 204, 21, 286, 39, 392, 66, 527, 105, 696, 159, 906, 231],
+  "a164736_counts_1_to_35": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0, 5, 0, 6, 0, 6, 1, 6, 3, 6, 5, 6, 6, 6, 6, 7, 6, 9, 6, 11, 6, 12],
+  "seven_cycle_counts_1_to_35": [0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+  "mo474314": {
+    "edges_graphR": 84,
+    "edges_graphG": 177,
+    "kappa_graphR": 7,
+    "kappa_graphG": 3,
+    "min_deg_graphG": 7,
+    "graphR_3_colorable": false,
+    "graphR_4_colorable": true,
+    "graphG_has_K6": true
+  }
+}

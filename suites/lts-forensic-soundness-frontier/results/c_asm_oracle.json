@@ -1,0 +1,13 @@
+{
+  "oracle": "iso-c11-x86_64-nasm-asm",
+  "mutant_id": 0,
+  "fuzzed_int_cases": 100000,
+  "asm_vs_c11_ref_mismatches": 0,
+  "asm_vs_direct_int_mismatches": 0,
+  "edge_guard_r1_s1_c1_ok": true,
+  "five_cycle_family_checks": 216,
+  "unbalanced_3cycle_checks": 216,
+  "seven_cycle_checks": 20,
+  "mo474314_cut3_separates": true,
+  "all_passed": true
+}

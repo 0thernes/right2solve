@@ -1,0 +1,13 @@
+{
+  "companion": "moonlab-wasm-classical-statevector-outside-lean",
+  "library": "third_party/moonlab (MIT, classical WASM CPU simulator under Node)",
+  "node_version": "v25.8.2",
+  "moonlab_wasm_sha256": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950",
+  "cut3_qubits": 3,
+  "uniform_subset_prob_sum": 1,
+  "uniform_max_err": 5.551115123125783e-17,
+  "ghz_p000": 0.5,
+  "ghz_p111": 0.5,
+  "ghz_offdiag_max": 0,
+  "all_passed": true
+}

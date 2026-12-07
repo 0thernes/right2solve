@@ -1,0 +1,9 @@
+{
+  "oracle": "classical-quantum-rng-companion-outside-lean-trust-base",
+  "prng_engine": "third_party/quantum_rng (MIT, classical deterministic seeded)",
+  "seed": "lts-forensic-soundness-frontier-2026",
+  "first_u64_hex": "0x57cc82bb4da04591",
+  "samples_tested": 50000,
+  "mismatches": 0,
+  "all_passed": true
+}

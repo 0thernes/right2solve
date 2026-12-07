@@ -1,0 +1,31 @@
+schema_version: "1.0"
+id: lts-forensic-soundness-frontier
+title: "Forensic Soundness Obstructions in Automated Proof-Reuse Pipelines and Constructive Decimal Kaprekar Periodic-Orbit Theory"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, WA, USA"
+license: "Apache-2.0"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+classical_choice_used: false
+permitted_axioms:
+  - propext
+  - Quot.sound
+kernels_verified:
+  - lean-4.35.0
+  - leanchecker-fresh
+  - leanchecker-paranoid-fresh
+  - con-leche-verified
+  - con-ron-verified
+  - nanoda-bin
+modules:
+  - name: LtsFrontier.SoundnessMetatheory
+    role: "Formal metatheory of prefix truncation, namespace capture, disjunctive disproof, and autoImplicit obstructions"
+  - name: LtsFrontier.Mo474314Refutation
+    role: "Exact connectivity collapse refutation of Mo474314Disproof.graphG (Zenodo 10.5281/zenodo.24770135): kappa(R)=7, chi(R)=4 vs kappa(G)=3, chi(G)>=6"
+  - name: LtsFrontier.KaprekarCore
+    role: "Closed-form max-min decimal Kaprekar operator, 45-pair adjustment laws, balanced regular-band permutation"
+  - name: LtsFrontier.KaprekarHomogeneous
+    role: "Global homogeneous Lyapunov monotonicity and complete unbounded-period dichotomy on {2u <= v4}"
+  - name: LtsFrontier.KaprekarCycles
+    role: "Universal affine renormalization, all 6 OEIS A164736 5-cycle families & order-9 recurrence, OEIS A164735 unbalanced+balanced 3-cycle families & degree-23 g.f., infinite 7-cycle family & 4-cycles"

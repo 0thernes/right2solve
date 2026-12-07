@@ -1,0 +1,17 @@
+{
+  "oracle": "zig_0_17_0_independent_exact",
+  "max_width_exhausted": 28,
+  "total_output_candidates_checked": 1421511,
+  "a164735_exact_match": true,
+  "a164736_exact_match": true,
+  "four_cycles_exact_match": true,
+  "six_cycles_all_zero": true,
+  "seven_cycles_exact_match": true,
+  "mo474314": {
+    "edges_graphR": 84,
+    "edges_graphG": 177,
+    "kappa_graphR": 7,
+    "kappa_graphG": 3
+  },
+  "all_passed": true
+}

@@ -1,0 +1,15 @@
+{
+  "oracle": "cpp20-homogeneous-lyapunov-and-spectral",
+  "homogeneous_states_checked": 458752,
+  "mass_violations": 0,
+  "lyapunov1_u_violations": 0,
+  "lyapunov2_min_v1_2u_violations": 0,
+  "period_ge4_in_cone_found": 0,
+  "cone_orbits_period1": 4331,
+  "cone_orbits_period2": 4138,
+  "cone_orbits_period3": 208766,
+  "fiedler_lambda2_graphR": 2.535898,
+  "fiedler_lambda2_graphG": 0.324112,
+  "fiedler_collapse_ratio": 7.824147,
+  "all_passed": true
+}

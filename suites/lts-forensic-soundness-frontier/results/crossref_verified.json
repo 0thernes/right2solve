@@ -1,0 +1,159 @@
+{
+  "total_checked": 11,
+  "verified_count": 11,
+  "failed_count": 0,
+  "records": [
+    {
+      "source": "crossref",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "verified": true,
+      "title_match": true,
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "authors": [
+        "Leonardo de Moura",
+        "Sebastian Ullrich"
+      ],
+      "year": 2021,
+      "container": "Lecture Notes in Computer Science",
+      "volume": "",
+      "issue": "",
+      "page": "625-635"
+    },
+    {
+      "source": "crossref",
+      "doi": "10.21136/CMJ.1973.101168",
+      "verified": true,
+      "title_match": true,
+      "title": "Algebraic connectivity of graphs",
+      "authors": [
+        "Miroslav Fiedler"
+      ],
+      "year": 1973,
+      "container": "Czechoslovak Mathematical Journal",
+      "volume": "23",
+      "issue": "2",
+      "page": "298-305"
+    },
+    {
+      "source": "crossref",
+      "doi": "10.4064/fm-10-1-96-115",
+      "verified": true,
+      "title_match": true,
+      "title": "Zur allgemeinen Kurventheorie",
+      "authors": [
+        "Karl Menger"
+      ],
+      "year": 1927,
+      "container": "Fundamenta Mathematicae",
+      "volume": "10",
+      "issue": "",
+      "page": "96-115"
+    },
+    {
+      "source": "crossref",
+      "doi": "10.1002/jgt.3190190406",
+      "verified": true,
+      "title_match": true,
+      "title": "A new proof of the 6 color theorem",
+      "authors": [
+        "Oleg V. Borodin"
+      ],
+      "year": 1995,
+      "container": "Journal of Graph Theory",
+      "volume": "19",
+      "issue": "4",
+      "page": "507-521"
+    },
+    {
+      "source": "crossref",
+      "doi": "10.1016/j.disc.2005.11.056",
+      "verified": true,
+      "title_match": true,
+      "title": "The structure of 1-planar graphs",
+      "authors": [
+        "Igor Fabrici",
+        "Tom\u00e1\u0161 Madaras"
+      ],
+      "year": 2007,
+      "container": "Discrete Mathematics",
+      "volume": "307",
+      "issue": "7-8",
+      "page": "854-865"
+    },
+    {
+      "source": "datacite",
+      "doi": "10.5281/zenodo.24770135",
+      "verified": true,
+      "title_match": true,
+      "title": "A Formally Verified Disproof of Five-Colorability for Minimum-Degree-7 1-Planar Graphs",
+      "authors": [
+        "litangking",
+        "bian, yv",
+        "bei, hanhai",
+        "freeman",
+        "12gg",
+        "SANG, YAN",
+        "JKLORI"
+      ],
+      "year": 2026,
+      "publisher": "Zenodo",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.24770135"
+    },
+    {
+      "source": "arxiv",
+      "arxiv_id": "2605.06378",
+      "verified": true,
+      "title_match": true,
+      "title": "The maximum number of $k$-cliques of 7-connected 1-planar graphs",
+      "authors": [
+        "Yuanqiu Huang",
+        "Licheng Zhang"
+      ],
+      "published": "2026-05-07T14:58:09Z",
+      "url": "https://arxiv.org/abs/2605.06378"
+    },
+    {
+      "source": "arxiv",
+      "arxiv_id": "2303.02793",
+      "verified": true,
+      "title_match": true,
+      "title": "Some D-finite and Some Possibly D-finite Sequences in the OEIS",
+      "authors": [
+        "Manuel Kauers",
+        "Christoph Koutschan"
+      ],
+      "published": "2023-03-05T23:00:22Z",
+      "url": "https://arxiv.org/abs/2303.02793"
+    },
+    {
+      "source": "oeis",
+      "oeis_id": "A151949",
+      "verified": true,
+      "title_match": true,
+      "title": "a(n) = image of n under the Kaprekar map n -> (n with digits sorted into descending order) - (n with digits sorted into ascending order).",
+      "author": "_N. J. A. Sloane_, Aug 18 2009",
+      "data_prefix": "0,0,0,0,0,0,0,0,0,0,9,0,9,18,27,36,45,54,63,72,18,9,0,9,18,27,36,45,54,63,27,18,9,0,9,18,27,36,45,54",
+      "url": "https://oeis.org/A151949"
+    },
+    {
+      "source": "oeis",
+      "oeis_id": "A164735",
+      "verified": true,
+      "title_match": true,
+      "title": "Number of n-digit cycles of length 3 under the Kaprekar map A151949.",
+      "author": "_Joseph Myers_, Aug 23 2009",
+      "data_prefix": "0,0,0,0,0,0,0,1,0,4,0,10,0,20,0,36,0,60,1,94,4,141,10,204,21,286,39,392,66,527,105,696,159,906,231,1",
+      "url": "https://oeis.org/A164735"
+    },
+    {
+      "source": "oeis",
+      "oeis_id": "A164736",
+      "verified": true,
+      "title_match": true,
+      "title": "Number of n-digit cycles of length 5 under the Kaprekar map A151949.",
+      "author": "_Joseph Myers_, Aug 23 2009",
+      "data_prefix": "0,0,0,0,0,0,0,0,0,0,1,0,3,0,5,0,6,0,6,1,6,3,6,5,6,6,6,6,7,6,9,6,11,6,12,6,12,7,12,9,12,11,12,12,12,1",
+      "url": "https://oeis.org/A164736"
+    }
+  ]
+}

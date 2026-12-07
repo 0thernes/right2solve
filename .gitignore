@@ -44,13 +44,25 @@ web/next-env.d.ts
 .lake/
 lean/.lake/
 research/chebyshev-erdos-errata/lean/.lake/
+suites/**/.lake/
 
 # LaTeX & polyglot oracle build intermediates (dist/ frozen PDF & arXiv tarball are tracked)
 paper/build/
+papers/**/main.aux
+papers/**/main.blg
+papers/**/main.out
+papers/**/main.toc
+papers/**/main.pdf
 research/chebyshev-erdos-errata/paper/build/
 research/chebyshev-erdos-errata/oracles/**/target/
 research/chebyshev-erdos-errata/oracles/**/zig-out/
 research/chebyshev-erdos-errata/oracles/**/.zig-cache/
+suites/**/target/
+suites/**/zig-out/
+suites/**/.zig-cache/
+*.exe
+*.obj
+*.pdb
 
 # Python caches and virtualenvs
 __pycache__/

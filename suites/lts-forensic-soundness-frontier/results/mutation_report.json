@@ -1,0 +1,45 @@
+{
+  "baseline_passed": true,
+  "mutants_total": 6,
+  "mutants_killed": 6,
+  "kill_rate": 1.0,
+  "all_killed": true,
+  "mutants": [
+    {
+      "mutant_id": 1,
+      "description": "Corrupt adjRS[0] by +1 on (r=1, s=8)",
+      "exit_code": 1,
+      "killed": true
+    },
+    {
+      "mutant_id": 2,
+      "description": "Decrement C[3] by 1 when positive",
+      "exit_code": 1,
+      "killed": true
+    },
+    {
+      "mutant_id": 3,
+      "description": "Omit (r=1, s=1, c1=1) width-drop guard",
+      "exit_code": 1,
+      "killed": true
+    },
+    {
+      "mutant_id": 4,
+      "description": "Inject illegal extra bridge edge (inl 6, inr 6) bypassing cut3",
+      "exit_code": 1,
+      "killed": true
+    },
+    {
+      "mutant_id": 5,
+      "description": "Perturb 5-cycle seed T1(0,0) h4 by +1",
+      "exit_code": 1,
+      "killed": true
+    },
+    {
+      "mutant_id": 6,
+      "description": "Force unbalanced 3-cycle seed (0,0,0) to h5 = h4 (balanced)",
+      "exit_code": 1,
+      "killed": true
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_reference_wfail": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.193
+    },
+    "leanchecker_fresh": {
+      "pass": true,
+      "palomar_rc": 0,
+      "palomar_elapsed_s": 118.65,
+      "stderr": ""
+    },
+    "leanchecker_paranoid_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 109.997,
+      "stderr": ""
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 23.518,
+      "stdout": "con-leche: accepted 59596 declarations (--verified)",
+      "stderr": ""
+    },
+    "con_ron_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 15.414,
+      "stdout": "con-ron: accepted 59596 declarations (--verified)",
+      "stderr": ""
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 103.883,
+      "stdout": "Checked 61050 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+      "stderr": ""
+    }
+  },
+  "gates": {
+    "verify_axioms": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 1.233,
+      "audited_theorems": 68,
+      "permitted_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "classical_choice_used": false,
+      "banned_hits": [],
+      "unknown_axioms": []
+    },
+    "nonvacuity_and_adversarial": {
+      "pass": true,
+      "nonvacuity_rc": 0,
+      "nonvacuity_elapsed_s": 1.214,
+      "adversarial_rc": 0,
+      "adversarial_elapsed_s": 1.213,
+      "stderr": ""
+    },
+    "palomar_signature_match": {
+      "pass": true,
+      "count": 6,
+      "theorems": [
+        "palomar_1_four_soundness_obstructions",
+        "palomar_2_mo474314_exact_connectivity_collapse",
+        "palomar_3_homogeneous_kaprekar_unbounded_period_dichotomy",
+        "palomar_4_oeis_a164736_six_families_and_order9_recurrence",
+        "palomar_5_oeis_a164735_three_cycles_and_degree23_gf",
+        "palomar_6_infinite_seven_cycle_family"
+      ]
+    },
+    "challenge_signature_match": {
+      "pass": true,
+      "count": 6,
+      "theorems": [
+        "challenge_homogeneous_period_dichotomy",
+        "challenge_mo474314_refutation",
+        "challenge_oeis_a164735_three_cycles",
+        "challenge_oeis_a164736_five_cycles",
+        "challenge_seven_and_four_cycles",
+        "challenge_soundness_obstructions"
+      ]
+    },
+    "leanexport": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 23.654,
+      "bytes": 436663572,
+      "sha256": "bb080252e0ad963ab080683afa48885bbd44fe3bf2e9091cb1c6d2093149446c",
+      "stderr": ""
+    },
+    "live_negative_tamper": {
+      "pass": true,
+      "rejected_rc": 1,
+      "elapsed_s": 1.561,
+      "diagnostic": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-forensic-soundness-frontier\\lean\\tmpwj81t63m.lean:3:67: error: Type mismatch\n  graphG_three_connected\nhas type\n  VertexConnected adjG 3\nbut is expected to have type\n  VertexConnected adjG 7\nZ:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE "
+    },
+    "lean_hygiene": {
+      "pass": true,
+      "hygiene_hits": [],
+      "max_lines_per_file": 1630,
+      "file_theorem_counts": {
+        "AdversarialTests.lean": 4,
+        "LtsFrontier/KaprekarCore.lean": 24,
+        "LtsFrontier/KaprekarCycles.lean": 63,
+        "LtsFrontier/KaprekarHomogeneous.lean": 37,
+        "LtsFrontier/Mo474314Refutation.lean": 44,
+        "LtsFrontier/SoundnessMetatheory.lean": 16,
+        "LtsFrontier.lean": 0,
+        "NonVacuity.lean": 3,
+        "PalomarSolution.lean": 6,
+        "Solution.lean": 6
+      }
+    }
+  },
+  "stats": {
+    "total_lean_theorems": 203,
+    "lean_files_counted": 10,
+    "max_lines_per_file": 1630,
+    "kernels_passed": 6,
+    "kernels_total": 6
+  },
+  "all_passed": true
+}

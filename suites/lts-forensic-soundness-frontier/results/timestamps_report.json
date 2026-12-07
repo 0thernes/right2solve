@@ -1,0 +1,19 @@
+{
+  "verified_utc": "2026-12-06T21:52:02Z",
+  "manifest_entries": 138,
+  "manifest_sha256": "1540fcfbea278c4789a07b582d707d180d80122a85e2290e9888857f8a72bde1",
+  "rfc3161_tsa": "http://timestamp.digicert.com",
+  "tsr_bytes": 5995,
+  "tsr_status_granted": true,
+  "tsr_digicert_cert_present": true,
+  "tsr_digest_match": true,
+  "ots_bytes": 635,
+  "ots_calendars_embedded": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://finney.calendar.eternitywall.com"
+  ],
+  "ots_digest_match": true,
+  "negative_tamper_rejected": true,
+  "all_passed": true
+}

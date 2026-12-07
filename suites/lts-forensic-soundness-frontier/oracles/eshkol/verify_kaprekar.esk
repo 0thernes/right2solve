@@ -1,0 +1,152 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;;
+;; Native Eshkol Independent Verification Oracle (`lts-forensic-soundness-frontier`).
+;; Executed live with `eshkol-run.exe` (strictly outside the Lean 4 trust base).
+;; Verifies:
+;;   1. All 6 two-parameter 5-cycle families of OEIS A164736 (`k = 0..2, t = 0..2`, 54 orbits).
+;;   2. Unbalanced 3-cycle family of OEIS A164735 (`a, b, c = 0..2`, 27 orbits).
+;;   3. Infinite 7-cycle family (`t = 0..5`, 6 orbits).
+;;   4. Both 5-digit 4-cycles (`61974`, `62964`) and fixed points (`495`, `6174`).
+
+(define (nth lst idx)
+  (if (= idx 0) (car lst) (nth (cdr lst) (- idx 1))))
+
+(define (hist-sum h)
+  (+ (nth h 0) (nth h 1) (nth h 2) (nth h 3) (nth h 4)
+     (nth h 5) (nth h 6) (nth h 7) (nth h 8) (nth h 9)))
+
+(define (hist-eq? a b)
+  (and (= (nth a 0) (nth b 0)) (= (nth a 1) (nth b 1))
+       (= (nth a 2) (nth b 2)) (= (nth a 3) (nth b 3))
+       (= (nth a 4) (nth b 4)) (= (nth a 5) (nth b 5))
+       (= (nth a 6) (nth b 6)) (= (nth a 7) (nth b 7))
+       (= (nth a 8) (nth b 8)) (= (nth a 9) (nth b 9))))
+
+(define (min2 a b) (if (< a b) a b))
+(define (max2 a b) (if (> a b) a b))
+(define (min3 a b c) (min2 a (min2 b c)))
+
+(define (L-sum h k)
+  (let loop ((i 0) (acc 0))
+    (if (= i k) acc (loop (+ i 1) (+ acc (nth h i))))))
+
+(define (U-sum h k)
+  (let loop ((i 0) (acc 0))
+    (if (= i k) acc (loop (+ i 1) (+ acc (nth h (- 9 i)))))))
+
+(define (C-of h m d)
+  (let loop ((y 0) (best 0))
+    (if (> y (- 9 d))
+        best
+        (let ((v (min3 m (U-sum h (- 10 d y)) (L-sum h (+ y 1)))))
+          (loop (+ y 1) (max2 best v))))))
+
+(define (adj-delta r s d)
+  (if (= r s)
+      (+ (if (= d r) -1 0) (if (= d (- 9 r)) -1 0)
+         (if (= d (- r 1)) 1 0) (if (= d (- 10 r)) 1 0))
+      (+ (if (= d r) -1 0) (if (= d (- 9 r)) -1 0)
+         (if (= d s) -1 0) (if (= d (- 9 s)) -1 0)
+         (if (= d (- r 1)) 1 0) (if (= d (- 9 r)) 1 0)
+         (if (= d s) 1 0) (if (= d (- 10 s)) 1 0))))
+
+(define (kap-step h)
+  (let* ((w (hist-sum h))
+         (m (quotient w 2))
+         (p (modulo w 2))
+         (q1 (C-of h m 1)) (q2 (C-of h m 2)) (q3 (C-of h m 3))
+         (q4 (C-of h m 4)) (q5 (C-of h m 5)) (q6 (C-of h m 6))
+         (q7 (C-of h m 7)) (q8 (C-of h m 8)) (q9 (C-of h m 9))
+         (c0 (- m q1))
+         (c1 (- q1 q2)) (c2 (- q2 q3)) (c3 (- q3 q4)) (c4 (- q4 q5))
+         (c5 (- q5 q6)) (c6 (- q6 q7)) (c7 (- q7 q8)) (c8 (- q8 q9))
+         (c9 q9)
+         (r (cond ((> c1 0) 1) ((> c2 0) 2) ((> c3 0) 3) ((> c4 0) 4)
+                  ((> c5 0) 5) ((> c6 0) 6) ((> c7 0) 7) ((> c8 0) 8)
+                  ((> c9 0) 9) (else 0)))
+         (s (cond ((> c9 0) 9) ((> c8 0) 8) ((> c7 0) 7) ((> c6 0) 6)
+                  ((> c5 0) 5) ((> c4 0) 4) ((> c3 0) 3) ((> c2 0) 2)
+                  ((> c1 0) 1) (else 0))))
+    (list
+      (+ c9 (adj-delta r s 0))
+      (+ c1 c8 (adj-delta r s 1))
+      (+ c2 c7 (adj-delta r s 2))
+      (+ c3 c6 (adj-delta r s 3))
+      (+ c4 c5 (adj-delta r s 4))
+      (+ c4 c5 (adj-delta r s 5))
+      (+ c3 c6 (adj-delta r s 6))
+      (+ c2 c7 (adj-delta r s 7))
+      (+ c1 c8 (adj-delta r s 8))
+      (+ c9 (* 2 c0) p (adj-delta r s 9)))))
+
+(define (exact-period? h0 per)
+  (let loop ((step 1) (cur (kap-step h0)))
+    (cond
+      ((= step per) (hist-eq? cur h0))
+      ((hist-eq? cur h0) #f)
+      (else (loop (+ step 1) (kap-step cur))))))
+
+(define (shift-hist b k t)
+  (list (nth b 0) (+ (nth b 1) k) (+ (nth b 2) k) (+ (nth b 3) k t)
+        (+ (nth b 4) k) (+ (nth b 5) k) (+ (nth b 6) k t)
+        (+ (nth b 7) k) (+ (nth b 8) k) (+ (nth b 9) k)))
+
+(define five-bases
+  (list
+    '(0 1 1 1 2 2 1 1 1 1)
+    '(0 1 2 1 2 2 1 2 1 1)
+    '(0 2 0 2 2 2 2 1 0 2)
+    '(0 2 1 2 2 2 2 2 0 2)
+    '(0 2 2 1 2 2 1 2 2 1)
+    '(0 3 1 2 2 2 2 2 1 2)))
+
+(define (check-five-families)
+  (let loop-f ((f 0) (ok 0))
+    (if (= f 6)
+        ok
+        (let ((base (nth five-bases f)))
+          (let loop-k ((k 0) (acc ok))
+            (if (= k 3)
+                (loop-f (+ f 1) acc)
+                (let loop-t ((t 0) (acc2 acc))
+                  (if (= t 3)
+                      (loop-k (+ k 1) acc2)
+                      (loop-t (+ t 1)
+                              (if (exact-period? (shift-hist base k t) 5)
+                                  (+ acc2 1) acc2))))))))))
+
+(define (check-unbal3)
+  (let loop-a ((a 0) (ok 0))
+    (if (= a 3)
+        ok
+        (let loop-b ((b 0) (acc ok))
+          (if (= b 3)
+              (loop-a (+ a 1) acc)
+              (let loop-c ((c 0) (acc2 acc))
+                (if (= c 3)
+                    (loop-b (+ b 1) acc2)
+                    (let ((h (list 1 a 0 (+ b 1) (+ c 2) (+ c 1) (+ b 2) 0 (+ a 1) 0)))
+                      (loop-c (+ c 1)
+                              (if (exact-period? h 3) (+ acc2 1) acc2))))))))))
+
+(define (check-seven-family)
+  (let loop-t ((t 0) (ok 0))
+    (if (= t 6)
+        ok
+        (let ((h (list 0 0 1 t 2 1 (+ t 2) 0 0 0)))
+          (loop-t (+ t 1) (if (exact-period? h 7) (+ ok 1) ok))))))
+
+(define n5 (check-five-families))
+(define n3 (check-unbal3))
+(define n7 (check-seven-family))
+(define ok4 (and (exact-period? '(0 1 0 0 1 0 1 1 0 1) 4)
+                 (exact-period? '(0 0 1 0 1 0 2 0 0 1) 4)))
+(define ok1 (and (exact-period? '(0 0 0 0 1 1 0 0 0 1) 1)
+                 (exact-period? '(0 1 0 0 1 0 1 1 0 0) 1)))
+
+(display "ESHKOL_FIVE_CYCLE_PASS=") (display n5) (newline)
+(display "ESHKOL_UNBAL3_PASS=") (display n3) (newline)
+(display "ESHKOL_SEVEN_CYCLE_PASS=") (display n7) (newline)
+(display "ESHKOL_FOUR_CYCLES_OK=") (display (if ok4 1 0)) (newline)
+(display "ESHKOL_FIXED_POINTS_OK=") (display (if ok1 1 0)) (newline)

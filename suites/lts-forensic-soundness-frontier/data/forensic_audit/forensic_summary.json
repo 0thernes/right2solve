@@ -1,0 +1,86 @@
+{
+  "audit_date_utc": "2026-12-06",
+  "oma_repo": "https://github.com/lefttosolve2/open-math-agents",
+  "oma_commit_sha": "bbebac7841fa8e91f9b06d5bbee40d0da6b72319",
+  "oma_commit_date": "2026-12-06 11:40:05 +0000",
+  "wiki_reuse_census": {
+    "total_candidates": 1036,
+    "unique_reduction_files_fetched": 1030,
+    "truncation_collisions_total": 353,
+    "truncation_past_char_950": 344,
+    "truncation_same_file_distinct_hypotheses": 71,
+    "truncation_flagged_ok_true": 350,
+    "same_body_diff_import_total": 73,
+    "namespace_capture_collisions_proven": 43,
+    "genuinely_shared_mathlib_only": 7,
+    "formalconjectures_cross_imports": 23,
+    "combined_proven_false_positives": 396,
+    "false_positive_rate_pct": 38.22,
+    "headline_openNeeded_0_total": 22,
+    "headline_openNeeded_0_false_positives": 18,
+    "truncation_under_char_950": 9
+  },
+  "oma_open_review_counts": {
+    "reviewed_date": "2026-11-28",
+    "confirmed": 3099,
+    "flagged": 2167,
+    "known": 4569,
+    "total_reviewed": 9835,
+    "non_confirmed_count": 6736,
+    "non_confirmed_pct": 68.49
+  },
+  "mo_474314_erratum": {
+    "zenodo_doi": "10.5281/zenodo.24770135",
+    "proof_file": "proofs/mo-474314.lean",
+    "statement_file": "statements/mo-474314.lean",
+    "graphR_vertices": 24,
+    "graphR_edges": 84,
+    "graphR_vertex_connectivity": 7,
+    "graphR_chromatic_number": 4,
+    "graphG_vertices": 48,
+    "graphG_edges": 177,
+    "graphG_min_degree": 7,
+    "graphG_vertex_connectivity": 3,
+    "graphG_explicit_3_cut": [
+      "Sum.inl 0",
+      "Sum.inl 1",
+      "Sum.inl 2"
+    ],
+    "graphG_chromatic_number": 6,
+    "headline_7_connected_question_status": "OPEN (left unresolved by Or.inr disproof)"
+  },
+  "archived_files": {
+    "wiki_reuse_audit_full.json": {
+      "bytes": 258791,
+      "sha256": "c2d20db2775353dfe1bc2422292587dcadc77c602110df070cd80e9808e368d2"
+    },
+    "wiki_ns_capture_exact.json": {
+      "bytes": 45339,
+      "sha256": "d43fd8caa7720754a421307cfd1100dc13ad358121e6317d947050a74a01f253"
+    },
+    "wiki_ready_frontier_snapshot.json": {
+      "bytes": 186232,
+      "sha256": "7c9fd1b2ac5d1a7430ab0f91a94358b45c3c4437be38e4ca46078b369f576598"
+    },
+    "wiki_reuse_raw_snapshot.json": {
+      "bytes": 1589519,
+      "sha256": "064dbb5a321c838e87f38eea3757c3c2f9982d61d4490b024f6b8dd5dfca134a"
+    },
+    "wiki_library_snapshot.json": {
+      "bytes": 48160,
+      "sha256": "47556fed5c4bab5c11996eb6de7363b8bddf4bcdaf337b498b15d56f01862c6f"
+    },
+    "datacite_lts_zenodo_snapshot.json": {
+      "bytes": 1540785,
+      "sha256": "cc9d5565bf6479903905a810b1a7fe4a1c75d6ffa9d7dd9ebd8fcdb7112af1ec"
+    },
+    "oma_open_review_snapshot.json": {
+      "bytes": 5863007,
+      "sha256": "c55b4ac0947f195ec267b572ea0ef81a11fcbf018c371e79c5d2c355b936b75c"
+    },
+    "oma_community_review_snapshot.json": {
+      "bytes": 1069777,
+      "sha256": "03b0cc42bd24ff0ba4aaf6de0addb3da12edf48767ebe17c5197d90a93650722"
+    }
+  }
+}

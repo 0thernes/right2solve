@@ -1,0 +1,58 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{borodin1984solution}
+Oleg~V. Borodin, \emph{Solution of {Ringel}'s problems on the vertex-face
+  coloring of plane graphs and on the coloring of 1-planar graphs}, Metody
+  Diskretnogo Analiza \textbf{41} (1984), 12--26, In Russian.
+
+\bibitem{borodin1995sixcolor}
+\bysame, \emph{A new proof of the 6 color theorem}, Journal of Graph Theory
+  \textbf{19} (1995), no.~4, 507--521.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {Lean} 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, Springer, 2021, pp.~625--635.
+
+\bibitem{fabrici2007structure}
+Igor Fabrici and Tom{\'a}{\v{s}} Madaras, \emph{The structure of 1-planar
+  graphs}, Discrete Mathematics \textbf{307} (2007), no.~7--8, 854--865.
+
+\bibitem{fiedler1973algebraic}
+Miroslav Fiedler, \emph{Algebraic connectivity of graphs}, Czechoslovak
+  Mathematical Journal \textbf{23} (1973), no.~2, 298--305.
+
+\bibitem{huang2026cliques}
+Yuanqiu Huang and Licheng Zhang, \emph{The maximum number of $k$-cliques of
+  7-connected 1-planar graphs}, Preprint,
+  \url{https://arxiv.org/abs/2605.06378}, May 2026.
+
+\bibitem{litangking2026mo474314}
+{litangking}, {bian, yv}, {bei, hanhai}, {freeman}, {12gg}, {SANG, YAN}, and
+  {JKLORI}, \emph{A formally verified disproof of five-colorability for
+  minimum-degree-7 1-planar graphs}, Zenodo,
+  \url{https://doi.org/10.5281/zenodo.24770135}, 2026, Audited target of the
+  formal connectivity erratum in Section~3.
+
+\bibitem{menger1927kurventheorie}
+Karl Menger, \emph{Zur allgemeinen {Kurventheorie}}, Fundamenta Mathematicae
+  \textbf{10} (1927), 96--115.
+
+\bibitem{oeisA164735}
+Joseph Myers, \emph{{OEIS} sequence {A164735}: Number of $n$-digit cycles of
+  length 3 under the {Kaprekar} map {A151949}}, The On-Line Encyclopedia of
+  Integer Sequences, \url{https://oeis.org/A164735}, 2009.
+
+\bibitem{oeisA164736}
+\bysame, \emph{{OEIS} sequence {A164736}: Number of $n$-digit cycles of length
+  5 under the {Kaprekar} map {A151949}}, The On-Line Encyclopedia of Integer
+  Sequences, \url{https://oeis.org/A164736}, 2009.
+
+\end{thebibliography}

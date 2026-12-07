@@ -1,0 +1,1297 @@
+{
+  "ns_capture": [
+    {
+      "problemId": "oeis-a066888",
+      "openName": "OMA.R_oeis_a066888_R1.H1",
+      "solvedName": "OMA.R_oeis_a343391_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a066888",
+      "solvedImp": "OMAStatements.S_oeis_a343391",
+      "body": "\u2200 n : \u2115, n \u2264 40 \u2192 (0 < n \u2192 0 < a n)",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := ((Finset.Ioc (T n) (T (n + 1))).filter Nat.Prime).card"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a076043",
+      "openName": "OMA.R_oeis_a076043_R1.H1",
+      "solvedName": "OMA.R_oeis_a054408_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a076043",
+      "solvedImp": "OMAStatements.S_oeis_a054408",
+      "body": "\u2203 a : \u2115 \u2192 \u2115, IsGreedy a",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "IsGreedy"
+      ],
+      "defs": [
+        [
+          "IsGreedy",
+          [
+            "def IsGreedy (a : \u2115 \u2192 \u2115) : Prop :="
+          ],
+          [
+            "def IsGreedy (a : \u2115 \u2192 \u2115) : Prop :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a085061",
+      "openName": "OMA.R_oeis_a085061_R1.H2",
+      "solvedName": "OMA.R_oeis_a167161_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a085061",
+      "solvedImp": "OMAStatements.S_oeis_a167161",
+      "body": "Function.Injective a",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := (st n).1"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 := arr n n"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a141832",
+      "openName": "OMA.R_oeis_a141832_R1.H1",
+      "solvedName": "OMA.R_oeis_a195901_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a141832",
+      "solvedImp": "OMAStatements.S_oeis_a195901",
+      "body": "\u2200 n : \u2115, 2 \u2264 n \u2192 n \u2264 150 \u2192 \u2203 k : \u2115, 1 \u2264 k \u2227 k < n \u2227 Nat.Coprime k n \u2227 (quots n k).foldr max 0 \u2264 5",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "quots"
+      ],
+      "defs": [
+        [
+          "quots",
+          [
+            "def quots (a b : \u2115) : List \u2115 := quotsAux b a b"
+          ],
+          [
+            "def quots (a b : \u2115) : List \u2115 := quotsAux b a b"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a167161",
+      "openName": "OMA.R_oeis_a167161_R1.H2",
+      "solvedName": "OMA.R_oeis_a329450_R1.H2",
+      "openImp": "OMAStatements.S_oeis_a167161",
+      "solvedImp": "OMAStatements.S_oeis_a329450",
+      "body": "Function.Surjective a",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := arr n n"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 := (pre (n + 1)).getLastD 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a209254",
+      "openName": "OMA.R_oeis_a209254_R1.H1",
+      "solvedName": "OMA.R_oeis_a235508_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a209254",
+      "solvedImp": "OMAStatements.S_oeis_a235508",
+      "body": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a209312",
+      "openName": "OMA.R_oeis_a209312_R1.H1",
+      "solvedName": "OMA.R_oeis_a235187_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a209312",
+      "solvedImp": "OMAStatements.S_oeis_a235187",
+      "body": "\u2200 n : \u2115, 2 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a210480",
+      "openName": "OMA.R_oeis_a210480_R1.H1",
+      "solvedName": "OMA.R_oeis_a235613_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a210480",
+      "solvedImp": "OMAStatements.S_oeis_a235613",
+      "body": "\u2200 n : \u2115, 3 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a211190",
+      "openName": "OMA.R_oeis_a211190_R1.H1",
+      "solvedName": "OMA.R_oeis_a209315_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a211190",
+      "solvedImp": "OMAStatements.S_oeis_a209315",
+      "body": "\u2200 n : \u2115, 8 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a217494",
+      "openName": "OMA.R_oeis_a217494_R1.H1",
+      "solvedName": "OMA.R_oeis_a217500_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a217494",
+      "solvedImp": "OMAStatements.S_oeis_a217500",
+      "body": "\u2200 n : \u2115, (f n).Prime \u2192 f n % 3 = 1 \u2192 \u00ac (2 ^ f n - 1).Prime",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "f"
+      ],
+      "defs": [
+        [
+          "f",
+          [
+            "def f (n : \u2115) : \u2115 := 2 * n ^ 2 + 34 * n + 15"
+          ],
+          [
+            "def f (n : \u2115) : \u2115 := 2 * n ^ 2 + 74 * n + 35"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a217498",
+      "openName": "OMA.R_oeis_a217498_R1.H1",
+      "solvedName": "OMA.R_oeis_a217500_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a217498",
+      "solvedImp": "OMAStatements.S_oeis_a217500",
+      "body": "\u2200 n : \u2115, (f n).Prime \u2192 f n % 3 = 1 \u2192 \u00ac (2 ^ f n - 1).Prime",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "f"
+      ],
+      "defs": [
+        [
+          "f",
+          [
+            "def f (n : \u2115) : \u2115 := 2 * n ^ 2 + 58 * n + 27"
+          ],
+          [
+            "def f (n : \u2115) : \u2115 := 2 * n ^ 2 + 74 * n + 35"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a217500",
+      "openName": "OMA.R_oeis_a217500_R1.H2",
+      "solvedName": "OMA.R_oeis_a217494_R1.H2",
+      "openImp": "OMAStatements.S_oeis_a217500",
+      "solvedImp": "OMAStatements.S_oeis_a217494",
+      "body": "\u2200 n : \u2115, (f n).Prime \u2192 f n % 3 = 2 \u2192 \u00ac (2 * f n + 1).Prime \u2192 \u00ac (2 ^ f n - 1).Prime",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "f"
+      ],
+      "defs": [
+        [
+          "f",
+          [
+            "def f (n : \u2115) : \u2115 := 2 * n ^ 2 + 74 * n + 35"
+          ],
+          [
+            "def f (n : \u2115) : \u2115 := 2 * n ^ 2 + 34 * n + 15"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a217621",
+      "openName": "OMA.R_oeis_a217621_R1.H1",
+      "solvedName": "OMA.R_oeis_a217500_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a217621",
+      "solvedImp": "OMAStatements.S_oeis_a217500",
+      "body": "\u2200 n : \u2115, (f n).Prime \u2192 f n % 3 = 1 \u2192 \u00ac (2 ^ f n - 1).Prime",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "f"
+      ],
+      "defs": [
+        [
+          "f",
+          [
+            "def f (n : \u2115) : \u2115 := 2 * n ^ 2 + 90 * n + 43"
+          ],
+          [
+            "def f (n : \u2115) : \u2115 := 2 * n ^ 2 + 74 * n + 35"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a223088",
+      "openName": "OMA.R_oeis_a223088_R1.H1",
+      "solvedName": "OMA.R_oeis_a223087_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a223088",
+      "solvedImp": "OMAStatements.S_oeis_a223087",
+      "body": "\u2200 n : \u2115, n \u2264 300 \u2192 2 \u2264 n \u2192 a n \u2260 a 1",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a233359",
+      "openName": "OMA.R_oeis_a233359_R1.H1",
+      "solvedName": "OMA.R_oeis_a233390_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a233359",
+      "solvedImp": "OMAStatements.S_oeis_a233390",
+      "body": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 1000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a236569",
+      "openName": "OMA.R_oeis_a236569_R1.H1",
+      "solvedName": "OMA.R_oeis_a235187_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a236569",
+      "solvedImp": "OMAStatements.S_oeis_a235187",
+      "body": "\u2200 n : \u2115, 2 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a237130",
+      "openName": "OMA.R_oeis_a237130_R1.H1",
+      "solvedName": "OMA.R_oeis_a209315_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a237130",
+      "solvedImp": "OMAStatements.S_oeis_a209315",
+      "body": "\u2200 n : \u2115, 8 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a238643",
+      "openName": "OMA.R_oeis_a238643_R1.H1",
+      "solvedName": "OMA.R_oeis_a235187_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a238643",
+      "solvedImp": "OMAStatements.S_oeis_a235187",
+      "body": "\u2200 n : \u2115, 2 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a241844",
+      "openName": "OMA.R_oeis_a241844_R1.H1",
+      "solvedName": "OMA.R_oeis_a235508_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a241844",
+      "solvedImp": "OMAStatements.S_oeis_a235508",
+      "body": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a242748",
+      "openName": "OMA.R_oeis_a242748_R1.H1",
+      "solvedName": "OMA.R_oeis_a235508_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a242748",
+      "solvedImp": "OMAStatements.S_oeis_a235508",
+      "body": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a254617",
+      "openName": "OMA.R_oeis_a254617_R1.H1",
+      "solvedName": "OMA.R_oeis_a255160_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a254617",
+      "solvedImp": "OMAStatements.S_oeis_a255160",
+      "body": "\u2200 n : \u2115, n \u2264 100 \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "r"
+      ],
+      "defs": [
+        [
+          "r",
+          [
+            "def r (m : \u2115) : \u2115 :="
+          ],
+          [
+            "def r (m : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a254677",
+      "openName": "OMA.R_oeis_a254677_R1.H1",
+      "solvedName": "OMA.R_oeis_a255160_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a254677",
+      "solvedImp": "OMAStatements.S_oeis_a255160",
+      "body": "\u2200 n : \u2115, n \u2264 100 \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "r"
+      ],
+      "defs": [
+        [
+          "r",
+          [
+            "def r (m : \u2115) : \u2115 :="
+          ],
+          [
+            "def r (m : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a254680",
+      "openName": "OMA.R_oeis_a254680_R1.H1",
+      "solvedName": "OMA.R_oeis_a255160_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a254680",
+      "solvedImp": "OMAStatements.S_oeis_a255160",
+      "body": "\u2200 n : \u2115, n \u2264 100 \u2192 0 < n \u2192 \u2203 m : \u2115, 0 < m \u2227 r m = n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "r"
+      ],
+      "defs": [
+        [
+          "r",
+          [
+            "def r (m : \u2115) : \u2115 :="
+          ],
+          [
+            "def r (m : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a256224",
+      "openName": "OMA.R_oeis_a256224_R1.H1",
+      "solvedName": "OMA.R_oeis_a329545_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a256224",
+      "solvedImp": "OMAStatements.S_oeis_a329545",
+      "body": "\u2200 m : \u2115, 1 \u2264 m \u2192 m \u2264 100 \u2192 \u2203 n : \u2115, 1 \u2264 n \u2227 a n = m",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := ((f n).reverse).getD (n - 1) 0"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 := (terms (n - 1)).headD 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a262311",
+      "openName": "OMA.R_oeis_a262311_R1.H1",
+      "solvedName": "OMA.R_oeis_a235508_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a262311",
+      "solvedImp": "OMAStatements.S_oeis_a235508",
+      "body": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 3000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a269519",
+      "openName": "OMA.R_oeis_a269519_R1.H1",
+      "solvedName": "OMA.R_oeis_a269513_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a269519",
+      "solvedImp": "OMAStatements.S_oeis_a269513",
+      "body": "{q : \u2115 | RecordEnding q}.Infinite",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "RecordEnding"
+      ],
+      "defs": [
+        [
+          "RecordEnding",
+          [
+            "def RecordEnding (q : \u2115) : Prop :="
+          ],
+          [
+            "def RecordEnding (q : \u2115) : Prop :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a275678",
+      "openName": "OMA.R_oeis_a275678_R1.H1",
+      "solvedName": "OMA.R_oeis_a306460_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a275678",
+      "solvedImp": "OMAStatements.S_oeis_a306460",
+      "body": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a280472",
+      "openName": "OMA.R_oeis_a280472_R1.H1",
+      "solvedName": "OMA.R_oeis_a306460_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a280472",
+      "solvedImp": "OMAStatements.S_oeis_a306460",
+      "body": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a308342",
+      "openName": "OMA.R_oeis_a308342_R1.H1",
+      "solvedName": "OMA.R_oeis_a281543_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a308342",
+      "solvedImp": "OMAStatements.S_oeis_a281543",
+      "body": "\u2200 n : \u2115, 1 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a308641",
+      "openName": "OMA.R_oeis_a308641_R1.H1",
+      "solvedName": "OMA.R_oeis_a306460_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a308641",
+      "solvedImp": "OMAStatements.S_oeis_a306460",
+      "body": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a308644",
+      "openName": "OMA.R_oeis_a308644_R1.H1",
+      "solvedName": "OMA.R_oeis_a306460_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a308644",
+      "solvedImp": "OMAStatements.S_oeis_a306460",
+      "body": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 10000 \u2192 0 < a n",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ],
+          [
+            "def a (n : \u2115) : \u2115 :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a332878",
+      "openName": "OMA.R_oeis_a332878_R1.H1",
+      "solvedName": "OMA.R_oeis_a384275_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a332878",
+      "solvedImp": "OMAStatements.S_oeis_a384275",
+      "body": "Set.BijOn a {n | 1 \u2264 n} {m | 1 \u2264 m}",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := (terms n).reverse.getD (n - 1) 0"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 := (terms n).reverse.getD (n - 1) 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a336431",
+      "openName": "OMA.R_oeis_a336431_R1.H1",
+      "solvedName": "OMA.R_oeis_a395523_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a336431",
+      "solvedImp": "OMAStatements.S_oeis_a395523",
+      "body": "conjectureOne",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "conjectureOne"
+      ],
+      "defs": [
+        [
+          "conjectureOne",
+          [
+            "def conjectureOne : Prop :="
+          ],
+          [
+            "def conjectureOne : Prop :="
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a338059",
+      "openName": "OMA.R_oeis_a338059_R1.H1",
+      "solvedName": "OMA.R_oeis_a367750_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a338059",
+      "solvedImp": "OMAStatements.S_oeis_a367750",
+      "body": "(\u2200 n m : \u2115, 1 \u2264 n \u2192 1 \u2264 m \u2192 a n = a m \u2192 n = m)",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := (blocks n).getD (n - 1) 0"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 := (terms (n - 1)).reverse.getD (n - 1) 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a356430",
+      "openName": "OMA.R_oeis_a356430_R1.H1",
+      "solvedName": "OMA.R_oeis_a384275_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a356430",
+      "solvedImp": "OMAStatements.S_oeis_a384275",
+      "body": "Set.BijOn a {n | 1 \u2264 n} {m | 1 \u2264 m}",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := (terms n).reverse.getD (n - 1) 0"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 := (terms n).reverse.getD (n - 1) 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a357377",
+      "openName": "OMA.R_oeis_a357377_R1.H1",
+      "solvedName": "OMA.R_oeis_a373860_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a357377",
+      "solvedImp": "OMAStatements.S_oeis_a373860",
+      "body": "(Set.BijOn a {n | 1 \u2264 n} {m | 1 \u2264 m})",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := (terms n).headD 0"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 := (terms n).reverse.getD (n - 1) 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a357377",
+      "openName": "OMA.R_oeis_a357377_R2.H1",
+      "solvedName": "OMA.R_oeis_a384275_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a357377",
+      "solvedImp": "OMAStatements.S_oeis_a384275",
+      "body": "Set.BijOn a {n | 1 \u2264 n} {m | 1 \u2264 m}",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u2115 := (terms n).headD 0"
+          ],
+          [
+            "def a (n : \u2115) : \u2115 := (terms n).reverse.getD (n - 1) 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a360209",
+      "openName": "OMA.R_oeis_a360209_R1.H2",
+      "solvedName": "OMA.R_oeis_a359256_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a360209",
+      "solvedImp": "OMAStatements.S_oeis_a359256",
+      "body": "\u2200 k : \u2115, 0 < next (terms k) \u2227 next (terms k) \u2209 terms k",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "next",
+        "terms"
+      ],
+      "defs": [
+        [
+          "next",
+          [
+            "def next (L : List \u2115) : \u2115 :="
+          ],
+          [
+            "def next (L : List \u2115) : \u2115 :="
+          ]
+        ],
+        [
+          "terms",
+          [
+            "def terms : \u2115 \u2192 List \u2115"
+          ],
+          [
+            "def terms : \u2115 \u2192 List \u2115"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a372485",
+      "openName": "OMA.R_oeis_a372485_R1.H1",
+      "solvedName": "OMA.R_oeis_a372484_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a372485",
+      "solvedImp": "OMAStatements.S_oeis_a372484",
+      "body": "\u2200 n : \u2115, (p n:\u211d) = \u2211' j : \u2115, (n:\u211d)/2*(1/2:\u211d)^j*(1-(1/2:\u211d)^j)^(n-1)",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "p"
+      ],
+      "defs": [
+        [
+          "p",
+          [
+            "def p (n : \u2115) : \u211a := (ptab (n + 1)).getD n 0"
+          ],
+          [
+            "def p (n : \u2115) : \u211a := (ptab (n + 1)).getD n 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a373323",
+      "openName": "OMA.R_oeis_a373323_R1.H2",
+      "solvedName": "OMA.R_oeis_a359256_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a373323",
+      "solvedImp": "OMAStatements.S_oeis_a359256",
+      "body": "\u2200 k : \u2115, 0 < next (terms k) \u2227 next (terms k) \u2209 terms k",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "next",
+        "terms"
+      ],
+      "defs": [
+        [
+          "next",
+          [
+            "def next (l : List \u2115) : \u2115 :="
+          ],
+          [
+            "def next (L : List \u2115) : \u2115 :="
+          ]
+        ],
+        [
+          "terms",
+          [
+            "def terms : \u2115 \u2192 List \u2115"
+          ],
+          [
+            "def terms : \u2115 \u2192 List \u2115"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a379441",
+      "openName": "OMA.R_oeis_a379441_R1.H1",
+      "solvedName": "OMA.R_oeis_a359256_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a379441",
+      "solvedImp": "OMAStatements.S_oeis_a359256",
+      "body": "\u2200 k : \u2115, 0 < next (terms k) \u2227 next (terms k) \u2209 terms k",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "next",
+        "terms"
+      ],
+      "defs": [
+        [
+          "next",
+          [
+            "def next (L : List \u2115) : \u2115 :="
+          ],
+          [
+            "def next (L : List \u2115) : \u2115 :="
+          ]
+        ],
+        [
+          "terms",
+          [
+            "def terms : \u2115 \u2192 List \u2115"
+          ],
+          [
+            "def terms : \u2115 \u2192 List \u2115"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a380291",
+      "openName": "OMA.R_oeis_a380291_R1.H2",
+      "solvedName": "OMA.R_oeis_a380290_R1.H2",
+      "openImp": "OMAStatements.S_oeis_a380291",
+      "solvedImp": "OMAStatements.S_oeis_a380290",
+      "body": "(\u2200 p n r : \u2115, p.Prime \u2192 7 \u2264 p \u2192 1 \u2264 n \u2192 1 \u2264 r \u2192 \u2203 z : \u2124, a (n * p ^ r) - a (n * p ^ (r - 1)) = ((p : \u211a) ^ (3 * r)) * (z : \u211a))",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "a"
+      ],
+      "defs": [
+        [
+          "a",
+          [
+            "def a (n : \u2115) : \u211a := PowerSeries.coeff n (Gt n ^ n)"
+          ],
+          [
+            "def a (n : \u2115) : \u211a := PowerSeries.coeff n (Gt n ^ n)"
+          ]
+        ]
+      ]
+    },
+    {
+      "problemId": "oeis-a395523",
+      "openName": "OMA.R_oeis_a395523_R1.H2",
+      "solvedName": "OMA.R_oeis_a336431_R1.H2",
+      "openImp": "OMAStatements.S_oeis_a395523",
+      "solvedImp": "OMAStatements.S_oeis_a336431",
+      "body": "conjectureTwo",
+      "wikiOk": true,
+      "capturedSymbols": [
+        "conjectureTwo"
+      ],
+      "defs": [
+        [
+          "conjectureTwo",
+          [
+            "def conjectureTwo : Prop :="
+          ],
+          [
+            "def conjectureTwo : Prop :="
+          ]
+        ]
+      ]
+    }
+  ],
+  "gen_shared": [
+    {
+      "problemId": "mo-499750",
+      "openName": "OMA.R_mo_499750_R4.H1",
+      "solvedName": "OMA.R_oeis_a304916_R1.H1",
+      "openImp": "OMAStatements.S_mo_499750",
+      "solvedImp": "OMAStatements.S_oeis_a304916",
+      "body": "\u2200 n : \u2115, 2 ^ 1617 \u2264 n \u2192 \u2203 p : \u2115, p.Prime \u2227 n < p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+      "wikiOk": true
+    },
+    {
+      "problemId": "mo-499750",
+      "openName": "OMA.R_mo_499750_R4.H2",
+      "solvedName": "OMA.R_oeis_a304916_R1.H2",
+      "openImp": "OMAStatements.S_mo_499750",
+      "solvedImp": "OMAStatements.S_oeis_a304916",
+      "body": "\u2200 n : \u2115, 2082 \u2264 n \u2192 n < 2 ^ 1617 \u2192 \u2203 p : \u2115, p.Prime \u2227 n \u2264 5 * p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+      "wikiOk": true
+    },
+    {
+      "problemId": "oeis-a063535",
+      "openName": "OMA.R_oeis_a063535_R1.H2",
+      "solvedName": "OMA.R_oeis_a362527_R1.H2",
+      "openImp": "OMAStatements.S_oeis_a063535",
+      "solvedImp": "OMAStatements.S_oeis_a362527",
+      "body": "\u2200 k : \u2115, 11 \u2264 Nat.nth Nat.Prime k \u2192 Nat.nth Nat.Prime k < 10 ^ 6 \u2192 (Nat.nth Nat.Prime (k + 1) - Nat.nth Nat.Prime k) ^ 2 < 2 * Nat.nth Nat.Prime k",
+      "wikiOk": true
+    },
+    {
+      "problemId": "oeis-a094960",
+      "openName": "OMA.R_oeis_a094960_R3.H1",
+      "solvedName": "OMA.R_oeis_a304916_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a094960",
+      "solvedImp": "OMAStatements.S_oeis_a304916",
+      "body": "\u2200 n : \u2115, 2 ^ 1617 \u2264 n \u2192 \u2203 p : \u2115, p.Prime \u2227 n < p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+      "wikiOk": true
+    },
+    {
+      "problemId": "oeis-a094960",
+      "openName": "OMA.R_oeis_a094960_R3.H2",
+      "solvedName": "OMA.R_oeis_a304916_R1.H2",
+      "openImp": "OMAStatements.S_oeis_a094960",
+      "solvedImp": "OMAStatements.S_oeis_a304916",
+      "body": "\u2200 n : \u2115, 2082 \u2264 n \u2192 n < 2 ^ 1617 \u2192 \u2203 p : \u2115, p.Prime \u2227 n \u2264 5 * p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+      "wikiOk": true
+    },
+    {
+      "problemId": "oeis-a239622",
+      "openName": "OMA.R_oeis_a239622_R1.H1",
+      "solvedName": "OMA.R_oeis_a304916_R1.H1",
+      "openImp": "OMAStatements.S_oeis_a239622",
+      "solvedImp": "OMAStatements.S_oeis_a304916",
+      "body": "\u2200 n : \u2115, 2 ^ 1617 \u2264 n \u2192 \u2203 p : \u2115, p.Prime \u2227 n < p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+      "wikiOk": true
+    },
+    {
+      "problemId": "oeis-a239622",
+      "openName": "OMA.R_oeis_a239622_R1.H2",
+      "solvedName": "OMA.R_oeis_a304916_R1.H2",
+      "openImp": "OMAStatements.S_oeis_a239622",
+      "solvedImp": "OMAStatements.S_oeis_a304916",
+      "body": "\u2200 n : \u2115, 2082 \u2264 n \u2192 n < 2 ^ 1617 \u2192 \u2203 p : \u2115, p.Prime \u2227 n \u2264 5 * p ^ 2 \u2227 p ^ 2 \u2223 n.centralBinom",
+      "wikiOk": true
+    }
+  ],
+  "other_diff": [
+    {
+      "problemId": "ABC.abc",
+      "openName": "OMA.R_ABC_abc_R2.H1",
+      "solvedName": "OMA.R_ABC_abc_R1_H2_R2.H2",
+      "openImp": "FormalConjectures.Wikipedia.ABC",
+      "solvedImp": "OMAReductions.R_ABC_abc_R1",
+      "body": "\u2200 a b c : \u2115, 0 < a \u2192 0 < b \u2192 0 < c \u2192 ({a, b, c} : Set \u2115).Pairwise Nat.Coprime \u2192 a + b = c \u2192 \u2203 A B C : \u2115, 0 < A \u2227 0 < B \u2227 0 < C \u2227 ({A, B, C} : Set \u2115).Pairwise Na",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Constant14.c14_lower_bound_improved",
+      "openName": "OMA.R_Constant14_c14_lower_bound_improved_R2_H1_R1.H2",
+      "solvedName": "OMA.R_Constant14_c14_lower_bound_R1.H2",
+      "openImp": "OMAReductions.R_Constant14_c14_lower_bound_improved_R2",
+      "solvedImp": "FormalConjectures.OptimizationConstants.\u00ab14\u00bb",
+      "body": "\u2200 M : Machine (Fin 2) (Fin 5), M.HaltsAfter (Machine.init []) 47176870 \u2192 Entailment.Provable \ud835\udded\ud835\uddd9\ud835\uddd6 (Constant14.halts M)",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Constant14.c14_lower_bound_improved",
+      "openName": "OMA.R_Constant14_c14_lower_bound_improved_R2_H1_R1.H4",
+      "solvedName": "OMA.R_Constant14_c14_lower_bound_R1.H4",
+      "openImp": "OMAReductions.R_Constant14_c14_lower_bound_improved_R2",
+      "solvedImp": "FormalConjectures.OptimizationConstants.\u00ab14\u00bb",
+      "body": "\u2200 (P M : Machine (Fin 2) (Fin 5)) (e : Equiv.Perm (Fin 5)) (mirror : Bool), e 0 = 0 \u2192 (\u2200 q a out, P q a = some out \u2192 ((M (e.symm q) a).map fun (next, act) => (n",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos101.erdos_101",
+      "openName": "OMA.R_Erdos101_erdos_101_R24.H1",
+      "solvedName": "OMA.R_Erdos101_erdos_101_R1_H2_R5.H1",
+      "openImp": "FormalConjectures.ErdosProblems.\u00ab101\u00bb",
+      "solvedImp": "OMAReductions.R_Erdos101_erdos_101_R1",
+      "body": "\u2200 (S : Finset \u211d\u00b2) (B : Finset (AffineSubspace \u211d \u211d\u00b2)) (\u03b7 : \u211d), 0 < \u03b7 \u2192 (\u2200 L \u2208 B, (S.filter (fun p => p \u2208 L)).card = 4) \u2192 \u03b7 * (S.card : \u211d) ^ 2 \u2264 (B.card : \u211d) \u2192 \u2203 ",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos427.erdos_427.variants.shiu",
+      "openName": "OMA.R_Erdos427_erdos_427_variants_shiu_R2.H1",
+      "solvedName": "OMA.R_Erdos5_erdos_5_variants_pintz_R2.H1",
+      "openImp": "FormalConjectures.ErdosProblems.\u00ab427\u00bb",
+      "solvedImp": "FormalConjectures.ErdosProblems.\u00ab5\u00bb",
+      "body": "\u2200 A : \u211d, 0 < A \u2192 \u2203 B C : \u211d, \u2200 x : \u211d, 2 \u2264 x \u2192 \u2200 a : \u2115 \u2192 \u2115, (\u2200 q, Nat.Coprime (a q) q) \u2192 \u2211 q \u2208 Finset.Icc 1 \u230aReal.sqrt x / Real.log x ^ B\u230b\u208a, |\u2211 p \u2208 (Finset.range ",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos5.erdos_5",
+      "openName": "OMA.R_Erdos5_erdos_5_R1_H1_R1.H3",
+      "solvedName": "OMA.R_Erdos5_erdos_5_variants_merikoski_R1.H1",
+      "openImp": "OMAReductions.R_Erdos5_erdos_5_R1",
+      "solvedImp": "FormalConjectures.ErdosProblems.\u00ab5\u00bb",
+      "body": "(0 : \u211d) \u2208 Erdos5.limitPointSet",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos5.erdos_5.variants.merikoski",
+      "openName": "OMA.R_Erdos5_erdos_5_variants_goldston_pintz_yildirim_R2.H2",
+      "solvedName": "OMA.R_Erdos5_erdos_5_variants_goldston_pintz_yildirim_R2.H2",
+      "openImp": "OMAReductions.R_Erdos5_erdos_5_variants_merikoski_R1",
+      "solvedImp": "FormalConjectures.ErdosProblems.\u00ab5\u00bb",
+      "body": "\u2200 \u03b8 : \u211d, 0 < \u03b8 \u2192 (\u2200 C : \u211d, \u2203 x\u2080 : \u211d, \u2200 x : \u211d, x\u2080 \u2264 x \u2192 \u2200 a : \u2115 \u2192 \u2115, (\u2200 q, Nat.Coprime (a q) q) \u2192 \u2211 q \u2208 Finset.Icc 1 \u230ax ^ \u03b8\u230b\u208a, |(\u2211 p \u2208 (Finset.Iic \u230ax\u230b\u208a).filter (",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos556.erdos_556.variants.benevides_skokan_large_even",
+      "openName": "OMA.R_Erdos556_erdos_556_variants_benevides_skokan_large_even_R2_H1_R1.H3",
+      "solvedName": "OMA.R_Erdos556_erdos_556_variants_benevides_skokan_large_even_R1.H4",
+      "openImp": "OMAReductions.R_Erdos556_erdos_556_variants_benevides_skokan_large_even_R2",
+      "solvedImp": "FormalConjectures.ErdosProblems.\u00ab556\u00bb",
+      "body": "\u2203 \u03b1\u2080 \u03bc\u2080 : \u211d, 0 < \u03b1\u2080 \u2227 0 < \u03bc\u2080 \u2227 \u2200 \u03b1 : \u211d, 0 < \u03b1 \u2192 \u03b1 \u2264 \u03b1\u2080 \u2192 \u2200 \u03bc\u2081 : \u211d, 0 < \u03bc\u2081 \u2192 \u03bc\u2081 \u2264 \u03bc\u2080 \u2192 \u2203 \u03bc : \u211d, 0 < \u03bc \u2227 \u03bc < \u03bc\u2081 \u2227 \u2200 \u03b4 : \u211d, 0 < \u03b4 \u2192 \u2200\u1da0 n : \u2115 in atTop, Even n \u2192 \u2200 c",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos6.erdos_6.variants.decreasing",
+      "openName": "OMA.R_Erdos6_erdos_6_variants_decreasing_R1.H1",
+      "solvedName": "OMA.R_Erdos5_erdos_5_variants_pintz_R2.H1",
+      "openImp": "FormalConjectures.ErdosProblems.\u00ab6\u00bb",
+      "solvedImp": "FormalConjectures.ErdosProblems.\u00ab5\u00bb",
+      "body": "\u2200 A : \u211d, 0 < A \u2192 \u2203 B C : \u211d, \u2200 x : \u211d, 2 \u2264 x \u2192 \u2200 a : \u2115 \u2192 \u2115, (\u2200 q, Nat.Coprime (a q) q) \u2192 \u2211 q \u2208 Finset.Icc 1 \u230aReal.sqrt x / Real.log x ^ B\u230b\u208a, |\u2211 p \u2208 (Finset.range ",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos6.erdos_6.variants.increasing",
+      "openName": "OMA.R_Erdos6_erdos_6_variants_increasing_R1.H1",
+      "solvedName": "OMA.R_Erdos5_erdos_5_variants_pintz_R2.H1",
+      "openImp": "FormalConjectures.ErdosProblems.\u00ab6\u00bb",
+      "solvedImp": "FormalConjectures.ErdosProblems.\u00ab5\u00bb",
+      "body": "\u2200 A : \u211d, 0 < A \u2192 \u2203 B C : \u211d, \u2200 x : \u211d, 2 \u2264 x \u2192 \u2200 a : \u2115 \u2192 \u2115, (\u2200 q, Nat.Coprime (a q) q) \u2192 \u2211 q \u2208 Finset.Icc 1 \u230aReal.sqrt x / Real.log x ^ B\u230b\u208a, |\u2211 p \u2208 (Finset.range ",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos787.erdos_787.variants.beker",
+      "openName": "OMA.R_Erdos787_erdos_787_variants_beker_R1.H1",
+      "solvedName": "OMA.R_Green2_green_2_lower_bound_sanders_R1.H1",
+      "openImp": "FormalConjectures.ErdosProblems.\u00ab787\u00bb",
+      "solvedImp": "FormalConjectures.GreensOpenProblems.\u00ab2\u00bb",
+      "body": "\u2203 C\u2081 C\u2082 : \u211d, 0 < C\u2081 \u2227 0 < C\u2082 \u2227 \u2200\u1da0 k : \u2115 in Filter.atTop, \u2200 X Y : Finset \u2124, X \u2286 Y \u2192 Real.exp (k : \u211d) \u2264 (X.card : \u211d) \u2192 (Y.card : \u211d) \u2264 (1 + ((k : \u211d) ^ 29)\u207b\u00b9) * (X.",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Erdos92.erdos_92.variants.weak",
+      "openName": "OMA.R_Erdos92_erdos_92_variants_weak_R2.H3",
+      "solvedName": "OMA.R_Erdos90_erdos_90_variants_sawin_explicit_R1_H3_R1.H2",
+      "openImp": "FormalConjectures.ErdosProblems.\u00ab92\u00bb",
+      "solvedImp": "OMAReductions.R_Erdos90_erdos_90_variants_sawin_explicit_R1",
+      "body": "\u2200 (F K : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field K] [NumberField K] [IsTotallyComplex K] [Algebra F K] [Algebra.IsQuadraticExtension F K] (T : ",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Green17.green_17.variants.bklm",
+      "openName": "OMA.R_Green17_green_17_variants_bklm_R2.H2",
+      "solvedName": "OMA.R_Green17_green_17_variants_bklm_R1_H1_R1.H2",
+      "openImp": "FormalConjectures.GreensOpenProblems.\u00ab17\u00bb",
+      "solvedImp": "OMAReductions.R_Green17_green_17_variants_bklm_R1",
+      "body": "\u2200 \u03b1 : \u211d, 0 < \u03b1 \u2192 \u03b1 \u2264 1 \u2192 \u2203 C : \u211d, 1 \u2264 C \u2227 \u2200 \u03b7 : \u211d, 0 < \u03b7 \u2192 \u03b7 \u2264 1 \u2192 \u2203 \u03b4 : \u211d, Real.exp (-(C * \u03b7 ^ (-C))) \u2264 \u03b4 \u2227 \u03b4 \u2264 1 / 2 \u2227 \u2200 (n : \u2115) (f : \ud835\udd3d\u2083 n \u2192 \u211d), (\u2200 x, |f x| \u2264",
+      "wikiOk": true
+    },
+    {
+      "problemId": "Green2.green_2_lower_bound_sanders",
+      "openName": "OMA.R_Green2_green_2_lower_bound_sanders_R1.H2",
+      "solvedName": "OMA.R_Erdos787_erdos_787_variants_beker_R1.H2",
+      "openImp": "FormalConjectures.GreensOpenProblems.\u00ab2\u00bb",
+      "solvedImp": "FormalConjectures.ErdosProblems.\u00ab787\u00bb",
+      "body": "\u2203 C : \u211d, 0 < C \u2227 \u2200 N : \u2115, Odd N \u2192 \u2200 k : \u2115, 2 \u2264 k \u2192 \u2200 A : Finset (ZMod N), A.Nonempty \u2192 (\u2200 x : Fin k \u2192 ZMod N, Function.Injective x \u2192 \u00ac \u2200 i j : Fin k, x i + x j ",
+      "wikiOk": true
+    },
+    {
+      "problemId": "LatinSquare.growthRateZn",
+      "openName": "OMA.R_LatinSquare_growthRateZn_R1_H1_R2.H1",
+      "solvedName": "OMA.R_Green97_green_97_variants_eberhard_manners_mrazovic_R2.H1",
+      "openImp": "OMAReductions.R_LatinSquare_growthRateZn_R1",
+      "solvedImp": "FormalConjectures.GreensOpenProblems.\u00ab97\u00bb",
+      "body": "let coeff (n : \u2115) [NeZero n] (\u03be : Fin n \u2192 ZMod n) : \u2102 := \u2211 \u03c0 : Fin n \u2243 ZMod n, \u220f i, ZMod.stdAddChar (\u03be i * \u03c0 i) \u2200 M : \u2115, Tendsto (fun n : \u2115 \u21a6 if hn : n = 0 then",
+      "wikiOk": true
+    },
+    {
+      "problemId": "LatinSquare.numTransversalsZn",
+      "openName": "OMA.R_LatinSquare_numTransversalsZn_R1_H1_R1.H1",
+      "solvedName": "OMA.R_Green97_green_97_variants_eberhard_manners_mrazovic_R1.H1",
+      "openImp": "OMAReductions.R_LatinSquare_numTransversalsZn_R1",
+      "solvedImp": "FormalConjectures.GreensOpenProblems.\u00ab97\u00bb",
+      "body": "(fun n : \u2115 \u21a6 (Nat.card {\u03c3 : Equiv.Perm (ZMod n) // Function.Bijective fun x \u21a6 x + \u03c3 x} : \u211d)) ~[atTop \u2293 principal {n : \u2115 | Odd n}] fun n \u21a6 Real.exp (-(1 / 2)) * ",
+      "wikiOk": true
+    },
+    {
+      "problemId": "LatinSquare.numTransversalsZn",
+      "openName": "OMA.R_LatinSquare_numTransversalsZn_R2_H1_R1.H1",
+      "solvedName": "OMA.R_Green97_green_97_variants_eberhard_manners_mrazovic_R2.H1",
+      "openImp": "OMAReductions.R_LatinSquare_numTransversalsZn_R2",
+      "solvedImp": "FormalConjectures.GreensOpenProblems.\u00ab97\u00bb",
+      "body": "let coeff (n : \u2115) [NeZero n] (\u03be : Fin n \u2192 ZMod n) : \u2102 := \u2211 \u03c0 : Fin n \u2243 ZMod n, \u220f i, ZMod.stdAddChar (\u03be i * \u03c0 i) \u2200 M : \u2115, Tendsto (fun n : \u2115 \u21a6 if hn : n = 0 then",
+      "wikiOk": true
+    },
+    {
+      "problemId": "OeisA280831.conjecture",
+      "openName": "OMA.R_OeisA280831_conjecture_R2.H1",
+      "solvedName": "OMA.R_OeisA261876_conjecture_1_R1.H1",
+      "openImp": "FormalConjectures.OEIS.\u00ab280831\u00bb",
+      "solvedImp": "FormalConjectures.OEIS.\u00ab261876\u00bb",
+      "body": "\u2200 n : \u2115, n % 4 \u2260 0 \u2192 n % 8 \u2260 7 \u2192 \u2203 a b c : \u2115, n = a ^ 2 + b ^ 2 + c ^ 2",
+      "wikiOk": true
+    },
+    {
+      "problemId": "RiemannHypothesis.lagarias_criterion",
+      "openName": "OMA.R_RiemannHypothesis_lagarias_criterion_R1_H1_R2.H3",
+      "solvedName": "OMA.R_RiemannHypothesis_robin_criterion_rhs_R1.H2",
+      "openImp": "OMAReductions.R_RiemannHypothesis_lagarias_criterion_R1",
+      "solvedImp": "FormalConjectures.Paper.RiemannHypothesisEquivalents",
+      "body": "\u2200 n : \u2115, 5040 < n \u2192 n < 131072 \u2192 4 \u2264 n.primeFactors.card \u2192 (\u03c3 1 n : \u211d) < exp eulerMascheroniConstant * n * log (log n)",
+      "wikiOk": true
+    },
+    {
+      "problemId": "RiemannHypothesis.lagarias_criterion_rhs",
+      "openName": "OMA.R_RiemannHypothesis_lagarias_criterion_rhs_R1_H2_R1.H2",
+      "solvedName": "OMA.R_RiemannHypothesis_robin_criterion_rhs_R1.H2",
+      "openImp": "OMAReductions.R_RiemannHypothesis_lagarias_criterion_rhs_R1",
+      "solvedImp": "FormalConjectures.Paper.RiemannHypothesisEquivalents",
+      "body": "\u2200 n : \u2115, 5040 < n \u2192 n < 131072 \u2192 4 \u2264 n.primeFactors.card \u2192 (\u03c3 1 n : \u211d) < exp eulerMascheroniConstant * n * log (log n)",
+      "wikiOk": true
+    },
+    {
+      "problemId": "RiemannHypothesis.robin_criterion",
+      "openName": "OMA.R_RiemannHypothesis_robin_criterion_R1_H1_R2.H2",
+      "solvedName": "OMA.R_RiemannHypothesis_robin_criterion_rhs_R1.H2",
+      "openImp": "OMAReductions.R_RiemannHypothesis_robin_criterion_R1",
+      "solvedImp": "FormalConjectures.Paper.RiemannHypothesisEquivalents",
+      "body": "\u2200 n : \u2115, 5040 < n \u2192 n < 131072 \u2192 4 \u2264 n.primeFactors.card \u2192 (\u03c3 1 n : \u211d) < exp eulerMascheroniConstant * n * log (log n)",
+      "wikiOk": true
+    },
+    {
+      "problemId": "oeis-a094739",
+      "openName": "OMA.R_oeis_a094739_R1.H1",
+      "solvedName": "OMA.R_Erdos1107_erdos_1107_variants_two_R2.H1",
+      "openImp": "OMAStatements.S_oeis_a094739",
+      "solvedImp": "FormalConjectures.ErdosProblems.\u00ab1107\u00bb",
+      "body": "\u2200 n : \u2115, (\u2200 a b : \u2115, n \u2260 4 ^ a * (8 * b + 7)) \u2192 \u2203 x y z : \u2115, x ^ 2 + y ^ 2 + z ^ 2 = n",
+      "wikiOk": true
+    },
+    {
+      "problemId": "riemannZeta.simple_prop_one_hundred",
+      "openName": "OMA.R_riemannZeta_simple_prop_one_hundred_R1_H2_R2.H3",
+      "solvedName": "OMA.R_riemannZeta_distinct_prop_one_hundred_R1.H3",
+      "openImp": "OMAReductions.R_riemannZeta_simple_prop_one_hundred_R1",
+      "solvedImp": "FormalConjectures.Paper.RiemannZetaZeros",
+      "body": "Tendsto (fun T : \u211d => (N riemannZeta 0 T : \u211d) / (T * (Real.log T / (2 * Real.pi)))) atTop (\ud835\udcdd 1)",
+      "wikiOk": true
+    }
+  ]
+}

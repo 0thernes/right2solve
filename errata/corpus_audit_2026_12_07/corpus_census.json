@@ -1,0 +1,1387 @@
+{
+  "audit_utc": "2026-12-07T12:50:46Z",
+  "oma_repo": "https://github.com/lefttosolve2/open-math-agents",
+  "oma_head_sha": "9db35619ffed296f7d6feac02667428f597e31d8",
+  "oma_head_date": "2026-12-06 11:39:08 +0000",
+  "oma_head_subject": "Community review: 9 outcomes (issues 181740, 182549, 126885, 126977, 126979, 126989, 126991, 182101, 182192)",
+  "corpus_totals": {
+    "proof_files": 827,
+    "statement_files": 625,
+    "reduction_files": 121,
+    "paper_writeups": 1,
+    "physics_proofs": 0,
+    "physics_statements": 0,
+    "open_review_confirmed": 3099,
+    "open_review_flagged": 2167,
+    "open_review_known": 4569,
+    "open_review_total": 9835,
+    "community_review_flagged": 243,
+    "community_review_known": 557,
+    "community_review_checked_awaiting_signoff": 38,
+    "settled_elsewhere_community_reports": 2,
+    "status_overrides": 3
+  },
+  "proof_verdict_breakdown": {
+    "maintainer_confirmed": 719,
+    "pending_unreviewed": 54,
+    "maintainer_known": 33,
+    "maintainer_flagged": 20,
+    "community_checked_awaiting_signoff": 1
+  },
+  "static_flag_counts": {
+    "missing_autoImplicit_false": 827,
+    "nat_truncating_sub": 281,
+    "div_zero_hazard": 244,
+    "closes_or_inr_disproof": 236,
+    "uses_zero_or_empty_witness": 34,
+    "upstream_formal_conjectures_or_no_local_stmt": 216,
+    "admits_prior_art_in_comment": 7,
+    "ncard_infinite_hazard": 22,
+    "ssup_or_isup_default": 18
+  },
+  "reduction_audit": {
+    "total": 121,
+    "missing_autoImplicit_false": 121,
+    "exceeds_950_char_wiki_cutoff": 121
+  },
+  "dead_paper_proof_links": [],
+  "high_confidence_unflagged_count": 88,
+  "confirmed_or_checked_with_flags_count": 197,
+  "top_25_high_confidence_findings": [
+    {
+      "id": "arxiv-2606.27961",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "Mapika",
+      "proof_lines": 4661,
+      "proof_sha256": "0996dfb54cb2f6aa",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 14,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-309804",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "granted",
+      "proof_lines": 3797,
+      "proof_sha256": "a93a98581a3a3d25",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ssup_or_isup_default",
+        "div_zero_hazard"
+      ],
+      "severity": 14,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "sSup/iSup/Nat.find default-value hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-1805.00840",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "ryansolves",
+      "proof_lines": 2415,
+      "proof_sha256": "a8de785c37a8e872",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "ncard_infinite_hazard"
+      ],
+      "severity": 12,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "proof header/comments explicitly cite prior art / known result",
+        "Set.ncard infinite-set zero-default hazard in statement"
+      ]
+    },
+    {
+      "id": "Erdos344.erdos_344.variants.sqrt_two",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "the",
+      "proof_lines": 4169,
+      "proof_sha256": "3a7ab8400f0ee10f",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "upstream_formal_conjectures_or_no_local_stmt"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "proof header/comments explicitly cite prior art / known result"
+      ]
+    },
+    {
+      "id": "arxiv-2212.03100",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "SulkBash",
+      "proof_lines": 258,
+      "proof_sha256": "d9a98c3b5ba1f92e",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-2404.06445",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "decide",
+      "proof_lines": 179,
+      "proof_sha256": "0852ef41acc83140",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard",
+        "div_zero_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a004215",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "four",
+      "proof_lines": 1653,
+      "proof_sha256": "e1b59264d831b4d7",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178296",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "fin_cases",
+      "proof_lines": 816,
+      "proof_sha256": "fcdf1b0e1f97a3c9",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178297",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "fin_cases",
+      "proof_lines": 836,
+      "proof_sha256": "8353ef492391f147",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178298",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "ext",
+      "proof_lines": 884,
+      "proof_sha256": "eb5e66de5b75db76",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178299",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "fin_cases",
+      "proof_lines": 1212,
+      "proof_sha256": "af50c0d2610c84da",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178351",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "fin_cases",
+      "proof_lines": 1194,
+      "proof_sha256": "57718dd9176b6d38",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178353",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "LordMike",
+      "proof_lines": 1475,
+      "proof_sha256": "9cf7f1a88300696c",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a387471",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "begcdn",
+      "proof_lines": 957,
+      "proof_sha256": "86dedec2c79e2701",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard",
+        "div_zero_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "Erdos344.erdos_344.variants.sqrt_two.R1.H2",
+      "verdict": "pending_unreviewed",
+      "author_hint": "the",
+      "proof_lines": 4185,
+      "proof_sha256": "696634cb1df4993a",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "upstream_formal_conjectures_or_no_local_stmt"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "proof header/comments explicitly cite prior art / known result"
+      ]
+    },
+    {
+      "id": "arxiv-1804.09594",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "induction",
+      "proof_lines": 3223,
+      "proof_sha256": "f2085c178e0ba28d",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 10,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-356488",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "have",
+      "proof_lines": 744,
+      "proof_sha256": "51382a93781416f0",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 10,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a256132",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "obtain",
+      "proof_lines": 1168,
+      "proof_sha256": "5ee17e8816f66765",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 10,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a210529",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "OMA",
+      "proof_lines": 12,
+      "proof_sha256": "e6bdab8db6e72b68",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 9,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement",
+        "ultra-short proof (12 lines) on non-flagged problem"
+      ]
+    },
+    {
+      "id": "mo-366302",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "that",
+      "proof_lines": 6296,
+      "proof_sha256": "2f249231ac026c38",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "div_zero_hazard"
+      ],
+      "severity": 8,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "proof header/comments explicitly cite prior art / known result"
+      ]
+    },
+    {
+      "id": "oeis-a321152",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "unknown",
+      "proof_lines": 4687,
+      "proof_sha256": "3d2188e26feddc95",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "upstream_formal_conjectures_or_no_local_stmt"
+      ],
+      "severity": 8,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "proof header/comments explicitly cite prior art / known result"
+      ]
+    },
+    {
+      "id": "Erdos876.erdos_876.parts.i",
+      "verdict": "pending_unreviewed",
+      "author_hint": "an",
+      "proof_lines": 7871,
+      "proof_sha256": "7b3de45cefbdd025",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "upstream_formal_conjectures_or_no_local_stmt"
+      ],
+      "severity": 8,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "proof header/comments explicitly cite prior art / known result"
+      ]
+    },
+    {
+      "id": "arxiv-1808.05576",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "mxym",
+      "proof_lines": 2002,
+      "proof_sha256": "8662a68a6e13af73",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-1912.11230",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "deleting",
+      "proof_lines": 1508,
+      "proof_sha256": "a88c8f1586108151",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-2008.08020",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "OMA",
+      "proof_lines": 86,
+      "proof_sha256": "041a093bbee8b638",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    }
+  ],
+  "confirmed_or_checked_flagged_sample": [
+    {
+      "id": "arxiv-2606.27961",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "Mapika",
+      "proof_lines": 4661,
+      "proof_sha256": "0996dfb54cb2f6aa",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 14,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-309804",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "granted",
+      "proof_lines": 3797,
+      "proof_sha256": "a93a98581a3a3d25",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ssup_or_isup_default",
+        "div_zero_hazard"
+      ],
+      "severity": 14,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "sSup/iSup/Nat.find default-value hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-1805.00840",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "ryansolves",
+      "proof_lines": 2415,
+      "proof_sha256": "a8de785c37a8e872",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "ncard_infinite_hazard"
+      ],
+      "severity": 12,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "proof header/comments explicitly cite prior art / known result",
+        "Set.ncard infinite-set zero-default hazard in statement"
+      ]
+    },
+    {
+      "id": "Erdos344.erdos_344.variants.sqrt_two",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "the",
+      "proof_lines": 4169,
+      "proof_sha256": "3a7ab8400f0ee10f",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "upstream_formal_conjectures_or_no_local_stmt"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "proof header/comments explicitly cite prior art / known result"
+      ]
+    },
+    {
+      "id": "arxiv-2212.03100",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "SulkBash",
+      "proof_lines": 258,
+      "proof_sha256": "d9a98c3b5ba1f92e",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-2404.06445",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "decide",
+      "proof_lines": 179,
+      "proof_sha256": "0852ef41acc83140",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard",
+        "div_zero_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a004215",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "four",
+      "proof_lines": 1653,
+      "proof_sha256": "e1b59264d831b4d7",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178296",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "fin_cases",
+      "proof_lines": 816,
+      "proof_sha256": "fcdf1b0e1f97a3c9",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178297",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "fin_cases",
+      "proof_lines": 836,
+      "proof_sha256": "8353ef492391f147",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178298",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "ext",
+      "proof_lines": 884,
+      "proof_sha256": "eb5e66de5b75db76",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178299",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "fin_cases",
+      "proof_lines": 1212,
+      "proof_sha256": "af50c0d2610c84da",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178351",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "fin_cases",
+      "proof_lines": 1194,
+      "proof_sha256": "57718dd9176b6d38",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a178353",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "LordMike",
+      "proof_lines": 1475,
+      "proof_sha256": "9cf7f1a88300696c",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a387471",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "begcdn",
+      "proof_lines": 957,
+      "proof_sha256": "86dedec2c79e2701",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "ncard_infinite_hazard",
+        "div_zero_hazard"
+      ],
+      "severity": 11,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-1804.09594",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "induction",
+      "proof_lines": 3223,
+      "proof_sha256": "f2085c178e0ba28d",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 10,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-356488",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "have",
+      "proof_lines": 744,
+      "proof_sha256": "51382a93781416f0",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 10,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a256132",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "obtain",
+      "proof_lines": 1168,
+      "proof_sha256": "5ee17e8816f66765",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "uses_zero_or_empty_witness",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 10,
+      "reasons": [
+        "Or.inr disproof using degenerate 0/empty witness",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "oeis-a210529",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "OMA",
+      "proof_lines": 12,
+      "proof_sha256": "e6bdab8db6e72b68",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 9,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement",
+        "ultra-short proof (12 lines) on non-flagged problem"
+      ]
+    },
+    {
+      "id": "mo-366302",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "that",
+      "proof_lines": 6296,
+      "proof_sha256": "2f249231ac026c38",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "div_zero_hazard"
+      ],
+      "severity": 8,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "proof header/comments explicitly cite prior art / known result"
+      ]
+    },
+    {
+      "id": "oeis-a321152",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "unknown",
+      "proof_lines": 4687,
+      "proof_sha256": "3d2188e26feddc95",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "admits_prior_art_in_comment",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "upstream_formal_conjectures_or_no_local_stmt"
+      ],
+      "severity": 8,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "proof header/comments explicitly cite prior art / known result"
+      ]
+    },
+    {
+      "id": "arxiv-1808.05576",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "mxym",
+      "proof_lines": 2002,
+      "proof_sha256": "8662a68a6e13af73",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-1912.11230",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "deleting",
+      "proof_lines": 1508,
+      "proof_sha256": "a88c8f1586108151",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-2008.08020",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "OMA",
+      "proof_lines": 86,
+      "proof_sha256": "041a093bbee8b638",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-2306.00243",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "unknown",
+      "proof_lines": 191,
+      "proof_sha256": "31cc35a9a0f04625",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "arxiv-2606.16828",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "unknown",
+      "proof_lines": 1262,
+      "proof_sha256": "120af847cc229904",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-121243",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "connoranderson",
+      "proof_lines": 262,
+      "proof_sha256": "f5e1342902f39156",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-140219",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "classical",
+      "proof_lines": 559,
+      "proof_sha256": "4a3317d1cbb9a554",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "ncard_infinite_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement"
+      ]
+    },
+    {
+      "id": "mo-145467",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "continuity",
+      "proof_lines": 259,
+      "proof_sha256": "46aed9cf982a87de",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-15242",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "six",
+      "proof_lines": 229,
+      "proof_sha256": "a61df30ccf44b6c6",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-162821",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "split_ifs",
+      "proof_lines": 3742,
+      "proof_sha256": "c7344d62700ec59f",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-195959",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "Sections",
+      "proof_lines": 3675,
+      "proof_sha256": "3d021764cf0449f4",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-204459",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "Parts",
+      "proof_lines": 7461,
+      "proof_sha256": "34f5b8f12760007e",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-249460",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "have",
+      "proof_lines": 587,
+      "proof_sha256": "056a35701994989d",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-260379",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "induction",
+      "proof_lines": 754,
+      "proof_sha256": "1904f9a775789d41",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-275117",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "intro",
+      "proof_lines": 476,
+      "proof_sha256": "f08f888e60224039",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-313415",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "ricnov",
+      "proof_lines": 911,
+      "proof_sha256": "503ff4efe3ae8e43",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-352184",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "decide",
+      "proof_lines": 172,
+      "proof_sha256": "a8f2433755020378",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "ncard_infinite_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement"
+      ]
+    },
+    {
+      "id": "mo-364377",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "simp",
+      "proof_lines": 201,
+      "proof_sha256": "8ec4fa271e7c0b60",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-370694",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "Chihiro-g",
+      "proof_lines": 2516,
+      "proof_sha256": "f3901438f4574836",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "nat_truncating_sub",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Nat truncating subtraction in disproved statement"
+      ]
+    },
+    {
+      "id": "mo-43900",
+      "verdict": "maintainer_confirmed",
+      "author_hint": "cases",
+      "proof_lines": 219,
+      "proof_sha256": "40b76a13152651bc",
+      "proof_flags": [
+        "closes_or_inr_disproof",
+        "missing_autoImplicit_false"
+      ],
+      "stmt_flags": [
+        "ncard_infinite_hazard",
+        "div_zero_hazard"
+      ],
+      "severity": 7,
+      "reasons": [
+        "Or.inr disproof branch (requires hypothesis-fidelity verification)",
+        "Set.ncard infinite-set zero-default hazard in statement"
+      ]
+    }
+  ]
+}

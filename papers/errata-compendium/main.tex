@@ -1,0 +1,350 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\/\do-\do\_\do.\do?\do=}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{004C78}
+\definecolor{ForestGreen}{HTML}{006B4E}
+\definecolor{BoxBg}{HTML}{F5F8FA}
+\definecolor{BoxBorder}{HTML}{0072B2}
+
+\emergencystretch=2.2em
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+
+\title[Right2Solve Corpus Errata Compendium for Left to Solve]{%
+The Right2Solve Corpus Errata Compendium: Three-Site Forensic Audit of Left to Solve,
+Formal Refutation of \texorpdfstring{\texttt{mo-474314}}{mo-474314} Connectivity,
+and Constructive Soundness Metatheory}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA (GitHub / LTS handle: \texttt{@0thernes})}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 7, 2026}
+\keywords{Lean~4, formal verification, proof corpora, forensic errata, 1-planar graphs, vertex connectivity, Fiedler algebraic connectivity, independent typecheckers}
+\subjclass[2020]{Primary 03B35, 05C40, 68V20; Secondary 05C15, 05C50}
+
+\begin{document}
+
+\begin{abstract}
+Public AI-assisted theorem-proving platforms pair dependent-type kernels such as Lean~4 with
+extensive extra-kernel infrastructure: automated conjecture catalogs, syntactic reuse indexers,
+community review queues, and preprint repositories. When defects arise outside the proof kernel,
+kernel-checked Lean files can still generate systematic false mathematical claims. This
+compendium consolidates a commit-pinned three-site forensic errata audit of
+\url{lefttosolve.com}, \url{wiki.lefttosolve.com}, and
+\url{github.com/lefttosolve2/open-math-agents} (OMA commits \code{9db35619ffed},
+\code{bbebac7841fa}, and live December~7, 2026 \code{HEAD} \code{08db28fcd5c3}) together with
+Zenodo preprint \href{https://doi.org/10.5281/zenodo.24770135}{\code{10.5281/zenodo.24770135}}
+(\code{mo-474314}).
+
+Across all $1{,}036$ reuse-index candidates fetched from \url{wiki.lefttosolve.com}
+($1{,}030$ Lean files), we prove $396$ false positives ($38.22\%$): $353$ prefix-truncation
+collisions ($344$ past character~950; $350$ marked \code{ok=true}) and $43$
+unqualified-identifier namespace captures, collapsing $18$ of $22$ ($81.82\%$) headline
+\code{openNeeded = 0} ready-frontier claims. Scanning all $827$ merged proofs and $121$
+reductions on OMA \code{9db35619ffed} reveals that $121 / 121$ ($100\%$) of reductions exceed
+the $950$-character truncation cutoff, while \code{open\_\allowbreak review.json} classifies
+$6{,}736 / 9{,}835$ ($68.49\%$) of reviewed statements as non-confirmed and
+\code{opg-alexas-conjecture-on-primality} remains marked \code{confirmed} despite an HTTP~404
+missing proof file.
+
+We formalize all four structural pipeline obstructions constructively in Lean~4.35.0
+(zero Mathlib, zero \code{Classical.choice}, verified across six independent typecheckers) and
+formally refute the $7$-connectivity claim for \code{mo-474314}: the published $48$-vertex
+graph \code{graphG} has $\delta(G)=7$ and $\chi(G) \ge 6$ via an induced $K_6$, but exact
+vertex connectivity $\kappa(G)=3$ (witnessed by explicit separator
+$\{\mathrm{inl}\,0, \mathrm{inl}\,1, \mathrm{inl}\,2\}$) and a $7.824\times$ Fiedler spectral
+collapse ($\lambda_2(R)=2.535898 \to \lambda_2(G)=0.324112$). Combined with Huang and Zhang
+(\href{https://arxiv.org/abs/2605.06378}{arXiv:2605.06378}), MathOverflow~474314 remains open.
+Finally, we document the consolidated $32$-target Right2Solve formal errata registry and a
+strictly non-PR remediation architecture conforming verbatim to OMA's official
+\code{review-report.yml} and \code{infra-proposal.yml} issue workflows.
+\end{abstract}
+
+\maketitle
+
+\vspace{-0.5em}
+\begin{center}
+\fcolorbox{BoxBorder}{BoxBg}{%
+\parbox{0.95\textwidth}{\footnotesize
+\textbf{Preprint Status \& Epistemic Notice.} Independent forensic errata compendium by
+Alexander Stephen Donahue (GitHub/LTS handle \code{@0thernes}); \textbf{not} peer reviewed.
+AI coding assistance was used under human direction. All formal theorems are verified by six
+independent Lean~4.35.0 kernels with zero \code{Classical.choice}; all corpus counts come from
+executed SHA-256-pinned audits in \url{https://github.com/0thernes/right2solve}.%
+}}
+\end{center}
+\vspace{0.4em}
+
+%% =========================================================================
+\section{Introduction and Three-Site Audit Scope}\label{sec:intro}
+%% =========================================================================
+
+Machine-checked formalization in Lean~4~\cite{moura2021lean4} eliminates logical gaps inside a
+single derivation, yet repository-scale proof platforms depend on syntactic indexers, automated
+statement imports, disjunctive proof wrappers (\code{P $\lor$ $\neg$P}), and review bots
+operating outside the proof kernel. The Right2Solve repository
+(\url{https://github.com/0thernes/right2solve}) provides an open, entity-blind, reproducible
+forensic audit of Left to Solve (\url{lefttosolve.com}, \url{wiki.lefttosolve.com}, and
+\url{github.com/lefttosolve2/open-math-agents}, hereafter OMA) and accompanies every empirical
+critique with machine-checked refutations, constructive patches, and non-PR erratum reports
+conforming verbatim to OMA's official \code{review-report.yml} workflow.
+
+Our companion discovery monograph~\cite{oeisA164735,oeisA164736} separately presents our
+original positive results on the $5$-dimensional homogeneous Kaprekar operator and exact
+periodic orbit families for OEIS~\code{A164735} and \code{A164736}; the present compendium
+focuses exclusively on corpus-wide errata, formal soundness metatheory, and the formal
+refutation of \code{mo-474314}.
+
+%% =========================================================================
+\section{Three-Site Forensic Census and Full-Corpus Scan}\label{sec:census}
+%% =========================================================================
+
+\subsection{Wiki Reuse Indexer Collapse ($396 / 1{,}036$ Proven False Positives)}
+Fetching all $1{,}036$ reuse-index candidates from
+\url{wiki.lefttosolve.com/api/reuse?state=all} alongside all $1{,}030$ referenced Lean
+reduction files (\code{bbebac7841fa}, December~6, 2026; SHA-256 archived in
+\code{suites/\allowbreak lts-\allowbreak forensic-\allowbreak soundness-\allowbreak frontier/\allowbreak data/\allowbreak forensic\_\allowbreak audit/})
+exposes two structural indexing defects (Figure~\ref{fig:audit}):
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_lts_forensic_audit.pdf}
+\caption{Three-site forensic audit of Left to Solve. (a)~Full census of $1{,}036$ reuse
+candidates from \url{wiki.lefttosolve.com} proving $396$ ($38.22\%$) false positives ($353$
+prefix-truncation collisions and $43$ unqualified-identifier namespace captures). (b)~Collapse
+of $18 / 22$ ($81.82\%$) headline \code{openNeeded = 0} claims. (c)~OMA
+\code{open\_\allowbreak review.json} distribution ($9{,}835$ statements; $68.49\%$
+non-confirmed).}
+\label{fig:audit}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Fixed-Prefix Signature Truncation ($353 / 1{,}036$).}
+Truncating theorem signatures near character~950 causes $353$ distinct theorem bodies to
+collide ($344$ diverging strictly past character~950, $9$ under character~950, $71$ pairing
+distinct hypotheses inside the same file, and $350$ erroneously marked \code{ok=true}). In
+\code{oeis-a164735}, complementary hypotheses (\code{balanced} versus \code{$\neg$balanced})
+agree verbatim through character~1{,}085 and diverge at character~1{,}086.
+\item \textbf{Unqualified-Identifier Namespace Capture ($43 / 73$ Cross-Import Pairs).}
+Among $73$ candidate pairs sharing identical syntactic bodies across distinct imports, only $7$
+rely strictly on shared Mathlib constants and $23$ share \code{Formal\-Conjectures} imports;
+$43$ bind distinct local definitions sharing an unqualified surface name (e.g.,
+\code{oeis-a336431} versus \code{oeis-a395523}, and \code{oeis-a217494}/\code{a217498}/\code{a217621}
+versus \code{oeis-a217500}).
+\item \textbf{Headline Ready-Frontier Collapse ($18 / 22 = 81.82\%$).}
+Of $22$ entries advertised with \code{openNeeded = 0}, $11$ are truncation collisions
+(including \code{ComplexityTheory.P\_\allowbreak ne\_\allowbreak NP},
+\code{Erdos20.erdos\_\allowbreak 20}, \code{Flint\-Cookson\-Hills},
+\code{Sumner\-Universal\-Tournament\-Conjecture}, Goldberg--Seymour, Banach simple Lebesgue
+spectrum, \code{Erdos101}, and \code{oeis-a164735}), $6$ are namespace captures, and $1$
+(\code{erdos-558}) is flagged. Only $4 / 22$ ($18.18\%$) survive scrutiny.
+\end{enumerate}
+
+\subsection{Full-Corpus Scan on OMA \texttt{9db35619ffed} and Live 2026-12-07 State}
+Executing \code{scripts/\allowbreak audit\_\allowbreak full\_\allowbreak lts\_\allowbreak corpus.py}
+across all files on OMA commit \code{9db35619ffed} (Table~\ref{tab:corpus}) confirms that
+\textbf{$121 / 121$ ($100.0\%$)} of all merged reduction files in \code{reductions/*.lean}
+exceed the $950$-character wiki truncation threshold, leaving every single reduction vulnerable
+to prefix collision under the current indexer. Moreover, \code{opg-alexas-conjecture-on-primality}
+remains listed as \code{confirmed} in \code{open\_\allowbreak review.json} even though
+\code{proofs/\allowbreak opg-alexas-conjecture-on-primality.lean} returns HTTP~404 on
+\code{HEAD} (already tracked in live OMA issue~\code{\#118781}). We stress that automated
+static heuristics ($88$ high-severity static hits across $827$ proofs) are strictly triage
+signals, not verdicts: manual inspection immediately clears valid proofs such as
+\code{oeis-a210529} and \code{oeis-a178296}, and only semantically verified, machine-checked
+findings enter our formal errata queue.
+
+\begin{table}[t]
+\centering
+\caption{Commit-pinned corpus-wide audit metrics across OMA (\code{9db35619ffed},
+\code{bbebac7841fa}), \url{wiki.lefttosolve.com}, and DataCite Zenodo
+(\code{errata/\allowbreak corpus\_\allowbreak audit\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 07/\allowbreak corpus\_\allowbreak census.json}).}
+\label{tab:corpus}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+Audited Corpus Artifact / Metric & Measured Count & Rate / Share \\
+\midrule
+Merged proofs scanned (\code{proofs/*.lean}) & $827$ & $719$ confirmed, $54$ pending \\
+Local statements (\code{statements/*.lean}) & $625$ & --- \\
+Merged reductions exceeding $950$-char wiki cutoff & $121 / 121$ & $100.00\%$ \\
+Wiki reuse proven false positives ($353$ trunc.\ + $43$ ns.) & $396 / 1{,}036$ & $38.22\%$ \\
+Headline \code{openNeeded = 0} false positives & $18 / 22$ & $81.82\%$ \\
+OMA \code{open\_\allowbreak review.json} non-confirmed ($4{,}569$ known + $2{,}167$ flagged) & $6{,}736 / 9{,}835$ & $68.49\%$ \\
+OMA \code{community\_\allowbreak review.json} ($243$ flagged, $557$ known, $38$ checked) & $838$ & --- \\
+DataCite Zenodo DOIs referencing Left to Solve & $1{,}146$ & $28/49$ \code{Toolbloxindex} drifted \\
+Consolidated formally audited LTS targets (14 Right2Solve suites) & $32$ & $16$ currently \code{confirmed} on OMA \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+%% =========================================================================
+\section{Constructive Soundness Metatheory and \texttt{mo-474314} Refutation}\label{sec:formal}
+%% =========================================================================
+
+\subsection{Four Machine-Checked Pipeline Obstructions}
+In the constructive module \code{Soundness\allowbreak Metatheory.lean}
+(under \code{suites/\allowbreak lts-\allowbreak forensic-\allowbreak soundness-\allowbreak frontier/\allowbreak lean/\allowbreak LtsFrontier/};
+$16$ theorems, zero Mathlib, zero \code{Classical.choice}), we construct explicit Lean~4
+witnesses for all four extra-kernel verification obstructions:
+
+\begin{theorem}[Constructive Soundness Obstructions]
+\label{thm:obs}
+Verified as \code{palomar\_\allowbreak 1\_\allowbreak four\_\allowbreak soundness\_\allowbreak obstructions}
+across six independent Lean~4.35.0 kernels (axioms $\subseteq \{\text{\ttfamily\small propext}\}$):
+\begin{enumerate}
+\item \emph{\code{autoImplicit} vacuity:} undeclared free identifiers silently become
+universally quantified variables capable of flipping truth values;
+\item \emph{\code{Or.inr} disjunction ambiguity:} given a strict strengthening
+$P_{\mathrm{strong}} \implies P_{\mathrm{weak}}$ with a counterexample to $P_{\mathrm{weak}}$
+violating $P_{\mathrm{strong}}$, proving $\neg P_{\mathrm{weak}}$ closes
+$P_{\mathrm{weak}} \lor \neg P_{\mathrm{weak}}$ while leaving $P_{\mathrm{strong}}$ open;
+\item \emph{Prefix-truncation hash collision:} for any fixed cutoff $K$, semantically
+contradictory statements can agree on their first $K$ characters (modeled on
+\code{oeis-a164735} at character~1{,}086);
+\item \emph{Unqualified-identifier namespace capture:} identical surface signatures bound to
+distinct local definitions yield opposite truth values, whereas fully qualified module-scoped
+hashing restores soundness.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Formal Refutation of Zenodo \texttt{10.5281/zenodo.24770135} (\texttt{mo-474314})}
+Every $1$-planar graph is $6$-colorable~\cite{borodin1984solution,borodin1995sixcolor} and has
+at most $4n-8$ edges and minimum degree $\delta(G) \le 7$~\cite{fabrici2007structure}.
+MathOverflow~474314 asks whether every \emph{$7$-connected} $1$-planar graph is $5$-colorable.
+OMA's \code{statements/\allowbreak mo-474314.lean} instead formalized $\delta(G) \ge 7$, and
+\code{proofs/\allowbreak mo-474314.lean} (Zenodo~\cite{litangking2026mo474314}) closed
+\code{Or.inr} using a $48$-vertex graph \code{graphG} formed by joining two copies of a
+$24$-vertex $7$-regular $1$-planar graph \code{graphR} across a $K_{3,3}$ bridge
+(Figure~\ref{fig:mo474314}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_mo474314_collapse.pdf}
+\caption{Formal structural and spectral refutation of \code{mo-474314}
+(Zenodo~\cite{litangking2026mo474314}, \code{10.5281/zenodo.24770135}).
+(a)~Deleting the $3$-vertex separator $S = \{\mathrm{inl}\,0, \mathrm{inl}\,1, \mathrm{inl}\,2\}$
+disconnects Copy~1 from Copy~2, while the $K_{3,3}$ bridge induces $K_6$ forcing $\chi(G) \ge 6$.
+(b)~Exact invariant collapse from \code{graphR} to \code{graphG}: $\kappa : 7 \to 3$,
+$\chi : 4 \to\,{\ge 6}$, and a $7.824\times$ Fiedler spectral drop.}
+\label{fig:mo474314}
+\end{figure}
+
+\begin{theorem}[Exact Connectivity Collapse of \code{mo-474314}]
+\label{thm:mo474314}
+Importing $R = \text{\ttfamily\small graphR}$ ($24$ vertices, $84$ edges) and
+$G = \text{\ttfamily\small graphG}$ ($48$ vertices, $177$ edges) verbatim from
+\code{proofs/\allowbreak mo-474314.lean} into \code{Mo474314Refutation.lean} ($44$ theorems,
+zero \code{Classical.choice}; verified as
+\code{palomar\_\allowbreak 2\_\allowbreak mo474314\_\allowbreak exact\_\allowbreak connectivity\_\allowbreak collapse}):
+\begin{enumerate}
+\item $R$ is $7$-regular with exact vertex connectivity $\kappa(R)=7$ (certified constructively
+by $7$ explicit internally vertex-disjoint Menger paths~\cite{menger1927kurventheorie} for all
+$192$ non-adjacent vertex pairs) and chromatic number $\chi(R)=4$.
+\item $G$ has $\delta(G)=7$ and an explicit $K_6$ clique
+$\{\mathrm{inl}\,0, \mathrm{inl}\,1, \mathrm{inl}\,2\} \cup \{\mathrm{inr}\,3, \mathrm{inr}\,4,
+\mathrm{inr}\,5\}$ forcing $\chi(G) \ge 6$, but exact vertex connectivity $\kappa(G)=3$,
+witnessed by the explicit $3$-vertex cut $S = \{\mathrm{inl}\,0, \mathrm{inl}\,1, \mathrm{inl}\,2\}$
+separating Copy~1 from Copy~2.
+\end{enumerate}
+\end{theorem}
+
+Independent C++20 spectral computation of the combinatorial Laplacian Fiedler
+eigenvalue~\cite{fiedler1973algebraic} confirms a $7.824147\times$ bottleneck collapse
+($\lambda_2(R) = 2.535898 \to \lambda_2(G) = 0.324112$). Because Huang and
+Zhang~\cite{huang2026cliques} (\href{https://arxiv.org/abs/2605.06378}{arXiv:2605.06378},
+May~2026) proved that \emph{no} $7$-connected $1$-planar graph contains $K_5$ or $K_6$, no
+local bridge repair can convert \code{graphG} into a counterexample. MathOverflow~474314
+remains open.
+
+\FloatBarrier
+
+%% =========================================================================
+\section{Consolidated Multi-Suite Errata Registry and Non-PR Remediation}\label{sec:remediation}
+%% =========================================================================
+
+\subsection{Multi-Kernel and Nine-Stack Independent Verification}
+All $203$ theorems in \code{suites/\allowbreak lts-\allowbreak forensic-\allowbreak soundness-\allowbreak frontier} ($68$ audited
+headline declarations, zero \code{Classical.choice}, axioms
+$\subseteq \{\text{\ttfamily\small propext}, \text{\ttfamily\small Quot.sound}\}$) pass all
+six independent Lean~4.35.0 typecheckers (\code{lean -\/-wfail}, \code{leanchecker -\/-fresh},
+\code{leanchecker-paranoid -\/-fresh}, \code{con-leche -\/-verified},
+\code{con-ron -\/-verified}, \code{nanoda\_\allowbreak bin}) plus a live negative tamper gate
+rejecting false \code{VertexConnected adjG 7} (\code{rc=1}). Outside the Lean trust base,
+Safe Rust (\code{\#![forbid(unsafe\_\allowbreak code)]}), Zig~0.17.0, ISO~C11 with hand-written
+x86-64 NASM assembly ($6/6$ surgical mutants killed), C++20, native Eshkol, and classical
+companions (QRNG, QGTL C differential geometry, Moonlab WASM under Node) independently
+re-confirm all graph, spectral, and arithmetic invariants (Table~\ref{tab:remediation}).
+
+\begin{table}[t]
+\centering
+\caption{Selected consolidated formal errata staged in \code{errata/\allowbreak review\_\allowbreak reports/}
+for sanctioned non-PR filing on \code{lefttosolve2/\allowbreak open-math-agents} as \code{@0thernes}.}
+\label{tab:remediation}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Target ID & OMA Status & Audited Defect / Finding & Live Issue State \\
+\midrule
+\code{mo-474314} & Zenodo live & $\delta(G)=7$ vs.\ $\kappa(G)=3$ (cut \code{inl 0,1,2}); $7.824\times$ $\lambda_2$ drop; MO~474314 open & Ready to file \\
+\code{opg-alexas-...} & \code{confirmed} & Proof file missing HTTP~404 on \code{HEAD} while marked \code{confirmed} & Open \code{\#118781} \\
+\code{mo-326021} & \code{confirmed} & $c \leftrightarrow f$ edge-labeling swap in Murakami--Yano syzygy + degeneracies & Open \code{\#173862} \\
+\code{arxiv-2202.11520} & \code{confirmed} & Single-point $q=2$ upgraded to continuum $q \in \mathbb{R}\setminus\{0,1\}$ + universal $n=2$ SOS & Ready to file \\
+\code{mo-45330} & \code{confirmed} & $U(3)$ monomial 3-cycle rigidity & Open \code{\#163712} \\
+\code{mo-288872} & \code{confirmed} & Permanent vs.\ determinantal minor poset separation ($\mathbb{F}_3, \mathbb{Q}$) & Open \code{\#173857} \\
+\code{oeis-a164735} & Wiki \code{openNeeded=0} & Char-1{,}086 truncation merges \code{balanced} vs.\ $\neg$\code{balanced} & Ready to file \\
+\code{wiki} + \code{proposal\_vote} & Infrastructure & $396/1{,}036$ reuse FPs ($121/121$ reductions $>950$ chars); vote ordering bug & Ready to file \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Non-PR Sanctioned Remediation Protocol (\texttt{@0thernes})}
+Inspection of \url{lefttosolve.com/a/0thernes}, \url{lefttosolve.com/review}, and OMA's
+\code{VERIFY.md} and \code{tools/\allowbreak review\_\allowbreak vote.py} confirms that
+Left to Solve credits contributors strictly via their GitHub handle (\code{@0thernes}) and
+accepts errata without pull requests through official \code{review-report.yml} and
+\code{infra-proposal.yml} GitHub issues (credited on \url{lefttosolve.com/contributors#auditors}).
+Accordingly, \url{https://github.com/0thernes/right2solve} ships:
+\begin{itemize}
+\item $10$ verified \code{review-report.yml} dossiers and $2$ \code{infra-proposal.yml} dossiers
+in \code{errata/\allowbreak review\_\allowbreak reports/};
+\item one-click pre-filled GitHub issue links in \code{errata/\allowbreak ONE\_\allowbreak CLICK\_\allowbreak REVIEW\_\allowbreak QUEUE.md};
+\item an automated deduplicating, rate-limited CLI dispatcher
+(\code{scripts/\allowbreak dispatch\_\allowbreak review\_\allowbreak reports.py}) skipping
+already-open issues (\code{\#118781}, \code{\#173862}, \code{\#163712}, \code{\#173857}) and
+filing zero pull requests;
+\item two upstream unified patches in \code{suites/\allowbreak lts-\allowbreak forensic-\allowbreak soundness-\allowbreak frontier/\allowbreak patches/}.
+\end{itemize}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

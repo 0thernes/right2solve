@@ -1,0 +1,14 @@
+{
+  "oracle": "eshkol-native-executed",
+  "binary": "Z:\\Tools\\eshkol\\current\\bin\\eshkol-run.EXE",
+  "rc": 0,
+  "elapsed_s": 0.3,
+  "metrics": {
+    "ESHKOL_FIVE_CYCLE_PASS": 54,
+    "ESHKOL_UNBAL3_PASS": 27,
+    "ESHKOL_SEVEN_CYCLE_PASS": 6,
+    "ESHKOL_FOUR_CYCLES_OK": 1,
+    "ESHKOL_FIXED_POINTS_OK": 1
+  },
+  "all_passed": true
+}

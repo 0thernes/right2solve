@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "project": "lts-forensic-soundness-frontier",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "challenge_file": "PalomarChallenge.lean",
+  "solution_file": "PalomarSolution.lean",
+  "permitted_axioms": ["propext", "Quot.sound"],
+  "forbidden_axioms": ["sorryAx", "Classical.choice", "Lean.ofReduceBool", "Lean.trustCompiler"],
+  "theorems": [
+    "Palomar.palomar_1_four_soundness_obstructions",
+    "Palomar.palomar_2_mo474314_exact_connectivity_collapse",
+    "Palomar.palomar_3_homogeneous_kaprekar_unbounded_period_dichotomy",
+    "Palomar.palomar_4_oeis_a164736_six_families_and_order9_recurrence",
+    "Palomar.palomar_5_oeis_a164735_three_cycles_and_degree23_gf",
+    "Palomar.palomar_6_infinite_seven_cycle_family"
+  ]
+}

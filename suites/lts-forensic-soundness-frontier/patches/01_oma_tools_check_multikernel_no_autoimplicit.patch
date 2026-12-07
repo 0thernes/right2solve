@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+# Constructive upstream soundness hardening patch for lefttosolve2/open-math-agents.
+# Adds strict autoImplicit rejection, forbidden-primitive scanning, Or.inr disjunction
+# audit flagging, and independent `leanchecker --fresh` verification.
+
+--- /dev/null
++++ b/tools/verify_submission_soundness.py
+@@ -0,0 +1,89 @@
++#!/usr/bin/env python3
++"""Strict soundness gate for open-math-agents Lean 4 submissions."""
++from __future__ import annotations
++
++import re
++import subprocess
++import sys
++from pathlib import Path
++
++FORBIDDEN_PATTERNS = [
++    (r"\bsorry\b", "unfinished proof (`sorry`)"),
++    (r"\badmit\b", "unfinished proof (`admit`)"),
++    (r"\bnative_decide\b", "untrusted compiler reduction (`native_decide`)"),
++    (r"\bdecide\s+\+native\b", "untrusted compiler reduction (`decide +native`)"),
++    (r"\bunsafe\b", "unsafe Lean declaration"),
++    (r"\bpartial\b", "partial non-terminating definition"),
++    (r"@\[\s*(?:extern|implemented_by)", "external FFI override"),
++    (r"^\s*axiom\s+", "custom user axiom"),
++]
++
++BANNED_AXIOMS = {"sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"}
++
++
++def check_file(lean_path: Path, module_name: str, require_leanchecker: bool = True) -> int:
++    text = lean_path.read_text(encoding="utf-8")
++    errors: list[str] = []
++    warnings: list[str] = []
++
++    # 1. Require autoImplicit disabled explicitly
++    if "set_option autoImplicit false" not in text:
++        errors.append("Missing `set_option autoImplicit false` (guards against silent free-variable vacuity).")
++
++    # 2. Scan forbidden primitives outside line comments
++    for lineno, raw in enumerate(text.splitlines(), 1):
++        code = raw.split("--", 1)[0]
++        for pat, desc in FORBIDDEN_PATTERNS:
++            if re.search(pat, code):
++                errors.append(f"{lean_path}:{lineno}: forbidden construct: {desc}")
++
++    # 3. Flag Or.inr disjunctive disproofs for mandatory human hypothesis-fidelity review
++    if re.search(r"\bOr\.inr\b", text):
++        warnings.append(
++            "Submission uses `Or.inr` (disjunctive disproof branch). "
++            "Requires manual statement-fidelity sign-off to confirm hypothesis was not weakened (cf. mo-474314)."
++        )
++
++    # 4. Run lean with -DautoImplicit=false and -DwarningAsError=true
++    cmd = ["lake", "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true", str(lean_path)]
++    res = subprocess.run(cmd, capture_output=True, text=True)
++    if res.returncode != 0:
++        errors.append(f"lean failed (rc={res.returncode}):\n{res.stderr or res.stdout}")
++
++    # 5. Audit #print axioms output for banned axioms
++    for bad in BANNED_AXIOMS:
++        if bad in (res.stdout + res.stderr):
++            errors.append(f"Banned axiom detected: {bad}")
++
++    # 6. Independent fresh kernel verification via leanchecker
++    if require_leanchecker and not errors:
++        chk = subprocess.run(["lake", "env", "leanchecker", "--fresh", module_name], capture_output=True, text=True)
++        if chk.returncode != 0:
++            errors.append(f"leanchecker --fresh failed (rc={chk.returncode}):\n{chk.stderr or chk.stdout}")
++
++    for w in warnings:
++        print(f"[REVIEW-REQUIRED] {w}")
++    for e in errors:
++        print(f"[FAIL] {e}", file=sys.stderr)
++    if not errors:
++        print(f"[PASS] {lean_path} passed strict soundness & leanchecker gate.")
++        return 0
++    return 1
++
++
++if __name__ == "__main__":
++    if len(sys.argv) < 3:
++        print("Usage: verify_submission_soundness.py <path/to/File.lean> <Module.Name>", file=sys.stderr)
++        sys.exit(2)
++    sys.exit(check_file(Path(sys.argv[1]), sys.argv[2]))

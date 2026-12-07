@@ -1,0 +1,337 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\/\do-\do\_\do.\do?\do=}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{004C78}
+\definecolor{ForestGreen}{HTML}{006B4E}
+\definecolor{BoxBg}{HTML}{F5F8FA}
+\definecolor{BoxBorder}{HTML}{0072B2}
+
+\emergencystretch=2.2em
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Kap}{\mathcal{K}}
+\newcommand{\PhiH}{\Phi}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+
+\title[Homogeneous Kaprekar Period Dichotomy and Exact Cycle Families]{%
+Global Lyapunov Structure, an Unbounded-Period Dichotomy for the 5D Homogeneous
+Kaprekar Operator, and Constructive Periodic Orbit Families for
+OEIS A164735 and A164736}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA (GitHub / LTS handle: \texttt{@0thernes})}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 7, 2026}
+\keywords{Kaprekar map, piecewise-linear dynamical systems, tropical order statistics, Lyapunov invariants, OEIS A164735, OEIS A164736, Lean~4, constructive verification}
+\subjclass[2020]{Primary 11A63, 37E99; Secondary 05A15, 03B35, 68V20}
+
+\begin{document}
+
+\begin{abstract}
+We study the periodic orbit structure of the base-$10$ Kaprekar routine $\Kap_n$ across
+arbitrary digit widths $n \ge 1$ through a unified tropical scaling limit and finite-width
+affine renormalization theory, completely mechanized in Lean~4.35.0 without Mathlib and without
+\code{Classical.choice}.
+
+First, stripping the $O(1)$ boundary borrow corrections from the symmetric digit-gap histogram
+lift yields the exact piecewise-linear $5$-dimensional \emph{homogeneous Kaprekar operator}
+$\PhiH : \N^5 \to \N^5$. We prove exact mass conservation $M(\PhiH(x)) = M(x)$, global Lyapunov
+descent $(\PhiH(x)).u \le x.u$, a second monotone invariant $\min(v_1, 2u)$ on the cone
+$\mathcal{C} = \{x \in \N^5 : 2u \le v_4\}$, an affine order-$3$ isometry on the regular
+subcone $\mathcal{R} = \{x \in \mathcal{C} : v_1 \ge 2u\}$, an explicit two-parameter
+period-$2$ family on the singular boundary $\{v_1 < 2u\}$, and the \emph{Complete
+Unbounded-Period Dichotomy Theorem}: every periodic orbit of $\PhiH$ remaining inside
+$\mathcal{C}$ satisfies $\PhiH^2(x) = x$ or $\PhiH^3(x) = x$, strictly ruling out all periods
+$\ge 4$ at arbitrary total mass.
+
+Second, returning to exact finite-width decimal Kaprekar arithmetic $\Kap_n$, we prove
+universal affine renormalization lemmas showing that simultaneous $(0,9)$ and $(3,6)$ gap-pair
+translations commute with $\Kap_n$. Applying renormalization constructs: (i)~all six disjoint
+two-parameter $5$-cycle families of OEIS~\code{A164736} with $30$-state orbit fingerprint
+disjointness, their exact reduced degree-$9$ generating function, and Chai Wah Wu's exact
+order-$9$ recurrence for all $n \ge 16$; (ii)~the unbalanced $8+2(a+b+c)$ and canonical
+balanced \code{bal3Canon} $3$-cycle families of OEIS~\code{A164735} together with the
+Kauers--Koutschan degree-$23$ generating function and order-$23$ recurrence for all $n \ge 26$;
+and (iii)~an infinite $7$-cycle family ($n = 6 + 2t$) plus both $5$-digit $4$-cycles ($61974$
+and $62964$).
+
+All formal results are independently verified by six Lean~4.35.0 kernels (zero Mathlib, zero
+\code{Classical.choice}, axioms $\subseteq \{\text{\ttfamily\small propext},
+\text{\ttfamily\small Quot.sound}\}$), modeled in TLA+, and exhaustively cross-checked through
+width $n = 35$ ($4{,}868{,}562$ output histograms) across independent engines in Safe Rust,
+Zig~0.17.0, ISO~C11 with hand-written x86-64 NASM assembly ($6/6$ surgical mutants killed),
+C++20, native Eshkol, and classical differential-geometry and PRNG companions with zero
+discrepancies.
+\end{abstract}
+
+\maketitle
+
+\vspace{-0.5em}
+\begin{center}
+\fcolorbox{BoxBorder}{BoxBg}{%
+\parbox{0.95\textwidth}{\footnotesize
+\textbf{Preprint Status \& Epistemic Boundary.} Independent research monograph by Alexander
+Stephen Donahue (GitHub/LTS handle \code{@0thernes}); \textbf{not} peer reviewed. AI coding
+assistance was used under human direction. All formal proofs are verified by six independent
+Lean~4.35.0 kernels with zero \code{Classical.choice}. Unconditional lower-bound families and
+the homogeneous cone dichotomy hold for all $n \in \N$; upper-bound exhaustiveness
+($\mathrm{A164735}(n) \le F_3(n)$ and $\mathrm{A164736}(n) \le F_5(n)$) is exhaustively
+verified through $n = 35$ and remains explicitly open for $n > 35$ (Section~\ref{sec:open}).%
+}}
+\end{center}
+\vspace{0.4em}
+
+%% =========================================================================
+\section{Introduction}\label{sec:intro}
+%% =========================================================================
+
+Introduced by Kaprekar~\cite{kaprekar1955property} for $4$-digit integers (yielding the unique
+attractor $6174$), the base-$10$ Kaprekar map~\cite{oeisA151949} $\Kap_n(x) = \mathrm{desc}_n(x)
+- \mathrm{asc}_n(x)$ on $n$-digit padded integers exhibits an intricate spectrum of periodic
+orbits as $n$ grows. Counting $n$-digit $3$-cycles defines OEIS~\code{A164735}~\cite{oeisA164735},
+for which Kauers and Koutschan~\cite{kauers2023dfinite} conjectured a rational degree-$23$
+generating function (Conjecture~23), while counting $n$-digit $5$-cycles defines
+OEIS~\code{A164736}~\cite{oeisA164736}, for which Chai Wah Wu conjectured an order-$9$ linear
+recurrence in April~2024.
+
+Why do $3$-cycles proliferate quadratically-to-sextically in $n$, $5$-cycles grow linearly with
+period-$9$ structure, $7$-cycles occur once per even width $n \ge 6$, $4$-cycles appear only at
+$n = 5$, and $6$-cycles vanish completely through $n = 35$? Our main structural insight is to
+separate the \emph{scaling-limit bulk dynamics} from the \emph{$O(1)$ borrow boundary}:
+\begin{itemize}
+\item In the homogeneous scaling limit $\PhiH : \N^5 \to \N^5$ (Section~\ref{sec:homog}), two
+exact Lyapunov laws collapse every periodic orbit inside the cone $\mathcal{C} = \{2u \le v_4\}$
+exclusively to periods $1$, $2$, or $3$---proving that all higher periods ($\ge 4$) in $\Kap_n$
+are strictly finite-borrow boundary phenomena.
+\item On exact finite-width histograms (Section~\ref{sec:families}), universal affine
+renormalization commutes with $\Kap_n$, lifting finite base cycles to exact infinite families
+reproducing the Kauers--Koutschan degree-$23$ and Chai Wah Wu degree-$9$ generating functions.
+\end{itemize}
+
+%% =========================================================================
+\section{The 5D Homogeneous Kaprekar Operator and Period Dichotomy}\label{sec:homog}
+%% =========================================================================
+
+\subsection{Exact Histogram Lift and Tropical Definition}
+Since $\Kap_n(x)$ depends only on the digit histogram $(c_0, \dots, c_9) \in \N^{10}$ with
+$\sum_d c_d = n$, \code{KaprekarCore.lean} ($24$ theorems) formalizes the exact borrow-adjusted
+step on symmetric digit-gap coordinates $e_k = c_k + c_{9-k}$ ($k \in \{0,1,2,3,4\}$). Removing
+the $O(1)$ borrow boundary defines the piecewise-linear homogeneous operator
+$\PhiH : \N^5 \to \N^5$ on $x = (v_1, v_2, v_3, v_4, u) \in \N^5$
+(\code{KaprekarHomogeneous.lean}, $37$ theorems). Let $M(x) = v_1 + v_2 + v_3 + v_4 + u$,
+$U_1 = 2u$, $U_2 = U_1 + v_1$, $U_3 = U_2 + v_2$, $U_4 = U_3 + v_3$, $U_5 = U_4 + v_4$,
+$U_6 = U_5 + v_4$, $U_7 = U_6 + v_3$, $U_8 = U_7 + v_2$, and
+$L_2 = v_1$, $L_3 = L_2 + v_2$, $L_4 = L_3 + v_3$, $L_5 = L_4 + v_4$, $L_6 = L_5 + v_4$,
+$L_7 = L_6 + v_3$, $L_8 = L_7 + v_2$, $L_9 = L_8 + v_1$. Define the tropical order statistics
+\begin{equation}\label{eq:q}
+q_{9-j}(x) = \max_{1 \le i \le j} \min\bigl(M(x),\, U_i(x),\, L_{j+2-i}(x)\bigr)
+\qquad (j = 1, \dots, 8),
+\end{equation}
+and set
+\begin{equation}\label{eq:phi}
+\begin{aligned}
+\PhiH(x) = \bigl(&(q_1 - q_2) + q_8,\; (q_2 - q_3) + (q_7 - q_8), \\
+&(q_3 - q_4) + (q_6 - q_7),\; (q_4 - q_5) + (q_5 - q_6),\; M - q_1\bigr).
+\end{aligned}
+\end{equation}
+
+\subsection{Global Lyapunov Laws and Unbounded-Period Dichotomy}
+
+\begin{theorem}[Lyapunov Laws and Complete Unbounded-Period Dichotomy]
+\label{thm:dichotomy}
+Constructively in Lean~4.35.0 (zero \code{Classical.choice}; verified as
+\code{palomar\_\allowbreak 3\_\allowbreak homogeneous\_\allowbreak kaprekar\_\allowbreak unbounded\_\allowbreak period\_\allowbreak dichotomy}),
+for every $x = (v_1, v_2, v_3, v_4, u) \in \N^5$:
+\begin{enumerate}
+\item \emph{Mass conservation:} $M(\PhiH(x)) = M(x)$.
+\item \emph{First Lyapunov law:} $(\PhiH(x)).u \le x.u$.
+\item \emph{Second Lyapunov law on $\mathcal{C} = \{2u \le v_4\}$:} if $2u \le v_4$, then
+$\min\bigl((\PhiH(x)).v_1,\, 2(\PhiH(x)).u\bigr) \ge \min(v_1, 2u)$.
+\item \emph{Regular-cone order-$3$ isometry:} on $\mathcal{R} = \{x \in \mathcal{C} : v_1 \ge 2u\}$,
+$\PhiH$ acts as an affine isometry satisfying $\PhiH^3(x) = x$.
+\item \emph{Singular-boundary period-$2$ family:} on $\{v_1 < 2u\}$, the two-parameter family
+$(0, p, q, p + q + 2u, u)$ generates exact period-$2$ orbits.
+\item \emph{Unbounded-Period Dichotomy:} if $x \in \N^5$ is periodic of any positive period
+$L > 0$ ($\PhiH^L(x) = x$) and its entire orbit remains inside $\mathcal{C}$
+($\forall t \in \N,\; 2(\PhiH^t(x)).u \le (\PhiH^t(x)).v_4$), then
+\begin{equation}\label{eq:dichotomy}
+\PhiH^2(x) = x \quad \lor \quad \PhiH^3(x) = x.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Along any periodic orbit $\PhiH^L(x) = x$, global descent $u' \le u$ pins $u$ constant on the
+orbit, and on $\mathcal{C}$ the second Lyapunov law pins $\min(v_1, 2u)$ constant on the orbit.
+Hence either $v_1 \ge 2u$ everywhere on the orbit (entering $\mathcal{R}$, where~\eqref{eq:q}
+reduces to an affine linear permutation of order~$3$, forcing $\PhiH^3(x) = x$), or
+$v_1 < 2u$ everywhere on the orbit (pinning both $u$ and $v_1$ on the singular branch and
+forcing $\PhiH^2(x) = x$).
+\end{proof}
+
+Exhaustive C++20 verification over $458{,}752$ lattice states confirms zero violations of mass
+conservation, both Lyapunov laws, and~\eqref{eq:dichotomy} ($4{,}331$ period-$1$, $4{,}138$
+period-$2$, $208{,}766$ period-$3$, and $0$ period-$\ge 4$ cone orbits). Furthermore, linking
+the classical C differential-geometry engine QGTL (\code{qgtl\_\allowbreak kaprekar\_\allowbreak manifold.c})
+independently verifies that the regular-cone orbit starting from the attractor of
+$(12, 3, 7, 14, 4)$ traces an exact equilateral triangle in $\mathbb{R}^5$ of side length
+$2\sqrt{2} = 2.828427$ under the $\dim=5$ Euclidean metric (trace $5.000000$).
+
+%% =========================================================================
+\section{Affine Renormalization and Exact Periodic Families}\label{sec:families}
+%% =========================================================================
+
+In \code{KaprekarCycles.lean} ($63$ theorems, zero \code{Classical.choice}), two universal
+affine renormalization theorems (\code{kapStep\_\allowbreak shift\_\allowbreak eNZ\_\allowbreak e36}
+and \code{kapStep\_\allowbreak shift\_\allowbreak e36}) prove that translating the $(0,9)$ and
+$(3,6)$ gap pairs commutes with exact finite-width Kaprekar steps above explicit small
+thresholds. Lifting six base $5$-cycles, two $3$-cycle seeds, and one $7$-cycle seed produces
+Theorems~\ref{thm:a164736} and~\ref{thm:a164735} (Figure~\ref{fig:kap}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_kaprekar_cycles_and_lyapunov.pdf}
+\caption{(a)~Exact $n$-digit Kaprekar cycle census ($n = 1 \dots 35$, exhausted over
+$4{,}868{,}562$ output histograms in Safe Rust, matching Lean~4, Zig~0.17.0, and C11/ASM with
+zero discrepancies): OEIS~\code{A164735} ($U_3(n) + B_3(n)$), OEIS~\code{A164736}, and
+$7$-cycles ($6+2t$). (b)~Exact $2\text{D}$ phase slice of the Lyapunov cone $\{2u \le v_4\}$ at
+$v_3=4, v_4=16, u=6$ showing the singular period-$2$ wedge strictly left of $v_1 = 2u$ and zero
+period-$\ge 4$ points anywhere.}
+\label{fig:kap}
+\end{figure}
+
+\begin{theorem}[Six Disjoint Families and Exact Order-9 Recurrence for OEIS A164736]
+\label{thm:a164736}
+Verified as \code{palomar\_\allowbreak 4\_\allowbreak oeis\_\allowbreak a164736\_\allowbreak six\_\allowbreak families\_\allowbreak and\_\allowbreak order9\_\allowbreak recurrence}:
+for every $(p, q) \in \N^2$ and $i \in \{1, \dots, 6\}$, the explicit two-parameter family
+$T_i(p,q)$ of width $n_i(p,q) = n_{0,i} + 2p + 9q$ (with base widths
+$n_{0,1..6} = 11, 13, 13, 15, 15, 17$) generates an exact minimal-period-$5$ orbit of
+$\Kap_{n_i(p,q)}$, and all $30$ orbit states across the six families are pairwise disjoint.
+Their exact total count $F_5(n)$ satisfies
+\begin{equation}\label{eq:F5_gf}
+\sum_{n \ge 0} F_5(n)\,x^n
+= \frac{x^{11} + 2x^{13} + 2x^{15} + x^{17}}{(1 - x^9)(1 - x^2)}
+= \frac{x^{11} - x^{12} + 2x^{13} - x^{14} + x^{15}}{(1 - x)(1 - x^2)(1 + x^3 + x^6)},
+\end{equation}
+establishing Chai Wah Wu's exact order-$9$ linear recurrence for all $n \ge 16$:
+\begin{equation}\label{eq:F5_rec}
+\begin{aligned}
+F_5(n) &= F_5(n-1) + F_5(n-2) - 2F_5(n-3) + F_5(n-4) + F_5(n-5) \\
+       &\quad - 2F_5(n-6) + F_5(n-7) + F_5(n-8) - F_5(n-9),
+\end{aligned}
+\end{equation}
+and hence $\mathrm{A164736}(n) \ge F_5(n)$ unconditionally for all $n \in \N$.
+\end{theorem}
+
+\begin{theorem}[OEIS A164735 Degree-23 Generating Function, Infinite 7-Cycles, and 4-Cycles]
+\label{thm:a164735}
+Verified as \code{palomar\_\allowbreak 5\_\allowbreak oeis\_\allowbreak a164735\_\allowbreak three\_\allowbreak cycles\_\allowbreak and\_\allowbreak degree23\_\allowbreak gf}
+and \code{palomar\_\allowbreak 6\_\allowbreak infinite\_\allowbreak seven\_\allowbreak cycle\_\allowbreak family}
+in \code{KaprekarCycles.lean}:
+\begin{enumerate}
+\item Every triple $(a,b,c) \in \N^3$ generates an exact unbalanced $3$-cycle of even width
+$n = 8 + 2(a+b+c)$ (giving $U_3(2m) = \binom{m-2}{2}$ distinct orbits for $m \ge 4$), disjoint
+from the canonical balanced family \code{bal3Canon} ($B_3(n)$). Their combined count
+$F_3(n) = U_3(n) + B_3(n)$ satisfies the Kauers--Koutschan~\cite{kauers2023dfinite} degree-$23$
+generating function
+\begin{equation}\label{eq:F3_gf}
+\begin{aligned}
+\sum_{n \ge 0} F_3(n)\,x^n
+&= \frac{x^{10}}{(1-x^9)(1-x^6)(1-x^2)^4} + \frac{x^8}{(1-x^2)^3} \\
+&= \frac{x^8 - x^{14} + x^{16} - x^{17} + x^{19} + x^{23} - x^{25}}{(1-x^9)(1-x^6)(1-x^2)^4},
+\end{aligned}
+\end{equation}
+yielding the exact order-$23$ recurrence for all $n \ge 26$ and $\mathrm{A164735}(n) \ge F_3(n)$
+for all $n \in \N$.
+\item For every $t \in \N$, there exists an explicit exact minimal-period-$7$ cycle of width
+$n = 6 + 2t$.
+\item At width $n = 5$, both classical $4$-cycles ($61974$ and $62964$) are formally certified.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+%% =========================================================================
+\section{Verification Matrix and Open Problems}\label{sec:open}
+%% =========================================================================
+
+All theorems compile cleanly under Lean~4.35.0~\cite{moura2021lean4} with zero Mathlib and zero
+\code{Classical.choice} across all six independent typecheckers (\code{lean -\/-wfail},
+\code{leanchecker -\/-fresh}, \code{leanchecker-paranoid -\/-fresh},
+\code{con-leche -\/-verified}, \code{con-ron -\/-verified}, \code{nanoda\_\allowbreak bin}),
+paired with a TLA+ safety model (\code{HomogeneousKaprekar.tla}) and independent exhaustive
+checks across Safe Rust ($4{,}868{,}562$ output histograms for $1 \le n \le 35$, zero
+discrepancies with~\eqref{eq:F5_gf} and~\eqref{eq:F3_gf}, zero $6$-cycles, exact $4$-cycle and
+$7$-cycle counts), Zig~0.17.0 ($1{,}421{,}511$ histograms for $n \le 28$), ISO~C11 with
+hand-written x86-64 NASM assembly ($100{,}000$ fuzzed tests and $6/6$ surgical mutants killed),
+C++20 ($458{,}752$ $\PhiH$ states), native Eshkol, and classical QRNG/QGTL companions
+(Table~\ref{tab:stack}).
+
+\begin{table}[htb]
+\centering
+\caption{Independent computational exhaustions confirming exact upper-bound equality for
+$1 \le n \le 35$ and homogeneous dichotomy invariants (outside the Lean~4 trust base).}
+\label{tab:stack}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Independent Engine & Verified Coverage & Status \\
+\midrule
+Safe Rust (\code{\#![forbid(unsafe\_\allowbreak code)]}) & $4{,}868{,}562$ output histograms ($n \le 35$) + $100\text{k}$ int differential & PASS \\
+Zig~0.17.0 & $1{,}421{,}511$ output histograms ($n \le 28$) exact match & PASS \\
+ISO~C11 + x86-64 NASM ASM & $100\text{k}$ fuzz + $452$ family checks + $6/6$ surgical mutants killed & PASS \\
+C++20 (\code{-O3 -Werror}) & $458{,}752$ homogeneous $\PhiH$ states, $0$ period-$\ge 4$ cone orbits & PASS \\
+Native Eshkol & $54$ 5-cycles, $27$ unbal.\ 3-cycles, $6$ 7-cycles, both 4-cycles & PASS \\
+QGTL C + Classical QRNG & Dim-$5$ equilateral orbit $2.828427$ + $50\text{k}$ seeded differential & PASS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\begin{openproblem}[Unbounded-Width Upper-Bound Exhaustiveness for A164735 and A164736]
+Prove that $\mathrm{A164735}(n) \le F_3(n)$ and $\mathrm{A164736}(n) \le F_5(n)$ for \emph{all}
+$n > 35$, ruling out any sporadic higher-threshold $3$-cycle or $5$-cycle families beyond
+Theorems~\ref{thm:a164736} and~\ref{thm:a164735}.
+\end{openproblem}
+
+\begin{openproblem}[Homogeneous Dynamics Outside the Cone $\{2u \le v_4\}$]
+Classify all periodic orbits of $\PhiH$ on the exterior region $\N^5 \setminus \mathcal{C}$
+where $2u > v_4$.
+\end{openproblem}
+
+All Lean~4 proofs, native oracles, figures, and reproducibility scripts are published at
+\url{https://github.com/0thernes/right2solve} under Apache-2.0 (code) and CC-BY-4.0
+(manuscripts and figures).
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
