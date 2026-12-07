@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "lts_erratum_e1_vacuity",
+    "lts_erratum_e2_universal_refutability",
+    "lts_erratum_e3_bost_degeneracy",
+    "lts_erratum_e4_manin_boundary_and_repair",
+    "lts_erratum_e5_holyhedron_precedence_and_repair",
+    "lts_erratum_e6_shadowing_and_witness_refutation",
+    "lts_erratum_e8_pivot_triangulation_and_repair",
+    "frontier_b2_ef_threshold_invariance",
+    "frontier_b4_order_invariant_collapse_tw0"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

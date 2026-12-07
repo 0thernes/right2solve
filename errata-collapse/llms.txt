@@ -1,0 +1,11 @@
+# lts-errata-collapse-suite
+> Machine-checked formal errata (E1--E7) for LeftToSolve (commit c9fb3b6d83a4) and constructive zero-Mathlib Lean 4.35.0 Order-Invariant FO Collapse on treewidth-0 colored graphs, verified across 6 Lean kernels and 5 languages + x86-64 NASM assembly.
+
+- Canonical instructions: AGENTS.md
+- Claims & falsification criteria: CLAIMS.md
+- Limitations & scope boundaries: LIMITATIONS.md
+- Replication protocol: REPLICATION.md
+- Statement fidelity table: docs/STATEMENT_FIDELITY.md
+- Lean challenge & solution: lean/Challenge.lean, lean/Solution.lean, lean/comparator.json
+- Verbatim axioms: results/AXIOMS.txt
+- Preprint PDF: dist/Donahue_2026_lts_errata_collapse.pdf

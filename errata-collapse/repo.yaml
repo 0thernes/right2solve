@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Build Standard for LLMs v1.2.0 project manifest (validated against repo-standard.schema.json)
+standard: "1.2.0"
+name: "lts-errata-collapse-suite"
+description: "Machine-checked formal errata (E1-E7) for LeftToSolve and constructive zero-Mathlib Lean 4.35.0 Order-Invariant FO Collapse on treewidth-0 colored graphs"
+owner: "Alexander Stephen Donahue"
+year: 2026
+project_type: "research"
+stack:
+  - "rust"
+  - "zig"
+  - "c-cpp"
+  - "python"
+  - "other"
+flags:
+  public: true
+  package: true
+  visual: false
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: false
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A01: { status: done, evidence: "README.md" }
+  A02: { status: done, evidence: "README.md" }
+  A03: { status: done, evidence: "README.md" }
+  A04: { status: done, evidence: "README.md" }
+  A05: { status: n/a, note: "CLI/formal research suite with no interactive UI; social preview provided in A26" }
+  A06: { status: done, evidence: "LICENSE, LICENSE-DOCS" }
+  A07: { status: done, evidence: "CHANGELOG.md" }
+  A08: { status: done, evidence: "VERSION, CHANGELOG.md, CITATION.cff" }
+  A09: { status: done, evidence: "tests/test_suite.py, engines/rust, engines/zig" }
+  A10: { status: done, evidence: ".github/workflows/ci.yml" }
+  A11: { status: done, evidence: ".github/workflows/ci.yml" }
+  A12: { status: done, evidence: ".gitignore" }
+  A13: { status: done, evidence: ".gitattributes, .editorconfig" }
+  A14: { status: done, evidence: "CONTRIBUTING.md" }
+  A15: { status: done, evidence: "CODE_OF_CONDUCT.md" }
+  A16: { status: done, evidence: "SECURITY.md" }
+  A17: { status: done, evidence: "SUPPORT.md" }
+  A18: { status: done, evidence: ".github/ISSUE_TEMPLATE/erratum-report.yml" }
+  A19: { status: done, evidence: "pyproject.toml, CITATION.cff", note: "Topics and description prepared for GitHub About on push" }
+  A20: { status: done, evidence: "docs/architecture.md" }
+  A21: { status: done, evidence: "docs/adr/0001-zero-mathlib-six-kernel-architecture.md" }
+  A22: { status: done, evidence: "CITATION.cff" }
+  A23: { status: done, evidence: "git log on main with Alexander Stephen Donahue <0_0@0thernes.art>" }
+  A24: { status: done, evidence: ".gitignore, Audit-Repo.ps1 hygiene pass" }
+  A25: { status: done, evidence: ".github/workflows/ci.yml (ubuntu-latest + windows-latest)" }
+  A26: { status: done, evidence: "docs/media/social-preview.svg" }
+  A27: { status: done, evidence: ".github/workflows/ci.yml (deploy-pages)" }
+  A28: { status: done, evidence: "pyproject.toml, engines/rust/Cargo.toml" }
+  A29: { status: done, evidence: "ROADMAP.md" }
+  A30: { status: done, evidence: ".github/labels.tsv" }
+  A31: { status: done, evidence: "justfile" }
+  A32: { status: done, evidence: "AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, llms-full.txt" }
+  A33: { status: done, evidence: ".env.example" }
+  A34: { status: n/a, note: "Not a long-running service" }
+  A35: { status: done, evidence: "docs/operations.md" }
+  A36: { status: n/a, note: "Not a deployed web service" }
+  A37: { status: n/a, note: "No speed/latency benchmark claims made" }
+  A38: { status: n/a, note: "No user interface; all user-facing prose is UTF-8 English" }
+  A39: { status: done, evidence: "THIRD_PARTY_NOTICES.md" }
+  A40: { status: n/a, note: "Repository software does not call or ship an AI model at runtime" }
+  A41: { status: done, evidence: "UPGRADING.md" }
+  A42: { status: done, evidence: "README.md" }
+  A43: { status: done, evidence: "examples/run_demo.py" }
+  A44: { status: done, evidence: "docs/faq.md, docs/glossary.md" }
+  A45: { status: n/a, note: "Collects or stores zero personal data" }
+  B01: { status: done, evidence: "justfile (reproduce target), REPLICATION.md" }
+  B02: { status: done, evidence: "lean/lean-toolchain, lean/lake-manifest.json, engines/rust/Cargo.lock, requirements-dev.txt" }
+  B03: { status: done, evidence: "tests/test_suite.py (derandomized Hypothesis, fixed seeds 20261206, deterministic JSON oracles)" }
+  B04: { status: done, evidence: "CLAIMS.md" }
+  B05: { status: done, evidence: "tests/test_suite.py (11/11 pass mapped to C01-C11)" }
+  B06: { status: done, evidence: "tests/test_suite.py (live Lean negative tamper test + bowtie rejection), lean/AdversarialTests.lean" }
+  B07: { status: done, evidence: "tests/test_suite.py (E5 precedence regression n=3..500, E6 shadowing test)" }
+  B08: { status: done, evidence: "results/AXIOMS.txt, scripts/check_readme_axioms.py, data/MANIFEST.sha256" }
+  B09: { status: n/a, note: "No network API or external protocol exposed" }
+  B10: { status: done, evidence: "tests/test_suite.py (Hypothesis @given property tests)" }
+  B11: { status: done, evidence: "tests/test_suite.py (5-way differential oracle agreement across Rust, Zig, C11+ASM, C++20, Python)" }
+  B12: { status: done, evidence: "scripts/oracle_py.py reference oracle vs. 4 native engines" }
+  B13: { status: done, evidence: "scripts/run_mutation_check.py, results/mutation_report.json (5/5 mutants killed)" }
+  B14: { status: done, evidence: "tests/test_suite.py (test_metamorphic_permutation_invariance_track_b)" }
+  B15: { status: n/a, note: "Deterministic bounded combinatorial engines over fixed internal types; 30,000 randomized differential ASM cases replace network/parser fuzzing" }
+  B16: { status: done, evidence: ".github/workflows/ci.yml (-fsanitize=address,undefined on C11 and C++20)" }
+  B17: { status: done, evidence: "cargo clippy -- -D warnings, pyproject.toml [tool.ruff]" }
+  B18: { status: done, evidence: "Lean strict kernel (autoImplicit=false), Rust, Zig, gcc/g++ -Wall -Wextra -Werror, pyproject.toml [tool.mypy]" }
+  B19: { status: n/a, note: "Single-threaded deterministic verification suite" }
+  B20: { status: n/a, note: "Zero floating-point arithmetic; 100% exact integer and symbolic proofs" }
+  B21: { status: n/a, note: "Not a network service" }
+  B22: { status: done, evidence: "lean/LTSErrataCollapse/, 6-kernel lake comparator --paranoid" }
+  B23: { status: n/a, note: "No distributed protocol or async state machine; mathematical proof verified directly in Lean 4" }
+  B24: { status: done, evidence: "lean/ (Lean 4.35.0 verified specification and constructive executable compiler)" }
+  B25: { status: n/a, note: "Native C11/ASM/C++20 engines serve as differential check oracles verified against Lean 4 and 30,000 differential tests rather than CBMC/Kani targets" }
+  B26: { status: n/a, note: "No speed or efficiency claims made" }
+  B27: { status: n/a, note: "Not performance-sensitive software" }
+  B28: { status: done, evidence: "Deterministic snapshot census + seeded checks (20261206); zero stochastic training" }
+  B29: { status: n/a, note: "Exact census and deductive formal proofs (no stochastic hypothesis test p-values)" }
+  B30: { status: n/a, note: "Exact population counts (not sample estimates requiring confidence intervals)" }
+  B31: { status: n/a, note: "No multiple-arm statistical hypothesis tests" }
+  B32: { status: n/a, note: "Forensic audit of an existing public commit and deductive theorem proving, not an experimental trial" }
+  B33: { status: n/a, note: "No ML models trained or evaluated" }
+  B34: { status: n/a, note: "No generative AI calls in shipped code" }
+  B35: { status: done, evidence: ".github/workflows/ci.yml (gitleaks report-only)" }
+  B36: { status: done, evidence: "docs/threat-model.md" }
+  B37: { status: done, evidence: ".github/workflows/ci.yml (SHA256SUMS), CHECKSUMS.sha256" }
+  B38: { status: done, evidence: ".github/workflows/ci.yml (actions/attest-build-provenance)" }
+  B39: { status: done, evidence: "data/MANIFEST.sha256" }
+  B40: { status: done, evidence: "docs/run-log.md" }
+  B41: { status: done, evidence: "LIMITATIONS.md" }
+  B42: { status: done, evidence: "CLAIMS.md" }
+  B43: { status: done, evidence: "REPLICATION.md" }
+  B44: { status: done, evidence: "REPLICATION.md (replication log table)" }
+  B45: { status: done, evidence: "docs/reviews/hardening-pass-reviews.md, docs/HARDENING_LOG.md" }

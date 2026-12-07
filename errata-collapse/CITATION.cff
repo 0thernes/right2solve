@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Machine-Checked Formal Errata for Crowdsourced Lean 4 Open-Problem Corpora and a Constructive Zero-Mathlib Proof of Order-Invariant First-Order Collapse on Treewidth-0 Colored Graphs"
+message: "If you use this software, formal proofs, or dataset, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-06"
+license: Apache-2.0
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/right2solve"
+url: "https://0thernes.art"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "statement fidelity"
+  - "Ehrenfeucht-Fraisse games"
+  - "order-invariant first-order logic"
+  - "finite model theory"
+  - "formal errata"

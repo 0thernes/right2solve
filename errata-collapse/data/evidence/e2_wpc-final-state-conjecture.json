@@ -1,0 +1,19 @@
+{
+  "community_review_status": "unreviewed",
+  "erratum_id": "E2",
+  "open_review_status": "unreviewed",
+  "proofs_lines": 8,
+  "proofs_sha256": "67aae0a0ec7f84c0ec156fae51a74445304c85dd39d63574d5ce9716a8908ada",
+  "slug": "wpc-final-state-conjecture",
+  "statements_lines": 70,
+  "statements_sha256": "b92ca0148c6ed86a167e50a16523eef2abddb5dc7f27533e7adb7182ce2126d3",
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "wiki_api_url": "https://wiki.lefttosolve.com/api/problem/wpc-final-state-conjecture?limit=20",
+  "wiki_problem_title": "Final state conjecture for black holes",
+  "wiki_progress": {
+    "closed": true,
+    "open": 0,
+    "solved": 1
+  },
+  "wiki_snapshot_sha256": "bb13f19951d53e389d95f031ecd312a7b148e8264e18c27723cc17c461e95d34"
+}

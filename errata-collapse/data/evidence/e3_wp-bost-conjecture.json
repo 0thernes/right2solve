@@ -1,0 +1,19 @@
+{
+  "community_review_status": "unreviewed",
+  "erratum_id": "E3",
+  "open_review_status": "unreviewed",
+  "proofs_lines": 115,
+  "proofs_sha256": "7ed8b08014552119834932d649e1384c3f40e380bc5d82c194081d9787f5fd17",
+  "slug": "wp-bost-conjecture",
+  "statements_lines": 148,
+  "statements_sha256": "485dd5fdbeb0c989cc10b128d9378c38bb1e07ae10a2f8fd22036d4f115353bb",
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "wiki_api_url": "https://wiki.lefttosolve.com/api/problem/wp-bost-conjecture?limit=20",
+  "wiki_problem_title": "Bost conjecture: the \u2113\u00b9 assembly map is an isomorphism",
+  "wiki_progress": {
+    "closed": true,
+    "open": 0,
+    "solved": 1
+  },
+  "wiki_snapshot_sha256": "bdda8ca5d71941a03a95a57edbbab674bc60aff570e2eb79071da6b5b17aeae5"
+}

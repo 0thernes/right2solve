@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+
+# Private responsible security disclosure artifacts (NEVER commit or publish before coordinated patching)
+PRIVATE_SECURITY_ADVISORY/
+
+# Local upstream read-only mirrors or temporary snapshots
+_audit_upstream/
+_tmp/
+
+# Lean 4 / Lake build caches
+lean/.lake/
+.lake/
+*.olean
+*.ilean
+*.c.o.export
+*.ndjson
+
+# Rust build output
+engines/rust/target/
+
+# Zig build output
+engines/zig/.zig-cache/
+engines/zig/zig-out/
+
+# C / C++ / NASM build artifacts
+engines/c_asm/build/
+engines/cpp/build/
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.venv/
+venv/
+
+# LaTeX intermediate files (frozen PDF & tarball live in dist/)
+paper/build/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.synctex.gz
+
+# Secrets & local environment
+.env
+.env.local
+*.pem
+*.key

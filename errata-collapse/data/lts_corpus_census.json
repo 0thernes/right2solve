@@ -1,0 +1,57 @@
+{
+  "audit_solved_txt": {
+    "nonempty_lines": 561,
+    "percent_of_proofs_total": 1.17
+  },
+  "community_review": {
+    "checked": 38,
+    "flagged": 243,
+    "known": 557,
+    "total": 838
+  },
+  "cross_review_contradictions": [
+    {
+      "community_review": "checked",
+      "open_review": "flagged",
+      "slug": "mo-172723"
+    }
+  ],
+  "open_review": {
+    "confirmed": 3099,
+    "flagged": 2167,
+    "flagged_still_with_proof_or_reduction_on_main": 1786,
+    "flagged_still_with_statement_on_main": 2142,
+    "known": 4569,
+    "reviewed_date": "2026-11-28",
+    "total": 9835
+  },
+  "snapshot_date_utc": "2026-12-06",
+  "tree_counts": {
+    "placeholders_json_entries": 229,
+    "proofs_direct_lean": 28460,
+    "proofs_reduction_steps_lean": 19353,
+    "proofs_total_lean": 47813,
+    "reductions_lean": 23506,
+    "statements_lean": 38807
+  },
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "upstream_commit_date": "2026-12-06T11:36:39Z",
+  "upstream_repo": "https://github.com/lefttosolve2/open-math-agents",
+  "wikipedia_direct_proofs": {
+    "confirmed_count": 0,
+    "flagged_count": 28,
+    "known_count": 25,
+    "total": 61,
+    "unreviewed_count": 8,
+    "unreviewed_slugs": [
+      "wp-bost-conjecture",
+      "wp-how-many-unit-distances-can-be-determined-by-a-set-of-points-in-the-euclidean-pl",
+      "wp-manin-conjecture",
+      "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron",
+      "wp-williamson-conjecture",
+      "wpc-final-state-conjecture",
+      "wpc-hilbert-twelfth-problem",
+      "wpc-separating-words"
+    ]
+  }
+}

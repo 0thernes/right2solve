@@ -1,0 +1,243 @@
+{
+  "e7_contamination": [
+    {
+      "community_review_status": "checked",
+      "open_review_status": "flagged",
+      "slug": "mo-172723",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "dace0b55690b71f8fa4dbee20f60468a2b819786be51793734cf6112ccaecbc5"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "open_review_status": "flagged",
+      "slug": "erdos-1011",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "db5f3082c41493cd1e22021254c8cb397b70e98ec22b6d056f9e48fc3705ab77"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "open_review_status": "flagged",
+      "slug": "oeis-a022292",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "2b0cc57b7eef01da6f12eddc29b71caa559464cd8120c40241c226c8a43e2974"
+    },
+    {
+      "community_review_status": "flagged",
+      "open_review_status": "unreviewed",
+      "slug": "erdos-558",
+      "wiki_progress": {
+        "closed": false,
+        "open": 7,
+        "solved": 5
+      },
+      "wiki_snapshot_sha256": "b995ca29178d4c4b5ab3445a47a40006fa8e95f9a621a9f67257302ec5a5f8a7"
+    }
+  ],
+  "errata": [
+    {
+      "community_review_status": "unreviewed",
+      "defect_class": "phantom-predicate-record-vacuity",
+      "finding_class": "error",
+      "id": "E1",
+      "lean_module": "LTSErrataCollapse.Hilbert12Erratum",
+      "open_review_status": "unreviewed",
+      "proofs_lines": 6,
+      "proofs_path": "proofs/wpc-hilbert-twelfth-problem.lean",
+      "proofs_sha256": "6b979fa36daa727f975af0b12bd72a9261aaf0e115339d7f698639961002faed",
+      "slug": "wpc-hilbert-twelfth-problem",
+      "statement_credit": "@JosiahMcj",
+      "statements_header_credit": "@JosiahMcj",
+      "statements_lines": 69,
+      "statements_path": "statements/wpc-hilbert-twelfth-problem.lean",
+      "statements_sha256": "3d360bdae644582020fa291566e27d752dd1e6b2e38ed2c20e63e25f383a2e67",
+      "summary": "Structure AnalyticGenerator declares unconstrained Prop fields isAnalyticOnDomain and specialValuesGenerateAllAbelianExtensions; the merged 6-line proof instantiates them with True.",
+      "title": "Hilbert's twelfth problem (Kronecker's Jugendtraum) for general number fields",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "5e28e6f450ff529b666d74de0b52372f8dbaba0a46ce24e35e8fd4a2f5771905",
+      "wiki_total_decls": 4,
+      "wiki_url": "https://wiki.lefttosolve.com/problem/wpc-hilbert-twelfth-problem"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "defect_class": "unconstrained-abstract-model-record",
+      "finding_class": "error",
+      "id": "E2",
+      "lean_module": "LTSErrataCollapse.FinalStateErratum",
+      "open_review_status": "unreviewed",
+      "proofs_lines": 8,
+      "proofs_path": "proofs/wpc-final-state-conjecture.lean",
+      "proofs_sha256": "67aae0a0ec7f84c0ec156fae51a74445304c85dd39d63574d5ce9716a8908ada",
+      "slug": "wpc-final-state-conjecture",
+      "statement_credit": "@ordinarybob",
+      "statements_header_credit": "@ordinarybob",
+      "statements_lines": 70,
+      "statements_path": "statements/wpc-final-state-conjecture.lean",
+      "statements_sha256": "b92ca0148c6ed86a167e50a16523eef2abddb5dc7f27533e7adb7182ce2126d3",
+      "summary": "Structure PhysicalModel leaves Data, predicates, and evolvesTo completely unconstrained; the merged 8-line disproof sets Data := Unit and evolvesTo := fun _ _ => False.",
+      "title": "Final state conjecture for black holes",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "bb13f19951d53e389d95f031ecd312a7b148e8264e18c27723cc17c461e95d34",
+      "wiki_total_decls": 9,
+      "wiki_url": "https://wiki.lefttosolve.com/problem/wpc-final-state-conjecture"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "defect_class": "missing-separation-and-homotopy-axioms",
+      "finding_class": "error",
+      "id": "E3",
+      "lean_module": "LTSErrataCollapse.BostErratum",
+      "open_review_status": "unreviewed",
+      "proofs_lines": 115,
+      "proofs_path": "proofs/wp-bost-conjecture.lean",
+      "proofs_sha256": "7ed8b08014552119834932d649e1384c3f40e380bc5d82c194081d9787f5fd17",
+      "slug": "wp-bost-conjecture",
+      "statement_credit": "@Tister",
+      "statements_header_credit": "@Tister",
+      "statements_lines": 148,
+      "statements_path": "statements/wp-bost-conjecture.lean",
+      "statements_sha256": "485dd5fdbeb0c989cc10b128d9378c38bb1e07ae10a2f8fd22036d4f115353bb",
+      "summary": "IsModelForFiniteSubgroups omits Hausdorff/CW separation and BostContext omits homotopy invariance; the merged disproof uses a 2-point indiscrete space with trivial group PUnit and non-homotopy-invariant Finsupp.",
+      "title": "Bost conjecture: the l^1 assembly map is an isomorphism",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "bdda8ca5d71941a03a95a57edbbab674bc60aff570e2eb79071da6b5b17aeae5",
+      "wiki_total_decls": 21,
+      "wiki_url": "https://wiki.lefttosolve.com/problem/wp-bost-conjecture"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "defect_class": "missing-dimension-guard-n-ge-2",
+      "finding_class": "error",
+      "id": "E4",
+      "lean_module": "LTSErrataCollapse.ManinErratum",
+      "open_review_status": "unreviewed",
+      "proof_credit": "@fisherTURBOSACADO",
+      "proofs_header_credit": "@fisherTURBOSACADO",
+      "proofs_lines": 121,
+      "proofs_path": "proofs/wp-manin-conjecture.lean",
+      "proofs_sha256": "11a8421f3a4712daf2695880e6b219668203b5a5511cf5cf9068469972c0e6b7",
+      "slug": "wp-manin-conjecture",
+      "statement_credit": "@whiteblueman",
+      "statements_header_credit": "@whiteblueman",
+      "statements_lines": 87,
+      "statements_path": "statements/wp-manin-conjecture.lean",
+      "statements_sha256": "6dd9677494c51f55205d0c08779e0ef9a3c96c7647dd6290e52f6eb96afd39a7",
+      "summary": "main quantifies 1 <= d <= n without n >= 2, allowing n = 1, d = 1, F = X 0 (a single 0-dimensional point in P^1(Q) with <= 1 rational point).",
+      "title": "Manin conjecture",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "c4279c80f63cda5a629a2446ade76cf5e0f3b29f0944a3e32a749c616a5af13e",
+      "wiki_total_decls": 11,
+      "wiki_url": "https://wiki.lefttosolve.com/problem/wp-manin-conjecture"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "defect_class": "operator-precedence-wraparound-bug",
+      "finding_class": "bug",
+      "id": "E5",
+      "lean_module": "LTSErrataCollapse.HolyhedronErratum",
+      "open_review_status": "unreviewed",
+      "proof_credit": "@grigiq",
+      "proofs_header_credit": "@grigiq",
+      "proofs_lines": 52,
+      "proofs_path": "proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+      "proofs_sha256": "443821296e3c7a0bc232079cd343cc30ca5502328a0e2576502e45822b1ae55c",
+      "slug": "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron",
+      "statement_credit": "@geoffreybyers",
+      "statements_header_credit": "@geoffreybyers",
+      "statements_lines": 138,
+      "statements_path": "statements/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+      "statements_sha256": "4faa674351a9d67a2009ae36ee2c60e1856abed067677d12aeaf0691ed663024",
+      "summary": "Edge non-adjacency guard j + 1 % n != i parses as j + (1 % n) != i, failing to exempt wrap-around adjacent edges (0, n-1) sharing vertex v 0 and forcing no n-gon (and hence no holyhedron) to exist.",
+      "title": "Lowest number of faces possible for a holyhedron",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "9dfe79dd6331d0b8e18ced3d4d71ac6913ccbe1c8d733aa049ef4ad75a94467f",
+      "wiki_total_decls": 18,
+      "wiki_url": "https://wiki.lefttosolve.com/problem/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "defect_class": "typeclass-instance-shadowing-letI",
+      "finding_class": "bug",
+      "id": "E6",
+      "lean_module": "LTSErrataCollapse.OrderInvariantErratum",
+      "open_review_status": "unreviewed",
+      "proofs_lines": 126,
+      "proofs_path": "proofs/opg-order-invariant-queries.lean",
+      "proofs_sha256": "031aa5c9063259c72022226ff19e7afd17c6a571e201d2213cdeaf3b693a457d",
+      "slug": "opg-order-invariant-queries",
+      "statement_credit": "upstream-statement",
+      "statements_lines": 78,
+      "statements_path": "statements/opg-order-invariant-queries.lean",
+      "statements_sha256": "e85d790ba87219821e2ea67babcb8019eb7e391620fac6fd4dcff3d67746e0d2",
+      "summary": "Line 45 writes 'letI := order; xs 0 < xs 1' on Fin n, where global Fin.instLT overrides order; IsOrderInvariant phi then holds by rfl for non-order-invariant phi, falsely disproving the true k=0 collapse theorem.",
+      "title": "Order-invariant first-order queries on bounded-treewidth graphs",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "465612c58fcddd669049dace0b05ac7bfa947c368ae014e024ef1356df4de9e5",
+      "wiki_total_decls": 22,
+      "wiki_url": "https://wiki.lefttosolve.com/problem/opg-order-invariant-queries"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "defect_class": "unconstrained-subset-and-uncoupled-metric",
+      "finding_class": "error",
+      "id": "E8",
+      "lean_module": "LTSErrataCollapse.PivotTriangulationErratum",
+      "open_review_status": "unreviewed",
+      "proofs_lines": 13,
+      "proofs_path": "proofs/mo-476567.lean",
+      "proofs_sha256": "b9964f597af1954376c378c1745b03d60e2b7f3e7fa65516b5b057ab8a313270",
+      "slug": "mo-476567",
+      "statement_credit": "upstream-statement",
+      "statements_lines": 17,
+      "statements_path": "statements/mo-476567.lean",
+      "statements_sha256": "66ee57b5e4903bf97b9ae97ee3d484eeb76b13178e10935b8948af987dffc670",
+      "summary": "Quantifies over an arbitrary unconstrained subset S : Set M (allowing S = empty or singleton with m = 0 pivots, and open ray with m = 1) and leaves MetricSpace M uncoupled from IsRiemannianManifold; 0 prior GitHub issues as of 2026-12-07.",
+      "title": "Under what conditions do distances from pivot points uniquely identify a point on a manifold?",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "18d9d884189e009f2853db7008525edcdb67407baceb6359d85891cadfb75568",
+      "wiki_total_decls": 2,
+      "wiki_url": "https://wiki.lefttosolve.com/problem/mo-476567"
+    }
+  ],
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "upstream_commit_date": "2026-12-06T11:36:39Z"
+}

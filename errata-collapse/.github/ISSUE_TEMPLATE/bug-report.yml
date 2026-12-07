@@ -1,0 +1,10 @@
+name: Bug Report
+description: Report a defect in a native oracle, Lean proof script, or test harness
+labels: ["bug"]
+body:
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps & Environment
+    validations:
+      required: true

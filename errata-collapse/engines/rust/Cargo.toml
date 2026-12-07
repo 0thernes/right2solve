@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+
+[package]
+name = "lts-errata-oracle"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Safe Rust independent verifier for LTS Errata E1-E6 and Track B Order-Invariant FO Collapse"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+warnings = "deny"

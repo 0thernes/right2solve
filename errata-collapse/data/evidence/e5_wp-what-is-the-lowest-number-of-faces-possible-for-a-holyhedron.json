@@ -1,0 +1,19 @@
+{
+  "community_review_status": "unreviewed",
+  "erratum_id": "E5",
+  "open_review_status": "unreviewed",
+  "proofs_lines": 52,
+  "proofs_sha256": "443821296e3c7a0bc232079cd343cc30ca5502328a0e2576502e45822b1ae55c",
+  "slug": "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron",
+  "statements_lines": 138,
+  "statements_sha256": "4faa674351a9d67a2009ae36ee2c60e1856abed067677d12aeaf0691ed663024",
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "wiki_api_url": "https://wiki.lefttosolve.com/api/problem/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron?limit=20",
+  "wiki_problem_title": "What is the lowest number of faces possible for a holyhedron?",
+  "wiki_progress": {
+    "closed": true,
+    "open": 0,
+    "solved": 1
+  },
+  "wiki_snapshot_sha256": "9dfe79dd6331d0b8e18ced3d4d71ac6913ccbe1c8d733aa049ef4ad75a94467f"
+}

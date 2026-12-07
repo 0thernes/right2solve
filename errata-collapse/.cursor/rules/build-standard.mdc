@@ -1,0 +1,7 @@
+---
+description: Canonical project engineering and verification instructions for lts-errata-collapse-suite
+globs:
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repository root as the single canonical source of project rules, build commands, verification standards, and legal/epistemic boundaries.

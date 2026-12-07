@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: CC-BY-4.0
+schema_version: "1.0"
+title: "Machine-Checked Formal Errata (E1-E6) and Constructive Order-Invariant FO Collapse (k = 0)"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license_code: "Apache-2.0"
+license_docs: "CC-BY-4.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+palomar_module_headers: true
+auto_implicit: false
+permitted_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+kernels_verified:
+  - lean-default (4.35.0)
+  - leanchecker --fresh (4.35.0)
+  - leanchecker-paranoid (4.35.0)
+  - lean4lean (2555 declarations)
+  - nanoda_bin
+  - con-leche --verified (2558 declarations)
+  - con-ron --verified (2558 declarations)
+ai_assistance:
+  disclosed: true
+  tools:
+    - "Google DeepMind Antigravity coding agent (December 2026)"
+  human_responsibility: "Author selected problems, audited statement fidelity, verified all outputs across 6 kernels and 5 differential languages, and takes full responsibility."
+peer_reviewed: false

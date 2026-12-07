@@ -1,0 +1,19 @@
+{
+  "community_review_status": "unreviewed",
+  "erratum_id": "E6",
+  "open_review_status": "unreviewed",
+  "proofs_lines": 126,
+  "proofs_sha256": "031aa5c9063259c72022226ff19e7afd17c6a571e201d2213cdeaf3b693a457d",
+  "slug": "opg-order-invariant-queries",
+  "statements_lines": 78,
+  "statements_sha256": "e85d790ba87219821e2ea67babcb8019eb7e391620fac6fd4dcff3d67746e0d2",
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "wiki_api_url": "https://wiki.lefttosolve.com/api/problem/opg-order-invariant-queries?limit=20",
+  "wiki_problem_title": "Order-invariant queries on graphs of bounded tree-width",
+  "wiki_progress": {
+    "closed": true,
+    "open": 0,
+    "solved": 1
+  },
+  "wiki_snapshot_sha256": "465612c58fcddd669049dace0b05ac7bfa947c368ae014e024ef1356df4de9e5"
+}

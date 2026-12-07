@@ -1,0 +1,34 @@
+'LTSErrataCollapse.E1.e1_phantom_predicate_vacuity' does not depend on any axioms
+'LTSErrataCollapse.E1.e1_vacuous_on_empty_type' does not depend on any axioms
+'LTSErrataCollapse.E1.e1_semantic_predicate_nonvacuous' does not depend on any axioms
+'LTSErrataCollapse.E2.e2_universal_model_refutable' does not depend on any axioms
+'LTSErrataCollapse.E2.e2_refutable_even_for_trivial_target' does not depend on any axioms
+'LTSErrataCollapse.E3.indiscrete_bool_not_t2' does not depend on any axioms
+'LTSErrataCollapse.E3.indiscrete_bool_contractible' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E3.no_injective_addhom_z2_to_z' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E3.e3_bost_indiscrete_degeneracy' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E4.e4_p1_zero_unique' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E4.e4_manin_n1_degenerate_boundary' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E4.e4_repaired_n_ge_2_infinite_points' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E5.e5_buggy_polygon_impossible' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E5.e5_holyhedron_precedence_and_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.E6.e6_universal_shadowing_collapse' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E6.e6_lean4_letI_shadowing_demo' depends on axioms: [propext]
+'LTSErrataCollapse.E6.e6_phiLTS_not_order_invariant' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E6.e6_phiLTS_not_unordered_definable' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E8.e8_empty_subset_vacuous_zero_pivots' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E8.e8_singleton_vacuous_zero_pivots' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E8.e8_open_halfline_one_pivot_injective' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E8.e8_global_1d_one_pivot_fails' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E8.e8_global_nd_n_plus_one_pivots_injective' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E8.e8_pivot_triangulation_erratum_and_repair' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.EF.ef_formula_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.EF.ef_sentence_threshold_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.Collapse.order_invariant_collapse_tw0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.Collapse.order_invariant_collapse_tw0_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LTSErrataCollapse.Collapse.hasOrderPair_isOrderInvariant' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.Collapse.hasOrderPair_compiled_separates_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

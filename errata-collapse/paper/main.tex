@@ -1,0 +1,589 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[hidelinks]{hyperref}
+
+% Breakable monospace command for long Lean identifiers, file paths, slugs, and SHA-256 hashes
+\def\UrlFont{\ttfamily\small}
+\DeclareUrlCommand\code{\urlstyle{same}}
+\def\UrlBreaks{\do\/\do-\do_\do.\do:\do=\do,\do\%}
+\emergencystretch=3em
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{erratum}[theorem]{Erratum}
+\newtheorem{remark}[theorem]{Remark}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!3},
+  xleftmargin=0.4em,
+  xrightmargin=0.4em
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[Formal Errata and Constructive Order-Invariant FO Collapse]{%
+  Machine-Checked Formal Errata for Crowdsourced Lean~4 Open-Problem Corpora
+  and a Constructive Zero-Mathlib Proof of Order-Invariant First-Order Collapse
+  on Treewidth-0 Colored Graphs}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{Version 1.0.0 --- December 6, 2026 (Preprint; Not Peer Reviewed)}
+\subjclass[2020]{Primary 03C13, 68V20; Secondary 03B35, 11D45, 52B10}
+\keywords{Lean 4, formal verification, statement fidelity, multi-kernel verification,
+  finite model theory, Ehrenfeucht--Fra\"iss\'e games, order-invariant first-order logic,
+  formal errata}
+
+\begin{document}
+
+\begin{abstract}
+Large-scale automated theorem-proving platforms merge tens of thousands of
+machine-checked Lean~4 proofs of open mathematical conjectures at unprecedented speed,
+shifting the primary failure mode from proof-kernel unsoundness to \emph{statement-fidelity
+collapse}: formal statements that pass typechecking yet deviate from the mathematical
+conjectures they purport to capture. We conduct a forensic, cryptographically hashed audit
+of the public LeftToSolve ecosystem (\code{lefttosolve.com}, \code{wiki.lefttosolve.com},
+and \code{lefttosolve2/open-math-agents} at commit \code{c9fb3b6d83a4}, 2026-12-06,
+comprising 47{,}813 Lean~4 proof files and 38{,}807 statement files). Across seven unflagged
+problems currently presented as ``solved'' on the live wiki (Errata~\textbf{E1--E6, E8}) plus
+systemic review-pipeline contradictions (\textbf{E7}), we isolate seven distinct classes of
+formalization failure: phantom-predicate record vacuity (\textbf{E1}, Hilbert's 12th problem),
+unconstrained abstract model refutability (\textbf{E2}, final state conjecture), missing
+Hausdorff separation and homotopy-invariance axioms (\textbf{E3}, Bost conjecture), a
+missing dimension guard $n \ge 2$ (\textbf{E4}, Manin conjecture), an operator-precedence
+wrap-around bug \texttt{j + 1 \% n != i} (\textbf{E5}, Conway's holyhedron problem),
+Lean~4 compound-class \code{letI} typeclass shadowing (\textbf{E6}, order-invariant
+first-order queries on bounded-treewidth graphs), and unconstrained subset vacuity with an
+uncoupled metric (\textbf{E8}, \code{mo-476567}, carrying zero prior GitHub issues as of
+December~7, 2026).
+
+Crucially, Erratum~\textbf{E6} caused a merged ``disproof'' of a \emph{true} theorem on
+treewidth $k = 0$ (finite colored edgeless graphs), proving \code{IsOrderInvariant} of a
+non-order-invariant sentence by \code{rfl}. To invert this failure constructively, we
+build a standalone, zero-Mathlib Lean~4.35.0 formalization proving all seven formal
+errata (\textbf{E1--E6, E8}, including the sharp global $\mathbb{Z}^n$ triangulation
+threshold for \textbf{E8}) and the full positive \emph{Order-Invariant First-Order Collapse
+Theorem} for treewidth $k = 0$ across all color counts $c \in \mathbb{N}$, all quantifier
+ranks $q \in \mathbb{N}$, all finite domain sizes $m \in \mathbb{N}$, and all strict linear
+orders, complete with an executable normal-form compiler \code{compileToUnordered} proved
+sound and complete via a constructive $(2^q - 1)$-threshold Ehrenfeucht--Fra\"iss\'e game.
+All 30 headline declarations depend strictly on standard Lean axioms
+(\code{propext}, \code{Classical.choice}, \code{Quot.sound}) with zero \code{sorry},
+zero \code{admit}, and zero \code{native_decide}, and all 9 challenge theorems are
+independently accepted by all six Lean~4.35.0 kernels (\code{lean},
+\code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche --verified},
+and \code{con-ron --verified}) via \code{lake comparator --paranoid}. All computational invariants are differentially
+cross-checked bit-for-bit across five independent implementations: safe Rust, Zig~0.17.0,
+ISO~C11 linked with hand-written x86-64 NASM assembly (30{,}000 differential tests, 0
+mismatches), a C++20 exhaustive minimax Ehrenfeucht--Fra\"iss\'e game solver (625 $q=2$
+pairs and exact $q=3$ sharpness verification), and a Python reference oracle (100\% mutation
+kill rate). \emph{Notice:} This manuscript is an independent preprint (v1.0.0) and has not
+undergone formal peer review.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}
+
+Interactive theorem provers such as Lean~4~\cite{moura2021} guarantee that an accepted proof
+term witnesses the declared type relative to the trusted kernel and its axiom set.
+However, as automated agents increasingly generate both formal \emph{statements} and formal
+\emph{proofs} at industrial scale, recent community experience has highlighted two acute
+epistemic risks: first, subtle soundness bugs in kernels or wrapper scripts~\cite{moura2026};
+and second, a flood of mechanically valid proofs of \emph{misformalized}, vacuous, or
+degenerate statements~\cite{bloom2026}.
+
+This paper reports an end-to-end forensic and formal investigation of the public
+LeftToSolve ecosystem (\code{lefttosolve.com}, \code{wiki.lefttosolve.com}, and
+\code{github.com/lefttosolve2/open-math-agents}, pinned at commit
+\code{c9fb3b6d83a450096f4325113516a49ad83bf59a} on December~6, 2026). Our contribution
+combines an empirical corpus census, seven machine-checked formal errata with explicit
+repairs (\textbf{E1--E6, E8}), a systemic wiki-consistency audit (\textbf{E7}), and a complete
+constructive zero-Mathlib Lean~4.35.0 proof of the positive finite-model-theory theorem
+that Erratum~\textbf{E6} falsely purported to refute.
+
+\begin{remark}[Responsible Disclosure Boundary]
+In strict compliance with \code{lefttosolve2/open-math-agents/SECURITY.md}, this public
+monograph documents only \emph{mathematical statement-fidelity errata}, corpus review
+inconsistencies, and positive mathematical theorems. Any infrastructure or checker-level
+soundness vulnerabilities identified during our audit have been excluded from this public
+paper and repository and staged exclusively for private coordinated vulnerability
+disclosure to the project maintainers.
+\end{remark}
+
+\subsection{Numbered Claims Ledger and Verification Tags}
+Every empirical, formal, and computational claim in this paper is tagged in
+Table~\ref{tab:claims} by its exact verification class. We claim \emph{zero} retirements of
+unsolved problems from the broader mathematical literature outside the constructive
+zero-Mathlib formalization of the treewidth-0 order-invariant collapse theorem
+(Theorem~\ref{thm:collapse}) and the seven specific formal errata against pinned LeftToSolve
+statements.
+
+\begin{table}[htbp]
+\centering
+\caption{Numbered Claims Ledger with exact epistemic verification tags.}
+\label{tab:claims}
+\small
+\begin{tabularx}{\textwidth}{@{}lL{3.1cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Tag} & \textbf{Verified Claim and Primary Artifact} \\
+\midrule
+C1 & Empirical snapshot (SHA-256) & At commit \code{c9fb3b6d83a4}, \code{open-math-agents} holds 47{,}813 Lean proof files (28{,}460 direct, 19{,}353 reduction steps), 38{,}807 statements, and 23{,}506 reductions; 1{,}786 of 2{,}167 flagged problems still retain merged proofs or reductions on \code{main}; \code{audit_solved.txt} covers 560 lines (1.17\%). \\
+C2 & Empirical snapshot (SHA-256) & Cross-review contradiction (\textbf{E7}): \code{mo-172723} is simultaneously \code{flagged} in \code{open_review.json}, \code{checked} in \code{community_review.json}, and \code{closed: true, solved: 1} on \code{wiki.lefttosolve.com}; flagged problems \code{erdos-1011} and \code{oeis-a022292} are served live as \code{solved}. \\
+C3 & Kernel-checked (6 kernels) & Errata \textbf{E1--E5, E8}: machine-checked Lean~4.35.0 proofs of phantom-predicate vacuity (\textbf{E1}), universal abstract-model refutability (\textbf{E2}), indiscrete non-$T_2$/rank degeneracy (\textbf{E3}), $\mathbb{P}^1$ boundary uniqueness vs.\ $\mathbb{P}^2$ repair (\textbf{E4}), precedence-bug emptiness vs.\ $n \in \{3,4\}$ polygon repair (\textbf{E5}), and zero-prior-issue unconstrained subset vacuity / sharp $\mathbb{Z}^n$ pivot triangulation (\textbf{E8}). \\
+C4 & Kernel-checked (6 kernels) & Erratum \textbf{E6}: machine-checked proof of Lean~4 compound-class \code{letI} typeclass shadowing on \code{Fin 2}, universal vacuity of shadowed order-invariance, non-order-invariance of $\varphi_{\mathrm{LTS}}$ under explicit \code{ord.lt}, and non-definability of $\varphi_{\mathrm{LTS}}$ in unordered FO. \\
+C5 & Kernel-checked (6 kernels) & Theorem~\ref{thm:ef} (\textbf{B2}): constructive zero-Mathlib Ehrenfeucht--Fra\"iss\'e back-and-forth soundness on canonical block orders with exact $(2^q - 1)$-threshold profile invariance. \\
+C6 & Kernel-checked (6 kernels) & Theorem~\ref{thm:collapse} (\textbf{B4}): constructive zero-Mathlib Order-Invariant FO Collapse Theorem for treewidth $k = 0$ (all $c, q, m, \mathrm{ord}$) with executable compiler \code{compileToUnordered}. \\
+C7 & Differential oracle (5 languages) & Exact bit-for-bit agreement across Rust, Zig~0.17.0, ISO~C11+x86-64 NASM ASM (30{,}000 ASM differential tests, 0 mismatches), C++20 minimax EF solver (625 $q=2$ games, exact $q=3$ sharpness $6$ vs.\ $7$ / $7$ vs.\ $8$), and Python (5/5 mutants killed, 11/11 pytest). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Forensic Census of the LeftToSolve Ecosystem}
+
+On December~6, 2026, we captured a read-only shallow clone of
+\code{lefttosolve2/open-math-agents} at commit
+\code{c9fb3b6d83a450096f4325113516a49ad83bf59a} together with SHA-256-hashed live JSON
+responses from \code{https://wiki.lefttosolve.com/api/problem/<slug>?limit=20}. All
+metrics in Table~\ref{tab:census} are generated deterministically by
+\code{scripts/extract_lts_evidence.py} and checksummed in \code{data/MANIFEST.sha256}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact empirical census of \texttt{lefttosolve2/open-math-agents} at commit \texttt{c9fb3b6d83a4} (2026-12-06).}
+\label{tab:census}
+\small
+\begin{tabularx}{\textwidth}{@{}YrL{5.2cm}@{}}
+\toprule
+\textbf{Corpus Metric} & \textbf{Count} & \textbf{Audit Interpretation} \\
+\midrule
+Total Lean proof files (\code{proofs/*.lean}) & 47{,}813 & 28{,}460 direct + 19{,}353 reduction steps (\code{.R*}) \\
+Total Lean statement files (\code{statements/*.lean}) & 38{,}807 & Compiled with \code{autoImplicit = true} \\
+Total Lean reduction files (\code{reductions/*.lean}) & 23{,}506 & Multi-step decomposition chains \\
+Placeholder entries (\code{data/placeholders.json}) & 229 & Problems requiring explicit \code{OMA.answer} \\
+\code{open_review.json} reviewed entries & 9{,}835 & 3{,}099 confirmed (31.5\%), 2{,}167 flagged (22.0\%), 4{,}569 known (46.5\%) \\
+Flagged problems still with proof/reduction on \code{main} & 1{,}786 & 82.4\% of flagged problems remain merged \\
+Flagged problems still with statement on \code{main} & 2{,}142 & 98.8\% of flagged statements remain merged \\
+\code{community_review.json} entries & 838 & 38 checked, 243 flagged, 557 known \\
+Cross-review contradictions (\code{open} vs.\ \code{community}) & 1 & \code{mo-172723}: flagged vs.\ checked, live \code{solved} \\
+\code{tools/audit_solved.txt} non-empty entries & 560 & 1.17\% of 47{,}813 merged proof files \\
+Wikipedia (\code{wp-}/\code{wpc-}) direct proofs & 61 & 29 flagged, 24 known, 0 confirmed, 8 unreviewed \\
+Unreviewed Wikipedia direct proofs refuted here & 5 of 8 & \textbf{E1--E5}, all live \code{closed: true, solved: 1} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two systemic properties stand out immediately from Table~\ref{tab:census}. First, even
+within the already-reviewed subset (9{,}835 entries in \code{open_review.json}),
+22.0\% are flagged as statement-fidelity failures and 46.5\% are already settled in the
+literature, leaving 31.5\% confirmed; yet 1{,}786 flagged problems still retain merged
+proofs or reductions on \code{main} and are served live on \code{wiki.lefttosolve.com}
+with \texttt{progress: \{open: 0, solved: 1, closed: true\}} (verified live for
+\code{mo-172723}, \code{erdos-1011}, and \code{oeis-a022292}, constituting
+Erratum~\textbf{E7}). Second, among all 61 direct proofs of Wikipedia-sourced problems
+(\code{wp-*} and \code{wpc-*}), \emph{zero} have been confirmed as faithful solutions
+to open problems, and 5 of the 8 unreviewed direct proofs are completely vacuous or
+degenerate (\textbf{E1--E5}).
+
+\FloatBarrier
+
+\section{Formal Errata Taxonomy (E1--E6, E8) and Machine-Checked Audits}
+
+Each erratum below targets an \emph{unflagged}, \emph{unreviewed} merged proof on
+\code{main} at commit \code{c9fb3b6d83a4} that is currently displayed as
+\code{closed: true, solved: 1} on \code{wiki.lefttosolve.com} (with \textbf{E8}
+carrying zero prior GitHub review issues as of December~7, 2026). Table~\ref{tab:errata}
+summarizes the exact SHA-256 blob hashes (statement / proof / live wiki JSON), credits,
+defect classes, and Lean~4.35.0 audit modules; subsequent subsections detail the formal
+theorems.
+
+\begin{table}[htbp]
+\centering
+\caption{Cryptographically pinned summary of public Errata \textbf{E1--E6, E8} (all unflagged on \texttt{main} at \texttt{c9fb3b6d83a4} and live \texttt{closed: true, solved: 1}).}
+\label{tab:errata}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}lL{2.6cm}L{2.9cm}L{2.7cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{LTS Slug} & \textbf{Credit} & \textbf{SHA-256 (stmt / proof / wiki)} & \textbf{Defect Class \& Lean Audit Theorem} \\
+\midrule
+E1 & \code{wpc-hilbert-twelfth-problem} & \texttt{@JosiahMcj} & \texttt{3d360bda}/\texttt{6b979fa3}\newline \texttt{5e28e6f4} & Phantom \code{Prop} fields (\code{e1_phantom_predicate_vacuity}) \\
+E2 & \code{wpc-final-state-conjecture} & \texttt{@ordinarybob} & \texttt{b92ca014}/\texttt{67aae0a0}\newline \texttt{bb13f199} & Unconstrained model (\code{e2_universal_model_refutable}) \\
+E3 & \code{wp-bost-conjecture} & \texttt{@Tister} & \texttt{485dd5fd}/\texttt{7ed8b080}\newline \texttt{bdda8ca5} & Omitted $T_2$ \& homotopy (\code{e3_bost_indiscrete_degeneracy}) \\
+E4 & \code{wp-manin-conjecture} & \texttt{@whiteblueman},\newline \texttt{@fisherTURBOSACADO} & \texttt{6dd96774}/\texttt{11a8421f}\newline \texttt{c4279c80} & Missing $n \ge 2$ guard (\code{e4_manin_n1_degenerate_boundary}) \\
+E5 & \code{wp-what-is-the-lowest-...-holyhedron} & \texttt{@geoffreybyers},\newline \texttt{@grigiq} & \texttt{4faa6743}/\texttt{44382129}\newline \texttt{9dfe79dd} & Precedence \texttt{j + 1 \% n != i} (\code{e5_holyhedron_precedence_and_repair}) \\
+E6 & \code{opg-order-invariant-queries} & upstream stmt & \texttt{e85d790b}/\texttt{031aa5c9}\newline \texttt{465612c5} & Compound \code{letI} shadowing (\code{e6_phiLTS_not_order_invariant}) \\
+E8 & \code{mo-476567} & upstream stmt\newline (0 prior issues) & \texttt{66ee57b5}/\texttt{b9964f59}\newline \texttt{18d9d884} & Unconstrained $S$, uncoupled metric (\code{e8_pivot_triangulation_erratum_and_repair}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Erratum E1: Phantom-Predicate Record Vacuity (Hilbert's 12th Problem)}
+Hilbert's twelfth problem asks for explicit analytic functions whose special values
+generate all abelian extensions of an arbitrary base number field $K$ (partially resolved
+for totally real fields by Dasgupta and Kakde~\cite{dasgupta2023}, open in general).
+In \code{statements/wpc-hilbert-twelfth-problem.lean} (69 lines), \code{AnalyticGenerator}
+bundles the two mathematical obligations as unconstrained \code{Prop} fields
+(\code{isAnalyticOnDomain : Prop}, \code{specialValuesGenerateAllAbelianExtensions : Prop})
+inside an existentially quantified structure. The merged 6-line proof supplies
+\[\bigl\langle\langle\texttt{fun z => z},\,\texttt{True},\,\texttt{True}\rangle,\,\texttt{True.intro},\,\texttt{True.intro}\bigr\rangle.\]
+
+In \code{LTSErrataCollapse.E1}, we prove \code{e1_phantom_predicate_vacuity} (zero
+axioms): for \emph{every} carrier type $K$, \emph{every} domain $\mathrm{Dom}$, and even
+$K = \texttt{Empty}$ with constant function $f(z) = 0$ (\code{e1_vacuous_on_empty_type}),
+the existential schema holds vacuously. Conversely, \code{e1_semantic_predicate_nonvacuous}
+confirms that hoisting obligations into external semantic predicates $P, Q : (\mathrm{Dom}
+\to \mathrm{Dom}) \to \mathrm{Prop}$ eliminates the vacuity.
+
+\subsection{Erratum E2: Unconstrained Abstract Model Refutability (Final State Conjecture)}
+The general-relativistic final state conjecture asserts that generic asymptotically flat
+vacuum initial data evolve to finitely many Kerr black holes plus radiation (cf.\ recent
+Kerr stability breakthroughs~\cite{klainerman2023}). In
+\code{statements/wpc-final-state-conjecture.lean} (70 lines), \code{main} quantifies
+universally over an unconstrained record \code{PhysicalModel} carrying arbitrary
+\code{Data : Type} and \code{evolvesTo : Data -> FinalState -> Prop}. The merged 8-line
+disproof instantiates \code{Data := Unit} and \code{evolvesTo := fun _ _ => False}.
+In \code{LTSErrataCollapse.E2}, \code{e2_universal_model_refutable} proves with zero
+axioms that this universal schema is false for \emph{every} type \code{FinalState} and
+\emph{every} target predicate \code{IsTarget} (even \code{IsTarget := fun _ => True}).
+
+\subsection{Erratum E3: Omitted Separation and Homotopy-Invariance Axioms (Bost Conjecture)}
+The Bost conjecture asserts that the $\ell^1$-assembly map for a locally compact group $G$
+is an isomorphism in topological $K$-theory~\cite{lafforgue2002}. In
+\code{statements/wp-bost-conjecture.lean} (148 lines), \code{IsModelForFiniteSubgroups}
+omits Hausdorff ($T_2$) and CW-complex hypotheses and \code{BostContext} omits homotopy
+invariance of the left-hand homology functor. The merged 115-line disproof takes the
+trivial group $G = \texttt{PUnit}$, the two-point indiscrete space $\mathrm{TwoPt}$
+(topology $\top$), and the non-homotopy-invariant functor $\mathrm{Finsupp}\; X\; \mathbb{Z}$.
+
+In \code{LTSErrataCollapse.E3}, we formalize point-set topologies from scratch and prove:
+\begin{enumerate}
+  \item Every map into an indiscrete space is continuous (\code{continuous_into_indiscrete}),
+    so $\mathrm{TwoPt}$ is trivially contractible (\code{indiscrete_bool_contractible}).
+  \item $\mathrm{TwoPt}$ fails Hausdorff separation (\code{indiscrete_bool_not_t2}, zero axioms).
+  \item No injective additive group homomorphism $\mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$
+    exists (\code{no_injective_addhom_z2_to_z}, constructive rank obstruction via
+    $\varphi(b, -a) = 0$).
+\end{enumerate}
+Thus the merged disproof exploits point-set degeneracy rather than any obstruction to the
+Bost assembly map.
+
+\subsection{Erratum E4: Missing Dimension Guard \texorpdfstring{$n \ge 2$}{n >= 2} (Manin Conjecture)}
+Manin's conjecture~\cite{franke1989} predicts asymptotic rational-point counts on smooth
+Fano varieties $X \subset \mathbb{P}^n(\mathbb{Q})$ of positive dimension. In
+\code{statements/wp-manin-conjecture.lean} (87 lines), \code{main} quantifies
+$\forall (n\, d : \mathbb{N}),\; 1 \le d \to d \le n$ without requiring $n \ge 2$. The
+merged 121-line disproof selects $n = 1, d = 1, F(x_0, x_1) = x_0$, a zero-dimensional
+point $[0:1] \in \mathbb{P}^1(\mathbb{Q})$.
+
+In \code{LTSErrataCollapse.E4}, we prove \code{e4_p1_zero_unique} (every
+sign-normalized primitive integer zero of $x_0 = 0$ in $\mathbb{Z}^2$ is uniquely $(0, 1)$,
+so the counting function is identically $1$ for all heights $B \ge 1$) and
+\code{e4_repaired_n_ge_2_infinite_points}: restoring the dimension guard $2 \le n$
+excludes $n = 1$, and on $V(x_0) \subset \mathbb{P}^2(\mathbb{Q})$ the injective family
+$(0, 1, k)$ ($k \in \mathbb{N}$) gives infinitely many normalized primitive rational points
+(with exact count 128 at height bound $B = 10$, confirmed across all five computational
+oracles).
+
+\subsection{Erratum E5: Operator-Precedence Wrap-Around Bug (Conway's Holyhedron Problem)}
+Conway's holyhedron problem asks for the minimum number of faces of a finite polyhedron
+whose faces each contain polygonal holes; Vinson~\cite{vinson2000} proved holyhedra exist.
+In the 138-line statement file \code{statements/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean}, the polygon non-self-intersection axiom guards non-adjacent edge pairs $(i, j)$ via
+\begin{lstlisting}
+i != j  /\  (i + 1) % n != j  /\  j + 1 % n != i
+\end{lstlisting}
+Because Lean~4 parses \texttt{\%} at higher precedence than \texttt{+}, the third guard elaborates as \texttt{j + (1 \% n) != i}. Setting $i = 0$ and
+$j = n - 1$ satisfies $0 \ne n - 1$, $1 \ne n - 1$, and $(n - 1) + (1 \bmod n) = n \ne 0$,
+forcing edge $0$ (from $v_0$ to $v_1$) and edge $n - 1$ (from $v_{n-1}$ to $v_0$) to be
+disjoint despite sharing vertex $v_0$! The merged 52-line disproof therefore proves
+$\forall P, \mathrm{False}$ (no holyhedron exists), contradicting Vinson~\cite{vinson2000}.
+
+In \code{LTSErrataCollapse.E5}, we prove \code{e5_buggy_polygon_impossible}, showing that \code{BuggyPolygon n} is empty for every $n \in \mathbb{N}$, and prove that
+parenthesizing \texttt{(j + 1) \% n != i} restores non-vacuity by constructing explicit
+exact-integer witnesses for both a triangle (\code{repairedTriangle}, $n = 3$) and a
+unit square (\code{repairedSquare}, $n = 4$, exercising genuine opposite-edge segment
+disjointness via exact cleared-denominator rational convexity).
+
+\subsection{Erratum E6: Lean~4 Compound-Class \texorpdfstring{\texttt{letI}}{letI} Typeclass Shadowing}
+Benedikt and Segoufin~\cite{benedikt2009} proved that every order-invariant first-order
+sentence over structures of bounded treewidth is definable in unordered first-order logic
+(a celebrated positive theorem in finite model theory~\cite{libkin2004}). Remarkably,
+\code{proofs/opg-order-invariant-queries.lean} (126 lines) is merged on \code{main} as
+a \emph{disproof} of this theorem on treewidth $k = 0$ (edgeless 1-colored graphs on
+$\mathrm{Fin}\; 2$)!
+
+The root cause resides on line~45 of \code{statements/opg-order-invariant-queries.lean} (78 lines):
+\begin{lstlisting}
+| .less, xs => letI := order; xs 0 < xs 1
+\end{lstlisting}
+where \code{order : LinearOrder (Fin n)}. Because \code{LinearOrder} provides
+\code{LT (Fin n)} only indirectly through the parent chain
+\code{LinearOrder -> PartialOrder -> Preorder -> LT}, Lean~4 typeclass resolution prefers
+the direct global instance \code{Fin.instLT}, completely ignoring \code{order}! As a
+result, lines 16--18 of the merged disproof prove \code{IsOrderInvariant phi} for
+$\varphi_{\mathrm{LTS}} \equiv \exists x\, y,\; (x < y \wedge c_0(x))$ in one word:
+\code{by intro n G labels o1 o2; rfl}.
+
+In \code{LTSErrataCollapse.E6}, we formally prove four sharp results:
+\begin{enumerate}
+  \item \code{e6_lean4_letI_shadowing_demo}: a live zero-Mathlib Lean~4.35.0 proof
+    reproducing the exact compound-class shadowing behavior via
+    \code{CompoundLinearOrder -> CompoundPreorder -> LT} on \code{Fin 2}.
+  \item \code{e6_universal_shadowing_collapse}: under the shadowed semantics,
+    \emph{every} sentence $\varphi$ satisfies \code{IsOrderInvariantBuggy} by \code{rfl}.
+  \item \code{e6_phiLTS_not_order_invariant}: under repaired explicit semantics
+    \code{ord.lt}, $\varphi_{\mathrm{LTS}}$ is \emph{not} order-invariant on
+    $(\mathrm{Fin}\; 2, \mathrm{labels}_0)$ (true under $0 < 1$, false under $1 <_{\mathrm{rev}} 0$).
+  \item \code{e6_phiLTS_not_unordered_definable}: $\varphi_{\mathrm{LTS}}$ has no
+    equivalent unordered FO sentence on $\mathrm{Fin}\; 2$, explaining why bypassing
+    \code{IsOrderInvariant} yielded a spurious disproof.
+\end{enumerate}
+
+\subsection{Erratum E8: Unconstrained Subset Vacuity and Sharp Pivot Triangulation (\texorpdfstring{\texttt{mo-476567}}{mo-476567})}
+MathOverflow~476567 asks over which subsets $S$ of an $n$-dimensional Riemannian manifold $M$
+and with how many pivots $x_1,\dots,x_m$ the distance map $x \mapsto (d(x_i,x))_{i=1}^m$ is
+injective, conjecturing $m \ge n + 1$. In \code{statements/mo-476567.lean} (17 lines,
+\textbf{zero} prior GitHub review issues as of December~7, 2026), \code{main} quantifies over
+an arbitrary unconstrained subset \code{S : Set M} and an independent \code{[MetricSpace M]}
+uncoupled from \code{[IsRiemannianManifold]}. Consequently, $S = \emptyset$ and $S = \{x_0\}$
+satisfy \code{Set.InjOn} vacuously with $m = 0 < n + 1$ pivots in every dimension $n$, and the
+merged 13-line disproof (\code{proofs/mo-476567.lean}) uses $S = [0,\infty) \subset \mathbb{R}$
+with $m = 1$.
+
+In \code{LTSErrataCollapse.E8} (\code{PivotTriangulationErratum.lean}, strictly within
+\code{[propext, Quot.sound]} with zero \code{Classical.choice}), we formalize both the
+vacuity refutations (empty set via \code{e8_empty_subset_vacuous_zero_pivots}, singleton via
+\code{e8_singleton_vacuous_zero_pivots}, and positive open ray via
+\code{e8_open_halfline_one_pivot_injective}) and the repaired sharp global threshold on
+$\mathbb{Z}^n$: globally on $\mathbb{Z}^1$, no single pivot is injective
+(\code{e8_global_1d_one_pivot_fails}), whereas globally on $\mathbb{Z}^n$ for every
+$n \in \mathbb{N}$, the $n + 1$ simplex pivots $\{0, e_1, \dots, e_n\}$ uniquely identify
+every point $x \in \mathbb{Z}^n$ via the exact polarization identity
+\[
+  2 x_j = \|x\|_2^2 + 1 - \|x - e_j\|_2^2,
+\]
+proved in \code{e8_global_nd_n_plus_one_pivots_injective}.
+
+\FloatBarrier
+
+\section{Positive Frontier Chain: Constructive Order-Invariant FO Collapse (\texorpdfstring{$k = 0$}{k = 0})}
+
+Rather than merely refuting Erratum~\textbf{E6}, we invert it completely by formally
+proving the \emph{true} treewidth-0 order-invariant collapse theorem in pure zero-Mathlib
+Lean~4.35.0, accompanied by an executable compiler that translates any order-invariant
+ordered sentence $\varphi$ into an equivalent unordered FO sentence.
+
+\subsection{Syntax, Explicit Orders, and Canonical Block Orders}
+In \code{LTSErrataCollapse.FO}, we define de Bruijn formulas \code{OrderedFormula c k} with atoms $\bot$, $x = y$, $c_i(x)$, $x < y$ and connectives $\to$, $\exists$, together with the unordered fragment \code{UnorderedFormula c k} (omitting $<$), evaluated relative to an explicit strict linear order \code{SLO m} on $\mathrm{Fin}\; m$. Given a $c$-coloring $L : \mathrm{Fin}\,c \to \mathrm{Fin}\,m \to \mathrm{Bool}$, every vertex $v \in \mathrm{Fin}\,m$ has an LSB-first color code $\mathrm{colorCode}_L(v) < 2^c$, inducing the \emph{canonical block-grouped linear order} $\prec_{\mathrm{blk}}$:
+\[
+  u \prec_{\mathrm{blk}} v \;\iff\;
+  \mathrm{colorCode}_L(u) < \mathrm{colorCode}_L(v)
+  \;\lor\;
+  \bigl(\mathrm{colorCode}_L(u) = \mathrm{colorCode}_L(v) \land u < v\bigr).
+\]
+Let $N_L(t) := |\{v \in \mathrm{Fin}\; m : \mathrm{colorCode}_L(v) = t\}|$ denote the
+multiplicity of color type $t < 2^c$ and $\mathrm{rank}_L(v) \in [0, N_L(t))$ the
+zero-based rank of $v$ within its monochromatic block. For any threshold $T \in \mathbb{N}$,
+define $T$-threshold equality by $a \equiv_T b \iff \min(a, T) = \min(b, T)$.
+
+\subsection{Constructive Ehrenfeucht--Fra\"iss\'e Back-and-Forth Soundness}
+The core combinatorial engine (\code{LTSErrataCollapse.EF}) rests on two elementary
+arithmetic lemmas verified by \code{omega}:
+\begin{lemma}[Threshold Additivity and Interval Splitting]
+\label{lem:split}
+For all $T, a_1, a_2, b_1, b_2, g_1, g_2, d_1 \in \mathbb{N}$:
+\begin{enumerate}
+  \item If $a_1 \equiv_T a_2$ and $b_1 \equiv_T b_2$, then $a_1 + b_1 \equiv_T a_2 + b_2$
+    (\code{threshEq_add}).
+  \item If $g_1 \equiv_{2T+1} g_2$ and $d_1 < g_1$, then there exists $d_2 < g_2$ such that
+    $d_1 \equiv_T d_2$ and $(g_1 - 1 - d_1) \equiv_T (g_2 - 1 - d_2)$
+    (\code{threshEq_split}).
+\end{enumerate}
+\end{lemma}
+
+Because $\prec_{\mathrm{blk}}$ places distinct color types in fixed lexicographic blocks,
+the $q$-round ordered Ehrenfeucht--Fra\"iss\'e game~\cite{ehrenfeucht1961} between
+$(L_1, \prec_{\mathrm{blk}})$ and $(L_2, \prec_{\mathrm{blk}})$ decomposes cleanly across
+color blocks. Maintaining the invariant \code{EFMatch q} that all block totals, boundary
+distances, and inter-pebble gaps within each color block agree up to threshold
+$T_q = 2^q - 1$ (note $T_{q+1} = 2 T_q + 1$), constructive closest-pebble searches
+(\code{findBestLeft}, \code{findBestRight}) together with Lemma~\ref{lem:split} yield
+Duplicator's exact response in all four boundary/interior cases (\code{ef_step_forth}).
+Structural induction on formulas yields:
+
+\begin{theorem}[Threshold Profile Invariance]
+\label{thm:ef}
+Let $c, m_1, m_2 \in \mathbb{N}$, let $L_1, L_2$ be $c$-colorings of $\mathrm{Fin}\; m_1$
+and $\mathrm{Fin}\; m_2$, and let $\varphi \in \mathrm{OrderedSentence}(c)$ have quantifier
+rank $q = \mathrm{qrank}(\varphi)$. If
+\[
+  \forall t < 2^c,\quad
+  \min\bigl(N_{L_1}(t),\, 2^q - 1\bigr) = \min\bigl(N_{L_2}(t),\, 2^q - 1\bigr),
+\]
+then $(L_1, \prec_{\mathrm{blk}}) \models \varphi$ holds if and only if $(L_2, \prec_{\mathrm{blk}}) \models \varphi$ (formalized as \code{ef_sentence_threshold_invariant}).
+\end{theorem}
+
+\subsection{Executable Normal-Form Compiler and Full Collapse Theorem}
+In the module \code{LTSErrataCollapse.Collapse}, given a threshold $T = 2^q - 1$ and any profile $\pi : [0, 2^c) \to [0, T]$, we construct:
+\begin{enumerate}
+  \item A canonical finite witness coloring \code{canonicalColoring c} $\pi$ on
+    $\sum_{t < 2^c} \pi(t)$ vertices proved to satisfy $N(t) = \pi(t)$ for all $t < 2^c$
+    (\code{blockCount_canonical}).
+  \item Explicit unordered FO counting sentences \code{atLeastN c t r} and
+    \code{exactlyN c t r}, proved exact via a constructive pigeonhole principle on
+    \code{Fin} (\code{fin_inj_le}) and a constructive $r$-th-vertex selector
+    (\code{nthOfColorAux}).
+  \item The executable normal-form compiler \code{compileToUnordered c} $\varphi$, which
+    enumerates all $(T + 1)^{2^c}$ threshold profiles, evaluates the decidable Boolean
+    semantics \code{evalBool} of $\varphi$ on each canonical block-ordered witness model,
+    and outputs the finite disjunction of the accepting profile sentences.
+\end{enumerate}
+
+\begin{theorem}[Constructive Order-Invariant FO Collapse, $k = 0$]
+\label{thm:collapse}
+Formalized as \code{order_invariant_collapse_tw0}, for every $c \in \mathbb{N}$ and every order-invariant ordered first-order sentence
+$\varphi \in \mathrm{OrderedSentence}(c)$, the explicitly compiled unordered sentence
+$\psi := \mathrm{compileToUnordered}(c, \varphi) \in \mathrm{UnorderedSentence}(c)$
+satisfies, for every $m \in \mathbb{N}$, every $c$-coloring $L$ of $\mathrm{Fin}\; m$, and
+every strict linear order $\mathrm{ord} \in \mathrm{SLO}(m)$:
+\[
+  (L, \mathrm{ord}) \models \varphi \;\iff\; L \models_{\mathrm{unord}} \psi.
+\]
+\end{theorem}
+
+Furthermore, \code{edgelessHasTW0} constructs an explicit treewidth-0 path decomposition
+with singleton bags for every $m \ge 1$, connecting Theorem~\ref{thm:collapse} directly to
+the treewidth-0 hypothesis of \code{opg-order-invariant-queries}. Non-vacuity witnesses
+(\code{hasOrderPair} for $c = 0$ and \code{hasRedAndTwo} for $c = 1$) confirm that the
+compiler operates nontrivially on order-invariant sentences genuinely using $<$.
+
+\FloatBarrier
+
+\section{Six-Kernel Formal Replay and Five-Language Differential Verification}
+
+Following the postmortem lessons of Lean kernel soundness bug~\#14576~\cite{moura2026} and
+the Lean4Lean independent-checker program~\cite{carneiro2024}, we verify our Lean~4.35.0
+artifacts across \emph{all six} bundled kernels and independently cross-check all finite
+combinatorial, geometric, and model-theoretic invariants across five programming languages
+plus hand-written x86-64 assembly.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification matrix: six independent Lean~4.35.0 kernels and five native/scripting differential oracles (freshly executed on 2026-12-07; published under \texttt{0thernes/right2solve}).}
+\label{tab:verif}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}L{2.9cm}Y@{}}
+\toprule
+\textbf{Verifier / Engine} & \textbf{Scope} & \textbf{Fresh Verified Result} \\
+\midrule
+\code{lean} v4.35.0\newline (\code{lake build}) & 21 build jobs & 0 errors, 0 warnings, \code{autoImplicit = false}, Palomar \code{module} headers \\
+\code{leanchecker --fresh} & 4 root modules & Clean fresh kernel replay (\code{Solution}, \code{LTSErrataCollapse}, \code{NonVacuity}, \code{AdversarialTests}) \\
+\code{lake comparator}\newline \code{--paranoid} & 6 kernels on 9 \code{Challenge} vs.\ \code{Solution} theorems & \code{Lean paranoid}, \code{lean4lean} (2{,}588 decls), \code{nanoda}, \code{con-leche --verified} (2{,}591 decls), \code{con-ron --verified} (2{,}591 decls), \code{Lean default}: ALL ACCEPTED (exit 0) \\
+\code{VerifyAxioms.lean} & 30 headline theorems & Strictly within \code{propext}, \code{Classical.choice}, \code{Quot.sound}; 6 theorems use zero axioms; E8 (6 theorems) uses zero \code{Classical.choice}; zero \code{sorryAx}, zero \code{_native} \\
+Safe Rust\newline (\code{rustc 1.94.1}) & \code{forbid(unsafe_code)} & 4/4 tests, \code{clippy -D warnings} clean; 4{,}283 exhaustive Track~B checks, 0 mismatches \\
+Zig (\code{zig 0.17.0}) & \code{ReleaseSafe} + \code{zig test} & 1/1 test pass; bit-for-bit match on all 16 oracle keys \\
+ISO C11 + x86-64 NASM ASM & \code{gcc 16.1 -Werror}, \code{nasm 2.16.03} & 30{,}000 live ASM vs.\ C11 differential tests (branchless \code{cmova}, \code{bt/bts}, 128-bit \code{imul}/\code{sub}/\code{sbb}): 0 mismatches; 16/16 oracle match \\
+C++20 (\code{g++ 16.1 -Werror}) & Exhaustive minimax EF solver & 625 $q=2$ colored-pair EF games (0 mismatches vs.\ $T=3$); $q=3$ sharpness verified ($6$ vs.\ $7$: Spoiler wins; $7$ vs.\ $8$: Duplicator wins); 16/16 match \\
+Python (\code{pytest} + \code{Hypothesis}) & B05--B14, B39 & 11/11 tests pass including live Lean negative tamper rejections; 5/5 controlled mutants killed (100\% kill rate) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Verbatim Axiom Audit]
+The exact output of \code{lake env lean VerifyAxioms.lean} is frozen in \code{results/AXIOMS.txt}, embedded verbatim in \code{README.md}, and drift-checked by \code{scripts/check_readme_axioms.py}. Six theorems (\textbf{E1}, \textbf{E2}, and \code{indiscrete_bool_not_t2}) use zero axioms; \textbf{E3}, \textbf{E4}, \textbf{E6}, all six \textbf{E8} theorems, \code{e5_buggy_polygon_impossible}, and \code{hasOrderPair_isOrderInvariant} rely solely on \code{propext} and \code{Quot.sound}; and the Track~B collapse theorems use strictly \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+\end{remark}
+
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Scope Boundaries}
+
+\begin{enumerate}
+  \item \textbf{Treewidth $k = 0$ vs.\ general bounded treewidth $k \ge 1$.}
+    Theorem~\ref{thm:collapse} proves full constructive collapse in zero-Mathlib Lean~4.35.0
+    for treewidth $k = 0$ (all $c, q, m, \mathrm{ord}$), directly resolving the regime
+    attacked by LTS's false disproof. Extending the zero-Mathlib formalization to general
+    bounded treewidth $k \ge 1$ via Hanf/Gaifman locality and tree-automata composition
+    (Benedikt--Segoufin~\cite{benedikt2009}) remains open future work.
+  \item \textbf{Zero-Mathlib structural mirrors for E1--E5.}
+    To eliminate Mathlib version lock-in and enable 6-kernel verification in seconds,
+    our Lean~4.35.0 modules for \textbf{E1--E5} formalize minimal self-contained structural
+    mirrors of the exact defective Lean patterns in \code{open-math-agents} commit
+    \code{c9fb3b6d83a4}, linked via line-by-line statement-fidelity tables in
+    \code{docs/STATEMENT_FIDELITY.md} and SHA-256 blob hashes in
+    \code{data/errata_e1_e7_manifest.json}.
+  \item \textbf{Snapshot temporality.}
+    LeftToSolve is an actively moving repository. All empirical counts and wiki states
+    are strictly scoped to commit \code{c9fb3b6d83a4} and live wiki captures taken on
+    December~6, 2026; subsequent upstream flags or removals may supersede individual counts.
+  \item \textbf{Windows vs.\ Linux \texttt{bwrap} sandboxing.}
+    Local 6-kernel \code{lake comparator --paranoid} execution on Windows requires
+    \code{--inadvisably-no-sandbox} because Linux \code{bubblewrap} (\code{bwrap}) is
+    unavailable on Windows; our repository's Linux GitHub Actions workflow executes
+    \code{lake comparator --paranoid} inside the default \code{bwrap} sandbox.
+  \item \textbf{Peer review status.}
+    This work is an independent preprint (v1.0.0) and has not been peer reviewed.
+\end{enumerate}
+
+\section{Reproducibility, AI-Contribution Statement, and Ethics}
+
+\subsection{Reproducibility and Provenance}
+The complete repository is pinned via \code{lean/lean-toolchain} (\code{v4.35.0}), \code{lean/lake-manifest.json} (zero external packages), \code{engines/rust/Cargo.lock}, \code{data/MANIFEST.sha256}, and root \code{CHECKSUMS.sha256}. A clean clone reproduces every formal proof, six-kernel check, five-language differential run, mutation audit, and PDF build via \code{just reproduce} (detailed in \code{REPLICATION.md}).
+
+\subsection{AI-Contribution Statement and CRediT Taxonomy}
+\begin{quote}
+\textbf{Author:} Alexander Stephen Donahue (ORCID \code{0009-0006-8168-9648}),
+independent researcher, Spokane, WA, USA. No AI system is listed as an author.\\
+\textbf{Human contributions (CRediT):} Conceptualization; Methodology; Formal analysis
+(problem selection, definition and statement-fidelity audit); Validation; Writing ---
+review \& editing.\\
+\textbf{AI tools used:} Google DeepMind Antigravity coding agent (December~2026) assisted
+with repository census scripting, drafting Lean~4.35.0 proof modules, drafting native
+Rust/Zig/C11/NASM/C++20 differential verification harnesses, and drafting LaTeX text.
+Every formal theorem was independently verified by all six Lean~4.35.0 kernels; every
+empirical count was extracted directly from SHA-256-hashed snapshots; and every claim,
+reference, and scope boundary was audited by the human author, who takes full
+responsibility for all content.
+\end{quote}
+
+\subsection{Conflict of Interest and Data/Code Availability}
+The author declares no financial, commercial, or institutional conflict of interest, no
+external funding, and no formal affiliation with LeftToSolve. All software source code
+(\code{lean/}, \code{engines/}, \code{scripts/}, \code{tests/}) is released under
+Apache-2.0; this manuscript, documentation, and evidence datasets are released under
+CC-BY-4.0. Constructive, collegial errata reports for \textbf{E1--E8} are published in
+\code{outreach/} under \code{https://github.com/0thernes/right2solve} (\code{errata-collapse/})
+for maintainer and author review.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

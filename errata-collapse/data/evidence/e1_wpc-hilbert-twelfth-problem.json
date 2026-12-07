@@ -1,0 +1,19 @@
+{
+  "community_review_status": "unreviewed",
+  "erratum_id": "E1",
+  "open_review_status": "unreviewed",
+  "proofs_lines": 6,
+  "proofs_sha256": "6b979fa36daa727f975af0b12bd72a9261aaf0e115339d7f698639961002faed",
+  "slug": "wpc-hilbert-twelfth-problem",
+  "statements_lines": 69,
+  "statements_sha256": "3d360bdae644582020fa291566e27d752dd1e6b2e38ed2c20e63e25f383a2e67",
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "wiki_api_url": "https://wiki.lefttosolve.com/api/problem/wpc-hilbert-twelfth-problem?limit=20",
+  "wiki_problem_title": "Hilbert's twelfth problem (Kronecker's Jugendtraum) for general number fields",
+  "wiki_progress": {
+    "closed": true,
+    "open": 0,
+    "solved": 1
+  },
+  "wiki_snapshot_sha256": "5e28e6f450ff529b666d74de0b52372f8dbaba0a46ce24e35e8fd4a2f5771905"
+}

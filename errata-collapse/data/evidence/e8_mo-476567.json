@@ -1,0 +1,19 @@
+{
+  "community_review_status": "unreviewed",
+  "erratum_id": "E8",
+  "open_review_status": "unreviewed",
+  "proofs_lines": 13,
+  "proofs_sha256": "b9964f597af1954376c378c1745b03d60e2b7f3e7fa65516b5b057ab8a313270",
+  "slug": "mo-476567",
+  "statements_lines": 17,
+  "statements_sha256": "66ee57b5e4903bf97b9ae97ee3d484eeb76b13178e10935b8948af987dffc670",
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "wiki_api_url": "https://wiki.lefttosolve.com/api/problem/mo-476567?limit=20",
+  "wiki_problem_title": "Under what conditions do distances from pivot points uniquely identify a point on a manifold?",
+  "wiki_progress": {
+    "closed": true,
+    "open": 0,
+    "solved": 1
+  },
+  "wiki_snapshot_sha256": "18d9d884189e009f2853db7008525edcdb67407baceb6359d85891cadfb75568"
+}

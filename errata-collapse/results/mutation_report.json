@@ -1,0 +1,28 @@
+{
+  "total_mutants": 5,
+  "killed": 5,
+  "survived": 0,
+  "kill_rate_percent": 100.0,
+  "details": [
+    {
+      "mutant": "M1_e5_reintroduce_precedence_bug",
+      "status": "KILLED"
+    },
+    {
+      "mutant": "M2_e4_skip_gcd_check",
+      "status": "KILLED"
+    },
+    {
+      "mutant": "M3_track_b_wrong_threshold_2q_minus_2",
+      "status": "KILLED"
+    },
+    {
+      "mutant": "M4_e6_ignore_order_rank",
+      "status": "KILLED"
+    },
+    {
+      "mutant": "M5_orient_sign_zero",
+      "status": "KILLED"
+    }
+  ]
+}

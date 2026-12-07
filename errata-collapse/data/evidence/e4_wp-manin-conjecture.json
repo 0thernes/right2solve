@@ -1,0 +1,19 @@
+{
+  "community_review_status": "unreviewed",
+  "erratum_id": "E4",
+  "open_review_status": "unreviewed",
+  "proofs_lines": 121,
+  "proofs_sha256": "11a8421f3a4712daf2695880e6b219668203b5a5511cf5cf9068469972c0e6b7",
+  "slug": "wp-manin-conjecture",
+  "statements_lines": 87,
+  "statements_sha256": "6dd9677494c51f55205d0c08779e0ef9a3c96c7647dd6290e52f6eb96afd39a7",
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+  "wiki_api_url": "https://wiki.lefttosolve.com/api/problem/wp-manin-conjecture?limit=20",
+  "wiki_problem_title": "Manin conjecture",
+  "wiki_progress": {
+    "closed": true,
+    "open": 0,
+    "solved": 1
+  },
+  "wiki_snapshot_sha256": "c4279c80f63cda5a629a2446ade76cf5e0f3b29f0944a3e32a749c616a5af13e"
+}

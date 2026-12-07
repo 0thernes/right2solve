@@ -1,0 +1,50 @@
+{
+  "erratum_id": "E7",
+  "items": [
+    {
+      "community_review_status": "checked",
+      "open_review_status": "flagged",
+      "slug": "mo-172723",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "dace0b55690b71f8fa4dbee20f60468a2b819786be51793734cf6112ccaecbc5"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "open_review_status": "flagged",
+      "slug": "erdos-1011",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "db5f3082c41493cd1e22021254c8cb397b70e98ec22b6d056f9e48fc3705ab77"
+    },
+    {
+      "community_review_status": "unreviewed",
+      "open_review_status": "flagged",
+      "slug": "oeis-a022292",
+      "wiki_progress": {
+        "closed": true,
+        "open": 0,
+        "solved": 1
+      },
+      "wiki_snapshot_sha256": "2b0cc57b7eef01da6f12eddc29b71caa559464cd8120c40241c226c8a43e2974"
+    },
+    {
+      "community_review_status": "flagged",
+      "open_review_status": "unreviewed",
+      "slug": "erdos-558",
+      "wiki_progress": {
+        "closed": false,
+        "open": 7,
+        "solved": 5
+      },
+      "wiki_snapshot_sha256": "b995ca29178d4c4b5ab3445a47a40006fa8e95f9a621a9f67257302ec5a5f8a7"
+    }
+  ],
+  "upstream_commit": "c9fb3b6d83a450096f4325113516a49ad83bf59a"
+}

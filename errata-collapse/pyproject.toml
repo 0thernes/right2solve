@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+[project]
+name = "lts-errata-collapse-suite"
+version = "1.0.0"
+description = "Machine-checked formal errata for LeftToSolve and constructive zero-Mathlib Lean 4.35.0 Order-Invariant FO Collapse on treewidth-0 colored graphs"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Alexander Stephen Donahue", email = "0_0@0thernes.art" }]
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+strict = false
+warn_unused_ignores = true

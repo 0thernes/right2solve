@@ -1,0 +1,34 @@
+name: Formal Erratum or Verification Finding
+description: Report a formalization defect, mathematical erratum, or verification finding classified under the 10-class taxonomy
+labels: ["error"]
+body:
+  - type: dropdown
+    id: class
+    attributes:
+      label: Finding Class
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Affected File / Theorem / Slug
+      placeholder: lean/LTSErrataCollapse/ThresholdNormalForm.lean
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Minimal Reproduction & Evidence
+    validations:
+      required: true

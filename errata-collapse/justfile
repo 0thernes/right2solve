@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+# Build Standard A31 (one-word task runner) & B01 (reproduce target)
+
+set shell := ["bash", "-cu"]
+
+default:
+    @just --list
+
+build:
+    cd lean && lake build
+    cd engines/rust && cargo build --release
+
+test:
+    cd lean && lake env lean VerifyAxioms.lean
+    cd engines/rust && cargo test && cargo clippy --all-targets -- -D warnings
+    zig test engines/zig/src/main.zig
+    python -m pytest -v tests/test_suite.py
+    python scripts/run_mutation_check.py
+    python scripts/check_readme_axioms.py
+
+verify:
+    cd lean && lake env leanchecker --fresh Solution && lake comparator --config comparator.json --paranoid
+
+paper:
+    cd paper && tectonic -X compile main.tex --outdir build --keep-intermediates --keep-logs
+
+audit:
+    bash scripts/audit-repo.sh .
+
+reproduce:
+    cd lean && rm -rf .lake && lake build
+    cd lean && lake env lean VerifyAxioms.lean
+    cd lean && lake env leanchecker --fresh Solution
+    cd engines/rust && cargo test && cargo build --release
+    zig test engines/zig/src/main.zig
+    mkdir -p engines/zig/zig-out/bin engines/c_asm/build engines/cpp/build
+    zig build-exe engines/zig/src/main.zig -lc -O ReleaseSafe -femit-bin=engines/zig/zig-out/bin/zig_oracle
+    nasm -f elf64 engines/c_asm/src/ef_kernel_sysv64.asm -o engines/c_asm/build/ef_kernel_sysv64.o
+    gcc -std=c11 -O2 -Wall -Wextra -Werror engines/c_asm/src/c_oracle.c engines/c_asm/build/ef_kernel_sysv64.o -o engines/c_asm/build/c_oracle
+    g++ -std=c++20 -O2 -Wall -Wextra -Werror engines/cpp/src/cpp_oracle.cpp -o engines/cpp/build/cpp_oracle
+    python -m pytest -v tests/test_suite.py
+    python scripts/run_mutation_check.py
+    python scripts/check_readme_axioms.py
+
+sanitize:
+    mkdir -p engines/c_asm/build engines/cpp/build
+    gcc -std=c11 -O1 -g -DPORTABLE_C_FALLBACK -fsanitize=address,undefined -Wall -Wextra -Werror engines/c_asm/src/c_oracle.c -o engines/c_asm/build/c_oracle_san
+    ./engines/c_asm/build/c_oracle_san
+    g++ -std=c++20 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror engines/cpp/src/cpp_oracle.cpp -o engines/cpp/build/cpp_oracle_san
+    ./engines/cpp/build/cpp_oracle_san

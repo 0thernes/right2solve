@@ -1,0 +1,241 @@
+===== FILE: AGENTS.md =====
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# AGENTS.md — Canonical Engineering & Verification Guide
+
+This file is the canonical agent entry point for `lts-errata-collapse-suite` (pointed to by `CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/build-standard.mdc`).
+
+## Project Identity & Legal Hygiene
+- **Author & Copyright Holder:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`), Independent Researcher, Spokane, WA, USA (`0_0@0thernes.art`).
+- **Legal Rule:** NEVER assert `"0thernes LLC"` as a legal affiliation or copyright holder. Use `Alexander Stephen Donahue` for copyright/authorship and `0thernes` solely as GitHub handle / personal lab name.
+- **Dual License:** Apache-2.0 for code (`LICENSE`), CC-BY-4.0 for manuscripts/docs/data (`LICENSE-DOCS`).
+
+## Hard Rules (Build Standard v1.2.0)
+1. **Never gate commits or pushes (R1--R3):** Commit straight to `main`; no branch protection, no commit/tag signing, no git hooks; CI reports only.
+2. **Banned files (R4):** Never add Dependabot, Renovate, PR templates, CodeRabbit, `.github/copilot-instructions.md`, or `FUNDING.yml`.
+3. **Never fabricate (R6):** Every number, SHA-256 hash, test count, and `#print axioms` block must come from a fresh real run.
+4. **10-Class Finding Taxonomy (R7):** Classify every audit finding as exactly one of: `bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`.
+5. **Responsible Disclosure Ethics:** `PRIVATE_SECURITY_ADVISORY/` is strictly `.gitignore`d and must NEVER be committed, published, or referenced with exploit details prior to coordinated upstream patching per `lefttosolve2/open-math-agents/SECURITY.md`.
+6. **Windows Bracket-Path Safety:** On Windows paths containing `[...]`, always pass `-LiteralPath` to PowerShell file cmdlets.
+
+## Core Commands
+- Lean build & axiom audit: `cd lean && lake build && lake env lean VerifyAxioms.lean`
+- Lean 6-kernel verification: `cd lean && lake comparator --config comparator.json --paranoid` (add `--inadvisably-no-sandbox` only on Windows where Linux `bwrap` is absent)
+- Rust: `cd engines/rust && cargo test && cargo clippy --all-targets -- -D warnings`
+- Zig: `zig test engines/zig/src/main.zig`
+- Python verification suite: `python -m pytest -v tests/test_suite.py`
+- Mutation testing: `python scripts/run_mutation_check.py`
+- README axiom drift check: `python scripts/check_readme_axioms.py`
+- Build Standard audit: `pwsh scripts/Audit-Repo.ps1 -Path .`
+- Full reproduction: `just reproduce`
+
+===== FILE: README.md =====
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# lts-errata-collapse-suite
+
+Machine-checked formal errata (E1--E7) for LeftToSolve (`lefttosolve2/open-math-agents` commit `c9fb3b6d83a4`) and a constructive zero-Mathlib Lean 4.35.0 proof of the Order-Invariant First-Order Collapse Theorem on treewidth-0 colored graphs, independently verified across six Lean kernels and five native/scripting languages.
+
+![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0_zero--Mathlib-blue)
+![6-Kernel Verified](https://img.shields.io/badge/kernels-6%2F6_accepted-brightgreen)
+![License Code](https://img.shields.io/badge/code-Apache--2.0-blue)
+![License Docs](https://img.shields.io/badge/docs%20%26%20paper-CC--BY--4.0-lightgrey)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+
+- **Author:** Alexander Stephen Donahue ([ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)), Independent Researcher, Spokane, WA, USA (`0_0@0thernes.art`)
+- **Preprint (v1.0.0, Not Peer Reviewed):** [`dist/Donahue_2026_lts_errata_collapse.pdf`](dist/Donahue_2026_lts_errata_collapse.pdf) · Clean-room arXiv source tarball: [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz)
+- **Maintenance status:** `status: active` (Build Standard v1.2.0 compliant)
+- **Responsible Disclosure Note:** Per `lefttosolve2/open-math-agents/SECURITY.md`, this public repository contains *only* mathematical statement-fidelity errata (E1--E7) and positive theorems. Any verifier/checker soundness issues are handled exclusively via private coordinated vulnerability disclosure.
+
+## Five-Second Formal Proof Verification (`#print axioms` + 6 Kernels)
+
+All 24 headline declarations in `lean/` compile with zero `sorry`, zero `admit`, zero `native_decide`, zero Mathlib, `autoImplicit = false`, and Palomar `module` headers. All 8 challenge theorems in `lean/Challenge.lean` are accepted against `lean/Solution.lean` by **all six bundled Lean 4.35.0 kernels** (`Lean paranoid`, `lean4lean` 2,555 decls, `nanoda`, `con-leche --verified` 2,558 decls, `con-ron --verified` 2,558 decls, `Lean default`) via `lake comparator --paranoid`.
+
+Verbatim output of `lake env lean VerifyAxioms.lean` (frozen in [`results/AXIOMS.txt`](results/AXIOMS.txt) and drift-checked by `scripts/check_readme_axioms.py`):
+
+```text
+'LTSErrataCollapse.E1.e1_phantom_predicate_vacuity' does not depend on any axioms
+'LTSErrataCollapse.E1.e1_vacuous_on_empty_type' does not depend on any axioms
+'LTSErrataCollapse.E1.e1_semantic_predicate_nonvacuous' does not depend on any axioms
+'LTSErrataCollapse.E2.e2_universal_model_refutable' does not depend on any axioms
+'LTSErrataCollapse.E2.e2_refutable_even_for_trivial_target' does not depend on any axioms
+'LTSErrataCollapse.E3.indiscrete_bool_not_t2' does not depend on any axioms
+'LTSErrataCollapse.E3.indiscrete_bool_contractible' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E3.no_injective_addhom_z2_to_z' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E3.e3_bost_indiscrete_degeneracy' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E4.e4_p1_zero_unique' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E4.e4_manin_n1_degenerate_boundary' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E4.e4_repaired_n_ge_2_infinite_points' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E5.e5_buggy_polygon_impossible' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E5.e5_holyhedron_precedence_and_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.E6.e6_universal_shadowing_collapse' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E6.e6_lean4_letI_shadowing_demo' depends on axioms: [propext]
+'LTSErrataCollapse.E6.e6_phiLTS_not_order_invariant' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E6.e6_phiLTS_not_unordered_definable' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.EF.ef_formula_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.EF.ef_sentence_threshold_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.Collapse.order_invariant_collapse_tw0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.Collapse.order_invariant_collapse_tw0_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LTSErrataCollapse.Collapse.hasOrderPair_isOrderInvariant' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.Collapse.hasOrderPair_compiled_separates_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+## Quickstart
+
+Clone the repository and reproduce the complete Lean 4.35.0 formal build, verbatim axiom check, 5-language differential oracle suite, mutation tests, and pytest suite:
+
+```bash
+# 1. Build and replay zero-Mathlib Lean 4.35.0 formal proofs
+cd lean
+lake build
+lake env lean VerifyAxioms.lean
+lake env leanchecker --fresh Solution
+# On Linux (with bwrap): lake comparator --config comparator.json --paranoid
+# On Windows (no bwrap): lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox
+cd ..
+
+# 2. Build & test all 4 native engines (Rust, Zig, ISO C11 + x86-64 NASM ASM, C++20)
+cd engines/rust && cargo test && cargo clippy --all-targets -- -D warnings && cargo build --release && cd ../..
+zig test engines/zig/src/main.zig
+zig build-exe engines/zig/src/main.zig -lc -O ReleaseSafe -femit-bin=engines/zig/zig-out/bin/zig_oracle
+nasm -f win64 engines/c_asm/src/ef_kernel_win64.asm -o engines/c_asm/build/ef_kernel_win64.obj
+gcc -std=c11 -O2 -Wall -Wextra -Werror engines/c_asm/src/c_oracle.c engines/c_asm/build/ef_kernel_win64.obj -o engines/c_asm/build/c_oracle
+g++ -std=c++20 -O2 -Wall -Wextra -Werror engines/cpp/src/cpp_oracle.cpp -o engines/cpp/build/cpp_oracle
+
+# 3. Run Python differential, Hypothesis property, negative tamper, and mutation tests
+python -m pytest -v tests/test_suite.py
+python scripts/run_mutation_check.py
+python scripts/check_readme_axioms.py
+```
+
+Or run `just reproduce` if `just` is installed (see [`REPLICATION.md`](REPLICATION.md)).
+
+## Usage Examples
+
+Run the end-to-end multi-engine demonstration and cross-check script:
+
+```bash
+python examples/run_demo.py
+```
+
+Execute individual native differential oracles directly:
+
+```bash
+./engines/rust/target/release/lts-errata-oracle --verify-json
+./engines/zig/zig-out/bin/zig_oracle
+./engines/c_asm/build/c_oracle
+./engines/cpp/build/cpp_oracle
+python scripts/oracle_py.py
+```
+
+## Summary of Results
+
+| Track | Artifact | Verified Result |
+|---|---|---|
+| Corpus Census (`c9fb3b6d83a4`) | `data/lts_corpus_census.json` | 47,813 Lean proofs (28,460 direct + 19,353 steps), 38,807 statements, 23,506 reductions; 1,786 / 2,167 flagged problems still on `main`; `audit_solved.txt` covers 560 lines (1.17%); `mo-172723` review contradiction (E7) |
+| Formal Errata E1--E6 | `lean/LTSErrataCollapse/*Erratum.lean` | 6 unflagged live-`solved` problems machine-checked across 6 Lean kernels: phantom `Prop` record (E1), unconstrained model (E2), non-T2/rank degeneracy (E3), missing `n >= 2` guard (E4), precedence bug `j + 1 % n != i` + `n = 3, 4` repair (E5), compound `letI` shadowing (E6) |
+| Positive Frontier Chain | `lean/LTSErrataCollapse/{FOLanguage,EhrenfeuchtFraisse,ThresholdNormalForm}.lean` | Full constructive Order-Invariant FO Collapse Theorem for treewidth `k = 0` (all `c, q, m, ord`) with executable compiler `compileToUnordered`, 6/6 kernels accepted |
+| 5-Language Differential Oracles | `engines/{rust,zig,c_asm,cpp}`, `scripts/oracle_py.py` | 16/16 exact bit-for-bit match; 30,000 live x86-64 NASM ASM vs. C11 tests (0 mismatches); 625 C++20 minimax `q = 2` EF games (0 mismatches) + exact `q = 3` sharpness (`6` vs. `7` false, `7` vs. `8` true); 5/5 mutants killed |
+| White Paper | `paper/main.tex` -> `dist/Donahue_2026_lts_errata_collapse.pdf` | 9-page AMS-LaTeX preprint compiled with Tectonic: 0 overfull/underfull hboxes, 0 warnings, 0 missing glyphs, clean-room arXiv tarball verified |
+
+## License
+
+- Software source code (`lean/`, `engines/`, `scripts/`, `tests/`): **Apache-2.0** ([`LICENSE`](LICENSE)).
+- Manuscripts, PDFs, documentation, outreach drafts, and evidence datasets (`paper/`, `dist/`, `docs/`, `data/`, `outreach/`): **CC-BY-4.0** ([`LICENSE-DOCS`](LICENSE-DOCS)).
+
+===== FILE: CLAIMS.md =====
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Claims Ledger and Falsification Criteria
+
+Every claim below is tagged by verification class and paired with a concrete falsification test (Build Standard B04, B05, B42).
+
+| ID | Verification Tag | Claim | Evidence Artifact | Falsification Test ("What Would Prove Us Wrong") |
+|---|---|---|---|---|
+| C01 | Empirical snapshot (SHA-256) | At `lefttosolve2/open-math-agents` commit `c9fb3b6d83a450096f4325113516a49ad83bf59a` (2026-12-06), the tree holds 47,813 Lean proof files (28,460 direct + 19,353 `.R*` steps), 38,807 statements, and 23,506 reductions; 1,786 of 2,167 flagged problems retain merged proofs/reductions on `main`; `tools/audit_solved.txt` has 560 non-empty lines (1.17%). | `data/lts_corpus_census.json`, `data/MANIFEST.sha256` | Refuted if re-running `scripts/extract_lts_evidence.py` against commit `c9fb3b6d83a4` yields different tree or review counts (`test_lts_corpus_census_internal_consistency`). |
+| C02 | Empirical snapshot (SHA-256) | Review contradiction (E7): `mo-172723` is simultaneously `flagged` in `open_review.json`, `checked` in `community_review.json`, and `closed: true, solved: 1` on live `wiki.lefttosolve.com`; flagged `erdos-1011` and `oeis-a022292` also appear as `solved`. | `data/evidence/e7_wiki_contamination.json`, `data/errata_e1_e7_manifest.json` | Refuted if the SHA-256-verified JSON snapshots show `mo-172723` unflagged or `closed: false` (`test_data_manifest_sha256_integrity`). |
+| C03 | Kernel-checked (6 kernels) | E1 (`wpc-hilbert-twelfth-problem`): unconstrained `Prop` fields in `AnalyticGenerator` make the existential schema vacuously provable for every type (including `Empty` and constant zero map) with 0 axioms. | `lean/LTSErrataCollapse/Hilbert12Erratum.lean`, `results/AXIOMS.txt` | Refuted if `lake comparator --paranoid` rejects `lts_erratum_e1_vacuity` or if `statements/wpc-hilbert-twelfth-problem.lean` constrains the `Prop` fields functionally. |
+| C04 | Kernel-checked (6 kernels) | E2 (`wpc-final-state-conjecture`): universal quantification over unconstrained `PhysicalModel` is unconditionally refutable for every `FinalState` and `IsTarget` with 0 axioms. | `lean/LTSErrataCollapse/FinalStateErratum.lean`, `results/AXIOMS.txt` | Refuted if `lake comparator --paranoid` rejects `lts_erratum_e2_universal_refutability`. |
+| C05 | Kernel-checked (6 kernels) | E3 (`wp-bost-conjecture`): indiscrete 2-point `TwoPt` fails Hausdorff (`T2`), is trivially contractible, and admits no injective additive map `Z x Z -> Z`. | `lean/LTSErrataCollapse/BostErratum.lean`, `results/AXIOMS.txt` | Refuted if `lake comparator --paranoid` rejects `lts_erratum_e3_bost_degeneracy`. |
+| C06 | Kernel-checked (6 kernels) | E4 (`wp-manin-conjecture`): `n = 1, d = 1, F = X_0` has unique normalized primitive zero `(0, 1)` in `P^1(Q)`; restoring `2 <= n` excludes `n = 1` and yields infinitely many points `(0, 1, k)` in `P^2(Q)` (128 points at `B = 10`). | `lean/LTSErrataCollapse/ManinErratum.lean`, 5-language oracles | Refuted if any primitive zero `(0, x1)` with `x1 >= 0` differs from `(0, 1)` or if 5-language counts disagree (`test_five_way_differential_oracle_agreement`). |
+| C07 | Kernel-checked (6 kernels) | E5 (`wp-...-holyhedron`): operator precedence `j + 1 % n != i` parses as `j + (1 % n) != i`, making `BuggyPolygon n` empty for all `n`; repairing to `(j + 1) % n != i` restores inhabitation (`n = 3` triangle and `n = 4` square). | `lean/LTSErrataCollapse/HolyhedronErratum.lean`, `test_e5_precedence_regression_all_n_3_to_500` | Refuted if any `BuggyPolygon n` exists or if any repaired witness fails segment disjointness. |
+| C08 | Kernel-checked (6 kernels) | E6 (`opg-order-invariant-queries`): Lean 4 compound-class `letI` shadowing leaves `<` on `Fin n` bound to `Fin.instLT`, making all sentences vacuously `IsOrderInvariantBuggy` by `rfl`; under repaired `ord.lt`, `phiLTS` is NOT order-invariant and NOT unordered-definable on `Fin 2`. | `lean/LTSErrataCollapse/OrderInvariantErratum.lean`, `results/AXIOMS.txt` | Refuted if `phiLTS` evaluates identically under `stdSLO 2` and `revSLO 2` on `labels0`, or if `lake comparator --paranoid` rejects `lts_erratum_e6_shadowing_and_witness_refutation`. |
+| C09 | Kernel-checked (6 kernels) | Track B (Theorem B2): constructive Ehrenfeucht--Fraisse back-and-forth soundness on canonical block orders with exact `(2^q - 1)`-threshold profile invariance. | `lean/LTSErrataCollapse/EhrenfeuchtFraisse.lean` | Refuted if any two `c`-colored finite graphs with matching `(2^q - 1)`-threshold profiles disagree on an ordered sentence of quantifier rank `<= q` under `blockOrder`, or if C++20 minimax EF games find any mismatch across 625 `q = 2` pairs. |
+| C10 | Kernel-checked (6 kernels) | Track B (Theorem B4): constructive Order-Invariant FO Collapse Theorem for treewidth `k = 0` (all `c, q, m, ord`) with executable compiler `compileToUnordered`. | `lean/LTSErrataCollapse/ThresholdNormalForm.lean` | Refuted if `compileToUnordered c phi` disagrees with `phi` on any finite `c`-colored graph and strict linear order when `IsOrderInvariant c phi` holds (tested exhaustively across all 4,283 coloring x order pairs for `m <= 5` in 5 independent languages). |
+| C11 | Computational differential (5 languages) | Exact bit-for-bit agreement across Rust, Zig 0.17.0, ISO C11 + x86-64 NASM ASM (30,000 ASM differential checks, 0 mismatches), C++20 minimax EF solver (625 `q=2` games, exact `q=3` sharpness), and Python reference oracle (5/5 mutants killed, 11/11 pytest). | `engines/`, `tests/test_suite.py`, `results/mutation_report.json` | Refuted if any engine disagrees on any shared key, if any ASM test fails, if any mutant survives, or if Lean fails to reject negative tamper files (`test_negative_lean_kernel_rejects_false_theorems`). |
+
+===== FILE: LIMITATIONS.md =====
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Limitations, Threats to Validity, and Real-vs-Metaphor Boundaries
+
+## Scope Boundaries (What We Proved vs. What We Did Not)
+1. **Treewidth `k = 0` vs. `k >= 1`:** Our constructive zero-Mathlib Lean 4.35.0 proof of Order-Invariant FO Collapse (`order_invariant_collapse_tw0`) holds for **all** color counts `c`, **all** quantifier ranks `q`, **all** finite sizes `m`, and **all** strict linear orders on treewidth `k = 0` (finite colored edgeless graphs) — the exact regime attacked by LTS's false disproof. Formalizing general bounded treewidth `k >= 1` (Benedikt--Segoufin 2009) in zero-Mathlib Lean 4 remains future work.
+2. **Zero-Mathlib Structural Mirrors (E1--E5):** Rather than pinning Mathlib (~2 GB build), E1--E5 formalize exact minimal structural mirrors of the defective definitions in `open-math-agents` commit `c9fb3b6d83a4`. Exact line-by-line fidelity mappings to the upstream files and SHA-256 hashes are audited in `docs/STATEMENT_FIDELITY.md` and `data/errata_e1_e7_manifest.json`.
+3. **No Grand Open-Problem Retirement Claimed:** This repository claims **0** retirements of classical unsolved open problems from the broader mathematical literature. Its contributions are (i) cryptographically verified errata E1--E7 against pinned LeftToSolve artifacts, and (ii) a constructive zero-Mathlib Lean 4.35.0 proof and executable compiler for the repaired treewidth-0 order-invariant FO collapse theorem.
+4. **Snapshot Temporality:** All LeftToSolve corpus statistics and wiki states are strictly bounded to commit `c9fb3b6d83a450096f4325113516a49ad83bf59a` and live API snapshots captured on December 6, 2026.
+5. **Windows Sandbox Limitation for `lake comparator`:** Linux `bubblewrap` (`bwrap`) is unavailable on Windows, so local Windows execution uses `lake comparator --paranoid --inadvisably-no-sandbox`. Full sandboxed `bwrap` execution runs in our Linux GitHub Actions workflow (`.github/workflows/ci.yml`).
+6. **Preprint Status:** The manuscript (`dist/Donahue_2026_lts_errata_collapse.pdf`, v1.0.0) has not undergone formal peer review.
+
+## Real vs. Metaphor Audit
+- Every mathematical claim in `CLAIMS.md` is literal and verified mechanically; no metaphorical physics or speculative extrapolations appear in code or prose.
+- "Six-kernel verification" literally means six distinct typechecking kernel binaries (`lean` default, `leanchecker-paranoid`, `lean4lean`, `nanoda_bin`, `con-leche --verified`, `con-ron --verified`) all executed locally and returning exit code `0`.
+- "x86-64 Assembly" literally means hand-written NASM assembly (`ef_kernel_win64.asm` / `ef_kernel_sysv64.asm`) assembled with `nasm`, linked into `c_oracle`, and differentially tested across 30,000 cases against reference C11.
+
+===== FILE: REPLICATION.md =====
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Replication Protocol
+
+This protocol enables any independent verifier to reproduce every formal proof, six-kernel replay, five-language differential check, mutation test, and PDF compilation from a clean clone.
+
+## Required Toolchains (Pinned)
+- **Lean 4:** `leanprover/lean4:v4.35.0` (pinned in `lean/lean-toolchain`; zero external Lean packages in `lean/lake-manifest.json`)
+- **Rust:** `rustc >= 1.85` / `cargo` (tested with `rustc 1.94.1`, `engines/rust/Cargo.lock` committed)
+- **Zig:** `zig 0.17.0` (standard library + libc only)
+- **C / C++ / NASM:** `gcc` / `g++` (C11 / C++20, tested with MinGW-W64 GCC 16.1.0), `nasm >= 2.16`
+- **Python:** Python 3.9--3.13 with `pytest` and `hypothesis` (`requirements-dev.txt`)
+- **LaTeX (optional for PDF rebuild):** `tectonic` (or XeLaTeX + BibTeX)
+
+## Step-by-Step Clean-Clone Reproduction
+1. **Verify data checksums:** `sha256sum -c data/MANIFEST.sha256` (or `python -m pytest tests/test_suite.py -k manifest`).
+2. **Clean Lean 4.35.0 build & 6-kernel replay:**
+   ```bash
+   cd lean && rm -rf .lake && lake build
+   lake env lean VerifyAxioms.lean
+   lake env leanchecker --fresh Solution
+   lake comparator --config comparator.json --paranoid   # Linux (bwrap); add --inadvisably-no-sandbox on Windows
+   ```
+3. **Compile & execute all 4 native engines:** Run `just engines` (or the 4 commands in `README.md`).
+4. **Run full differential, property, negative tamper, and mutation suite:**
+   ```bash
+   python -m pytest -v tests/test_suite.py
+   python scripts/run_mutation_check.py
+   python scripts/check_readme_axioms.py
+   ```
+5. **Rebuild white paper PDF & clean-room arXiv tarball:**
+   ```bash
+   cd paper && tectonic -X compile main.tex --outdir build --keep-intermediates --keep-logs
+   ```
+
+## Replication Log
+
+| Date (UTC) | Replicator | Environment | Result | Notes |
+|---|---|---|---|---|
+| 2026-12-06 | Alexander Stephen Donahue (author clean run) | Windows 11 x86-64, Lean 4.35.0, Rust 1.94.1, Zig 0.17.0, GCC 16.1.0, NASM 2.16.03, Python 3.9/3.13, Tectonic | PASS | All 6 Lean kernels accepted; 11/11 pytest; 5/5 mutants killed; 30,000 ASM differential checks; 0-warning 9-page PDF |
+
+===== FILE: docs/STATEMENT_FIDELITY.md =====
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Statement-Fidelity Mapping Table
+
+Line-by-line fidelity mapping between upstream LeftToSolve statements (`open-math-agents` commit `c9fb3b6d83a4`) or textbook theorems and our zero-Mathlib Lean 4.35.0 declarations. Audited by Alexander Stephen Donahue (2026-12-06).
+
+| ID | Human / Upstream Claim | Lean 4.35.0 Declaration | Exact Fidelity Notes | Sign-Off |
+|---|---|---|---|---|
+| E1 | `statements/wpc-hilbert-twelfth-problem.lean` (`AnalyticGenerator` has unconstrained `: Prop` fields `isAnalyticOnDomain`, `specialValuesGenerateAllAbelianExtensions`) | `LTSErrataCollapse.E1.e1_phantom_predicate_vacuity`, `e1_vacuous_on_empty_type` | Exact structural mirror of the unconstrained `: Prop` record fields; zero Mathlib `Complex` dependency needed because vacuity holds for any `Dom -> Dom` map and any carrier `K`. | Audited (2026-12-06) |
+| E2 | `statements/wpc-final-state-conjecture.lean` (`main` quantifies universally over unconstrained `PhysicalModel`) | `LTSErrataCollapse.E2.e2_universal_model_refutable` | Exact structural mirror of all 5 fields (`Data`, `isGeneric`, `isAsymptoticallyFlat`, `isVacuum`, `evolvesTo`) quantified universally. | Audited (2026-12-06) |
+| E3 | `statements/wp-bost-conjecture.lean` (omits `T2Space` on `IsModelForFiniteSubgroups` and homotopy invariance on `BostContext`) | `LTSErrataCollapse.E3.e3_bost_indiscrete_degeneracy`, `indiscrete_bool_contractible` | Formalizes point-set `TopSpace`, `IsT2`, indiscrete `Bool`, continuous contraction homotopy, and constructive rank obstruction `AddHomZ2Z` from scratch. | Audited (2026-12-06) |
+| E4 | `statements/wp-manin-conjecture.lean` (`1 <= d -> d <= n` allows `n = 1, d = 1, F = X 0`) | `LTSErrataCollapse.E4.e4_p1_zero_unique`, `e4_repaired_n_ge_2_infinite_points` | Exact integer primitivity (`Nat.gcd`) and sign normalization on `V(x_0)` in `P^1(Q)` (unique point `(0,1)`) vs. repaired `2 <= n` in `P^2(Q)` (infinite family `(0,1,k)`). | Audited (2026-12-06) |
+| E5 | `statements/wp-...-holyhedron.lean` (`j + 1 % n != i` parses as `j + (1 % n) != i`) | `LTSErrataCollapse.E5.e5_buggy_polygon_impossible`, `e5_holyhedron_precedence_and_repair` | Exact Lean 4 precedence mirror (`j.val + 1 % n != i.val`) on exact cleared-denominator rational segments; repaired `(j.val + 1) % n != i.val` proved inhabited via `n = 3` and `n = 4` witnesses. | Audited (2026-12-06) |
+| E6 | `statements/opg-order-invariant-queries.lean` line 45 (`letI := order; xs 0 < xs 1` shadowed by `Fin.instLT`) | `LTSErrataCollapse.E6.e6_lean4_letI_shadowing_demo`, `e6_phiLTS_not_order_invariant`, `e6_phiLTS_not_unordered_definable` | Reproduces exact Lean 4 compound-class `letI` shadowing (`CompoundLinearOrder -> CompoundPreorder -> LT`), refutes order-invariance of `phiLTS` under explicit `ord.lt`, and proves `phiLTS` is not unordered-definable on `Fin 2`. | Audited (2026-12-06) |
+| B2 | Ehrenfeucht (1961) / Libkin (2004): `(2^q - 1)`-threshold block-profile invariance for `q`-round ordered FO | `LTSErrataCollapse.EF.ef_formula_sound`, `ef_sentence_threshold_invariant` | Exact de Bruijn FO syntax/semantics with explicit `SLO m`, exact `qrank`, and full constructive back-and-forth game on `blockOrder`. | Audited (2026-12-06) |
+| B4 | Benedikt--Segoufin (2009) treewidth `k = 0` base case: every order-invariant FO sentence on finite `c`-colored edgeless graphs is unordered-FO definable | `LTSErrataCollapse.Collapse.order_invariant_collapse_tw0`, `order_invariant_collapse_tw0_exists` | Exact quantification over ALL `c, phi, m, L, ord`, strengthened with constructive executable compiler `compileToUnordered` and explicit treewidth-0 path decomposition `edgelessHasTW0`. | Audited (2026-12-06) |

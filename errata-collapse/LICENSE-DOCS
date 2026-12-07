@@ -1,0 +1,14 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Copyright (c) 2026 Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
+
+All manuscripts, LaTeX sources (`paper/`), compiled PDFs (`dist/`), documentation
+(`docs/`, `README.md`, `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `outreach/`),
+and evidence datasets (`data/`) in this repository are licensed under the Creative
+Commons Attribution 4.0 International License (CC-BY-4.0).
+
+To view a copy of this license, visit:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Software source code (`lean/`, `engines/`, `scripts/`, `tests/`) is separately
+licensed under the Apache License, Version 2.0 (see `LICENSE`).
