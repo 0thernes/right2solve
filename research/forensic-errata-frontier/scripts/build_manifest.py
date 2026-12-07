@@ -74,7 +74,7 @@ def main() -> int:
             print(f"WARN: Skipping missing {rel}", file=sys.stderr)
             continue
         lines.append(f"{sha256_file(fp)}  {rel}")
-    MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    MANIFEST.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     print(f"[PASS] Wrote {len(lines)} SHA-256 entries to {MANIFEST}")
     return 0
 

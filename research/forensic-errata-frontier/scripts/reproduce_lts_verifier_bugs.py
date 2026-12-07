@@ -165,7 +165,7 @@ def main() -> int:
         )
     )
     PATCH_OUT.parent.mkdir(parents=True, exist_ok=True)
-    PATCH_OUT.write_text("".join(diff_lines), encoding="utf-8")
+    PATCH_OUT.write_bytes("".join(diff_lines).replace("\r\n", "\n").encode("utf-8"))
 
     with tempfile.TemporaryDirectory() as td:
         sb = Path(td)
@@ -309,7 +309,7 @@ def main() -> int:
         "patch_file": "patches/lts_verifier_hardening.patch",
         "patch_lines": len(diff_lines),
     }
-    RESULTS_OUT.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+    RESULTS_OUT.write_bytes((json.dumps(results, indent=2) + "\n").encode("utf-8"))
 
     # Strict assertions
     assert lean_v3_compiles is True

@@ -289,7 +289,7 @@ def main() -> int:
         "python_exact": py_res,
     }
     out_path = ROOT / "data" / "oracle_differential_results.json"
-    out_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    out_path.write_bytes((json.dumps(summary, indent=2) + "\n").encode("utf-8"))
 
     if discrepancies:
         print("DIFFERENTIAL CHECK FAILED:", discrepancies, file=sys.stderr)
