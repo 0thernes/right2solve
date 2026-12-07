@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these formal proofs, polyglot verification oracles, or audit datasets, please cite this work."
+title: "Formal Errata Sentinel: Lexical Soundness, Digraph Block-Laplacian Stability, Quadratic-Reciprocity Dichotomies, and Non-Degenerate Resolutions for Automated Theorem-Proving Registries"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: "Apache-2.0"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/right2solve"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "lexical soundness"
+  - "digraph block-Laplacian"
+  - "Cauchy-Sturm-Hermite-Biehler"
+  - "quadratic reciprocity"
+  - "automated theorem proving"

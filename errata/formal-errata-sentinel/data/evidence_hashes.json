@@ -1,0 +1,180 @@
+{
+  "snapshot_utc": "2026-12-06T11:27:24Z",
+  "lts_commit": "bbb6516520f25cab040f7d79443838f3ec29202c",
+  "files": {
+    "data/placeholders.json": {
+      "bytes": 16891,
+      "lines": 689,
+      "sha256": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/data/placeholders.json"
+    },
+    "lib/auditstatic.ts": {
+      "bytes": 11355,
+      "lines": 190,
+      "sha256": "43d20140c8f4649446e8a2714f187cff1e8cebcbf6c4cefa1481cdcdeb2f7ba0",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/lib/auditstatic.ts"
+    },
+    "proofs/arxiv-2509.03045.lean": {
+      "bytes": 554,
+      "lines": 17,
+      "sha256": "1ce3b4c5ceec82057f9e9277a953412d206f169c896ecb9e0464c5cce4d75f53",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/arxiv-2509.03045.lean"
+    },
+    "proofs/arxiv-2601.07453.lean": {
+      "bytes": 1104,
+      "lines": 26,
+      "sha256": "c769be965d4957e6750928071b1349396b5879223bcf2e41fbb12dc0df4ff3fb",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/arxiv-2601.07453.lean"
+    },
+    "proofs/mo-107437.lean": {
+      "bytes": 433,
+      "lines": 6,
+      "sha256": "19121ce9e7257389fe3bb85fab54a19de27e38a0f466edbcfc167ca127a153b6",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/mo-107437.lean"
+    },
+    "proofs/mo-217457.lean": {
+      "bytes": 824,
+      "lines": 13,
+      "sha256": "cd578f31277d377f1096a759c7c5801044f3b00afeac900930ebc74551ee7526",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/mo-217457.lean"
+    },
+    "proofs/mo-298064.lean": {
+      "bytes": 686,
+      "lines": 13,
+      "sha256": "4f073f71737cceb2e292c4f1b0d69511565163793e31f2a9aceadc19234b385d",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/mo-298064.lean"
+    },
+    "proofs/mo-331165.lean": {
+      "bytes": 339,
+      "lines": 6,
+      "sha256": "1a53c7588e5474ad40473bd818905f3f66ef4b66fad3189cacfab99c1cd730ea",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/mo-331165.lean"
+    },
+    "proofs/wp-bost-conjecture.lean": {
+      "bytes": 4765,
+      "lines": 116,
+      "sha256": "7ed8b08014552119834932d649e1384c3f40e380bc5d82c194081d9787f5fd17",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/wp-bost-conjecture.lean"
+    },
+    "proofs/wp-manin-conjecture.lean": {
+      "bytes": 5894,
+      "lines": 122,
+      "sha256": "11a8421f3a4712daf2695880e6b219668203b5a5511cf5cf9068469972c0e6b7",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/wp-manin-conjecture.lean"
+    },
+    "proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean": {
+      "bytes": 2517,
+      "lines": 53,
+      "sha256": "443821296e3c7a0bc232079cd343cc30ca5502328a0e2576502e45822b1ae55c",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean"
+    },
+    "proofs/wpc-final-state-conjecture.lean": {
+      "bytes": 311,
+      "lines": 9,
+      "sha256": "67aae0a0ec7f84c0ec156fae51a74445304c85dd39d63574d5ce9716a8908ada",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/wpc-final-state-conjecture.lean"
+    },
+    "proofs/wpc-hilbert-twelfth-problem.lean": {
+      "bytes": 229,
+      "lines": 6,
+      "sha256": "6b979fa36daa727f975af0b12bd72a9261aaf0e115339d7f698639961002faed",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/proofs/wpc-hilbert-twelfth-problem.lean"
+    },
+    "statements/aist-optimal-komlos-constant.lean": {
+      "bytes": 2874,
+      "lines": 52,
+      "sha256": "4f8f84f05903c960f3dc04114605555269ac7f2b4d342003266bdb6cd5def454",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/aist-optimal-komlos-constant.lean"
+    },
+    "statements/arxiv-2509.03045.lean": {
+      "bytes": 1184,
+      "lines": 32,
+      "sha256": "2c1be02b879fc9191af0ef154d5ba01d6c5c62a0dd45ee658789603c048451b7",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/arxiv-2509.03045.lean"
+    },
+    "statements/arxiv-2601.07453.lean": {
+      "bytes": 798,
+      "lines": 27,
+      "sha256": "47d6ab80dadbb1298a23e70138437305174b6d8c8be5010e09dadf17e2db9842",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/arxiv-2601.07453.lean"
+    },
+    "statements/mo-107437.lean": {
+      "bytes": 3092,
+      "lines": 60,
+      "sha256": "89dd55a4253fe1a48a160dba4303e8e8337e328bc6b4490cccd30395a2df8197",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/mo-107437.lean"
+    },
+    "statements/mo-217457.lean": {
+      "bytes": 1985,
+      "lines": 59,
+      "sha256": "fb101d3645c420a210a2ebd9f18622ce8fcaadecc42ad721f2911a92f05e5463",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/mo-217457.lean"
+    },
+    "statements/mo-298064.lean": {
+      "bytes": 1007,
+      "lines": 28,
+      "sha256": "8fd0a6aa9545a42f23af93a1393ed13fa657fed412dbb73371d07c1487c50de8",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/mo-298064.lean"
+    },
+    "statements/mo-331165.lean": {
+      "bytes": 1375,
+      "lines": 40,
+      "sha256": "6df0fb9c1da56b58d64abb6fb536bfe2d29f035b833ba66e5a82b16fcad0b238",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/mo-331165.lean"
+    },
+    "statements/wp-bost-conjecture.lean": {
+      "bytes": 7327,
+      "lines": 149,
+      "sha256": "485dd5fdbeb0c989cc10b128d9378c38bb1e07ae10a2f8fd22036d4f115353bb",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/wp-bost-conjecture.lean"
+    },
+    "statements/wp-manin-conjecture.lean": {
+      "bytes": 4867,
+      "lines": 88,
+      "sha256": "6dd9677494c51f55205d0c08779e0ef9a3c96c7647dd6290e52f6eb96afd39a7",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/wp-manin-conjecture.lean"
+    },
+    "statements/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean": {
+      "bytes": 6439,
+      "lines": 139,
+      "sha256": "4faa674351a9d67a2009ae36ee2c60e1856abed067677d12aeaf0691ed663024",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean"
+    },
+    "statements/wpc-final-state-conjecture.lean": {
+      "bytes": 2681,
+      "lines": 71,
+      "sha256": "b92ca0148c6ed86a167e50a16523eef2abddb5dc7f27533e7adb7182ce2126d3",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/wpc-final-state-conjecture.lean"
+    },
+    "statements/wpc-hilbert-twelfth-problem.lean": {
+      "bytes": 3295,
+      "lines": 69,
+      "sha256": "3d360bdae644582020fa291566e27d752dd1e6b2e38ed2c20e63e25f383a2e67",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/statements/wpc-hilbert-twelfth-problem.lean"
+    },
+    "tools/check.sh": {
+      "bytes": 15988,
+      "lines": 298,
+      "sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/tools/check.sh"
+    },
+    "tools/lint.py": {
+      "bytes": 36509,
+      "lines": 707,
+      "sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/tools/lint.py"
+    },
+    "tools/oma_audit.lean": {
+      "bytes": 2563,
+      "lines": 41,
+      "sha256": "d473a98797e10a52126c5960dcdd64c54fe1fb85124b8c4abecb6428d8da820f",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/tools/oma_audit.lean"
+    },
+    "tools/prooflen.py": {
+      "bytes": 1726,
+      "lines": 42,
+      "sha256": "598722cd5a08e507ebcb471cf269f4a3af5cc799d2b794d668787c2cabc811b1",
+      "upstream_url": "https://github.com/lefttosolve2/open-math-agents/blob/bbb6516520f25cab040f7d79443838f3ec29202c/tools/prooflen.py"
+    }
+  }
+}

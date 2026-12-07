@@ -1,0 +1,13 @@
+[package]
+name = "formal-errata-sentinel"
+version = "1.0.0"
+edition = "2021"
+authors = ["Alexander Stephen Donahue <0_0@0thernes.art>"]
+license = "Apache-2.0"
+description = "Zero-unsafe exact integer/rational verification engine for Formal Errata Sentinel (Lean 4 lexer parity, exhaustive n<=5 digraph block-Laplacian Cauchy-Sturm census, finite-field trace-rank dichotomy)"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+overflow-checks = true

@@ -1,0 +1,48 @@
+'FormalErrataSentinel.lts_desync_erases_arbitrary_payload' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.fixed_lexer_preserves_arbitrary_payload' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.concrete_axiom_desync_witness' depends on axioms: [propext]
+'FormalErrataSentinel.concrete_quote_char_fixed' depends on axioms: [propext]
+'FormalErrataSentinel.hilbert12_stub_unconditionally_true' does not depend on any axioms
+'FormalErrataSentinel.final_state_stub_unconditionally_false' does not depend on any axioms
+'FormalErrataSentinel.bost_functor_stub_unconditionally_false' does not depend on any axioms
+'FormalErrataSentinel.cycle_hurwitz_sign_law' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.cycle_unstable_count_formula' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.cycle_lhp_threshold' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.c4_exact_imaginary_eigenpair' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.c6_annihilates_quartic' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.c6_quartic_strictly_positive' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.c6_quartic_forces_negative_real_part' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.blockS_and_sigma_invertible' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.transpose_block_similarity_identity' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.c4r_first_order_shift_exact' depends on axioms: [propext]
+'FormalErrataSentinel.prime_dvd_mul' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.no_sqrt_neg_one_of_prime_mod4_3' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.sum_two_sq_zero_mod_prime_3_mod_4' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.sym2Count_trace0_rank1_eq_zero' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.sym2Count_nonzero_rank1_ge_two' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.mo298064_all_primes_3_mod_4' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.mo298064_exact_dichotomy_primes_le_7' does not depend on any axioms
+'FormalErrataSentinel.mo298064_universal_every_prime_fails' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.mo298064_m3_exact_p2_p3' does not depend on any axioms
+'FormalErrataSentinel.mo217457_exact_determinants' depends on axioms: [propext]
+'FormalErrataSentinel.mo217457_nondegenerate_strict_refutation' depends on axioms: [propext]
+'FormalErrataSentinel.mo331165_nonconstant_orthogonal_refutation' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.holyhedron_precedence_bug_all_n' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.manin_dimension_guard' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.lts_ledger_2026_12_06_conservation' does not depend on any axioms
+'FormalErrataSentinel.nonvacuity_plain_code_axiom' depends on axioms: [propext]
+'FormalErrataSentinel.nonvacuity_prime_3_mod_4' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.nonvacuity_c6_factorization' does not depend on any axioms
+'FormalErrataSentinel.nonvacuity_cycle_hurwitz_trichotomy' does not depend on any axioms
+'FormalErrataSentinel.adv_p5_reverses_rank1_and_fails_rank2' does not depend on any axioms
+'FormalErrataSentinel.adv_p2_rank2_equality' does not depend on any axioms
+'FormalErrataSentinel.adv_c4_boundary_not_open_lhp' does not depend on any axioms
+'FormalErrataSentinel.adv_c6_quartic_vanishes_at_origin' does not depend on any axioms
+'FormalErrataSentinel.adv_premature_close_exposes_payload' depends on axioms: [propext]
+'FormalErrataSentinel.adv_holyhedron_n1_no_divergence' does not depend on any axioms
+'FormalErrataSentinel.Palomar.p01_lexer_desync_and_fixed_soundness' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.Palomar.p02_prop_field_and_functor_vacuity' does not depend on any axioms
+'FormalErrataSentinel.Palomar.p03_mo107437_cycle_hurwitz_and_open_lhp' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.Palomar.p04_mo298064_all_primes_3_mod_4_and_dichotomy' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.Palomar.p05_nondegenerate_errata_resolvers' depends on axioms: [propext, Quot.sound]
+'FormalErrataSentinel.Palomar.p06_lts_2026_12_06_ledger_conservation' does not depend on any axioms

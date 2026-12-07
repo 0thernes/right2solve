@@ -1,0 +1,31 @@
+{
+  "engine": "rust-sentinel-safe-zero-unsafe",
+  "elapsed_ms": 9849,
+  "digraph_census": {
+    "n2": {"total": 4, "strongly_connected": 1, "strictly_rhp": 1, "exact_imag_only": 0, "strictly_open_lhp": 0},
+    "n3": {"total": 64, "strongly_connected": 18, "strictly_rhp": 18, "exact_imag_only": 0, "strictly_open_lhp": 0},
+    "n4": {"total": 4096, "strongly_connected": 1606, "strictly_rhp": 1600, "exact_imag_only": 6, "strictly_open_lhp": 0, "imag_by_edges": {"4": 6}},
+    "n5": {
+      "n": 5,
+      "total_digraphs": 1048576,
+      "strongly_connected": 565080,
+      "strictly_rhp": 564816,
+      "exact_imag_only": 0,
+      "strictly_open_lhp": 264,
+      "imag_only_iso_classes": 0,
+      "open_lhp_iso_classes": 3,
+      "imag_only_by_edges": {},
+      "open_lhp_by_edges": {"5": 24, "6": 240},
+      "fast_vs_exact_cross_checked": 5048,
+      "min_edges_open_lhp_witness": {"edges": 5, "mask": 74882, "n_rhp": 7, "n_imag": 0, "n_lhp": 2, "adj_edges": [[0, 2], [1, 4], [2, 3], [3, 1], [4, 0]]},
+      "max_edges_open_lhp_witness": {"edges": 6, "mask": 74886, "n_rhp": 7, "n_imag": 0, "n_lhp": 2, "adj_edges": [[0, 2], [0, 3], [1, 4], [2, 3], [3, 1], [4, 0]]},
+      "max_edges_imag_only_witness": null
+    }
+  },
+  "directed_cycles": [{"k": 2, "mult_zero": 1, "n_rhp": 3, "n_imag": 0, "n_lhp": 0}, {"k": 3, "mult_zero": 1, "n_rhp": 5, "n_imag": 0, "n_lhp": 0}, {"k": 4, "mult_zero": 1, "n_rhp": 5, "n_imag": 2, "n_lhp": 0}, {"k": 5, "mult_zero": 1, "n_rhp": 7, "n_imag": 0, "n_lhp": 2}, {"k": 6, "mult_zero": 1, "n_rhp": 9, "n_imag": 0, "n_lhp": 2}, {"k": 7, "mult_zero": 1, "n_rhp": 11, "n_imag": 0, "n_lhp": 2}, {"k": 8, "mult_zero": 1, "n_rhp": 11, "n_imag": 2, "n_lhp": 2}, {"k": 9, "mult_zero": 1, "n_rhp": 13, "n_imag": 0, "n_lhp": 4}, {"k": 10, "mult_zero": 1, "n_rhp": 15, "n_imag": 0, "n_lhp": 4}, {"k": 11, "mult_zero": 1, "n_rhp": 17, "n_imag": 0, "n_lhp": 4}, {"k": 12, "mult_zero": 1, "n_rhp": 17, "n_imag": 2, "n_lhp": 4}],
+  "mo298064_m2_primes_le_101_count": 26,
+  "mo298064_m2_primes_le_101": [{"p": 2, "mod4": 2, "s0_r1": 1, "s1_r1": 2, "s0_r2": 2, "s1_r2": 2}, {"p": 3, "mod4": 3, "s0_r1": 0, "s1_r1": 4, "s0_r2": 8, "s1_r2": 5}, {"p": 5, "mod4": 1, "s0_r1": 8, "s1_r1": 4, "s0_r2": 16, "s1_r2": 21}, {"p": 7, "mod4": 3, "s0_r1": 0, "s1_r1": 8, "s0_r2": 48, "s1_r2": 41}, {"p": 11, "mod4": 3, "s0_r1": 0, "s1_r1": 12, "s0_r2": 120, "s1_r2": 109}, {"p": 13, "mod4": 1, "s0_r1": 24, "s1_r1": 12, "s0_r2": 144, "s1_r2": 157}, {"p": 17, "mod4": 1, "s0_r1": 32, "s1_r1": 16, "s0_r2": 256, "s1_r2": 273}, {"p": 19, "mod4": 3, "s0_r1": 0, "s1_r1": 20, "s0_r2": 360, "s1_r2": 341}, {"p": 23, "mod4": 3, "s0_r1": 0, "s1_r1": 24, "s0_r2": 528, "s1_r2": 505}, {"p": 29, "mod4": 1, "s0_r1": 56, "s1_r1": 28, "s0_r2": 784, "s1_r2": 813}, {"p": 31, "mod4": 3, "s0_r1": 0, "s1_r1": 32, "s0_r2": 960, "s1_r2": 929}, {"p": 37, "mod4": 1, "s0_r1": 72, "s1_r1": 36, "s0_r2": 1296, "s1_r2": 1333}, {"p": 41, "mod4": 1, "s0_r1": 80, "s1_r1": 40, "s0_r2": 1600, "s1_r2": 1641}, {"p": 43, "mod4": 3, "s0_r1": 0, "s1_r1": 44, "s0_r2": 1848, "s1_r2": 1805}, {"p": 47, "mod4": 3, "s0_r1": 0, "s1_r1": 48, "s0_r2": 2208, "s1_r2": 2161}, {"p": 53, "mod4": 1, "s0_r1": 104, "s1_r1": 52, "s0_r2": 2704, "s1_r2": 2757}, {"p": 59, "mod4": 3, "s0_r1": 0, "s1_r1": 60, "s0_r2": 3480, "s1_r2": 3421}, {"p": 61, "mod4": 1, "s0_r1": 120, "s1_r1": 60, "s0_r2": 3600, "s1_r2": 3661}, {"p": 67, "mod4": 3, "s0_r1": 0, "s1_r1": 68, "s0_r2": 4488, "s1_r2": 4421}, {"p": 71, "mod4": 3, "s0_r1": 0, "s1_r1": 72, "s0_r2": 5040, "s1_r2": 4969}, {"p": 73, "mod4": 1, "s0_r1": 144, "s1_r1": 72, "s0_r2": 5184, "s1_r2": 5257}, {"p": 79, "mod4": 3, "s0_r1": 0, "s1_r1": 80, "s0_r2": 6240, "s1_r2": 6161}, {"p": 83, "mod4": 3, "s0_r1": 0, "s1_r1": 84, "s0_r2": 6888, "s1_r2": 6805}, {"p": 89, "mod4": 1, "s0_r1": 176, "s1_r1": 88, "s0_r2": 7744, "s1_r2": 7833}, {"p": 97, "mod4": 1, "s0_r1": 192, "s1_r1": 96, "s0_r2": 9216, "s1_r2": 9313}, {"p": 101, "mod4": 1, "s0_r1": 200, "s1_r1": 100, "s0_r2": 10000, "s1_r2": 10101}],
+  "mo298064_m3_small_primes": [{"p": 2, "tr0": [1, 3, 16, 12], "tr1": [0, 4, 12, 16]}, {"p": 3, "tr0": [1, 8, 72, 162], "tr1": [0, 9, 81, 153]}, {"p": 5, "tr0": [1, 24, 600, 2500], "tr1": [0, 25, 625, 2475]}],
+  "mo217457_det64": {"d1": [64, 1024, 640, 64, 1024], "d2": [-448, -64, -1024, -640, -64]},
+  "lexer_fuzz_10k": {"cases": 10000, "lts_erased": 10000, "fixed_preserved": 10000}
+}

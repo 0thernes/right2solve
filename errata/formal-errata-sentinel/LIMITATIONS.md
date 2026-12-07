@@ -1,0 +1,9 @@
+# Limitations & Epistemic Boundaries (`LIMITATIONS.md`)
+
+1. **Not Peer Reviewed:** The monograph `dist/Donahue_2026_Formal_Errata_Sentinel.pdf` (v1.0.0) is an independent preprint and has not undergone formal journal peer review.
+2. **Zero Mega-Atlas Problems Retired:** This work retires `0 / 1,900` open problems from the Mega-Atlas benchmark. All formal resolutions address specific registry errata, degenerate witnesses, and verifier soundness boundaries.
+3. **Local vs. Multi-Kernel CI Scope:** On Windows x86-64 we executed Lean 4.35.0 (`lake build --wfail`), `VerifyAxioms.lean` (zero `Classical.choice`), `leanchecker --fresh`, and 4 live negative tamper tests. Additional third-party Lean export checkers (`nanoda_bin`, `con-leche`, `con-ron` via `leanexport`) are wired into our reproducible Ubuntu CI script (`scripts/verify_lean_six_kernels.sh`) and are NOT claimed as locally run on Windows.
+4. **Unavailable Exploratory Toolchains:** Requested exploratory toolchains (`Eshkol`, `Moonlab`, `QGTL`, `QRNG`) were inspected on disk and verified absent as compiled local binaries; no benchmarks or claims rely on them.
+5. **Real vs. Metaphor:** Every formal claim is strictly literal and machine-checked; the term "Sentinel" refers strictly to the deterministic lexical/mathematical verification suite—not an autonomous live network monitor.
+6. **Temporal Snapshot Boundary:** All empirical LeftToSolve counts reflect `2026-12-06T11:27:24Z` (commit `bbb6516520f25cab040f7d79443838f3ec29202c`). Subsequent upstream commits may patch or reclassify audited items.
+7. **Responsible Disclosure Holdback:** Operational exploit details for `ERR-01` are isolated in `outreach/PRIVATE_CVD_SECURITY_ADVISORY.md` per upstream `SECURITY.md` and must not be posted to public issue trackers prior to maintainer remediation.

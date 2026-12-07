@@ -1,0 +1,521 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_utc": "2026-12-06T11:27:24Z",
+  "lts_commit": "bbb6516520f25cab040f7d79443838f3ec29202c",
+  "upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "wiki_info": {
+    "decls": 1087530,
+    "problems": 42732,
+    "files": {
+      "proofs": 47795,
+      "reductions": 23506,
+      "statements": 38807,
+      "upstream": 1901
+    },
+    "status": {
+      "definition": 307305,
+      "open": 52059,
+      "proved": 680384,
+      "solved": 47782
+    },
+    "builtAt": "2026-12-06T11:27:24.575Z"
+  },
+  "solved_ledger": {
+    "total_records": 42934,
+    "total_points": 1202593,
+    "count_by_outcome": {
+      "known": 8130,
+      "misstated": 1926,
+      "open": 3093,
+      "pending": 12839,
+      "step": 16864,
+      "warmup": 82
+    },
+    "points_by_outcome": {
+      "known": 294891,
+      "misstated": 93859,
+      "open": 139966,
+      "pending": 588048,
+      "step": 85636,
+      "warmup": 193
+    },
+    "non_confirmed_open_point_share": 0.883613,
+    "pending_backlog_share": 0.29904
+  },
+  "open_review_counts": {
+    "confirmed": 3099,
+    "flagged": 2167,
+    "known": 4569,
+    "reviewed_stamp": "2026-11-28"
+  },
+  "community_review_counts": {
+    "flagged": 243,
+    "known": 557,
+    "checked": 38
+  },
+  "placeholder_audit": {
+    "total_placeholders": 229,
+    "guarded_by_lint_count": 3,
+    "unguarded_count": 226,
+    "guarded_ids": [
+      "Erdos142.erdos_142",
+      "Erdos142.erdos_142.variants.isTheta",
+      "Erdos142.erdos_142.variants.three"
+    ]
+  },
+  "wikipedia_audit": {
+    "total_non_step_solved": 63,
+    "by_outcome": {
+      "pending": 6,
+      "known": 29,
+      "misstated": 28
+    },
+    "pending_entries": [
+      {
+        "problem_id": "wpc-final-state-conjecture",
+        "handle": "faddat",
+        "polarity": "disproof",
+        "points": 144,
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204181",
+        "title": "Final state conjecture for black holes"
+      },
+      {
+        "problem_id": "wp-bost-conjecture",
+        "handle": "AhmAbd",
+        "polarity": "disproof",
+        "points": 96,
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203976",
+        "title": "Bost conjecture"
+      },
+      {
+        "problem_id": "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron",
+        "handle": "grigiq",
+        "polarity": "disproof",
+        "points": 96,
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182329#proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+        "title": "What is the lowest number of faces possible for a holyhedron?"
+      },
+      {
+        "problem_id": "wpc-hilbert-twelfth-problem",
+        "handle": "AndrewG179",
+        "polarity": "proof",
+        "points": 162,
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171287",
+        "title": "Hilbert's twelfth problem (Kronecker's Jugendtraum) for general number fields"
+      },
+      {
+        "problem_id": "wp-manin-conjecture",
+        "handle": "fisherTURBOSACADO",
+        "polarity": "disproof",
+        "points": 96,
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168860",
+        "title": "Manin conjecture"
+      },
+      {
+        "problem_id": "wpc-separating-words",
+        "handle": "chen1088",
+        "polarity": "disproof",
+        "points": 83,
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149937",
+        "title": "Separating words problem"
+      }
+    ],
+    "defective_pending_count": 5,
+    "defective_pending_points": 594
+  },
+  "pending_arxiv_audit": {
+    "total_pending_arxiv": 1018,
+    "total_pending_arxiv_points": 61227,
+    "top_handles": [
+      {
+        "handle": "DanielZagaynov",
+        "count": 172
+      },
+      {
+        "handle": "kaceymon",
+        "count": 163
+      },
+      {
+        "handle": "faddat",
+        "count": 116
+      },
+      {
+        "handle": "pankajarm",
+        "count": 82
+      },
+      {
+        "handle": "marcusbuffett",
+        "count": 70
+      },
+      {
+        "handle": "ceejcake",
+        "count": 65
+      },
+      {
+        "handle": "yhay81",
+        "count": 35
+      },
+      {
+        "handle": "alireza-karimi",
+        "count": 27
+      },
+      {
+        "handle": "MattGaiser",
+        "count": 23
+      },
+      {
+        "handle": "xor2k",
+        "count": 22
+      },
+      {
+        "handle": "max-otc",
+        "count": 18
+      },
+      {
+        "handle": "cdev9",
+        "count": 17
+      }
+    ],
+    "stratified_sample_seed": 20261206,
+    "sample_requested": 40,
+    "sample_reachable": 38,
+    "classification_counts": {
+      "CONJ_OR_OPEN": 5,
+      "MISS": 2,
+      "OTHER": 6,
+      "PROVED_LEMMA_REF": 27
+    },
+    "proved_lemma_rate": 0.710526,
+    "proved_lemma_wilson_95ci": [
+      0.552429,
+      0.829967
+    ],
+    "conj_or_open_rate": 0.131579,
+    "conj_or_open_wilson_95ci": [
+      0.057539,
+      0.273269
+    ],
+    "sample_records": [
+      {
+        "problem_id": "arxiv-1810.08963",
+        "handle": "pankajarm",
+        "points": 56,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "5cc970db7ce87e42254287b4fc6042095620c56ded95495bf3b8e996e468bce2",
+        "excerpt": "# The semigroup ({1, 3, 4, 6, 7}, ⊕_S, ≤): associativity, blocks and two types of pairs of balls "
+      },
+      {
+        "problem_id": "arxiv-2411.17144",
+        "handle": "DanielZagaynov",
+        "points": 59,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "8c78739115320b6979bffd6bd46622f6283ec813797534672484a93298cf24d6",
+        "excerpt": "# Finite Laurent form of the charged partition character "
+      },
+      {
+        "problem_id": "arxiv-1912.10385",
+        "handle": "faddat",
+        "points": 56,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "61306957385194759126a8502279ab99740ac74dc666eeafdb82f9b2a16a18a0",
+        "excerpt": "# Box count in a Y-shaped quiver ladder "
+      },
+      {
+        "problem_id": "arxiv-2608.28484",
+        "handle": "DanielZagaynov",
+        "points": 60,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "9209c62d15959b992e135477ef98fc6cb5a78473fa9b326381660d11f19316a7",
+        "excerpt": "# Weighted dimer sum as a permanent "
+      },
+      {
+        "problem_id": "arxiv-1812.09396",
+        "handle": "Oceanswave",
+        "points": 56,
+        "classification": "OTHER",
+        "statement_sha256": "254d6b2269d0a14344ad03eedd87a5f7b37a9f9a3710a630ecf40b983a7bdc25",
+        "excerpt": "import Mathlib "
+      },
+      {
+        "problem_id": "arxiv-2212.05329",
+        "handle": "mjkang-estrella",
+        "points": 89,
+        "classification": "CONJ_OR_OPEN",
+        "statement_sha256": "676da3722759fa1b338bb2dfaa62321e02ccc7561a46da7f5d685bd55468c429",
+        "excerpt": "# Super edge-magic total strength of some unicyclic graphs "
+      },
+      {
+        "problem_id": "arxiv-2511.08515",
+        "handle": "kaceymon",
+        "points": 60,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "252076b197cac811772573aa19bcaf42ac3c0245278bbac91c3eae976ac18e23",
+        "excerpt": "# Relational blow-ups and full homomorphisms "
+      },
+      {
+        "problem_id": "arxiv-2508.18895",
+        "handle": "kaceymon",
+        "points": 60,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "0989cdfc41cb307ea177a021c9d04db94da904ed57ddcf5e61b16ba06ec08189",
+        "excerpt": "# Canonical labels for Virasoro conformal weights "
+      },
+      {
+        "problem_id": "arxiv-1910.06843",
+        "handle": "faddat",
+        "points": 56,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "8880a505c02de454c5d8e90f0e10353de4d21515dfb06ede3c23f016fb13b422",
+        "excerpt": "# Conjugation of a partition assembled around a rectangle "
+      },
+      {
+        "problem_id": "arxiv-2406.05067",
+        "handle": "DanielZagaynov",
+        "points": 59,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "deabe0fdd1cf5121d14ce4085cc463aa240cb59f41c0f9102e3315d6145fc188",
+        "excerpt": "# Commutativity of even modes of a twisted current generator "
+      },
+      {
+        "problem_id": "arxiv-1804.05047",
+        "handle": "faddat",
+        "points": 56,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "f30160fa38080810c500b390dba7710078d90362454fdfaa58a494200246e4bb",
+        "excerpt": "Marshall and Shin, Section 8.2, displayed orbit-count identity in the proof of the unramified invariant-dimension bound."
+      },
+      {
+        "problem_id": "arxiv-2305.17864",
+        "handle": "marcusbuffett",
+        "points": 89,
+        "classification": "OTHER",
+        "statement_sha256": "671962cef1eb91c3a77f1e424b07181d414007394b877e7bd2b8b75fe60ce953",
+        "excerpt": "# Broken k-diamond partition inequalities "
+      },
+      {
+        "problem_id": "arxiv-2509.16868",
+        "handle": "DanielZagaynov",
+        "points": 60,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "43a5a5ea57c8ef2657399cd057f6cbf653ff6667a44237576229c812d1fbc710",
+        "excerpt": "# Generalized log-concavity inequality "
+      },
+      {
+        "problem_id": "arxiv-1807.01552",
+        "handle": "marcusbuffett",
+        "points": 56,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "32f2e782afb1729e7c2d7129853299d36836f3cb04b1592d146b3f799044e17a",
+        "excerpt": "Makai and Zemánek, problem preceding Theorem 18 (https://arxiv.org/abs/1807.01552). The distance between two components is at least the mini"
+      },
+      {
+        "problem_id": "arxiv-2609.26201",
+        "handle": "a118800c",
+        "points": 89,
+        "classification": "OTHER",
+        "statement_sha256": "27e703ef037e9076909cc5348e5e4eaaf7d7e427bed420bf6219d042bc0caf79",
+        "excerpt": "import Mathlib.Data.Finite.Defs import Mathlib.Data.Setoid.Basic"
+      },
+      {
+        "problem_id": "arxiv-2509.03998",
+        "handle": "faddat",
+        "points": 60,
+        "classification": "MISS",
+        "statement_sha256": null,
+        "excerpt": ""
+      },
+      {
+        "problem_id": "arxiv-2401.10743",
+        "handle": "rodolfoquint",
+        "points": 89,
+        "classification": "OTHER",
+        "statement_sha256": "e7bd3055cb76c781b73465fd1b029efeda5cdc32710a6d75dbd247c54d2330f6",
+        "excerpt": "import Mathlib "
+      },
+      {
+        "problem_id": "arxiv-2501.05437",
+        "handle": "kaceymon",
+        "points": 60,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "6fad93f3c37bf89ef68ea2f17d043f9feadad9bde06b18e4d7266d3b51f9f781",
+        "excerpt": "# Asymptotics of f from t^ν f'(t) → a "
+      },
+      {
+        "problem_id": "arxiv-2009.04606",
+        "handle": "kaceymon",
+        "points": 57,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "01e1764124e893756211f3220353920c2301ec08005da530a41d2c99f71d26b3",
+        "excerpt": "# Abstract chromatic number for non-induced forbidden graphs "
+      },
+      {
+        "problem_id": "arxiv-2309.09918",
+        "handle": "kaceymon",
+        "points": 59,
+        "classification": "MISS",
+        "statement_sha256": null,
+        "excerpt": ""
+      },
+      {
+        "problem_id": "arxiv-2608.14001",
+        "handle": "marcusbuffett",
+        "points": 89,
+        "classification": "CONJ_OR_OPEN",
+        "statement_sha256": "9a969deb8f78c6f72f40ad188d28ba5af2742c478aa64765d35c6930b8292c75",
+        "excerpt": "Conjecture 1 in arXiv:2608.14001. For fixed distinct positive delays, generic means Lebesgue almost every choice of the node angles, as in t"
+      },
+      {
+        "problem_id": "arxiv-2610.17798",
+        "handle": "Matthew-Eucaristo",
+        "points": 60,
+        "classification": "OTHER",
+        "statement_sha256": "3d694a995d5fafc08fcda528c2698e713c30474325ad79927b741ce1a6fd3b18",
+        "excerpt": "import Mathlib "
+      },
+      {
+        "problem_id": "arxiv-2304.11709",
+        "handle": "faddat",
+        "points": 59,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "dfae04f89152e5157cdf87933251b92fbda4ea39c8961badc58812895cc53816",
+        "excerpt": "import Mathlib.Algebra.Polynomial.Derivative import Mathlib.Algebra.Polynomial.Expand"
+      },
+      {
+        "problem_id": "arxiv-2302.12644",
+        "handle": "pankajarm",
+        "points": 59,
+        "classification": "OTHER",
+        "statement_sha256": "fe2d67b86b0343570a25060071e67fc96eb9687443240e8d8286515927cb7c33",
+        "excerpt": "import Mathlib "
+      },
+      {
+        "problem_id": "arxiv-2302.04976",
+        "handle": "kaceymon",
+        "points": 59,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "876cf83cf2dc7e23f41a1a9879369e5d07bfbea903753d0fe0d97057a574b225",
+        "excerpt": "import Mathlib.Order.Extension.Linear import Mathlib.Data.Finset.Sort"
+      },
+      {
+        "problem_id": "arxiv-2004.09860",
+        "handle": "faddat",
+        "points": 57,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "c6a9c32ed606ab2fa2bff0793fe905d6cab525dd307fb582a77b23835530d851",
+        "excerpt": "# Discrete capillary-energy inequality "
+      },
+      {
+        "problem_id": "arxiv-2402.17021",
+        "handle": "DanielZagaynov",
+        "points": 59,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "b734fc22f2ae5c93f37990a8904d4733406f4db9b3740b8280ea770e99890c56",
+        "excerpt": "# Boundary-rate parametrizations for weakly asymmetric exclusion "
+      },
+      {
+        "problem_id": "arxiv-2611.06983",
+        "handle": "julianibarz",
+        "points": 60,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "1960db5da6fa8b7584c3f81ceab572d8e6d377c3aad4b79214ca84fa08a34298",
+        "excerpt": "# The Euler element of a commutative Frobenius algebra "
+      },
+      {
+        "problem_id": "arxiv-2502.17274",
+        "handle": "xor2k",
+        "points": 60,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "67d68a816c7b117bf2685be10f3899f5e3e65cbda7d25133c81ea3c1477f3370",
+        "excerpt": "import Mathlib "
+      },
+      {
+        "problem_id": "arxiv-2611.25447",
+        "handle": "mattk7",
+        "points": 60,
+        "classification": "CONJ_OR_OPEN",
+        "statement_sha256": "860484c6e3ae1f8681d9273d51fdecb909f4aa718a6b1fc4e3e172c2f4edc35f",
+        "excerpt": "# Sharp propagation threshold for the generalized random triadic process "
+      },
+      {
+        "problem_id": "arxiv-1808.02331",
+        "handle": "marcusbuffett",
+        "points": 56,
+        "classification": "CONJ_OR_OPEN",
+        "statement_sha256": "6ad78ed0812b9e747648c38789f3e3d46606344c28cf22bbaaf5b8e0c4c79e14",
+        "excerpt": "# Composites in finite group semirings "
+      },
+      {
+        "problem_id": "arxiv-2109.12019",
+        "handle": "faddat",
+        "points": 57,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "8fa37d4c3ec1624f6376fb2f1ef44bcb96234240b0515262d960bcc4bd4f3216",
+        "excerpt": "# Relative entropy controls the mass of each species "
+      },
+      {
+        "problem_id": "arxiv-2006.11688",
+        "handle": "DanielZagaynov",
+        "points": 57,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "295f3b17da947f97962f3bcbfded1b5b113dbf3ad9c13f28e49b9050af122d3d",
+        "excerpt": "# Elimination after a partial specialization "
+      },
+      {
+        "problem_id": "arxiv-2409.00645",
+        "handle": "yhay81",
+        "points": 59,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "063b29c05692d9880f0a9efed3f5fcb07d5fd05ebf6bb10bc2a38dcef934a19d",
+        "excerpt": "# The normalizer of R(G) in the automorphism group of an m-Cayley digraph "
+      },
+      {
+        "problem_id": "arxiv-2003.12123",
+        "handle": "cdev9",
+        "points": 57,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "6b3cd1668084c307b41896083dd224266951eed49d77c843b708c749e3bfa1e0",
+        "excerpt": "# Natural unit interval orders avoid (3+1) and (2+2) "
+      },
+      {
+        "problem_id": "arxiv-2103.07411",
+        "handle": "kaceymon",
+        "points": 57,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "366fd0fa343326daeb9f2e4e90dd028cb09b912c908e65ea3b219b9d60a531a8",
+        "excerpt": "# Bihomogeneous polynomials avoiding a finite projective zero set "
+      },
+      {
+        "problem_id": "arxiv-2509.08190",
+        "handle": "max-otc",
+        "points": 60,
+        "classification": "CONJ_OR_OPEN",
+        "statement_sha256": "6ba6a521ec0d1982fe9354ec90840ab44be0730dd2853362573180230b05647c",
+        "excerpt": "# A lower bound on the Nieuwland constant of the tetrahedron (Theorem 3.1) "
+      },
+      {
+        "problem_id": "arxiv-2609.08522",
+        "handle": "ceejcake",
+        "points": 60,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "6597915e48f743bcb3406a7714e7d6af921eae4c871c84c8110b4c828e6c7646",
+        "excerpt": "# Simplex balls and a nonconvex spectral ball "
+      },
+      {
+        "problem_id": "arxiv-1901.03458",
+        "handle": "ceejcake",
+        "points": 56,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "2242a5f11d712dd94e9ae5baaef8dfd54a1aa58af64dba62903bbeb777c58097",
+        "excerpt": "# Real quadratic rational maps with real critical points have negative Schwarzian derivative "
+      },
+      {
+        "problem_id": "arxiv-2304.04823",
+        "handle": "kaceymon",
+        "points": 59,
+        "classification": "PROVED_LEMMA_REF",
+        "statement_sha256": "d9fc66afd941aa3f7a5495a4c23d0a02d0d731e9aa084fa459698cc5d1595af9",
+        "excerpt": "# The black soliton stability-index integral "
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "six_way_parity": "BIT_EXACT_PASS",
+  "engines": [
+    "Lean 4.35.0 kernel + leanchecker --fresh (43 theorems, 0 Classical.choice)",
+    "rust-sentinel-safe-zero-unsafe",
+    "zig-0.17-releasesafe-i128",
+    "iso-c11-plus-x86-64-asm",
+    "iso-cpp20-constexpr-plus-x86-64-asm",
+    "python-exact-fractions"
+  ],
+  "c11_asm": {
+    "engine": "iso-c11-plus-x86-64-asm",
+    "asm_kernel": {
+      "total_triggers": 9,
+      "single_quotes": 2,
+      "guillemet_open": 1,
+      "guillemet_close": 1,
+      "block_open": 1,
+      "block_close": 1,
+      "line_comment": 2,
+      "char_guillemet_hit": 1
+    },
+    "lexer_parity": {
+      "lts_erased": true,
+      "fixed_preserved": true
+    },
+    "digraph_n2": {
+      "sc": 1,
+      "rhp": 1,
+      "imag": 0,
+      "lhp": 0
+    },
+    "digraph_n3": {
+      "sc": 18,
+      "rhp": 18,
+      "imag": 0,
+      "lhp": 0
+    },
+    "digraph_n4": {
+      "sc": 1606,
+      "rhp": 1600,
+      "imag": 6,
+      "lhp": 0
+    },
+    "cycles_sign_class_2_to_7": [
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      -1
+    ],
+    "mo298064_primes_verified": 26,
+    "mo217457_det64": {
+      "d1": [
+        64,
+        1024,
+        640,
+        64,
+        1024
+      ],
+      "d2": [
+        -448,
+        -64,
+        -1024,
+        -640,
+        -64
+      ]
+    }
+  },
+  "cpp20_asm": {
+    "engine": "iso-cpp20-constexpr-plus-x86-64-asm",
+    "asm_total_triggers": 9,
+    "asm_char_guillemet_hit": 1,
+    "digraph_n2": {
+      "sc": 1,
+      "rhp": 1,
+      "imag": 0,
+      "lhp": 0
+    },
+    "digraph_n3": {
+      "sc": 18,
+      "rhp": 18,
+      "imag": 0,
+      "lhp": 0
+    },
+    "digraph_n4": {
+      "sc": 1606,
+      "rhp": 1600,
+      "imag": 6,
+      "lhp": 0
+    },
+    "mo298064_primes_verified": 26,
+    "mo217457_d1_constexpr": [
+      64,
+      1024,
+      640,
+      64,
+      1024
+    ]
+  },
+  "zig": {
+    "engine": "zig-0.17-releasesafe-i128",
+    "lexer_parity": {
+      "lts_erased": true,
+      "fixed_preserved": true
+    },
+    "digraph_n2": {
+      "sc": 1,
+      "rhp": 1,
+      "imag": 0,
+      "lhp": 0
+    },
+    "digraph_n3": {
+      "sc": 18,
+      "rhp": 18,
+      "imag": 0,
+      "lhp": 0
+    },
+    "digraph_n4": {
+      "sc": 1606,
+      "rhp": 1600,
+      "imag": 6,
+      "lhp": 0
+    },
+    "mo298064_primes_verified": 26,
+    "mo217457_det64": {
+      "d1": [
+        64,
+        1024,
+        640,
+        64,
+        1024
+      ],
+      "d2": [
+        -448,
+        -64,
+        -1024,
+        -640,
+        -64
+      ]
+    }
+  },
+  "python": {
+    "engine": "python-exact-fractions",
+    "cycles_2_to_10": [
+      {
+        "k": 2,
+        "mult_zero": 1,
+        "n_rhp": 3,
+        "n_imag": 0,
+        "n_lhp": 0
+      },
+      {
+        "k": 3,
+        "mult_zero": 1,
+        "n_rhp": 5,
+        "n_imag": 0,
+        "n_lhp": 0
+      },
+      {
+        "k": 4,
+        "mult_zero": 1,
+        "n_rhp": 5,
+        "n_imag": 2,
+        "n_lhp": 0
+      },
+      {
+        "k": 5,
+        "mult_zero": 1,
+        "n_rhp": 7,
+        "n_imag": 0,
+        "n_lhp": 2
+      },
+      {
+        "k": 6,
+        "mult_zero": 1,
+        "n_rhp": 9,
+        "n_imag": 0,
+        "n_lhp": 2
+      },
+      {
+        "k": 7,
+        "mult_zero": 1,
+        "n_rhp": 11,
+        "n_imag": 0,
+        "n_lhp": 2
+      },
+      {
+        "k": 8,
+        "mult_zero": 1,
+        "n_rhp": 11,
+        "n_imag": 2,
+        "n_lhp": 2
+      },
+      {
+        "k": 9,
+        "mult_zero": 1,
+        "n_rhp": 13,
+        "n_imag": 0,
+        "n_lhp": 4
+      },
+      {
+        "k": 10,
+        "mult_zero": 1,
+        "n_rhp": 15,
+        "n_imag": 0,
+        "n_lhp": 4
+      }
+    ],
+    "n5_extremal_witnesses_reverified": {
+      "min_edges_open_lhp_witness": {
+        "edges": 5,
+        "triad": {
+          "mult_zero": 1,
+          "n_rhp": 7,
+          "n_imag": 0,
+          "n_lhp": 2
+        }
+      },
+      "max_edges_open_lhp_witness": {
+        "edges": 6,
+        "triad": {
+          "mult_zero": 1,
+          "n_rhp": 7,
+          "n_imag": 0,
+          "n_lhp": 2
+        }
+      }
+    },
+    "mo298064_primes_le_43_verified": 14,
+    "mo217457_det64": {
+      "d1": [
+        64,
+        1024,
+        640,
+        64,
+        1024
+      ],
+      "d2": [
+        -448,
+        -64,
+        -1024,
+        -640,
+        -64
+      ]
+    }
+  }
+}

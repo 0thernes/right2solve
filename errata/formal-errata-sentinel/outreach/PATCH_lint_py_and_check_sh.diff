@@ -1,0 +1,102 @@
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -182,11 +182,22 @@ def ssan(pid):
+ 
+ 
+ def strip_comments(s):
+-    # Outside comments, Lean reads «...» identifiers and "..." string literals before comment markers: `def «/-»`
+-    # is a definition, not the start of a comment (1 Dec: that desync hid a sorry and a forged axiom line from this
+-    # linter). Copy those tokens through verbatim so the text scanned here is the text Lean compiles.
++    # Outside comments, Lean reads 'c' character literals, «...» identifiers, and "..." string literals before
++    # comment markers. Omitting character literals ('«' or '"') re-opens comment-stripping desynchronization.
++    # Copy all three lexical literal/identifier forms through verbatim so the text scanned matches Lean's lexer.
+     res, i, n, depth = [], 0, len(s), 0
+     while i < n:
++        if depth == 0 and s[i] == "'":
++            # Escaped character literal (e.g. '\'', '\\', '\n', '\"')
++            if i + 3 < n and s[i + 1] == "\\" and s[i + 3] == "'":
++                res.append(s[i:i + 4])
++                i += 4
++                continue
++            if i + 2 < n and s[i + 1] not in ("'", "\\", "\n") and s[i + 2] == "'":
++                res.append(s[i:i + 3])
++                i += 3
++                continue
++            # Otherwise apostrophe is an identifier prime (e.g. x')
+         if depth == 0 and s[i] == "\u00ab":
+             j = s.find("\u00bb", i + 1)
+             if j < 0:
+--- a/tools/prooflen.py
++++ b/tools/prooflen.py
+@@ -11,15 +11,30 @@ MIN_RATIO, MIN_CHARS = 0.95, 20
+ def strip(src: str, *, keep_whitespace: bool = False) -> str:
+     out, i, depth, n = [], 0, 0, len(src)
+     while i < n:
++        if depth == 0 and src[i] == "'":
++            if i + 3 < n and src[i + 1] == "\\" and src[i + 3] == "'":
++                out.append(src[i:i + 4]); i += 4; continue
++            if i + 2 < n and src[i + 1] not in ("'", "\\", "\n") and src[i + 2] == "'":
++                out.append(src[i:i + 3]); i += 3; continue
++        if depth == 0 and src[i] == "\u00ab":
++            j = src.find("\u00bb", i + 1)
++            if j < 0:
++                out.append(src[i:]); break
++            out.append(src[i:j + 1]); i = j + 1; continue
++        if depth == 0 and src[i] == '"':
++            j = i + 1
++            while j < n and src[j] != '"': j += 2 if src[j] == "\\" else 1
++            out.append(src[i:j + 1]); i = j + 1; continue
++        if depth == 0 and src.startswith("--", i):
++            j = src.find("\n", i); i = n if j < 0 else j; continue
+         if src.startswith("/-", i):
+             depth += 1; i += 2; continue
+         if depth:
+             if src.startswith("-/", i): depth -= 1; i += 2
+             else: i += 1
+             continue
+-        if src.startswith("--", i):
+-            j = src.find("\n", i); i = n if j < 0 else j; continue
+-        if src[i] == '"':
+-            j = i + 1
+-            while j < n and src[j] != '"': j += 2 if src[j] == "\\" else 1
+-            out.append(src[i:j + 1]); i = j + 1; continue
+         out.append(src[i]); i += 1
+     code = "".join(out)
+     return code if keep_whitespace else re.sub(r"\s+", "", code)
+--- a/lib/auditstatic.ts
++++ b/lib/auditstatic.ts
+@@ -17,7 +17,22 @@ export function splitLean(src: string): { code: string; docs: string } {
+   let docs = "";
+   let i = 0;
+   while (i < src.length) {
+-    if (src.startsWith("/-", i)) {
++    if (src[i] === "'") {
++      if (i + 3 < src.length && src[i + 1] === "\\" && src[i + 3] === "'") {
++        code += src.slice(i, i + 4);
++        i += 4;
++        continue;
++      }
++      if (i + 2 < src.length && src[i + 1] !== "'" && src[i + 1] !== "\\" && src[i + 1] !== "\n" && src[i + 2] === "'") {
++        code += src.slice(i, i + 3);
++        i += 3;
++        continue;
++      }
++    }
++    if (src[i] === "\u00ab") {
++      const j = src.indexOf("\u00bb", i + 1);
++      const end = j < 0 ? src.length : j + 1;
++      code += src.slice(i, end);
++      i = end;
++    } else if (src.startsWith("/-", i)) {
+       // block comment or docstring, nested like Lean's
+--- a/tools/check.sh
++++ b/tools/check.sh
+@@ -247,6 +247,12 @@ if ...; then
+ fi
++# Defense-in-depth recommendation (ERR-01):
++# Rather than appending `#print axioms` inside the untrusted submission file (where a macro/syntax
++# extension can shadow `#print` if static linting is ever bypassed), compile the submission into its
++# `.olean`, then audit `OMA.solution` from a SEPARATE read-only harness file that imports the compiled
++# module (with no submission-scoped `local` macros) AND verify via `lake env leanchecker --fresh` or
++# `Lean.collectAxioms` directly in a fresh Lean environment.
++# Additionally, pass `-DautoImplicit=false -DrelaxedAutoImplicit=false` to proof compilation.

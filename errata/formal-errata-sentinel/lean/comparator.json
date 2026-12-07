@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FormalErrataSentinel.Palomar.p01_lexer_desync_and_fixed_soundness",
+    "FormalErrataSentinel.Palomar.p02_prop_field_and_functor_vacuity",
+    "FormalErrataSentinel.Palomar.p03_mo107437_cycle_hurwitz_and_open_lhp",
+    "FormalErrataSentinel.Palomar.p04_mo298064_all_primes_3_mod_4_and_dichotomy",
+    "FormalErrataSentinel.Palomar.p05_nondegenerate_errata_resolvers",
+    "FormalErrataSentinel.Palomar.p06_lts_2026_12_06_ledger_conservation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

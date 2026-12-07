@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-06",
+  "pinned_lts_commit": "bbb6516520f25cab040f7d79443838f3ec29202c",
+  "author": "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, 0_0@0thernes.art)",
+  "disclosure_policy": "Private CVD via GitHub Security Advisories for ERR-01/ERR-02 per SECURITY.md; polite VERIFY.md review reports for ERR-03..ERR-12. No automated external submissions or emails were dispatched without owner review.",
+  "private_security_advisory": {
+    "dossiers": [
+      "ERR-01",
+      "ERR-02"
+    ],
+    "channel": "github_private_security_advisory",
+    "target_url": "https://github.com/lefttosolve2/open-math-agents/security/advisories/new",
+    "advisory_file": "outreach/PRIVATE_CVD_SECURITY_ADVISORY.md",
+    "advisory_sha256": "dbd1d27c78e8b9b78d64dd83cb67a574bd1a8ef714b20a2ba19c59c039798a08",
+    "patch_file": "outreach/PATCH_lint_py_and_check_sh.diff",
+    "patch_sha256": "2f082fb3945a94bcf21d044e06ce299bd501e49e70a7260de8d8115a710ae294",
+    "local_patch_verification": "PASSED_ON_HARVESTED_UPSTREAM_LINT_PY",
+    "status": "READY_FOR_OWNER_PRIVATE_SUBMISSION"
+  },
+  "public_review_reports": [
+    {
+      "id": "ERR-03",
+      "problem_id": "mo-107437",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "flagged",
+      "contributor_handles": null,
+      "file": "outreach/issues/ERR-03.md",
+      "sha256": "9ff3e15d415b1a3bfda8264e578038a6b998a829ce4ee9f493d460e199e0ebed",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-04",
+      "problem_id": "mo-217457",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "flagged",
+      "contributor_handles": null,
+      "file": "outreach/issues/ERR-04.md",
+      "sha256": "a24ba096f6c4dfb744730182d3d62f6d5c9c1c1744e575ab205b957d6fe1c98b",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-05",
+      "problem_id": "mo-298064",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "flagged",
+      "contributor_handles": null,
+      "file": "outreach/issues/ERR-05.md",
+      "sha256": "1852efbf9144927fd223e6d850063d5a93ba82a52e787c38ed64eb91e3cd4e54",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-06",
+      "problem_id": "mo-331165",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "flagged",
+      "contributor_handles": null,
+      "file": "outreach/issues/ERR-06.md",
+      "sha256": "dfa7a67ee084fc249ef62fc7e162f0fd3af94868bd5a79729892c321596b07b3",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-07",
+      "problem_id": "wpc-hilbert-twelfth-problem",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "flagged",
+      "contributor_handles": "@AndrewG179",
+      "file": "outreach/issues/ERR-07.md",
+      "sha256": "457fbb4f2e1aa3242a3d5f0a77d51b1bf73b76b3f8381937244eb486b2f87570",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-08",
+      "problem_id": "wpc-final-state-conjecture",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "flagged",
+      "contributor_handles": "@faddat",
+      "file": "outreach/issues/ERR-08.md",
+      "sha256": "1d9525029e87b80c277aab4625b535495f7def92d2b870ce9dd205454e7323ec",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-09",
+      "problem_id": "wp-bost-conjecture",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "flagged",
+      "contributor_handles": "@AhmAbd",
+      "file": "outreach/issues/ERR-09.md",
+      "sha256": "78095978694f50ea50b062bf8308d81bad58fb1010047ef25dd7f127b765266d",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-10",
+      "problem_id": "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron & wp-manin-conjecture",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "flagged",
+      "contributor_handles": "@grigiq, @fisherTURBOSACADO",
+      "file": "outreach/issues/ERR-10.md",
+      "sha256": "3e13f64443fb4e9b5a4273bc69ebc435ef92f89dc29a56f918d6951b75550469",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-11",
+      "problem_id": "aist-optimal-komlos-constant",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "known",
+      "contributor_handles": "@LocalSymmetry",
+      "file": "outreach/issues/ERR-11.md",
+      "sha256": "294279ac0f20e5adeab35cc51dd93a9af28f54be2733de17926f51a5669d00d6",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    },
+    {
+      "id": "ERR-12",
+      "problem_id": "arxiv-* (1,018 pending entries, 61,227 pts)",
+      "channel": "github_public_review_report",
+      "target_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+      "suggested_verdict": "known",
+      "contributor_handles": null,
+      "file": "outreach/issues/ERR-12.md",
+      "sha256": "995de092060831ac0178e4ada2b50caa7b4d7753b355f19132f3361a4768e8a8",
+      "status": "READY_FOR_OWNER_SUBMISSION"
+    }
+  ]
+}

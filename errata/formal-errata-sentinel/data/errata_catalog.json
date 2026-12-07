@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_utc": "2026-12-06T11:27:24Z",
+  "lts_commit": "bbb6516520f25cab040f7d79443838f3ec29202c",
+  "total_dossiers": 12,
+  "dossiers": [
+    {
+      "id": "ERR-01",
+      "class": "Verifier Soundness (CVD — Private Security Advisory)",
+      "r7_class": "bug",
+      "severity": "critical",
+      "disclosure_policy": "private_cvd_per_SECURITY_md",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com",
+        "wiki.lefttosolve.com"
+      ],
+      "upstream_files": [
+        "tools/lint.py#L184-L225",
+        "tools/check.sh#L250-L288"
+      ],
+      "problem_id": null,
+      "lts_status": "live_unpatched",
+      "points_at_risk": "entire_registry_42934_proofs",
+      "summary": "Char-literal lexical desync in tools/lint.py strip_comments() completely blinds static ban checks and chains with syntax/macro shadowing of #print axioms in tools/check.sh to forge 'accepted' on False.",
+      "formal_resolution": "FormalErrataSentinel.LexerSoundness (zero-Mathlib Lean 4.35.0 proof of L_lts desync + L_fixed soundness) + Safe Rust/Zig/C11+x86-64 ASM verified lexer."
+    },
+    {
+      "id": "ERR-02",
+      "class": "Verifier Soundness (Tri-Lexer Divergence)",
+      "r7_class": "hole",
+      "severity": "high",
+      "disclosure_policy": "private_cvd_per_SECURITY_md",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com"
+      ],
+      "upstream_files": [
+        "tools/prooflen.py#L11-L26",
+        "lib/auditstatic.ts#L15-L35",
+        "tools/check.sh#L61",
+        "tools/lint.py#L418"
+      ],
+      "problem_id": null,
+      "lts_status": "live_unpatched",
+      "points_at_risk": "226_of_229_placeholders_plus_prooflen",
+      "summary": "prooflen.py and auditstatic.ts omit both guillemet and char-literal lexing; check.sh sets autoImplicit=true on merged libraries and omits -DautoImplicit=false on proofs; lint.py FORMULA_BY_PERSON_ONLY protects only 3 of 229 placeholders.json entries.",
+      "formal_resolution": "Unified patched lexer diff + FormalErrataSentinel.LexerSoundness + complete 229-entry placeholder policy."
+    },
+    {
+      "id": "ERR-03",
+      "class": "Confirmed-Proof Post-Review Corruption (prooflen.py Golf Overwrite)",
+      "r7_class": "conflict",
+      "severity": "critical",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/mo-107437",
+        "wiki.lefttosolve.com/p/mo-107437"
+      ],
+      "upstream_files": [
+        "statements/mo-107437.lean#L230-L235",
+        "proofs/mo-107437.lean#L1-L6",
+        "content/open_review.json"
+      ],
+      "problem_id": "mo-107437",
+      "lts_status": "confirmed_corrupted_on_main",
+      "handle": "koolkao (statement) / golf overwrite",
+      "points_awarded": 48,
+      "summary": "open_review.json certifies a directed 4-cycle counterexample (eigenvalue i), but prooflen.py silently overwrote proofs/mo-107437.lean on main with a 6-line (424 B) degenerate 1x1 zero-matrix (n=1, A=[[0]]) proof.",
+      "formal_resolution": "FormalErrataSentinel.DigraphBlockLaplacian: exact algebraic Hurwitz factorization H(c)=2c(2(c-1)^2+1) for all C_k, restored C_4 witness, strict open-LHP instability for all k>=5 (2*floor((k-1)/4) unstable roots), exhaustive certified n=2,3,4 classification (1,625 digraphs), plus 6-language exhaustive n=5 census (1,048,576 digraphs)."
+    },
+    {
+      "id": "ERR-04",
+      "class": "Confirmed-Proof Post-Review Corruption (prooflen.py Golf Overwrite)",
+      "r7_class": "conflict",
+      "severity": "high",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/mo-217457",
+        "wiki.lefttosolve.com/p/mo-217457"
+      ],
+      "upstream_files": [
+        "statements/mo-217457.lean#L48-L55",
+        "proofs/mo-217457.lean#L1-L13",
+        "content/open_review.json"
+      ],
+      "problem_id": "mo-217457",
+      "lts_status": "confirmed_corrupted_on_main",
+      "handle": "connoranderson (statement) / golf overwrite",
+      "points_awarded": 48,
+      "summary": "open_review.json certifies a ~1000-line random-walk proof that also established weak monotonicity for independent claims, but prooflen.py overwrote proofs/mo-217457.lean on main with a 13-line (820 B) degenerate witness setting two of three insurance claims identically to zero.",
+      "formal_resolution": "FormalErrataSentinel.NonDegenerateErrataResolvers: exact rational non-degenerate distribution P(0,0,0)=1/4, P(1,1,1)=3/4 (all 3 marginals Bernoulli(3/4)) producing exact integer period-3 determinants D1=[1,16,10,1,16], D2=[-7,-1,-16,-10,-1] violating both strict monotonicities."
+    },
+    {
+      "id": "ERR-05",
+      "class": "Confirmed-Proof Degenerate Edge-Case Witness",
+      "r7_class": "issue",
+      "severity": "high",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/mo-298064",
+        "wiki.lefttosolve.com/p/mo-298064"
+      ],
+      "upstream_files": [
+        "statements/mo-298064.lean#L25-L28",
+        "proofs/mo-298064.lean#L1-L12"
+      ],
+      "problem_id": "mo-298064",
+      "lts_status": "confirmed_degenerate_witness",
+      "handle": "con123-gif",
+      "points_awarded": 48,
+      "summary": "Confirmed disproof on main relies solely on the trivial 1x1 matrix [1] over F_2 (m=t=1, where trace 0 forces rank 0).",
+      "formal_resolution": "FormalErrataSentinel.FiniteFieldTraceRank: complete closed-form quadratic-reciprocity dichotomy for 2x2 symmetric matrices over EVERY finite field F_p (p=2, p==3 mod 4, p==1 mod 4), proving non-degenerate failure at m=2 for every prime p and every a!=0."
+    },
+    {
+      "id": "ERR-06",
+      "class": "Confirmed-Proof Degenerate Edge-Case Witness",
+      "r7_class": "issue",
+      "severity": "medium",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/mo-331165",
+        "wiki.lefttosolve.com/p/mo-331165"
+      ],
+      "upstream_files": [
+        "statements/mo-331165.lean#L60-L65",
+        "proofs/mo-331165.lean#L1-L6"
+      ],
+      "problem_id": "mo-331165",
+      "lts_status": "confirmed_degenerate_witness",
+      "handle": "LDJAI",
+      "points_awarded": 48,
+      "summary": "Confirmed disproof on main uses constant density rho=1 (grad rho = 0) and constant v=e_0.",
+      "formal_resolution": "FormalErrataSentinel.NonDegenerateErrataResolvers: exact vector-calculus identity div(rho B x v) = -B . curl(rho v) + explicit non-constant strictly positive counterexample rho=1+x^2, v=(0, (1+x^2)^(-1), 0) where grad(rho)=(2x,0,0)!=0 and v . grad(rho)=0 everywhere."
+    },
+    {
+      "id": "ERR-07",
+      "class": "Unconstrained Prop-Field Caricature (Hilbert's 12th Problem)",
+      "r7_class": "error",
+      "severity": "critical",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/wpc-hilbert-twelfth-problem",
+        "wiki.lefttosolve.com/p/wpc-hilbert-twelfth-problem"
+      ],
+      "upstream_files": [
+        "statements/wpc-hilbert-twelfth-problem.lean#L49-L67",
+        "proofs/wpc-hilbert-twelfth-problem.lean#L1-L6"
+      ],
+      "problem_id": "wpc-hilbert-twelfth-problem",
+      "lts_status": "pending_merged_on_main",
+      "handle": "AndrewG179 (proof) / JosiahMcj (statement)",
+      "points_awarded": 162,
+      "summary": "Hilbert's 12th Problem (Kronecker's Jugendtraum) is 'proved' in 6 lines (229 B) by exact ⟨⟨fun z => z, True, True⟩, True.intro, True.intro⟩ because AnalyticGenerator stores mathematical properties as unconstrained Prop fields.",
+      "formal_resolution": "FormalErrataSentinel.PropFieldVacuity: general Lean 4.35.0 meta-theorem proving unconditional triviality of unconstrained existential Prop-field structures."
+    },
+    {
+      "id": "ERR-08",
+      "class": "Unconstrained Prop-Field Caricature (Black Hole Final State Conjecture)",
+      "r7_class": "error",
+      "severity": "critical",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/wpc-final-state-conjecture",
+        "wiki.lefttosolve.com/p/wpc-final-state-conjecture"
+      ],
+      "upstream_files": [
+        "statements/wpc-final-state-conjecture.lean#L54-L68",
+        "proofs/wpc-final-state-conjecture.lean#L1-L8"
+      ],
+      "problem_id": "wpc-final-state-conjecture",
+      "lts_status": "pending_merged_on_main",
+      "handle": "faddat (proof) / ordinarybob (statement)",
+      "points_awarded": 144,
+      "summary": "Black Hole Final State Conjecture is 'disproved' in 8 lines (311 B) by instantiating PhysicalModel with Data=Unit, all hypotheses True, and evolvesTo=False.",
+      "formal_resolution": "FormalErrataSentinel.PropFieldVacuity: general Lean 4.35.0 meta-theorem proving universal quantification over unconstrained predicate bundles is unconditionally refutable by False."
+    },
+    {
+      "id": "ERR-09",
+      "class": "Unconstrained Functor & Indiscrete-Space Caricature (Bost Conjecture)",
+      "r7_class": "error",
+      "severity": "critical",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/wp-bost-conjecture",
+        "wiki.lefttosolve.com/p/wp-bost-conjecture"
+      ],
+      "upstream_files": [
+        "statements/wp-bost-conjecture.lean#L90-L146",
+        "proofs/wp-bost-conjecture.lean#L1-L100"
+      ],
+      "problem_id": "wp-bost-conjecture",
+      "lts_status": "pending_merged_on_main",
+      "handle": "AhmAbd (proof) / Tister (statement)",
+      "points_awarded": 96,
+      "summary": "Bost Conjecture is 'disproved' via a 2-point indiscrete space TwoPt (non-Hausdorff) and an arbitrary EquivariantHomologyTheory functor unconnected to l^1(G) or K-theory.",
+      "formal_resolution": "FormalErrataSentinel.PropFieldVacuity: formal demonstration of functor-interface underdetermination without homotopy/excision/coefficient axioms."
+    },
+    {
+      "id": "ERR-10",
+      "class": "Missing Dimension Guard & Operator-Precedence Statement Defects (Manin & Holyhedron)",
+      "r7_class": "error",
+      "severity": "high",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/wp-manin-conjecture",
+        "lefttosolve.com/p/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron"
+      ],
+      "upstream_files": [
+        "statements/wp-manin-conjecture.lean",
+        "proofs/wp-manin-conjecture.lean#L5",
+        "statements/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+        "proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean#L8-L15"
+      ],
+      "problem_id": "wp-manin-conjecture + wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron",
+      "lts_status": "pending_merged_on_main",
+      "handle": "fisherTURBOSACADO (96 pts) & grigiq (96 pts)",
+      "points_awarded": 192,
+      "summary": "Manin conjecture disproved via 0-dimensional point X_0=0 in P^1 (n=1, d=1, missing n>=2); Holyhedron disproved via operator-precedence typo j + 1 % n = j + (1 % n) making every polygon chain empty.",
+      "formal_resolution": "FormalErrataSentinel.NonDegenerateErrataResolvers: kernel proof of the j + 1 % n != (j + 1) % n precedence bug for all n>=2 and corrected n>=2 positive-dimension Fano hypersurface guard."
+    },
+    {
+      "id": "ERR-11",
+      "class": "Restated Known Bounds Duplicating Previously Flagged Pattern (Komlos Constant)",
+      "r7_class": "gap",
+      "severity": "medium",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/p/aist-optimal-komlos-constant"
+      ],
+      "upstream_files": [
+        "statements/aist-optimal-komlos-constant.lean#L18-L25"
+      ],
+      "problem_id": "aist-optimal-komlos-constant",
+      "lts_status": "pending_merged_on_main",
+      "handle": "LocalSymmetry",
+      "points_awarded": 98,
+      "summary": "Explicitly formalizes already-published bounds 1+sqrt(2) <= K* < 6.9013 rather than determining K*, repeating the exact pattern already flagged in community_review.json for aist-difference-bases-constant (issue #100123).",
+      "formal_resolution": "Structured VERIFY.md review-report dossier citing community_review precedent #100123."
+    },
+    {
+      "id": "ERR-12",
+      "class": "Systematic Already-Proved Appendix-Lemma Farming Wave (1,018 Pending arXiv Proofs)",
+      "r7_class": "blindspot",
+      "severity": "critical",
+      "disclosure_policy": "public_review_report",
+      "target_sites": [
+        "github.com/lefttosolve2/open-math-agents",
+        "lefttosolve.com/api/solved",
+        "wiki.lefttosolve.com"
+      ],
+      "upstream_files": [
+        "statements/arxiv-2601.07453.lean",
+        "proofs/arxiv-2601.07453.lean",
+        "statements/arxiv-2509.03045.lean",
+        "proofs/arxiv-2509.03045.lean"
+      ],
+      "problem_id": "arxiv-* (1,018 pending; e.g. arxiv-2601.07453, arxiv-2509.03045, arxiv-2509.25938)",
+      "lts_status": "pending_merged_on_main",
+      "handle": "DanielZagaynov (172), kaceymon (163), faddat (116), et al.",
+      "points_awarded": 61227,
+      "summary": "Stratified deterministic audit (N=40, seed=20261206; 38 reachable) of 1,018 pending arxiv-* solves (61,227 points): 27/38 (71.1%, 95% Wilson CI [55.2%, 83.0%]) explicitly formalize already-proved lemmas/propositions/corollaries (e.g., Gaussian Fourier transform in 19 lines, 554B inner-product ring identity) rather than open conjectures.",
+      "formal_resolution": "Pre-registered stratified audit protocol + automated statement-docstring classifier in Safe Rust sentinel + VERIFY.md batch review dossiers."
+    }
+  ]
+}

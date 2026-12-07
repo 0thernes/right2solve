@@ -1,0 +1,48 @@
+schema_version: "1.0"
+project: "formal-errata-sentinel"
+title: "Formal Errata Sentinel: Soundness, Lexical Desynchronization, and Non-Degenerate Resolutions for Automated Theorem-Proving Registries"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license_code: "Apache-2.0"
+license_docs: "CC-BY-4.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+external_packages: []
+permitted_axioms:
+  - "propext"
+  - "Quot.sound"
+forbidden_axioms:
+  - "Classical.choice"
+  - "sorryAx"
+  - "Lean.ofReduceBool"
+  - "Lean.trustCompiler"
+compiler_options:
+  autoImplicit: false
+  relaxedAutoImplicit: false
+  linter.unusedVariables: true
+  linter.deprecated: true
+  wfail: true
+palomar_interface:
+  definitions: "FormalErrataSentinel/Definitions.lean"
+  challenge: "Challenge.lean"
+  solution: "Solution.lean"
+  comparator: "comparator.json"
+  verify_axioms: "VerifyAxioms.lean"
+  axioms_verbatim: "AXIOMS_VERBATIM.txt"
+  statement_fidelity: "STATEMENT_FIDELITY.md"
+audited_declarations_count: 43
+palomar_obligations:
+  - "FormalErrataSentinel.Palomar.p01_lexer_desync_and_fixed_soundness"
+  - "FormalErrataSentinel.Palomar.p02_prop_field_and_functor_vacuity"
+  - "FormalErrataSentinel.Palomar.p03_mo107437_cycle_hurwitz_and_open_lhp"
+  - "FormalErrataSentinel.Palomar.p04_mo298064_all_primes_3_mod_4_and_dichotomy"
+  - "FormalErrataSentinel.Palomar.p05_nondegenerate_errata_resolvers"
+  - "FormalErrataSentinel.Palomar.p06_lts_2026_12_06_ledger_conservation"
+upstream_snapshot:
+  captured_utc: "2026-12-06T11:27:24Z"
+  lts_commit: "bbb6516520f25cab040f7d79443838f3ec29202c"
+  upstream_commit: "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  repository: "https://github.com/lefttosolve2/open-math-agents"

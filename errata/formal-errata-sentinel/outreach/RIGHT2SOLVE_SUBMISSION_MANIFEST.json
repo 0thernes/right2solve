@@ -1,0 +1,306 @@
+{
+  "auditor_handle": "0thernes",
+  "legal_author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "canonical_repo": "https://github.com/0thernes/right2solve",
+  "upstream_target": "lefttosolve2/open-math-agents",
+  "verified_live_utc": "2026-12-07T12:26:00Z",
+  "upstream_head_lint_still_unpatched": "4627329e",
+  "lefttosolve_login_status": "HTTP 404 (OAuth login disabled by site operators; profiles tied to GitHub handle 0thernes)",
+  "private_cvd_url": "https://github.com/lefttosolve2/open-math-agents/security/advisories/new",
+  "non_duplicate_review_reports": [
+    {
+      "id": "ERR-03",
+      "problem": "mo-107437",
+      "pr": "#35021",
+      "kind": "An accepted proof only exploits a loophole",
+      "title": "Review: mo-107437 \u2014 confirmed C_4 counterexample silently overwritten on main by degenerate 1x1 zero matrix",
+      "file": "outreach/review_reports_non_duplicate/ERR-03_mo-107437.md",
+      "sha256": "97966b235acae742553a1837abb33723554dd03ef0ae93ce95feb0004cd24a6a",
+      "prefilled_github_issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A+mo-107437+%E2%80%94+confirmed+C_4+counterexample+silently+overwritten+on+main+by+degenerate+1x1+zero+matrix&problem=mo-107437&kind=An+accepted+proof+only+exploits+a+loophole&pr=%2335021&details=1.+%2A%2APost-review+proof+degradation+%28%60tools%2Fprooflen.py%60+overwrite%29%3A%2A%2A+%60content%2Fopen_review.json%60+marks+%60mo-107437%60+as+%60confirmed%60+%28PR+%2335021%29+citing+a+directed+4-cycle+counterexample+%28%60%CE%BB+%3D+%C2%B1i%60%29%2C+yet+%60proofs%2Fmo-107437.lean%60+on+%60main%60+%28433+B%2C+5+code+lines+at+pinned+commit+%60bbb65165%60%29+proves+the+negation+solely+via+the+degenerate+%601%C3%971%60+zero+matrix+%28%60n+%3D+1%60%2C+%60A+%3D+%21%21%5B0%5D%60%29.%0A%0A2.+%2A%2ANon-degenerate+machine-checked+resolution+%28zero-Mathlib%2C+zero-%60Classical.choice%60+Lean+4.35.0%29%3A%2A%2A+Full+proofs+and+exact+zero-float+verification+are+archived+in+https%3A%2F%2Fgithub.com%2F0thernes%2Fright2solve+%28%60errata-sentinel%2Flean%2FFormalErrataSentinel%2FDigraphBlockLaplacian.lean%60%29%3A+%28a%29+restored+exact+%60C_4%60+Gaussian-integer+eigenpair+%60M%28C_4%29v+%3D+%2Biv%60+%28%60c4_exact_imaginary_eigenpair%60%29%3B+%28b%29+exact+Hurwitz+sign+law+%60N_LHP%28C_k%29+%3D+2+%2A+%28%28k+-+1%29+%2F+4%29%60+with+sharp+threshold+%60k+%3D+5%60+%28%60cycle_unstable_count_formula%60%29%3B+%28c%29+purely+integer+%60C_6%60+open-LHP+proof+via+%60P_6%28%CE%BB%29+%3D+%CE%BB%5E4+-+3%CE%BB%5E3+%2B+2%CE%BB%5E2+%2B+1%60+%28%60c6_quartic_forces_negative_real_part%60%29%3B+%28d%29+machine-checked+exact+block-similarity+transpose+isospectrality+%60S+M%28A%5ET%29+S%E2%81%BB%C2%B9+%3D+%CE%A3+%28S+M%28A%29+S%E2%81%BB%C2%B9%29%5ET+%CE%A3%60+%28%60transpose_block_similarity_identity%60%29%3B+%28e%29+exhaustive+exact+Cauchy%E2%80%93Sturm+census+across+all+%601%2C048%2C576%60+5-vertex+digraphs+%28%60264%60+open-LHP%2C+unique+girth-3+stabilization+on+%60C_5%2B%280%E2%86%923%29%60%29%2C+plus+certified+re-entrant+Hopf+destabilization+on+%60C_%7B4r%7D%2B%CE%B5%280%E2%86%924m%29%60.%0A%0A3.+%2A%2ARecommended+action%3A%2A%2A+Flag+the+degenerate+%601%C3%971%60+proof+on+%60main%60%2C+restore+a+genuine+%60n+%E2%89%A5+4%60+proof+%28%60C_4%60+%2F+%60C_6%60%29%2C+and+prevent+%60tools%2Fprooflen.py%60+from+overwriting+already-%60confirmed%60+proofs+without+triggering+re-review.",
+      "duplicate_check_2026_12_07": "0_open_issues_for_this_defect"
+    },
+    {
+      "id": "ERR-04",
+      "problem": "mo-217457",
+      "pr": "#28432",
+      "kind": "An accepted proof only exploits a loophole",
+      "title": "Review: mo-217457 \u2014 confirmed ~1,000-line proof silently overwritten on main by degenerate (X,0,0) stub",
+      "file": "outreach/review_reports_non_duplicate/ERR-04_mo-217457.md",
+      "sha256": "7e73ef90a7f5473887c23aa7bde3ea23b47ad7c2080e9d04bbc5b38db2cd23a1",
+      "prefilled_github_issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A+mo-217457+%E2%80%94+confirmed+~1%2C000-line+proof+silently+overwritten+on+main+by+degenerate+%28X%2C0%2C0%29+stub&problem=mo-217457&kind=An+accepted+proof+only+exploits+a+loophole&pr=%2328432&details=1.+%2A%2APost-review+proof+degradation+%28%60tools%2Fprooflen.py%60+overwrite%29%3A%2A%2A+%60content%2Fopen_review.json%60+marks+%60mo-217457%60+as+%60confirmed%60+%28PR+%2328432%29+referencing+a+substantial+random-walk+proof%2C+yet+%60proofs%2Fmo-217457.lean%60+on+%60main%60+%28824+B%2C+11+code+lines+at+commit+%60bbb65165%60%29+uses+a+degenerate+%60%28X%2C+0%2C+0%29%60+stub+with+two+identically+zero+claims.%0A%0A2.+%2A%2ANon-degenerate+machine-checked+resolution+%28zero-Mathlib%2C+zero-%60Classical.choice%60+Lean+4.35.0%29%3A%2A%2A+In+https%3A%2F%2Fgithub.com%2F0thernes%2Fright2solve+%28%60errata-sentinel%2Flean%2FFormalErrataSentinel%2FNonDegenerateErrataResolvers.lean%60%2C+%60mo217457_nondegenerate_strict_refutation%60%29%2C+we+machine-check+the+strictly+non-degenerate+symmetric+joint+law+%60P%280%2C0%2C0%29+%3D+1%2F4%2C+P%281%2C1%2C1%29+%3D+3%2F4%60+%28all+three+marginals+%60Bernoulli%283%2F4%29%60%29%2C+producing+exact+period-3+integer+determinants+%60D_1%280..4%29+%3D+%5B1%2C+16%2C+10%2C+1%2C+16%5D%60+and+%60D_2%280..4%29+%3D+%5B-7%2C+-1%2C+-16%2C+-10%2C+-1%5D%60%2C+strictly+violating+both+monotonicities.%0A%0A3.+%2A%2ARecommended+action%3A%2A%2A+Flag+the+degenerate+%60%28X%2C+0%2C+0%29%60+file+on+%60main%60%2C+require+non-degenerate+marginals+in+the+statement+or+restore+the+reviewed+proof%2C+and+lock+%60confirmed%60+files+against+automated+%60prooflen.py%60+overwrites.",
+      "duplicate_check_2026_12_07": "0_open_issues_for_this_defect"
+    },
+    {
+      "id": "ERR-05",
+      "problem": "mo-298064",
+      "pr": "#24510",
+      "kind": "An accepted proof only exploits a loophole",
+      "title": "Review: mo-298064 \u2014 confirmed disproof checks only degenerate 1x1 matrix [1] over F_2",
+      "file": "outreach/review_reports_non_duplicate/ERR-05_mo-298064.md",
+      "sha256": "c0cfb48d5552d688e5b99f19300b8f03713da8bb1dc51950ffca7f29c28b5cc1",
+      "prefilled_github_issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A+mo-298064+%E2%80%94+confirmed+disproof+checks+only+degenerate+1x1+matrix+%5B1%5D+over+F_2&problem=mo-298064&kind=An+accepted+proof+only+exploits+a+loophole&pr=%2324510&details=1.+%2A%2ADegenerate+1%C3%971+loophole%3A%2A%2A+%60proofs%2Fmo-298064.lean%60+%28686+B%2C+%60confirmed%60+via+PR+%2324510%29+refutes+the+statement+solely+at+%60m+%3D+1%2C+t+%3D+1%60+over+%60F_2%60+%28%60%7CS_0%281%2C1%2CF_2%29%7C+%3D+0+%3C+1+%3D+%7CS_1%281%2C1%2CF_2%29%7C%60%29%2C+bypassing+genuine+%60m+%E2%89%A5+2%60+symmetric+matrices.%0A%0A2.+%2A%2AUniversal+non-degenerate+machine-checked+resolution+%28zero-Mathlib%2C+zero-%60Classical.choice%60+Lean+4.35.0%29%3A%2A%2A+In+https%3A%2F%2Fgithub.com%2F0thernes%2Fright2solve+%28%60errata-sentinel%2Flean%2FFormalErrataSentinel%2FFiniteFieldTraceRank.lean%60%29%3A+%28a%29+universal+conservation+obstruction+%60mo298064_universal_every_prime_fails%60+proving+%60%28S_0%282%2C1%29%2BS_0%282%2C2%29%29+%2B+1+%3D+S_a%282%2C1%29%2BS_a%282%2C2%29%60+so+EVERY+%60p+%E2%89%A5+2%60+and+EVERY+%600+%3C+a+%3C+p%60+strictly+fails+at+%60t+%3D+1%60+or+%60t+%3D+2%60%3B+%28b%29+constructive+First+Supplement+to+Quadratic+Reciprocity+via+free+%60C_4%60-orbits+%28%60no_sqrt_neg_one_of_prime_mod4_3%60%29+yielding+%60%7CS_0%282%2C1%2CF_p%29%7C+%3D+0+%3C+2+%E2%89%A4+%7CS_a%282%2C1%2CF_p%29%7C%60+for+ALL+primes+%60p+%E2%89%A1+3+%28mod+4%29%60+%28%60mo298064_all_primes_3_mod_4%60%29%3B+%28c%29+exact+%603%C3%973%60+trace-rank+counts+for+%60p+%E2%88%88+%7B2%2C+3%7D%60+in+Lean+4+%28%60mo298064_m3_exact_p2_p3%60%29+and+%60p+%E2%88%88+%7B2%2C+3%2C+5%2C+7%7D%60+in+exact+native+oracles+%28%60%CE%94_1+%3D+-1%60%2C+%60%CE%94_2+%3D+-p%5E2%60%2C+%60%CE%94_3+%3D+%2Bp%5E2%60+for+odd+%60p%60%2C+flipped+at+%60p+%3D+2%60%29.%0A%0A3.+%2A%2ARecommended+action%3A%2A%2A+Flag+the+degenerate+%60m+%3D+1%60+witness+and+require+%60m+%E2%89%A5+2%60+in+%60statements%2Fmo-298064.lean%60.",
+      "duplicate_check_2026_12_07": "0_open_issues_for_this_defect"
+    },
+    {
+      "id": "ERR-06",
+      "problem": "mo-331165",
+      "pr": "#24394",
+      "kind": "An accepted proof only exploits a loophole",
+      "title": "Review: mo-331165 \u2014 confirmed disproof uses constant density \u03c1 \u2261 1 (\u2207\u03c1 \u2261 0) bypassing non-collinearity",
+      "file": "outreach/review_reports_non_duplicate/ERR-06_mo-331165.md",
+      "sha256": "d76dbf09ce12abb9c591ec438e75cbaed292a99deab0c2f94ae1d85bea6c8ca8",
+      "prefilled_github_issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A+mo-331165+%E2%80%94+confirmed+disproof+uses+constant+density+%CF%81+%E2%89%A1+1+%28%E2%88%87%CF%81+%E2%89%A1+0%29+bypassing+non-collinearity&problem=mo-331165&kind=An+accepted+proof+only+exploits+a+loophole&pr=%2324394&details=1.+%2A%2ADegenerate+constant-density+loophole%3A%2A%2A+%60proofs%2Fmo-331165.lean%60+%28339+B%2C+%60confirmed%60+via+PR+%2324394%29+disproves+the+claim+using+constant+%60%CF%81+%E2%89%A1+1%60+%28hence+%60%E2%88%87%CF%81+%E2%89%A1+0%60%29+and+constant+%60v+%E2%89%A1+e_0%60%2C+bypassing+the+physical+non-collinearity+question.%0A%0A2.+%2A%2ANon-degenerate+machine-checked+resolution+%28zero-Mathlib%2C+zero-%60Classical.choice%60+Lean+4.35.0%29%3A%2A%2A+In+https%3A%2F%2Fgithub.com%2F0thernes%2Fright2solve+%28%60errata-sentinel%2Flean%2FFormalErrataSentinel%2FNonDegenerateErrataResolvers.lean%60%2C+%60mo331165_nonconstant_orthogonal_refutation%60%29%2C+we+verify+the+smooth%2C+strictly+positive%2C+non-constant+witness+%60%CF%81%28x%2Cy%2Cz%29+%3D+1+%2B+x%5E2+%3E+0%60%2C+%60v%28x%2Cy%2Cz%29+%3D+%280%2C+%281%2Bx%5E2%29%E2%81%BB%C2%B9%2C+0%29%60%2C+for+which+%60%CF%81+%28B+%C3%97+v%29+%3D+%28-B_z%2C+0%2C+B_x%29%60+is+constant+%28%60div+%3D+0%60+identically+for+every+%60B%60%29%2C+%60%E2%88%87%CF%81+%3D+%282x%2C+0%2C+0%29+%E2%89%A0+0%60+whenever+%60x+%E2%89%A0+0%60%2C+and+%60v+%C2%B7+%E2%88%87%CF%81+%3D+0%60+everywhere+%28strict+orthogonality%29.%0A%0A3.+%2A%2ARecommended+action%3A%2A%2A+Flag+the+trivial+constant-%60%CF%81%60+loophole+and+add+a+non-constant+density+hypothesis+%28%60%E2%88%83+x%2C+%E2%88%87%CF%81%28x%29+%E2%89%A0+0%60%29+to+%60statements%2Fmo-331165.lean%60.",
+      "duplicate_check_2026_12_07": "0_open_issues_for_this_defect"
+    },
+    {
+      "id": "ERR-11",
+      "problem": "aist-optimal-komlos-constant",
+      "pr": "#164374",
+      "kind": "The problem was already settled elsewhere (paper, OEIS, MathOverflow, earlier proof)",
+      "title": "Review: aist-optimal-komlos-constant \u2014 PR #164374 proves only previously published bounds (same pattern as #100123)",
+      "file": "outreach/review_reports_non_duplicate/ERR-11_aist-optimal-komlos-constant.md",
+      "sha256": "836dc45e98b396f82406799e239df4df566864da9ab532103e446c78284a1ca5",
+      "prefilled_github_issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A+aist-optimal-komlos-constant+%E2%80%94+PR+%23164374+proves+only+previously+published+bounds+%28same+pattern+as+%23100123%29&problem=aist-optimal-komlos-constant&kind=The+problem+was+already+settled+elsewhere+%28paper%2C+OEIS%2C+MathOverflow%2C+earlier+proof%29&pr=%23164374&details=1.+%2A%2AAlready-known+literature+bounds%3A%2A%2A+Pending+PR+%23164374+proves+only+the+already-published+bounds+%601+%2B+sqrt%282%29+%E2%89%A4+K%2A+%3C+6.9013%60+without+determining+%60K%2A%60+or+sharpening+published+bounds+%E2%80%94+repeating+the+exact+open-ended+bound+loophole+previously+flagged+on+%60aist-difference-bases-constant%60+%28issue+%23100123%29.%0A%0A2.+%2A%2AEvidence+%26+audit+record%3A%2A%2A+Archived+in+https%3A%2F%2Fgithub.com%2F0thernes%2Fright2solve+%28%60errata-sentinel%2Fdata%2Ferrata_catalog.json%60%2C+dossier+%60ERR-11%60%29.%0A%0A3.+%2A%2ARecommended+action%3A%2A%2A+Reclassify+as+%60known%60+%2F+%60flagged%60+consistent+with+%23100123+and+tighten+the+formal+statement+to+require+sharpening+the+published+interval.",
+      "duplicate_check_2026_12_07": "0_open_issues_for_this_defect"
+    }
+  ],
+  "existing_open_issues_deduplicated": [
+    {
+      "id": "ERR-07",
+      "problem": "wpc-hilbert-twelfth-problem",
+      "existing_issue": "#197480 / #171960",
+      "lean_witness": "hilbert12_stub_unconditionally_true (0 axioms [])"
+    },
+    {
+      "id": "ERR-08",
+      "problem": "wpc-final-state-conjecture",
+      "existing_issue": "#204345",
+      "lean_witness": "final_state_stub_unconditionally_false (0 axioms [])"
+    },
+    {
+      "id": "ERR-09",
+      "problem": "wp-bost-conjecture",
+      "existing_issue": "#204086",
+      "lean_witness": "bost_functor_stub_unconditionally_false (0 axioms [])"
+    },
+    {
+      "id": "ERR-10a",
+      "problem": "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron",
+      "existing_issue": "#198835",
+      "lean_witness": "holyhedron_precedence_bug_all_n ([propext, Quot.sound])"
+    },
+    {
+      "id": "ERR-10b",
+      "problem": "wp-manin-conjecture",
+      "existing_issue": "#194884",
+      "lean_witness": "manin_dimension_guard ([propext, Quot.sound])"
+    }
+  ],
+  "live_filed_issues_by_0thernes": [
+    {
+      "number": 221676,
+      "state": "open",
+      "created_at": "2026-12-07T13:07:44Z",
+      "title": "Review: mo-474314 \u2014 antecedent disjunction (SevenConnected G \\/ minDegree = 7) lets disproof use kappa(G) = 3 graph",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221676"
+    },
+    {
+      "number": 221673,
+      "state": "open",
+      "created_at": "2026-12-07T13:07:36Z",
+      "title": "Review: opg-covering-systems-with-big-moduli \u2014 settled by Hough (Annals of Math. 2015) and formalized from BBMST (Inventiones 2022)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221673"
+    },
+    {
+      "number": 221672,
+      "state": "open",
+      "created_at": "2026-12-07T13:07:29Z",
+      "title": "Review: wp-cycle-double-cover-conjecture \u2014 already settled in July 2026 (OpenAI; arXiv:2607.15399, arXiv:2607.16356)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221672"
+    },
+    {
+      "number": 221607,
+      "state": "open",
+      "created_at": "2026-12-07T13:00:56Z",
+      "title": "Review: mo-172723 \u2014 Cross-review ledger contradiction (open_review.json flagged vs. community_review.json checked & live wiki solved)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221607"
+    },
+    {
+      "number": 221563,
+      "state": "open",
+      "created_at": "2026-12-07T12:55:17Z",
+      "title": "Checker: tools/prooflen.py omits delimited identifiers & char literals (unbounded length spoofing) and fails to invalidate open_review.json on golf overwrites",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221563"
+    },
+    {
+      "number": 221554,
+      "state": "open",
+      "created_at": "2026-12-07T12:54:35Z",
+      "title": "Review: opg-alexas-conjecture-on-primality \u2014 Confirmed entry missing proofs/ file on main (HTTP 404)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221554"
+    },
+    {
+      "number": 221551,
+      "state": "open",
+      "created_at": "2026-12-07T12:54:12Z",
+      "title": "Systemic Integrity Bug: post-review shortest-proof overwrites replace confirmed proofs with degenerate witnesses without invalidating open_review.json",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221551"
+    },
+    {
+      "number": 221549,
+      "state": "open",
+      "created_at": "2026-12-07T12:54:04Z",
+      "title": "Site & Wiki Integrity Erratum: wiki.lefttosolve.com omits open_review.json flagged badges (2,167 flagged problems) + /papers 404 link",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221549"
+    },
+    {
+      "number": 221535,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:53Z",
+      "title": "Review: mo-476567 \u2014 Statement quantifies over arbitrary subset S \u2286 M, letting 1 pivot on [0, \u221e) disprove d+1 bound",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221535"
+    },
+    {
+      "number": 221534,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:52Z",
+      "title": "[infra] review_vote: single-objector permanent veto deadlock in tools/review_vote.py (lines 451\u2013452)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221534"
+    },
+    {
+      "number": 221531,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:47Z",
+      "title": "Review: arxiv-2411.07564 \u2014 Formalizes already-proved Proposition 2.3 & Theorem 3.1 of Mangoubi & Rosenblatt (Nov 2024), not the motivating open question",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221531"
+    },
+    {
+      "number": 221529,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:43Z",
+      "title": "Review: mo-450033 \u2014 Accepted proof exploits 0-dimensional 3-point manifold (Fin 0 \u2192 \u211d) instead of \u211d\u00b2",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221529"
+    },
+    {
+      "number": 221528,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:42Z",
+      "title": "Review: arxiv-2610.39284 \u2014 Formalizes already-proved Lemma 1.6 of Runxuan Gao (Oct 2026)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221528"
+    },
+    {
+      "number": 221527,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:40Z",
+      "title": "Review: oeis-a357127 \u2014 Post-review golf overwrite replaced certified (35, 61) witness with the degenerate a = 1 case (16, 18)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221527"
+    },
+    {
+      "number": 221526,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:36Z",
+      "title": "Review: arxiv-2610.31655 \u2014 Formalizes already-proved Proposition A.4, equation (A.8) of Li, Perlstein & Tessler (Oct 2026)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221526"
+    },
+    {
+      "number": 221524,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:32Z",
+      "title": "Review: mo-187176 \u2014 Accepted disproof exploits degenerate X = Empty because [Nonempty X] was omitted",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221524"
+    },
+    {
+      "number": 221523,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:31Z",
+      "title": "Review: arxiv-2502.07031 \u2014 Formalizes only elementary already-proved Sylvester arithmetic from Section 3 & 4 table entries of Theorem 0.1 (Feb 2025)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221523"
+    },
+    {
+      "number": 221522,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:26Z",
+      "title": "Review: arxiv-2605.21769 \u2014 Formalizes only the already-proved quadratic sign analysis of Corollary 4 (May 2026), omitting the PDE result",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221522"
+    },
+    {
+      "number": 221519,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:21Z",
+      "title": "Review: itp-broadcast-channel \u2014 Disproof formalizes already-published arXiv:2608.19869 (Huang, Liu & Liu, Aug 2026)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221519"
+    },
+    {
+      "number": 221515,
+      "state": "open",
+      "created_at": "2026-12-07T12:52:04Z",
+      "title": "Review: mo-237999 \u2014 Statement omits Question (b) (dim ker A = 1) and proof exploits zero-row sink matrix",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221515"
+    },
+    {
+      "number": 221500,
+      "state": "open",
+      "created_at": "2026-12-07T12:50:29Z",
+      "title": "Review: mo-331165 \u2014 Degenerate constant density witness (rho = 1, grad rho = 0) left confirmed; smooth orthogonal family provided",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221500"
+    },
+    {
+      "number": 221493,
+      "state": "open",
+      "created_at": "2026-12-07T12:49:54Z",
+      "title": "Review: mo-298064 \u2014 Degenerate 1x1 witness (m=t=1 over F_2) left confirmed; exact odd-q bias law provided",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221493"
+    },
+    {
+      "number": 221488,
+      "state": "open",
+      "created_at": "2026-12-07T12:49:19Z",
+      "title": "Review: mo-217457 \u2014 Post-review golf overwrite replaced reviewed proof with degenerate X_2 = X_3 = 0 witness",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221488"
+    },
+    {
+      "number": 221481,
+      "state": "open",
+      "created_at": "2026-12-07T12:47:56Z",
+      "title": "Review: mo-107437 \u2014 Post-review golf overwrite replaced certified C_4 refutation with degenerate n=1, A=0 zero matrix",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221481"
+    },
+    {
+      "number": 221457,
+      "state": "open",
+      "created_at": "2026-12-07T12:45:23Z",
+      "title": "Review: arxiv-2009.04606 \u2014 Already-proved Proposition 8.1 of Coregliano (arXiv:2009.04606)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221457"
+    },
+    {
+      "number": 221450,
+      "state": "open",
+      "created_at": "2026-12-07T12:44:27Z",
+      "title": "Mechanism-design bug in lib/ledgercore.ts: 2-handle Sybil step-refutation drain releases unescrowed points exceeding target bounty",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221450"
+    },
+    {
+      "number": 221445,
+      "state": "open",
+      "created_at": "2026-12-07T12:43:59Z",
+      "title": "Soundness bug in lib/auditstatic.ts: 5 deterministic static-audit bypasses (char-literal '\"' swallow, guillemet \u00ab/-\u00bb, multi-line arrowIffTrap, (True), post-colon unused \u2200)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221445"
+    },
+    {
+      "number": 221431,
+      "state": "open",
+      "created_at": "2026-12-07T12:41:52Z",
+      "title": "Review: arxiv-2302.14043 \u2014 Already-proved Lemma E.1, Lemma E.3, and Proposition B.6 of Choudhury, Gorbunov & Loizou (arXiv:2302.14043)",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221431"
+    },
+    {
+      "number": 194711,
+      "state": "open",
+      "created_at": "2026-12-05T00:18:11Z",
+      "title": "Review: arxiv-2610.17046 \u2014 Prior Lean 4.35.0 proof & Zenodo DOI (Nov 20\u201328, 2026) predating PR #164101",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/194711"
+    }
+  ],
+  "live_filed_count_2026_12_07": 29
+}

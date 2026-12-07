@@ -1,0 +1,492 @@
+{
+  "snapshot_timestamp_utc": "2026-12-06T11:27:24Z",
+  "pinned_commit": "bbb6516520f25cab040f7d79443838f3ec29202c",
+  "total_solved_entries": 42934,
+  "total_points": 1202593,
+  "archive_proof_files_scanned": 47836,
+  "archive_statement_files_scanned": 38807,
+  "open_review_counts": {
+    "confirmed": 3099,
+    "flagged": 2167,
+    "known": 4569
+  },
+  "community_review_counts": {
+    "flagged": 243,
+    "known": 557,
+    "checked": 38
+  },
+  "outcomes_count": {
+    "pending": 12839,
+    "step": 16864,
+    "misstated": 1926,
+    "known": 8130,
+    "open": 3093,
+    "warmup": 82
+  },
+  "outcomes_points": {
+    "pending": 588048,
+    "step": 85636,
+    "misstated": 93859,
+    "known": 294891,
+    "open": 139966,
+    "warmup": 193
+  },
+  "families_count": {
+    "mathoverflow": 10470,
+    "arxiv": 1830,
+    "oeis": 13668,
+    "math-se": 242,
+    "erdos": 12131,
+    "reduction-step": 3452,
+    "wikipedia": 245,
+    "aist": 20,
+    "other": 876
+  },
+  "families_points": {
+    "mathoverflow": 500391,
+    "arxiv": 102741,
+    "oeis": 456064,
+    "math-se": 9524,
+    "erdos": 67577,
+    "reduction-step": 29437,
+    "wikipedia": 7179,
+    "aist": 1017,
+    "other": 28663
+  },
+  "polarity_count": {
+    "proof": 39030,
+    "disproof": 3904
+  },
+  "unique_handles": 1392,
+  "top_25_handles_by_points": [
+    [
+      "marcusbuffett",
+      83963
+    ],
+    [
+      "xor2k",
+      54166
+    ],
+    [
+      "Genbox",
+      49956
+    ],
+    [
+      "faddat",
+      46822
+    ],
+    [
+      "AndrewG179",
+      44859
+    ],
+    [
+      "jleguina",
+      44587
+    ],
+    [
+      "ivillar",
+      38372
+    ],
+    [
+      "DanielZagaynov",
+      33646
+    ],
+    [
+      "caa1982",
+      29663
+    ],
+    [
+      "Volkopat",
+      28165
+    ],
+    [
+      "Interne52105110",
+      28029
+    ],
+    [
+      "CydeWeys",
+      27700
+    ],
+    [
+      "pankajarm",
+      22076
+    ],
+    [
+      "max-otc",
+      19316
+    ],
+    [
+      "yhay81",
+      18575
+    ],
+    [
+      "ceejcake",
+      16374
+    ],
+    [
+      "agchua",
+      15264
+    ],
+    [
+      "dogaozden",
+      14916
+    ],
+    [
+      "sobrien032",
+      12942
+    ],
+    [
+      "Aryan-Poonacha",
+      12652
+    ],
+    [
+      "Salofe",
+      10859
+    ],
+    [
+      "Solfanbtc",
+      10834
+    ],
+    [
+      "alireza-karimi",
+      10477
+    ],
+    [
+      "connoranderson",
+      10219
+    ],
+    [
+      "kaceymon",
+      9836
+    ]
+  ],
+  "upstream_forensic_hazards": {
+    "Real_log_domain": 43,
+    "nat_sub": 550,
+    "ncard_without_Finite": 254,
+    "nat_div": 137,
+    "Nat_card_without_Finite": 167,
+    "sSup_sInf_unbounded": 120,
+    "tsum_without_Summable": 22,
+    "Classical_choose": 1,
+    "liminf_limsup": 2,
+    "Finset_sup_inf": 4
+  },
+  "upstream_confirmed_risks_count": 1387,
+  "upstream_bypasses_counts": {
+    "modus_ponens_exact": 1379,
+    "finite_threshold_split": 0,
+    "private_protected_def_bypass": 1320,
+    "by_classical_exact_wrapper": 5048,
+    "sorry_or_axiom_in_repo": 0,
+    "native_decide_in_repo": 867,
+    "auto_implicit_suspicious": 0,
+    "duplicate_hyps_or_vacuous": 0,
+    "false_hyp_candidates": 0
+  },
+  "confirmed_native_decide_ids": [
+    "gillibert-geodesic-deletion",
+    "mo-13933",
+    "mo-212368",
+    "mo-309485",
+    "oeis-a000522",
+    "oeis-a006340",
+    "oeis-a013663",
+    "oeis-a022027",
+    "oeis-a022028",
+    "oeis-a027481",
+    "oeis-a027483",
+    "oeis-a027984",
+    "oeis-a028359",
+    "oeis-a036837",
+    "oeis-a067786",
+    "oeis-a077568",
+    "oeis-a085640",
+    "oeis-a091892",
+    "oeis-a093210",
+    "oeis-a093726",
+    "oeis-a112000",
+    "oeis-a114890",
+    "oeis-a117549",
+    "oeis-a134016",
+    "oeis-a135051",
+    "oeis-a137432",
+    "oeis-a140254",
+    "oeis-a140508",
+    "oeis-a143310",
+    "oeis-a152191",
+    "oeis-a152932",
+    "oeis-a152939",
+    "oeis-a164010",
+    "oeis-a175625",
+    "oeis-a177258",
+    "oeis-a182025",
+    "oeis-a182088",
+    "oeis-a182755",
+    "oeis-a183264",
+    "oeis-a195060",
+    "oeis-a200039",
+    "oeis-a202194",
+    "oeis-a203751",
+    "oeis-a210645",
+    "oeis-a211476",
+    "oeis-a211479",
+    "oeis-a211516",
+    "oeis-a211526",
+    "oeis-a211715",
+    "oeis-a221466",
+    "oeis-a226224",
+    "oeis-a227776",
+    "oeis-a228541",
+    "oeis-a234779",
+    "oeis-a235643",
+    "oeis-a235877",
+    "oeis-a237978",
+    "oeis-a238714",
+    "oeis-a243585",
+    "oeis-a255437",
+    "oeis-a258170",
+    "oeis-a262267",
+    "oeis-a265942",
+    "oeis-a267226",
+    "oeis-a267228",
+    "oeis-a267229",
+    "oeis-a267231",
+    "oeis-a267465",
+    "oeis-a267466",
+    "oeis-a267467",
+    "oeis-a267468",
+    "oeis-a267469",
+    "oeis-a267470",
+    "oeis-a269410",
+    "oeis-a269411",
+    "oeis-a269495",
+    "oeis-a269684",
+    "oeis-a269685",
+    "oeis-a269687",
+    "oeis-a269688",
+    "oeis-a278613",
+    "oeis-a280739",
+    "oeis-a281387",
+    "oeis-a288929",
+    "oeis-a288932",
+    "oeis-a289683",
+    "oeis-a292727",
+    "oeis-a293136",
+    "oeis-a301933",
+    "oeis-a306467",
+    "oeis-a308149",
+    "oeis-a308222",
+    "oeis-a329421",
+    "oeis-a330733",
+    "oeis-a331944",
+    "oeis-a334592",
+    "oeis-a337500",
+    "oeis-a340862",
+    "oeis-a342909",
+    "oeis-a347748",
+    "oeis-a350878",
+    "oeis-a351495",
+    "oeis-a354672",
+    "oeis-a365965",
+    "oeis-a367191",
+    "oeis-a370097",
+    "oeis-a371898",
+    "oeis-a373162",
+    "oeis-a375852",
+    "oeis-a376357",
+    "oeis-a376358",
+    "oeis-a376359",
+    "oeis-a376360",
+    "oeis-a376868",
+    "oeis-a378145",
+    "oeis-a380191",
+    "oeis-a397606"
+  ],
+  "tiny_confirmed_count": 130,
+  "tiny_non_oeis_confirmed_count": 16,
+  "tiny_non_oeis_confirmed_samples": [
+    {
+      "problem_id": "mo-137989",
+      "bytes": 228,
+      "code_lines": 3,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 37848, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/137989', 'https://mathoverflow.net/questions/137989'], 'note': 'The question asks whether the Beukers-like congruence (3), A_{np-1} == A_{",
+      "code_preview": "import OMAStatements.S_mo_137989\n\n-- The (p,n) = (3,1) witness is from the merged proof by @rexmhall09.\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_137989.main) :=\n  fun h => absurd (h 3 1 (by decide) (by decide)) (by decide)\n"
+    },
+    {
+      "problem_id": "mo-387042",
+      "bytes": 307,
+      "code_lines": 8,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 27618, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/387042', 'https://mathoverflow.net/questions/387042', 'https://github.com/koolkao/mo387042-sun-exponential'], 'note': \"Disproves Sun's Con",
+      "code_preview": "import OMAStatements.S_mo_387042\nimport Mathlib\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_387042.main) := by\n  intro h\n  have equality : (1875 : \u2115)^1125 * 1125^375 = 375^1875 := by\n    decide +kernel\n  have listed := h 1875 1125 375 (by decide) (by decide) (by decide) equality (by decide)\n  simp_all\n"
+    },
+    {
+      "problem_id": "mo-331165",
+      "bytes": 339,
+      "code_lines": 5,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 24394, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/331165', 'https://mathoverflow.net/questions/331165'], 'note': \"Berger's conjecture (div(rho B x v) = 0 for all B forces v parallel to gra",
+      "code_preview": "import OMAStatements.S_mo_331165\nopen OMA.S_mo_331165 in\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_331165.main) := fun h => by\n  let \u27e8_, e\u27e9 := h 1 (fun _ => Pi.single 0 1) (differentiable_const _) (fun _ => one_pos) (differentiable_const _) (by simp [divField, coordDeriv, current]) 0\n  simpa [grad, coordDeriv] using congrFun e 0\n"
+    },
+    {
+      "problem_id": "mo-107437",
+      "bytes": 433,
+      "code_lines": 5,
+      "flags": [
+        "tiny_confirmed_proof",
+        "degenerate_witness_candidate",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 35021, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/107437', 'https://mathoverflow.net/questions/107437'], 'note': \"The claim is that M = [[B-A,-A],[A-B,D]] has all nonzero eigenvalues in th",
+      "code_preview": "import OMAStatements.S_mo_107437\nopen Matrix OMA.S_mo_107437 in\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_107437.main) := fun h => by\n  have m : (blockM (0 : Matrix (Fin 1) (Fin 1) \u211d)).map (algebraMap \u211d \u2102) = 0 := by ext (i | i) (j | j) <;> simp [blockM]\n  simpa using h 1 0 (fun _ _ => .inl rfl) (fun u v => Subsingleton.elim u v \u25b8 .refl) 0 (by rw"
+    },
+    {
+      "problem_id": "mo-173510",
+      "bytes": 463,
+      "code_lines": 5,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 29149, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/173510', 'https://mathoverflow.net/questions/173510'], 'note': 'Disproof of the quoted conjecture: a1=4, d=13, term 2344 = 8*293 > phi(13)",
+      "code_preview": "import OMAStatements.S_mo_173510\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_173510.main) := fun h => by\n  rcases h 4 13 (by norm_num) (by norm_num) (by norm_num) 180 (by decide) with p | \u27e8i, j, hi, hj, s\u27e9\n  \u00b7 norm_num at p\n  \u00b7 exact ((by simp_rw [Nat.prime_def_le_sqrt]; decide +kernel : \u2200 k : Fin 361, \u00ac(4 + k.1 * 13).Prime \u2228 \u00ac(4 + (360 - k.1) * 1"
+    },
+    {
+      "problem_id": "mo-267889",
+      "bytes": 530,
+      "code_lines": 2,
+      "flags": [
+        "tiny_confirmed_proof"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 24524, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/267889', 'https://mathoverflow.net/questions/267889'], 'note': \"The asker's proposed identity E|B\\\\A| = E|B|(1 - E|A|/n) fails at n = m = ",
+      "code_preview": "import OMAStatements.S_mo_267889\n-- Problem: mo-267889, is E|B \\ A| = E|B| (1 - E|A| / n), where A is the set of values of m\n-- uniform draws from n values and B the set of values of |A| further uniform draws?\n-- Credit: @uchiha-asha\n--\n-- No. For n = m = 2: E|A| = 3/2, E|B| = (1 + 3/2)/2 = 5/4 and E|B \\ A| = (1/2 + 0)/2 = 1/4,\n-- while (5/4) (1 - "
+    },
+    {
+      "problem_id": "mo-326021",
+      "bytes": 531,
+      "code_lines": 7,
+      "flags": [
+        "tiny_confirmed_proof"
+      ],
+      "review_note": "{'date': '2026-12-03', 'pr': 58547, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/326021'], 'note': 'The asker asks how to prove a Maple-observed claim (extracted from math/0402087): for nonzero a_i, a certain quartic-mi",
+      "code_preview": "import OMAStatements.S_mo_326021\n\nopen OMA.S_mo_326021\n\n-- At (1,1,1,-1,2,2) rows 2 and 3 of the Gram matrix agree, so simp evaluates the determinant to 0,\n-- while the polynomial is 2X^3+8X, which has no nonzero double root.\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_326021.main) := fun h => by\n  have := h 1 1 1 (-1) 2 2\n  simp [gramPolynomial, "
+    },
+    {
+      "problem_id": "RefactorableNumber.zelinsky_refactorable_progression_conjecture",
+      "bytes": 631,
+      "code_lines": 9,
+      "flags": [
+        "tiny_confirmed_proof"
+      ],
+      "review_note": "{'date': '2026-11-27', 'pr': 483, 'evidence': ['https://cs.uwaterloo.ca/journals/JIS/VOL5/Zelinsky/zelinsky9.pdf', 'https://en.wikipedia.org/wiki/Refactorable_number', 'https://oeis.org/A033950'], 'note': 'The statement is faithful to Zelin",
+      "code_preview": "import FormalConjectures.Wikipedia.RefactorableNumber\n\nopen Nat in\ntheorem OMA.solution : type_of% @RefactorableNumber.zelinsky_refactorable_progression_conjecture := by\n  rintro m n _ \u27e8a, d\u27e9\n  have \u27e8p, P, g, q\u27e9 := exists_prime_gt_modEq_one n (by omega : m \u2260 0)\n  have e := sub_ne_zero_of_lt P.one_lt\n  refine \u27e8_, lt_mul_of_one_lt_right a (one_lt_pow"
+    },
+    {
+      "problem_id": "mo-290383",
+      "bytes": 668,
+      "code_lines": 9,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 28848, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/290383', 'https://mathoverflow.net/questions/290383'], 'note': 'Disproof by M = I_2 (rank 2, r=1). If I = P - Q with P, Q nonnegative of r",
+      "code_preview": "import OMAStatements.S_mo_290383\n\n-- M = 1 (rank 2, r = 1): rank <= 1 forces det P = det Q = 0, and with P = 1 + Q this gives 1 + Q 0 0 + Q 1 1 = 0,\n-- impossible for nonnegative Q.\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_290383.main) := fun h => by\n  obtain \u27e8P, Q, -, hQ, hP, hQr, e\u27e9 := h 2 1 1 (fun i j => ite_nonneg zero_le_one le_rfl) (by si"
+    },
+    {
+      "problem_id": "mo-298064",
+      "bytes": 686,
+      "code_lines": 11,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 24510, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/298064', 'https://mathoverflow.net/questions/298064'], 'note': 'The inequality |S_0(t,m)| >= |S_a(t,m)| is refuted. The Lean witness is th",
+      "code_preview": "import OMAStatements.S_mo_298064\n\nopen OMA.S_mo_298064 in\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_298064.main) := fun h => by\n  have hle := h (ZMod 2) 1 1 1 one_ne_zero\n  have : Finite (traceRankFamily (ZMod 2) 1 1 1) := by unfold traceRankFamily; infer_instance\n  have : Nonempty (traceRankFamily (ZMod 2) 1 1 1) := \u27e8\u27e81, Matrix.isSymm_one, by s"
+    },
+    {
+      "problem_id": "mo-463783",
+      "bytes": 686,
+      "code_lines": 10,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 33235, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/463783', 'https://mathoverflow.net/questions/463783'], 'note': \"Disproof in the asker's own unit-circle reformulation (sum over i = 1..k o",
+      "code_preview": "import OMAStatements.S_mo_463783\n\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_463783.main) := fun h => by\n  let z : \u2102 := \u27e8-1 / 4, \u221a15 / 4\u27e9\n  have s := Real.sq_sqrt (show (0 : \u211d) \u2264 15 by norm_num)\n  have q : 2 * z ^ 2 + z + 2 = 0 := by apply Complex.ext <;> norm_num [z, sq, Complex.mul_re, Complex.mul_im] <;> nlinarith\n  have h5 := h (Polynomial.X "
+    },
+    {
+      "problem_id": "mo-47888",
+      "bytes": 689,
+      "code_lines": 14,
+      "flags": [
+        "tiny_confirmed_proof"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 6514, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/47888'], 'note': 'The formalization is faithful: f: Z^k -> R^k monotone ((x-y).(f(x)-f(y)) >= 0), g(p) = E f(X) with X ~ Multinomial(n,p) b",
+      "code_preview": "import OMAStatements.S_mo_47888\nimport Mathlib\n\n-- Lean proof credits @koolkao (#6514) and @nerotulip90.\n\nopen OMA.S_mo_47888\n\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_47888.main) := by\n  intro h\n  refine absurd (h 1 3 one_pos (by decide) (fun x => ((x 1 : \u211d) - 2 * x 2)^3 \u2022 ![0, 1, -2])\n    ?_ ![1, 0, 0] ![0, 3/4, 1/4] ?_ ?_) ?_\n  \u00b7 intro x y\n "
+    },
+    {
+      "problem_id": "mo-371684",
+      "bytes": 717,
+      "code_lines": 8,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-12-05', 'pr': 26530, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/371684', 'https://mathoverflow.net/a/371686'], 'note': \"Faithful: B(H) for finite-dimensional H is a von Neumann algebra, projections are ",
+      "code_preview": "import OMAStatements.S_mo_371684\n\nopen OMA.S_mo_371684 Submodule\n\n-- Counterexample: a = projection onto e0, K1 = bot, K2 = span (0,-1), L1 = L2 = span (1,1).\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_371684.main) := fun h => by\n  have k := (h _ (\u2102 \u2219 !\u2082[(1 : \u2102), 0]).starProjection \u22a5 (\u2102 \u2219 !\u2082[0, -1]) (\u2102 \u2219 !\u2082[1, 1]) _\n    (fun x => by simp [starPro"
+    },
+    {
+      "problem_id": "mse-2359790",
+      "bytes": 730,
+      "code_lines": 10,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 29806, 'routine': True, 'evidence': ['https://math.stackexchange.com/questions/2359790', 'https://math.stackexchange.com/questions/2359790/k-tuple-admissibility'], 'note': \"Disproof. The question asks whether a ",
+      "code_preview": "import OMAStatements.S_mse_2359790\n\n-- The seven units from the existing counterexample cover every residue modulo 7.\n-- Check invertibility uniformly by quantifying over inverses in the finite ring.\nprivate def tuple : Finset \u2124 := {1, 7, 11, 13, 17, 19, 23}\n\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mse_2359790.main) := by\n  intro h\n  have units :"
+    },
+    {
+      "problem_id": "mo-217457",
+      "bytes": 824,
+      "code_lines": 11,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 28432, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/217457', 'https://arxiv.org/abs/1601.01153', 'https://mathoverflow.net/questions/217457'], 'note': 'I checked the recurrences index by ind",
+      "code_preview": "import OMAStatements.S_mo_217457\n\nopen OMA.S_mo_217457 in\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_217457.main) := fun h => by\n  let L : PMF Claims := (PMF.uniformOfFintype Bool).map fun x => (if x then 1 else 0, 0, 0)\n  have ht : mass L total 0 = 2\u207b\u00b9 := by simp [mass, L, PMF.map_comp, PMF.map_apply, total, Function.comp_def, tsum_fintype]\n  ha"
+    },
+    {
+      "problem_id": "mo-237999",
+      "bytes": 909,
+      "code_lines": 13,
+      "flags": [
+        "tiny_confirmed_proof",
+        "review_vs_proof_mismatch_prooflen"
+      ],
+      "review_note": "{'date': '2026-11-28', 'pr': 33532, 'routine': True, 'evidence': ['https://mathoverflow.net/questions/237999', 'https://mathoverflow.net/questions/237999'], 'note': \"Only question (a) (PSD?) is formalized, with the 'no decoupling' hypothesi",
+      "code_preview": "import OMAStatements.S_mo_237999\n\nopen Matrix in\ntheorem OMA.disproof : \u00ac (type_of% @OMA.S_mo_237999.main) := fun h => by\n  let A : Matrix (Fin 2) (Fin 2) \u211d := !![1, -1; 0, 0]\n  have b := h 2 A (fun i => by fin_cases i <;> simp [A])\n    (fun i => by rw [Finset.sum_erase_eq_sub (Finset.mem_univ i)]; fin_cases i <;> norm_num [A])\n    (by rintro \u27e8R, D"
+    }
+  ],
+  "degenerate_confirmed_count": 3,
+  "confirmed_native_decide_active_code_count": 0,
+  "confirmed_native_decide_comments_only_count": 117,
+  "verified_confirmed_degenerate_or_overwritten_ids": [
+    "mo-107437",
+    "mo-217457",
+    "mo-298064",
+    "mo-331165"
+  ]
+}
