@@ -12,6 +12,7 @@ export type VoiceHeaderSection =
   | "hero"
   | "scorecard"
   | "warRoom"
+  | "errata"
   | "explorer"
   | "forensics"
   | "paper"

@@ -43,6 +43,7 @@ SCRATCH_ROOT = Path(
 DATASET_FILES = (
     "audit.json",
     "explorer.json",
+    "lts_errata.json",
     "scorecard.json",
     "solvers.json",
     "web_forensics_baseline.json",
@@ -108,6 +109,7 @@ BYTE_BUDGETS = {
     "scorecard.json": 45 * 1024,
     "audit.json": 55 * 1024,
     "explorer.json": 65 * 1024,
+    "lts_errata.json": 25 * 1024,
     "web_forensics_baseline.json": 18 * 1024,
 }
 SOLVERS_GZ_BUDGET = 35 * 1024
@@ -1515,6 +1517,19 @@ def verify_only(base_root: Path | None = None) -> int:
             print(f"FAIL: Domain {dom} incomplete or count mismatch", file=sys.stderr)
             return 1
 
+    errata = _read_json(data_dir / "lts_errata.json")
+    errata_issues = errata.get("issues", [])
+    errata_summary = errata.get("summary", {})
+    if (
+        errata_summary.get("total_issues") != len(errata_issues)
+        or len(errata_issues) < 31
+        or errata_summary.get("pull_requests_submitted") != 0
+        or len({x["number"] for x in errata_issues}) != len(errata_issues)
+        or len(errata.get("monographs", [])) != errata_summary.get("frozen_monographs")
+    ):
+        print("FAIL: lts_errata.json schema or integrity mismatch", file=sys.stderr)
+        return 1
+
     web_data_dir = root / "web" / "src" / "data"
     if web_data_dir.is_dir():
         for fn in DATASET_FILES:
@@ -1524,8 +1539,9 @@ def verify_only(base_root: Path | None = None) -> int:
                 return 1
 
     print(
-        f"PASS (--verify-only): 5/5 SHA-256 matched, budgets OK, 1,237 solvers, "
-        f"52 unique R7 findings, {simplex['checked_points']:,} simplex vectors verified."
+        f"PASS (--verify-only): 6/6 SHA-256 matched, budgets OK, 1,237 solvers, "
+        f"52 unique R7 findings, {len(errata_issues)} live @0thernes non-PR errata issues, "
+        f"{simplex['checked_points']:,} simplex vectors verified."
     )
     return 0
 

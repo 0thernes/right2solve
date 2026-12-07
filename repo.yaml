@@ -32,10 +32,10 @@ items:
   A05: {status: done, evidence: "README.md embeds verified paper/figures/fig1_ormec_composite.png"}
   A06: {status: done, evidence: "LICENSE (Apache-2.0) and LICENSE-DOCS (CC-BY-4.0)"}
   A07: {status: done, evidence: "CHANGELOG.md"}
-  A08: {status: done, evidence: "VERSION (1.1.0) matches CHANGELOG.md, CITATION.cff, .zenodo.json, and web/package.json"}
-  A09: {status: done, evidence: "tests/test_datasets_and_oracle.py (9/9), tests/test_errata_frontier.py (10/10), web/tests/*.test.ts (19/19), web/tests/e2e.spec.ts (5/5), lean/ (48+60=108 theorems)"}
+  A08: {status: done, evidence: "VERSION (1.2.0) matches CHANGELOG.md, CITATION.cff, .zenodo.json, web/package.json, and web/src/lib/data-loader.ts"}
+  A09: {status: done, evidence: "tests/test_datasets_and_oracle.py, tests/test_errata_frontier.py, tests/test_errata_compendium_and_disproofs.py, web/tests/*.test.ts, web/tests/e2e.spec.ts (8 routes + 8 APIs), lean/"}
   A10: {status: done, evidence: ".github/workflows/ci.yml (strictly informational on push to main, v* tags, workflow_dispatch)"}
-  A11: {status: done, evidence: ".github/workflows/ci.yml triggers on v* tags; unsigned semver tags v1.0.0 and v1.1.0 published on 0thernes/Right2Solve"}
+  A11: {status: done, evidence: ".github/workflows/ci.yml triggers on v* tags; unsigned semver tags v1.0.0, v1.1.0, and v1.2.0 published on 0thernes/right2solve"}
   A12: {status: done, evidence: ".gitignore"}
   A13: {status: done, evidence: ".gitattributes and .editorconfig"}
   A14: {status: done, evidence: "CONTRIBUTING.md"}
@@ -61,7 +61,7 @@ items:
   A34: {status: done, evidence: "web/src/app/api/health/route.ts with live SHA-256 dataset verification, docs/architecture.md, and docs/runbook.md"}
   A35: {status: done, evidence: "docs/operations.md documents git bundle backup, offsite mirror, and Software Heritage archival"}
   A36: {status: done, evidence: "justfile deploy/rollback recipes and docs/deploy.md"}
-  A37: {status: done, evidence: "api/openapi.yaml, web/tests/api.test.ts, and tests/test_datasets_and_oracle.py enforce all 7 API and dataset byte budgets"}
+  A37: {status: done, evidence: "api/openapi.yaml, web/public/openapi.json, web/tests/api.test.ts, and tests/test_datasets_and_oracle.py enforce all 8 API and 6 dataset byte budgets"}
   A38: {status: done, evidence: "WCAG AA+ HUD, skip link, keyboard focus, prefers-reduced-motion LatticeFallbackSvg, and 375px mobile zero-overflow verified by Playwright"}
   A39: {status: done, evidence: "THIRD_PARTY_NOTICES.md including OFL-1.1 vendored fonts in web/src/app/fonts/"}
   A40: {status: n/a, note: "Platform makes zero runtime AI model calls and ships zero model weights"}

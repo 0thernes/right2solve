@@ -22,6 +22,18 @@ export const R7ClassSchema = z.enum(R7_CLASSES);
 export const AuditDomainSchema = z.enum(["math_formal", "cyber_web"]);
 export const AuditSeveritySchema = z.enum(["critical", "high", "medium"]);
 
+export const ERRATA_CATEGORIES = [
+  "loophole",
+  "settled",
+  "overwrite",
+  "wiki_ledger",
+  "infra_checker",
+] as const;
+
+export type ErrataCategory = (typeof ERRATA_CATEGORIES)[number];
+export const ErrataCategorySchema = z.enum(ERRATA_CATEGORIES);
+export const ErrataIssueKindSchema = z.enum(["review_report", "infra_bug"]);
+
 /**
  * Safe search query string: allows alphanumeric, spaces, and benign identifier punctuation
  * (`_`, `#`, `.`, `:`, `-`), while strictly rejecting `..`, `/`, `\`, `<`, `>`, `;`, quotes, etc.
@@ -220,6 +232,55 @@ export type AuditDataset = z.infer<typeof AuditDatasetSchema>;
 export const AuditResponseSchema = AuditDatasetSchema;
 export type AuditResponse = z.infer<typeof AuditResponseSchema>;
 
+export const LtsErrataIssueSchema = z.strictObject({
+  number: z.number().int().min(1),
+  target_id: z.string(),
+  category: ErrataCategorySchema,
+  issue_kind: ErrataIssueKindSchema,
+  state: z.enum(["open", "closed"]),
+  labeled_review_report: z.boolean(),
+  created_utc: z.string(),
+  title: z.string(),
+  url: z.string().url(),
+});
+export type LtsErrataIssue = z.infer<typeof LtsErrataIssueSchema>;
+
+export const FrozenMonographSchema = z.strictObject({
+  filename: z.string(),
+  title: z.string(),
+  scope: z.string(),
+  source_path: z.string(),
+  bytes: z.number().int().min(1),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  github_url: z.string().url(),
+});
+export type FrozenMonograph = z.infer<typeof FrozenMonographSchema>;
+
+export const LtsErrataDatasetSchema = z.strictObject({
+  snapshot_utc: z.string(),
+  handle: z.string(),
+  author: z.string(),
+  orcid: z.string(),
+  target_repo: z.string(),
+  auditor_profile_url: z.string().url(),
+  github_issues_url: z.string().url(),
+  policy: z.string(),
+  epistemic_notice: z.string(),
+  summary: z.strictObject({
+    total_issues: z.number().int().min(0),
+    review_reports: z.number().int().min(0),
+    infra_reports: z.number().int().min(0),
+    pull_requests_submitted: z.number().int().min(0),
+    frozen_monographs: z.number().int().min(0),
+    counts_by_category: z.record(z.string(), z.number().int().min(0)),
+  }),
+  issues: z.array(LtsErrataIssueSchema),
+  monographs: z.array(FrozenMonographSchema),
+});
+export type LtsErrataDataset = z.infer<typeof LtsErrataDatasetSchema>;
+export const LtsErrataResponseSchema = LtsErrataDatasetSchema;
+export type LtsErrataResponse = z.infer<typeof LtsErrataResponseSchema>;
+
 export const PaperRecordSchema = z.object({
   id: z.string(),
   slug: z.string(),
@@ -355,6 +416,12 @@ export const AuditQuerySchema = z
 
 export const ExplorerQuerySchema = z.strictObject({
   tier: z.enum(["all", "tier1", "tier2", "bridges"]).default("all"),
+  q: SafeSearchQuerySchema.default(""),
+});
+
+export const LtsErrataQuerySchema = z.strictObject({
+  category: z.enum(["all", ...ERRATA_CATEGORIES]).default("all"),
+  kind: z.enum(["all", "review_report", "infra_bug"]).default("all"),
   q: SafeSearchQuerySchema.default(""),
 });
 

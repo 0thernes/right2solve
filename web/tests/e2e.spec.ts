@@ -9,6 +9,7 @@ const PAGE_ROUTES = [
   "/",
   "/scorecard",
   "/audit",
+  "/errata",
   "/explorer",
   "/forensics",
   "/paper",
@@ -20,6 +21,7 @@ const API_ENDPOINTS = [
   "/api/scorecard",
   "/api/solvers",
   "/api/audit",
+  "/api/errata",
   "/api/explorer",
   "/api/live-delta",
   "/api/web-forensics",
@@ -414,13 +416,22 @@ test.describe("right2solve E2E Verification Suite", () => {
     await page.getByRole("button", { name: /Standard 30\/30\/25\/15/i }).click();
     await expect(page.locator("#ormec")).toContainText("KERNEL-PROVED 0THERNES DOMINANCE");
 
-    // 3. Capture /audit
+    // 3. Capture /audit and /errata
     await page.goto("/audit", { waitUntil: "load" });
     await expect(page.getByTestId("voice-page-heading")).toBeVisible();
     await page.waitForTimeout(400);
     await page.screenshot({
       path: resolve(VISUAL_DIR, "desktop-audit.png"),
       fullPage: true,
+    });
+
+    await page.goto("/errata", { waitUntil: "load" });
+    await expect(page.getByTestId("voice-page-heading")).toContainText("31 Live Disproof");
+    await expect(page.locator("main")).toContainText("#221672");
+    await expect(page.locator("main")).toContainText("#221676");
+    await page.screenshot({
+      path: resolve(VISUAL_DIR, "desktop-errata.png"),
+      fullPage: false,
     });
 
     // 4. Test /forensics live passive re-check button awaiting /api/web-forensics HTTP 200

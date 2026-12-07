@@ -66,6 +66,12 @@ export interface VoiceCopyDeck {
     readonly subtitle: string;
     readonly defenseHeading: string;
   };
+  readonly errata: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly subtitle: string;
+    readonly monographsHeading: string;
+  };
   readonly explorer: {
     readonly eyebrow: string;
     readonly title: string;
@@ -172,6 +178,13 @@ export const VOICE_COPY: Readonly<Record<VoiceMode, VoiceCopyDeck>> = Object.fre
         "32 Mathematical/Formal/Governance defects + 20 passive Cyber/SRE/Web defects. Every finding carries exactly one Rule R7 class, a public anchor, and our mechanical counter-defense.",
       defenseHeading: "How right2solve.com / 0thernes Mechanically Prevents This",
     },
+    errata: {
+      eyebrow: "LIVE NON-PR AUDITOR LEDGER · @0THERNES ON LEFT TO SOLVE",
+      title: "31 Live Disproof & Errata Issues Filed Against OMA",
+      subtitle:
+        "Zero pull requests, zero spam: 24 schema-validated Review reports and 7 checker/wiki/governance bug reports filed directly on lefttosolve2/open-math-agents, backed by 8 frozen 6-kernel monographs.",
+      monographsHeading: "8 Frozen Publication PDFs & 6-Kernel Formal Errata Suites",
+    },
     explorer: {
       eyebrow: "SOVEREIGN FRONTIER CORPUS",
       title: "40 Tier-I Papers, 17 Builds & 4 Sovereign LTS Bridges",
@@ -251,6 +264,13 @@ export const VOICE_COPY: Readonly<Record<VoiceMode, VoiceCopyDeck>> = Object.fre
       subtitle:
         "Each observation is assigned exactly one Build Standard Rule R7 category, anchored to a verifiable public file or HTTP response, and paired with an implemented mitigation.",
       defenseHeading: "Implemented Engineering Control in right2solve.com / 0thernes",
+    },
+    errata: {
+      eyebrow: "NON-PR COMMUNITY REVIEW & ERRATA DISPATCH REGISTRY",
+      title: "31 Verified GitHub Issues & 8 Frozen Companion Monographs",
+      subtitle:
+        "Complete live receipt ledger of non-PR review reports and infrastructure errata filed under @0thernes on lefttosolve2/open-math-agents, cross-linked to SHA-256-pinned Lean 4.35.0 manuscripts.",
+      monographsHeading: "SHA-256-Pinned Companion Monographs & Formal Errata Archives",
     },
     explorer: {
       eyebrow: "ARCHIVAL REGISTRY EXPLORER",

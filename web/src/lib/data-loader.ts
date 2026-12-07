@@ -6,23 +6,26 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import rawAudit from "@/data/audit.json";
 import rawExplorer from "@/data/explorer.json";
+import rawLtsErrata from "@/data/lts_errata.json";
 import rawScorecard from "@/data/scorecard.json";
 import rawSolvers from "@/data/solvers.json";
 import rawWebForensics from "@/data/web_forensics_baseline.json";
 import {
   AuditDatasetSchema,
   ExplorerDatasetSchema,
+  LtsErrataDatasetSchema,
   ScorecardDatasetSchema,
   SolversDatasetSchema,
   WebForensicsBaselineSchema,
   type AuditDataset,
   type ExplorerDataset,
+  type LtsErrataDataset,
   type ScorecardDataset,
   type SolversDataset,
   type WebForensicsBaseline,
 } from "@/lib/schemas";
 
-export const APP_VERSION = "1.0.0";
+export const APP_VERSION = "1.2.0";
 export const PROCESS_STARTED_AT_MS = Date.now();
 
 /**
@@ -32,6 +35,7 @@ export const PROCESS_STARTED_AT_MS = Date.now();
 export const EXPECTED_DATASET_SHA256: Readonly<Record<string, string>> = Object.freeze({
   "audit.json": "b06a649d188cee93f7d0d0a887c8e2a1309fadc7d4a8d03aab649a6ca66e0916",
   "explorer.json": "7d19d75269848100926d186fd6a8751509008e77567a321442443202eb390e09",
+  "lts_errata.json": "3656681a4e5424874f9195cc42cf5d4da2e7c2a8950e71c1711f51b02afad99a",
   "scorecard.json": "3ec6987566dd3150fc743919a72dc0aec68ab4c778b330e2a5271dfa570ec7e4",
   "solvers.json": "d1fa6fd2d3f73ba515cae0f333058605b85d91eba6501a33bf9645fb686896a5",
   "web_forensics_baseline.json":
@@ -42,6 +46,7 @@ let cachedScorecard: ScorecardDataset | null = null;
 let cachedSolvers: SolversDataset | null = null;
 let cachedAudit: AuditDataset | null = null;
 let cachedExplorer: ExplorerDataset | null = null;
+let cachedLtsErrata: LtsErrataDataset | null = null;
 let cachedWebForensics: WebForensicsBaseline | null = null;
 
 export function getScorecardData(): ScorecardDataset {
@@ -70,6 +75,13 @@ export function getExplorerData(): ExplorerDataset {
     cachedExplorer = ExplorerDatasetSchema.parse(rawExplorer);
   }
   return cachedExplorer;
+}
+
+export function getLtsErrataData(): LtsErrataDataset {
+  if (!cachedLtsErrata) {
+    cachedLtsErrata = LtsErrataDatasetSchema.parse(rawLtsErrata);
+  }
+  return cachedLtsErrata;
 }
 
 export function getWebForensicsBaseline(): WebForensicsBaseline {

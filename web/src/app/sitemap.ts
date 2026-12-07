@@ -4,12 +4,13 @@
 import type { MetadataRoute } from "next";
 
 const SITE_URL = (process.env.SITE_URL ?? "https://right2solve.com").replace(/\/+$/, "");
-const BASELINE_LAST_MODIFIED = new Date("2026-12-05T05:35:27Z");
+const BASELINE_LAST_MODIFIED = new Date("2026-12-07T13:08:47Z");
 
 const ROUTES: ReadonlyArray<{ path: string; priority: number }> = [
   { path: "/", priority: 1.0 },
   { path: "/scorecard", priority: 0.9 },
   { path: "/audit", priority: 0.9 },
+  { path: "/errata", priority: 0.9 },
   { path: "/explorer", priority: 0.85 },
   { path: "/forensics", priority: 0.85 },
   { path: "/paper", priority: 0.9 },

@@ -8,6 +8,7 @@ import { NextRequest } from "next/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import nextConfig from "../next.config";
 import { GET as getAudit } from "@/app/api/audit/route";
+import { GET as getErrata } from "@/app/api/errata/route";
 import { GET as getExplorer } from "@/app/api/explorer/route";
 import { GET as getHealth } from "@/app/api/health/route";
 import { GET as getLiveDelta } from "@/app/api/live-delta/route";
@@ -23,6 +24,7 @@ import {
   ExplorerResponseSchema,
   HealthResponseSchema,
   LiveDeltaResponseSchema,
+  LtsErrataResponseSchema,
   ScorecardResponseSchema,
   SolversResponseSchema,
   WebForensicsResponseSchema,
@@ -65,7 +67,7 @@ describe("Backend API Contracts, Byte Budgets, Failure Injection & Security Hard
       .split(/\r?\n/)
       .map((l) => l.trim())
       .filter(Boolean);
-    expect(lines).toHaveLength(5);
+    expect(lines).toHaveLength(6);
     for (const line of lines) {
       const [digest, filename] = line.split(/\s+/);
       expect(EXPECTED_DATASET_SHA256[filename!]).toBe(digest);
@@ -216,6 +218,42 @@ describe("Backend API Contracts, Byte Budgets, Failure Injection & Security Hard
 
     const spacedRes = await getExplorer(makeRequest("/api/explorer?q=Yang%20Baxter"));
     expect(spacedRes.status).toBe(200);
+  });
+
+  it("GET /api/errata returns 31 live @0thernes non-PR issues & 8 monographs < 25 KB and filters cleanly", async () => {
+    const res = await getErrata(makeRequest("/api/errata"));
+    const raw = await res.text();
+    expect(res.status).toBe(200);
+    expect(Buffer.byteLength(raw, "utf8")).toBeLessThan(25 * 1024);
+
+    const parsed = LtsErrataResponseSchema.parse(JSON.parse(raw));
+    expect(parsed.handle).toBe("0thernes");
+    expect(parsed.summary.total_issues).toBe(31);
+    expect(parsed.summary.pull_requests_submitted).toBe(0);
+    expect(parsed.summary.frozen_monographs).toBe(8);
+    expect(parsed.issues).toHaveLength(31);
+    expect(parsed.monographs).toHaveLength(8);
+
+    const loopholeRes = await getErrata(makeRequest("/api/errata?category=loophole"));
+    expect(loopholeRes.status).toBe(200);
+    const loopholes = LtsErrataResponseSchema.parse(await loopholeRes.json());
+    expect(loopholes.summary.total_issues).toBe(7);
+    expect(loopholes.issues.every((i) => i.category === "loophole")).toBe(true);
+
+    const qRes = await getErrata(makeRequest("/api/errata?q=mo-474314"));
+    expect(qRes.status).toBe(200);
+    const qParsed = LtsErrataResponseSchema.parse(await qRes.json());
+    expect(qParsed.summary.total_issues).toBe(1);
+    expect(qParsed.issues[0]?.number).toBe(221676);
+
+    const badErrata = await getErrata(
+      makeRequest("/api/errata?category=../../etc&q=<script>alert(1)</script>"),
+    );
+    const badRaw = await badErrata.text();
+    expect(badErrata.status).toBe(400);
+    expect(ErrorResponseSchema.parse(JSON.parse(badRaw)).code).toBe("BAD_QUERY_PARAM");
+    expect(badRaw).not.toContain("<script>");
+    expect(badRaw).not.toContain("../");
   });
 
   it("Review Focus #1: failure injection (AbortError, HTTP 500, HTTP 403 Cloudflare HTML, truncated body) degrades gracefully to pinned_baseline HTTP 200", async () => {

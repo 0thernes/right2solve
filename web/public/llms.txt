@@ -13,6 +13,7 @@
 - `/` — Executive Command Deck, 3D Verification Lattice, Headline KPI Strip, Live Delta, Quick ORMEC Simulator
 - `/scorecard` — 32-Benchmark Matrix, Interactive Lean-Parity ORMEC Simulator, Top-25 X-Ray, 1,237-Solver Scatter & Paginated Table
 - `/audit` — Dual 10-Class Rule R7 War Room (32 Math/Formal + 20 Cyber/SRE/Web = 52 unique findings)
+- `/errata` — Live Non-PR `@0thernes` Auditor Ledger (31 live GitHub Issues on `lefttosolve2/open-math-agents`, 0 PRs, 8 frozen 6-kernel monographs)
 - `/explorer` — Corpus Explorer (40 Tier-I Papers, 17 Tier-II Builds, 120 Ledger Results, 9 External Resolutions, 4 Sovereign LTS Bridges)
 - `/forensics` — Passive Cyber, SRE & SEO Header Diff (`right2solve.com` vs `lefttosolve.com` vs `wiki.lefttosolve.com`)
 - `/paper` — Publication-Grade AMS-LaTeX White Paper Reader, PDF Download, BibTeX & CFF Citation
@@ -24,6 +25,7 @@
 - `GET /api/scorecard` (< 45 KB): Unified Dec 5 scorecard, 32 benchmarks, 15 entities, dynamic ORMEC weights (`wA`, `wF`, `wR`, `wC`)
 - `GET /api/solvers` (< 25 KB/page, `?view=scatter` < 45 KB gzipped): Paginated 1,237 anonymized/named solver telemetry
 - `GET /api/audit` (< 55 KB): Filterable 52 single-class Rule R7 findings (`domain`, `class`/`r7_class`, `severity`, `q`)
+- `GET /api/errata` (< 25 KB): Filterable 31 live `@0thernes` non-PR OMA issues & 8 frozen monographs (`category`, `kind`, `q`)
 - `GET /api/explorer` (< 65 KB): Filterable 40 Tier-I + 17 Tier-II corpus metadata & 4 sovereign LTS bridges (`tier`, `q`)
 - `GET /api/live-delta` (< 15 KB): Hybrid passive allowlisted live probes with deterministic `pinned_baseline` fallback
 - `GET /api/web-forensics` (< 25 KB): Passive header/latency/payload/SEO comparison merged with pinned TLS snapshot

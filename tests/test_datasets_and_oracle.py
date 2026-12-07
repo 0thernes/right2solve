@@ -375,6 +375,7 @@ def test_payload_budgets_and_manifest() -> None:
         "scorecard.json": 45 * 1024,
         "audit.json": 55 * 1024,
         "explorer.json": 65 * 1024,
+        "lts_errata.json": 25 * 1024,
         "web_forensics_baseline.json": 18 * 1024,
     }
     for fn, limit in budgets.items():
@@ -464,6 +465,7 @@ def test_payload_budgets_and_manifest() -> None:
         "solvers.json",
         "audit.json",
         "explorer.json",
+        "lts_errata.json",
         "web_forensics_baseline.json",
     ):
         actual = hashlib.sha256((DATA_DIR / fn).read_bytes()).hexdigest()
@@ -486,6 +488,7 @@ def test_verify_only_clean_clone_mode(tmp_path: Path) -> None:
     for fn in (
         "audit.json",
         "explorer.json",
+        "lts_errata.json",
         "scorecard.json",
         "solvers.json",
         "web_forensics_baseline.json",

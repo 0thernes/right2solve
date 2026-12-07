@@ -1,0 +1,442 @@
+{
+  "snapshot_utc": "2026-12-07T13:08:47Z",
+  "handle": "0thernes",
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "target_repo": "lefttosolve2/open-math-agents",
+  "auditor_profile_url": "https://lefttosolve.com/a/0thernes",
+  "github_issues_url": "https://github.com/lefttosolve2/open-math-agents/issues?q=is%3Aissue+author%3A0thernes",
+  "policy": "Zero pull requests submitted to lefttosolve2/open-math-agents; strictly sanctioned non-PR Review and infrastructure GitHub Issues validated against tools/review_vote.py.",
+  "epistemic_notice": "Independent scientific & forensic audit — not peer reviewed",
+  "summary": {
+    "total_issues": 31,
+    "review_reports": 24,
+    "infra_reports": 7,
+    "pull_requests_submitted": 0,
+    "frozen_monographs": 8,
+    "counts_by_category": {
+      "loophole": 7,
+      "settled": 12,
+      "overwrite": 4,
+      "wiki_ledger": 4,
+      "infra_checker": 4
+    }
+  },
+  "issues": [
+    {
+      "number": 221680,
+      "target_id": "wiki-api-reuse",
+      "category": "wiki_ledger",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T13:08:00Z",
+      "title": "[infra] wiki.lefttosolve.com/api/reuse: ~950-char prefix truncation & unqualified namespace capture cause 396/1,036 (38.22%) false positives",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221680"
+    },
+    {
+      "number": 221679,
+      "target_id": "mo-455753",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T13:07:52Z",
+      "title": "Review: mo-455753 — already answered in the MathOverflow question's own comments (f(x) = -x^4 calculus counterexample)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221679"
+    },
+    {
+      "number": 221676,
+      "target_id": "mo-474314",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T13:07:44Z",
+      "title": "Review: mo-474314 — antecedent disjunction (SevenConnected G \\/ minDegree = 7) lets disproof use kappa(G) = 3 graph",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221676"
+    },
+    {
+      "number": 221673,
+      "target_id": "opg-covering-systems-with-big-moduli",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T13:07:36Z",
+      "title": "Review: opg-covering-systems-with-big-moduli — settled by Hough (Annals of Math. 2015) and formalized from BBMST (Inventiones 2022)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221673"
+    },
+    {
+      "number": 221672,
+      "target_id": "wp-cycle-double-cover-conjecture",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T13:07:29Z",
+      "title": "Review: wp-cycle-double-cover-conjecture — already settled in July 2026 (OpenAI; arXiv:2607.15399, arXiv:2607.16356)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221672"
+    },
+    {
+      "number": 221607,
+      "target_id": "mo-172723",
+      "category": "wiki_ledger",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T13:00:56Z",
+      "title": "Review: mo-172723 — Cross-review ledger contradiction (open_review.json flagged vs. community_review.json checked & live wiki solved)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221607"
+    },
+    {
+      "number": 221563,
+      "target_id": "tools/prooflen.py",
+      "category": "infra_checker",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:55:17Z",
+      "title": "Checker: tools/prooflen.py omits delimited identifiers & char literals (unbounded length spoofing) and fails to invalidate open_review.json on golf overwrites",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221563"
+    },
+    {
+      "number": 221554,
+      "target_id": "opg-alexas-conjecture-on-primality",
+      "category": "wiki_ledger",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:54:35Z",
+      "title": "Review: opg-alexas-conjecture-on-primality — Confirmed entry missing proofs/ file on main (HTTP 404)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221554"
+    },
+    {
+      "number": 221551,
+      "target_id": "systemic-golf-overwrite",
+      "category": "overwrite",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:54:12Z",
+      "title": "Systemic Integrity Bug: post-review shortest-proof overwrites replace confirmed proofs with degenerate witnesses without invalidating open_review.json",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221551"
+    },
+    {
+      "number": 221549,
+      "target_id": "wiki-flagged-badges",
+      "category": "wiki_ledger",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:54:04Z",
+      "title": "Site & Wiki Integrity Erratum: wiki.lefttosolve.com omits open_review.json flagged badges (2,167 flagged problems) + /papers 404 link",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221549"
+    },
+    {
+      "number": 221535,
+      "target_id": "mo-476567",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:53Z",
+      "title": "Review: mo-476567 — Statement quantifies over arbitrary subset S ⊆ M, letting 1 pivot on [0, ∞) disprove d+1 bound",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221535"
+    },
+    {
+      "number": 221534,
+      "target_id": "tools/review_vote.py",
+      "category": "infra_checker",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:52Z",
+      "title": "[infra] review_vote: single-objector permanent veto deadlock in tools/review_vote.py (lines 451–452)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221534"
+    },
+    {
+      "number": 221531,
+      "target_id": "arxiv-2411.07564",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:47Z",
+      "title": "Review: arxiv-2411.07564 — Formalizes already-proved Proposition 2.3 & Theorem 3.1 of Mangoubi & Rosenblatt (Nov 2024), not the motivating open question",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221531"
+    },
+    {
+      "number": 221529,
+      "target_id": "mo-450033",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:43Z",
+      "title": "Review: mo-450033 — Accepted proof exploits 0-dimensional 3-point manifold (Fin 0 → ℝ) instead of ℝ²",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221529"
+    },
+    {
+      "number": 221528,
+      "target_id": "arxiv-2610.39284",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:42Z",
+      "title": "Review: arxiv-2610.39284 — Formalizes already-proved Lemma 1.6 of Runxuan Gao (Oct 2026)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221528"
+    },
+    {
+      "number": 221527,
+      "target_id": "oeis-a357127",
+      "category": "overwrite",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:52:40Z",
+      "title": "Review: oeis-a357127 — Post-review golf overwrite replaced certified (35, 61) witness with the degenerate a = 1 case (16, 18)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221527"
+    },
+    {
+      "number": 221526,
+      "target_id": "arxiv-2610.31655",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:36Z",
+      "title": "Review: arxiv-2610.31655 — Formalizes already-proved Proposition A.4, equation (A.8) of Li, Perlstein & Tessler (Oct 2026)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221526"
+    },
+    {
+      "number": 221524,
+      "target_id": "mo-187176",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:32Z",
+      "title": "Review: mo-187176 — Accepted disproof exploits degenerate X = Empty because [Nonempty X] was omitted",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221524"
+    },
+    {
+      "number": 221523,
+      "target_id": "arxiv-2502.07031",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:31Z",
+      "title": "Review: arxiv-2502.07031 — Formalizes only elementary already-proved Sylvester arithmetic from Section 3 & 4 table entries of Theorem 0.1 (Feb 2025)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221523"
+    },
+    {
+      "number": 221522,
+      "target_id": "arxiv-2605.21769",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:26Z",
+      "title": "Review: arxiv-2605.21769 — Formalizes only the already-proved quadratic sign analysis of Corollary 4 (May 2026), omitting the PDE result",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221522"
+    },
+    {
+      "number": 221519,
+      "target_id": "itp-broadcast-channel",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:52:21Z",
+      "title": "Review: itp-broadcast-channel — Disproof formalizes already-published arXiv:2608.19869 (Huang, Liu & Liu, Aug 2026)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221519"
+    },
+    {
+      "number": 221515,
+      "target_id": "mo-237999",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:52:04Z",
+      "title": "Review: mo-237999 — Statement omits Question (b) (dim ker A = 1) and proof exploits zero-row sink matrix",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221515"
+    },
+    {
+      "number": 221500,
+      "target_id": "mo-331165",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:50:29Z",
+      "title": "Review: mo-331165 — Degenerate constant density witness (rho = 1, grad rho = 0) left confirmed; smooth orthogonal family provided",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221500"
+    },
+    {
+      "number": 221493,
+      "target_id": "mo-298064",
+      "category": "loophole",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:49:54Z",
+      "title": "Review: mo-298064 — Degenerate 1x1 witness (m=t=1 over F_2) left confirmed; exact odd-q bias law provided",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221493"
+    },
+    {
+      "number": 221488,
+      "target_id": "mo-217457",
+      "category": "overwrite",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:49:19Z",
+      "title": "Review: mo-217457 — Post-review golf overwrite replaced reviewed proof with degenerate X_2 = X_3 = 0 witness",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221488"
+    },
+    {
+      "number": 221481,
+      "target_id": "mo-107437",
+      "category": "overwrite",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:47:56Z",
+      "title": "Review: mo-107437 — Post-review golf overwrite replaced certified C_4 refutation with degenerate n=1, A=0 zero matrix",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221481"
+    },
+    {
+      "number": 221457,
+      "target_id": "arxiv-2009.04606",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:45:23Z",
+      "title": "Review: arxiv-2009.04606 — Already-proved Proposition 8.1 of Coregliano (arXiv:2009.04606)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221457"
+    },
+    {
+      "number": 221450,
+      "target_id": "lib/ledgercore.ts",
+      "category": "infra_checker",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:44:27Z",
+      "title": "Mechanism-design bug in lib/ledgercore.ts: 2-handle Sybil step-refutation drain releases unescrowed points exceeding target bounty",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221450"
+    },
+    {
+      "number": 221445,
+      "target_id": "lib/auditstatic.ts",
+      "category": "infra_checker",
+      "issue_kind": "infra_bug",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-07T12:43:59Z",
+      "title": "Soundness bug in lib/auditstatic.ts: 5 deterministic static-audit bypasses (char-literal '\"' swallow, guillemet «/-», multi-line arrowIffTrap, (True), post-colon unused ∀)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221445"
+    },
+    {
+      "number": 221431,
+      "target_id": "arxiv-2302.14043",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": true,
+      "created_utc": "2026-12-07T12:41:52Z",
+      "title": "Review: arxiv-2302.14043 — Already-proved Lemma E.1, Lemma E.3, and Proposition B.6 of Choudhury, Gorbunov & Loizou (arXiv:2302.14043)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/221431"
+    },
+    {
+      "number": 194711,
+      "target_id": "arxiv-2610.17046",
+      "category": "settled",
+      "issue_kind": "review_report",
+      "state": "open",
+      "labeled_review_report": false,
+      "created_utc": "2026-12-05T00:18:11Z",
+      "title": "Review: arxiv-2610.17046 — Prior Lean 4.35.0 proof & Zenodo DOI (Nov 20–28, 2026) predating PR #164101",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/194711"
+    }
+  ],
+  "monographs": [
+    {
+      "filename": "Donahue_2026_Homogeneous_Kaprekar_Dichotomy_A164735_A164736.pdf",
+      "title": "5D Homogeneous Kaprekar Dichotomy (OEIS A164735 / A164736)",
+      "scope": "203 zero-Mathlib theorems across 6 kernels & 9 oracles; constructive 3/5-cycle g.f.",
+      "source_path": "papers/kaprekar-dichotomy/main.tex",
+      "bytes": 158905,
+      "sha256": "171be121bef81a1f375564fedc5b4eba5e0adcea70183543a33708af5c3a505b",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_Homogeneous_Kaprekar_Dichotomy_A164735_A164736.pdf"
+    },
+    {
+      "filename": "Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf",
+      "title": "Formal Errata & AME Sovereign Frontier",
+      "scope": "95-theorem 6-kernel Lean 4.35.0 core + 8/8 Mathlib OQP35 repairs + 11 engines",
+      "source_path": "errata/ame-sovereign-errata",
+      "bytes": 301358,
+      "sha256": "df3f6e9b812d018cea867097cbcd1014bfbaa92a743420f174b86371f4224644",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf"
+    },
+    {
+      "filename": "Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf",
+      "title": "LTS Corpus Errata Compendium (Dec 7 Audit)",
+      "scope": "Full corpus census, wiki reuse truncation proof, and MO-474314 connectivity collapse",
+      "source_path": "papers/errata-compendium/main.tex",
+      "bytes": 186203,
+      "sha256": "c1231f7b7643e09da9dceb0da2440252906edb9e32c754278f3c6e818dadfca4",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf"
+    },
+    {
+      "filename": "Donahue_2026_lts_causality_errata_frontier.pdf",
+      "title": "Causality-Quandle S4 Tower & Dec 7 Errata Frontier",
+      "scope": "16^m quandle tower + 38-target LTS errata audit across 6 kernels",
+      "source_path": "errata/causality-quandle-s4-tower",
+      "bytes": 296649,
+      "sha256": "3d114351710a4c250efb56f183a96cfc9399f12bf050fd8a0bc0a741489379e9",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_causality_errata_frontier.pdf"
+    },
+    {
+      "filename": "Donahue_2026_lts_epistemic_collapse_frontier.pdf",
+      "title": "Epistemic Collapse Frontier (Wave-2 442-pt Audit)",
+      "scope": "46 zero-Mathlib theorems across 6 kernels & 9 stacks + DigiCert TSA",
+      "source_path": "research/epistemic-collapse-frontier",
+      "bytes": 284626,
+      "sha256": "82326301bd7a9119fcb387423f89477dd501dd6fb17bae7a95e913da85ede18b",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_epistemic_collapse_frontier.pdf"
+    },
+    {
+      "filename": "Donahue_2026_lts_errata_collapse.pdf",
+      "title": "E1-E8 Constructive Treewidth-0 FO Collapse Errata",
+      "scope": "6-kernel Lean 4.35.0 formal errata + constructive FO collapse compiler + 5-lang/ASM oracles",
+      "source_path": "errata-collapse/paper/main.tex",
+      "bytes": 171051,
+      "sha256": "b1eaad76344b935969db20d677a171bbedf04c86375e1890cc0a2e6f113e482b",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_errata_collapse.pdf"
+    },
+    {
+      "filename": "Donahue_2026_lts_formal_errata_frontier.pdf",
+      "title": "7-Link Formal Errata Frontier & 110k-File Census",
+      "scope": "64 zero-Mathlib Lean theorems auditing confirmed LTS proofs & corpus integrity",
+      "source_path": "errata/formal-errata-frontier",
+      "bytes": 319841,
+      "sha256": "9014a6b6adbca44b49ee9ce477512d6c216cb50b27ab7a98e960454025d34d46",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_formal_errata_frontier.pdf"
+    },
+    {
+      "filename": "Donahue_2026_right2solve_forensic_audit.pdf",
+      "title": "Core Forensic Benchmark & Passive Web/SRE Audit",
+      "scope": "227,377 theorems · 52 Rule R7 findings · 154,751 ORMEC simplex proof",
+      "source_path": "paper/main.tex",
+      "bytes": 726858,
+      "sha256": "6d81e996973c7681e4ba29cea0bf86e39aa90e0d0d7574a8819d35e6847c732a",
+      "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_right2solve_forensic_audit.pdf"
+    }
+  ]
+}

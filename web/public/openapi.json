@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "right2solve Forensic Benchmark & Counter-Architecture API",
-    "version": "1.0.0",
-    "summary": "Read-only, zero-auth API serving Lean-parity ORMEC scoring, anonymized solver telemetry, 52 Rule R7 findings, corpus metadata, health, and passive live forensics.",
-    "description": "Contract for all 7 Route Handlers under `/api/*` (`web/src/app/api/*/route.ts`).\nEvery endpoint enforces Zod query validation (`400` JSON on invalid input), strict A+ security headers,\nhardcoded passive-probe allowlists (zero SSRF), and Build Standard A37 payload byte budgets.\n",
+    "version": "1.2.0",
+    "summary": "Read-only, zero-auth API serving Lean-parity ORMEC scoring, anonymized solver telemetry, 52 Rule R7 findings, 31 live @0thernes non-PR errata issues, corpus metadata, health, and passive live forensics.",
+    "description": "Contract for all 8 Route Handlers under `/api/*` (`web/src/app/api/*/route.ts`).\nEvery endpoint enforces Zod query validation (`400` JSON on invalid input), strict A+ security headers,\nhardcoded passive-probe allowlists (zero SSRF), and Build Standard A37 payload byte budgets.\n",
     "contact": {
       "name": "Alexander Stephen Donahue",
       "email": "0_0@0thernes.art",
@@ -38,6 +38,63 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/errata": {
+      "get": {
+        "operationId": "getErrata",
+        "summary": "31 live @0thernes non-PR OMA issues (0 PRs) and 8 frozen 6-kernel monographs (< 25 KB)",
+        "description": "Budget < 25 KB. Filterable by category (loophole, settled, overwrite, wiki_ledger, infra_checker), kind (review_report, infra_bug), and safe query q.",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["all", "loophole", "settled", "overwrite", "wiki_ledger", "infra_checker"],
+              "default": "all"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["all", "review_report", "infra_bug"],
+              "default": "all"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered live errata issues and frozen companion monographs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
