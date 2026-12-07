@@ -1,0 +1,11 @@
+name	color	description
+bug	d73a4a	Code, script, or theorem proof implementation defect
+error	b60205	Verified runtime, compiler, kernel, or mathematical error
+issue	fbca04	Tracked operational, tooling, or documentation issue
+problem	e99695	Structural mathematical or governance problem requiring design change
+concern	d4c5f9	Audit concern warranting explicit disclosure or mitigation
+dilemma	f9d0c4	Architectural or policy tradeoff with competing constraints
+conflict	c2e0c6	Inconsistency between two files, manifests, or specifications
+gap	bfd4f2	Missing verification artifact, proof link, or test coverage
+hole	5319e7	Exploitable loophole, asymmetry, or trust-boundary bypass
+blindspot	0052cc	Unchecked assumption or silent failure mode outside existing tooling

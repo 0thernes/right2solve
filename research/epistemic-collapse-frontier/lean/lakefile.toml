@@ -1,0 +1,28 @@
+name = "lts_epistemic_collapse_frontier"
+version = "1.0.0"
+defaultTargets = ["LtsEpistemic", "Solution", "PalomarSolution", "NonVacuity", "AdversarialTests", "AllTargets"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LtsEpistemic"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "AdversarialTests"
+
+[[lean_lib]]
+name = "AllTargets"

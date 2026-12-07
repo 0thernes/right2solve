@@ -1,0 +1,18 @@
+name: LTS Formal Erratum or Replication Report
+description: Submit an independent replication receipt or a new formal erratum/refutation candidate.
+labels: ["issue"]
+body:
+  - type: input
+    id: target_id
+    attributes:
+      label: Upstream LTS Problem ID or Commit SHA
+      placeholder: "e.g., arxiv-2609.27384 @ 703e2bea"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Machine-checked evidence or replication output
+      description: Paste exact Lean 4 #print axioms output, patch diff, or independent replication table row.
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+# Build & toolchain caches
+lean/.lake/
+oracles/rust/target/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+*.egg-info/
+
+# LaTeX intermediates
+paper/main.aux
+paper/main.bbl
+paper/main.blg
+paper/main.log
+paper/main.out
+paper/main.pdf
+paper/main.xdv
+paper/main.fls
+paper/main.fdb_latexmk
+
+# Local secrets / scratch
+.env
+.tmp_audit/
+*.local

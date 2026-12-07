@@ -1,0 +1,10 @@
+title = "lts-epistemic-collapse-frontier gitleaks config"
+
+[allowlist]
+description = "Allow SHA-256 digests, FNV-1a64 consensus digests, commit hashes, and deterministic PRNG KAT hex constants."
+paths = [
+  '''CHECKSUMS\.sha256''',
+  '''data/lts_2026_12_07_snapshot/.*''',
+  '''results/.*\.json''',
+  '''oracles/quantum_stack/.*''',
+]

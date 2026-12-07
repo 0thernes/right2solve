@@ -1,0 +1,624 @@
+{
+  "snapshot_utc": "2026-12-07T08:22:34Z",
+  "upstream_repo": "https://github.com/lefttosolve2/open-math-agents",
+  "upstream_commit": "703e2bea58a9db0719815619f7453cbea350677a",
+  "wiki_commit": "5886597c3ec493562a608525c26f00d906f75936",
+  "wiki_built_at": "2026-12-07T08:21:01.340Z",
+  "wiki_metrics": {
+    "decls": 1169768,
+    "problems": 43880,
+    "proof_files": 53066,
+    "reduction_files": 24116,
+    "statement_files": 39955,
+    "upstream_files": 1901,
+    "proved_decls": 734058,
+    "solved_problems": 53056
+  },
+  "live_endpoint_probes_2026_12_07": {
+    "api_stats_status": 200,
+    "wiki_api_info_status": 200,
+    "papers_status": 200,
+    "join_txt_status": 200,
+    "api_solved_status": 503,
+    "api_solved_note": "HTTP 503 Service Unavailable during live 2026-12-07T08:38Z probe; ledger totals computed from pinned 2026-12-06 api_solved.json cross-filtered against live 2026-12-07 open_review.json and community_review.json at commit 703e2bea."
+  },
+  "live_review_files_703e2bea": {
+    "open_review_confirmed": 3099,
+    "open_review_flagged": 2167,
+    "open_review_known": 4569,
+    "community_review_flagged": 243,
+    "community_review_known": 557,
+    "community_review_checked": 38,
+    "content_papers_entries": 1,
+    "content_papers_files": [
+      "_README.md"
+    ]
+  },
+  "ledger_42934_conservation": {
+    "total_rows": 42934,
+    "total_points": 1202593,
+    "outcomes_count": {
+      "pending": 12839,
+      "step": 16864,
+      "misstated": 1926,
+      "known": 8130,
+      "open": 3093,
+      "warmup": 82
+    },
+    "outcomes_points": {
+      "pending": 588048,
+      "step": 85636,
+      "misstated": 93859,
+      "known": 294891,
+      "open": 139966,
+      "warmup": 193
+    },
+    "non_confirmed_open_points": 1062627,
+    "non_confirmed_open_pct": 88.36
+  },
+  "pending_arxiv_farming_census": {
+    "still_unreviewed_pending_arxiv_count": 1018,
+    "still_unreviewed_pending_arxiv_points": 61227,
+    "top_handles": [
+      {
+        "handle": "DanielZagaynov",
+        "proofs": 172,
+        "points": 9983
+      },
+      {
+        "handle": "kaceymon",
+        "proofs": 163,
+        "points": 9516
+      },
+      {
+        "handle": "faddat",
+        "proofs": 116,
+        "points": 6737
+      },
+      {
+        "handle": "pankajarm",
+        "proofs": 82,
+        "points": 4773
+      },
+      {
+        "handle": "marcusbuffett",
+        "proofs": 70,
+        "points": 5234
+      },
+      {
+        "handle": "ceejcake",
+        "proofs": 65,
+        "points": 3780
+      },
+      {
+        "handle": "yhay81",
+        "proofs": 35,
+        "points": 2042
+      },
+      {
+        "handle": "alireza-karimi",
+        "proofs": 27,
+        "points": 1834
+      },
+      {
+        "handle": "MattGaiser",
+        "proofs": 23,
+        "points": 1338
+      },
+      {
+        "handle": "xor2k",
+        "proofs": 22,
+        "points": 1306
+      },
+      {
+        "handle": "max-otc",
+        "proofs": 18,
+        "points": 1054
+      },
+      {
+        "handle": "cdev9",
+        "proofs": 17,
+        "points": 996
+      },
+      {
+        "handle": "Oceanswave",
+        "proofs": 15,
+        "points": 869
+      },
+      {
+        "handle": "Interne52105110",
+        "proofs": 11,
+        "points": 641
+      },
+      {
+        "handle": "dogaozden",
+        "proofs": 9,
+        "points": 526
+      }
+    ],
+    "fetched_prestige_pending_sample_size": 116,
+    "fetched_prestige_explicit_known_lemma_count": 64,
+    "fetched_prestige_explicit_known_lemma_pct": 55.17,
+    "explicit_known_lemma_pids_sample": [
+      "arxiv-1801.04636",
+      "arxiv-1801.07200",
+      "arxiv-1803.10224",
+      "arxiv-1805.09873",
+      "arxiv-1807.07929",
+      "arxiv-1809.02116",
+      "arxiv-1810.03699",
+      "arxiv-1811.05107",
+      "arxiv-1904.10858",
+      "arxiv-1905.00383",
+      "arxiv-1905.01868",
+      "arxiv-1907.10868",
+      "arxiv-1908.01366",
+      "arxiv-1908.02259",
+      "arxiv-1909.05456",
+      "arxiv-1910.11149",
+      "arxiv-1912.08783",
+      "arxiv-2002.01790",
+      "arxiv-2004.14497",
+      "arxiv-2006.02922",
+      "arxiv-2007.08869",
+      "arxiv-2009.04606",
+      "arxiv-2009.07614",
+      "arxiv-2009.10909",
+      "arxiv-2009.14400",
+      "arxiv-2010.01906",
+      "arxiv-2010.02981",
+      "arxiv-2010.08343",
+      "arxiv-2012.10759",
+      "arxiv-2103.00469",
+      "arxiv-2103.01040",
+      "arxiv-2103.15249",
+      "arxiv-2106.06668",
+      "arxiv-2108.11612",
+      "arxiv-2111.02285",
+      "arxiv-2112.01268",
+      "arxiv-2201.11146",
+      "arxiv-2202.08169",
+      "arxiv-2207.08322",
+      "arxiv-2207.09757",
+      "arxiv-2208.11795",
+      "arxiv-2302.14043",
+      "arxiv-2303.06462",
+      "arxiv-2304.04823",
+      "arxiv-2304.11709",
+      "arxiv-2309.14648",
+      "arxiv-2310.20600",
+      "arxiv-2402.10657",
+      "arxiv-2404.11550",
+      "arxiv-2405.02758",
+      "arxiv-2405.19506",
+      "arxiv-2407.16358",
+      "arxiv-2410.18776",
+      "arxiv-2501.15026",
+      "arxiv-2502.03310",
+      "arxiv-2506.24089",
+      "arxiv-2508.10470",
+      "arxiv-2509.03045",
+      "arxiv-2509.25938",
+      "arxiv-2511.16208",
+      "arxiv-2601.07453",
+      "arxiv-2604.18903",
+      "arxiv-2609.20196",
+      "opg-what-outer-reloids-are-equal-to-inner-ones"
+    ]
+  },
+  "live_checker_diagnostics_703e2bea": {
+    "strip_comments_handles_char_literals": false,
+    "check_sh_sets_autoImplicit_true": true,
+    "review_vote_confirm_quorum": 2,
+    "review_vote_min_account_days": 60,
+    "review_vote_min_merged_days": 2,
+    "review_vote_min_first_merge_days": 3,
+    "review_vote_min_open_hours": 24,
+    "review_vote_object_min_prs": 1,
+    "misstated_point_clawback_enabled": false
+  },
+  "flagship_targets": [
+    {
+      "problem_id": "arxiv-2609.27384",
+      "points": 89,
+      "handle": "marcusbuffett",
+      "polarity": "disproof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/61017",
+      "created_at": "2026-11-29T07:03:40.000Z"
+    },
+    {
+      "problem_id": "mo-172350",
+      "points": 78,
+      "handle": "xor2k",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143982",
+      "created_at": "2026-12-05T05:40:44.359706+00:00"
+    },
+    {
+      "problem_id": "aist-optimal-komlos-constant",
+      "points": 98,
+      "handle": "LocalSymmetry",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164374",
+      "created_at": "2026-12-04T21:06:30.840131+00:00"
+    },
+    {
+      "problem_id": "arxiv-2207.09757",
+      "points": 57,
+      "handle": "kent234535",
+      "polarity": "disproof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207018",
+      "created_at": "2026-12-06T10:57:05.887414+00:00"
+    },
+    {
+      "problem_id": "opg-point-sets-with-no-empty-pentagon",
+      "points": 71,
+      "handle": "dogaozden",
+      "polarity": "disproof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142357",
+      "created_at": "2026-12-03T12:18:13.110525+00:00"
+    },
+    {
+      "problem_id": "wpc-separating-words",
+      "points": 83,
+      "handle": "chen1088",
+      "polarity": "disproof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149937",
+      "created_at": "2026-12-04T09:24:22.376943+00:00"
+    },
+    {
+      "problem_id": "arxiv-1908.01366",
+      "points": 56,
+      "handle": "faddat",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206699",
+      "created_at": "2026-12-06T10:46:03.500912+00:00"
+    },
+    {
+      "problem_id": "arxiv-2404.06333",
+      "points": 59,
+      "handle": "faddat",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://lefttosolve.com/r/19047#proofs/arxiv-2404.06333.lean",
+      "created_at": "2026-12-06T10:27:12.501044+00:00"
+    },
+    {
+      "problem_id": "arxiv-2010.08343",
+      "points": 57,
+      "handle": "faddat",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206804",
+      "created_at": "2026-12-06T10:49:56.342401+00:00"
+    },
+    {
+      "problem_id": "arxiv-2601.07453",
+      "points": 60,
+      "handle": "faddat",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207202",
+      "created_at": "2026-12-06T11:15:47.000Z"
+    },
+    {
+      "problem_id": "arxiv-2605.06845",
+      "points": 60,
+      "handle": "kaceymon",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206863",
+      "created_at": "2026-12-06T10:49:52.000Z"
+    },
+    {
+      "problem_id": "arxiv-2511.16208",
+      "points": 60,
+      "handle": "faddat",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://lefttosolve.com/r/19143#proofs/arxiv-2511.16208.lean",
+      "created_at": "2026-12-06T10:27:17.356411+00:00"
+    },
+    {
+      "problem_id": "arxiv-2302.14043",
+      "points": 59,
+      "handle": "faddat",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207200",
+      "created_at": "2026-12-06T11:06:12.105682+00:00"
+    },
+    {
+      "problem_id": "arxiv-1801.04636",
+      "points": 56,
+      "handle": "kaceymon",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206948",
+      "created_at": "2026-12-06T10:53:35.962933+00:00"
+    },
+    {
+      "problem_id": "arxiv-1801.07200",
+      "points": 56,
+      "handle": "kaceymon",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206080",
+      "created_at": "2026-12-06T10:53:35.978025+00:00"
+    },
+    {
+      "problem_id": "arxiv-2509.03045",
+      "points": 60,
+      "handle": "faddat",
+      "polarity": "proof",
+      "outcome": "pending",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207378",
+      "created_at": "2026-12-06T11:32:15.000Z"
+    }
+  ],
+  "frozen_fixtures": [
+    {
+      "problem_id": "arxiv-2609.27384",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2609.27384.statement.lean",
+      "bytes": 3642,
+      "lines": 78,
+      "sha256": "36de93b133fda94ead92ff0c65775ce0d4ab132827f84432abcbbd8423b3a8dd"
+    },
+    {
+      "problem_id": "arxiv-2609.27384",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2609.27384.proof.lean",
+      "bytes": 8129,
+      "lines": 160,
+      "sha256": "1fde125cfd4f371ce11da4fcb295c415dd30547f2e0a837ff17fc2254dcc5eee"
+    },
+    {
+      "problem_id": "mo-172350",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/mo-172350.statement.lean",
+      "bytes": 1234,
+      "lines": 30,
+      "sha256": "9b0302f52b0c483a028329f4e15d21ca3294d1c731ff5eb94d3b2499992b44c5"
+    },
+    {
+      "problem_id": "mo-172350",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/mo-172350.proof.lean",
+      "bytes": 6216,
+      "lines": 155,
+      "sha256": "fbaaf2f18031ee1fcc80effe9501c78a31c164891009b0a6d2ffa611aa73591a"
+    },
+    {
+      "problem_id": "aist-optimal-komlos-constant",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/aist-optimal-komlos-constant.statement.lean",
+      "bytes": 2925,
+      "lines": 51,
+      "sha256": "1dd9bd76da537aafa248b304c21c76222f873d0213acd33813cd8000a632dd5e"
+    },
+    {
+      "problem_id": "aist-optimal-komlos-constant",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/aist-optimal-komlos-constant.proof.lean",
+      "bytes": 317554,
+      "lines": 4909,
+      "sha256": "d43b31e72263e156f5e168e9b918f2f89e6e5d881e15bf294ed3467eb1d99019"
+    },
+    {
+      "problem_id": "arxiv-2207.09757",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2207.09757.statement.lean",
+      "bytes": 1521,
+      "lines": 36,
+      "sha256": "536a98935b58d43bbf05fe2f7152ef481adf8ffa992fd7e75222c6515efb6c14"
+    },
+    {
+      "problem_id": "arxiv-2207.09757",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2207.09757.proof.lean",
+      "bytes": 1627,
+      "lines": 32,
+      "sha256": "26047f959e15659ca29eb4bd640b32ad0355bdb859c15a646ca67f33e4a76e11"
+    },
+    {
+      "problem_id": "opg-point-sets-with-no-empty-pentagon",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/opg-point-sets-with-no-empty-pentagon.statement.lean",
+      "bytes": 1860,
+      "lines": 43,
+      "sha256": "ca795b4581f39fa116404ce9305d4ed8c7f2d5c2082045b35b67f861186d26ac"
+    },
+    {
+      "problem_id": "opg-point-sets-with-no-empty-pentagon",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/opg-point-sets-with-no-empty-pentagon.proof.lean",
+      "bytes": 40513,
+      "lines": 839,
+      "sha256": "1ee3d1f679bd539ad739e829d8b7a03719547e77534d5782664891182b268efa"
+    },
+    {
+      "problem_id": "wpc-separating-words",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/wpc-separating-words.statement.lean",
+      "bytes": 1446,
+      "lines": 33,
+      "sha256": "4aa8cecc816909c1e99c5b459032608231a8c63af4abbf9c47cfef8c6bb9a19b"
+    },
+    {
+      "problem_id": "wpc-separating-words",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/wpc-separating-words.proof.lean",
+      "bytes": 304668,
+      "lines": 6632,
+      "sha256": "3651f6eccd5d9d9dfd734e18fae584e5c6544c5387e13fc686f7269f7cab9b1e"
+    },
+    {
+      "problem_id": "arxiv-1908.01366",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-1908.01366.statement.lean",
+      "bytes": 781,
+      "lines": 25,
+      "sha256": "c44b292d61271d048c13154d8da57a7416448a83726c3050eaa30bf94589f059"
+    },
+    {
+      "problem_id": "arxiv-1908.01366",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-1908.01366.proof.lean",
+      "bytes": 197,
+      "lines": 5,
+      "sha256": "730e619f8e4bee9f91654f44d6c815aa149ee69f2fc7722959fdd6e7cac7f155"
+    },
+    {
+      "problem_id": "arxiv-2404.06333",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2404.06333.statement.lean",
+      "bytes": 673,
+      "lines": 17,
+      "sha256": "2e3844f005d88eeaaad3278cfcb8edf7b9a894c947ca7f7fff8fe1aec773d2e3"
+    },
+    {
+      "problem_id": "arxiv-2404.06333",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2404.06333.proof.lean",
+      "bytes": 962,
+      "lines": 22,
+      "sha256": "0305dd7ac665c2d98c3f59e80455d88b65c94d9a4742198e94745378c758fe5c"
+    },
+    {
+      "problem_id": "arxiv-2010.08343",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2010.08343.statement.lean",
+      "bytes": 787,
+      "lines": 19,
+      "sha256": "53d58d750f3213e8610b269c10e1b8caf2f1d1249fae5d1f534e8ae55b095fa6"
+    },
+    {
+      "problem_id": "arxiv-2010.08343",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2010.08343.proof.lean",
+      "bytes": 980,
+      "lines": 29,
+      "sha256": "6a626759c3018a28b8e2521b28889859ea79048eb061f8a08923c01c3675be9d"
+    },
+    {
+      "problem_id": "arxiv-2601.07453",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2601.07453.statement.lean",
+      "bytes": 824,
+      "lines": 26,
+      "sha256": "ccb7f3beacc104008a9a5ca4376e079fb35453674bc335bcabfd657237c56cac"
+    },
+    {
+      "problem_id": "arxiv-2601.07453",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2601.07453.proof.lean",
+      "bytes": 1129,
+      "lines": 25,
+      "sha256": "618e03115d66ce1049badce1be1e80352675da327e690997b958ef5a706dde6a"
+    },
+    {
+      "problem_id": "arxiv-2605.06845",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2605.06845.statement.lean",
+      "bytes": 945,
+      "lines": 25,
+      "sha256": "ba97a132dabea016bf05eea6ac1b2d678085a23c4e98bb70202b2985711a9ca5"
+    },
+    {
+      "problem_id": "arxiv-2605.06845",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2605.06845.proof.lean",
+      "bytes": 1237,
+      "lines": 41,
+      "sha256": "96ca4785428170a9c117503265e3925d20aac829222ddfe389a474a1e4ab9411"
+    },
+    {
+      "problem_id": "arxiv-2511.16208",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2511.16208.statement.lean",
+      "bytes": 634,
+      "lines": 18,
+      "sha256": "16421f26005506b6ff33af6ced4bd9c67f7f5e81c68f2b9cae22b0809a008e6b"
+    },
+    {
+      "problem_id": "arxiv-2511.16208",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2511.16208.proof.lean",
+      "bytes": 1385,
+      "lines": 33,
+      "sha256": "befb86641172d36abc3bae80a7c7861f2bf87ee99a5f8e68ab720d775a06be54"
+    },
+    {
+      "problem_id": "arxiv-2302.14043",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2302.14043.statement.lean",
+      "bytes": 3321,
+      "lines": 56,
+      "sha256": "3ef6e830ac03a756bccf3e60faa6920301c46b8c55bee10390f69cd50e8c6afa"
+    },
+    {
+      "problem_id": "arxiv-2302.14043",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2302.14043.proof.lean",
+      "bytes": 1423,
+      "lines": 35,
+      "sha256": "cc56aca9b77636b23c663d2cdf13fd8108d9518e222613f9c4f37b7cc99c0e8d"
+    },
+    {
+      "problem_id": "arxiv-1801.04636",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-1801.04636.statement.lean",
+      "bytes": 1644,
+      "lines": 42,
+      "sha256": "7e8c25df462ac7297f9bcbe01e4283384a364a242a598c8141a21b0587b54c87"
+    },
+    {
+      "problem_id": "arxiv-1801.04636",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-1801.04636.proof.lean",
+      "bytes": 1046,
+      "lines": 28,
+      "sha256": "6ba07b8cd864c5ee25f6bf2657e8ae546194c5164e79f09d1a16cee9ddce6981"
+    },
+    {
+      "problem_id": "arxiv-1801.07200",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-1801.07200.statement.lean",
+      "bytes": 2112,
+      "lines": 49,
+      "sha256": "2c727e63d84f635c39e6c522c76f0e650f918c23348d0e497fd16c0581a2f954"
+    },
+    {
+      "problem_id": "arxiv-1801.07200",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-1801.07200.proof.lean",
+      "bytes": 808,
+      "lines": 25,
+      "sha256": "f96537ae0fd1d9809aa0f0c551e3b333b0df1423b5fb47ab7cdffd473a9cf0ae"
+    },
+    {
+      "problem_id": "arxiv-2509.03045",
+      "kind": "statement",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2509.03045.statement.lean",
+      "bytes": 1215,
+      "lines": 31,
+      "sha256": "ce57638c67c965659f6dd8f2410e9dcb2b75b9e8bc957ce1dad9b1f2badd2a24"
+    },
+    {
+      "problem_id": "arxiv-2509.03045",
+      "kind": "proof",
+      "file": "data/lts_2026_12_07_snapshot/fixtures/arxiv-2509.03045.proof.lean",
+      "bytes": 570,
+      "lines": 16,
+      "sha256": "433625e200e6e27bd507a45d5fb5951fd6d9b0b140dfced39f3fd777535272cc"
+    }
+  ]
+}

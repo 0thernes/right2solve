@@ -1,0 +1,10 @@
+---
+description: Build Standard v1.2.0 & Playbook v1.3 canonical rules for lts-epistemic-collapse-frontier
+globs: "**/*"
+alwaysApply: true
+---
+Follow `AGENTS.md` strictly:
+- Build Standard v1.2.0 Hard Rules R1-R8 (commit straight to main, no hooks, no Dependabot/Renovate/PR-templates/Copilot-instructions, strictly informational CI, zero fabricated metrics, exact 10-class Rule R7 classification).
+- Author / Copyright: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID 0009-0006-8168-9648). Never assert "0thernes LLC".
+- Lean 4.35.0 invariant: zero Mathlib, zero `Classical.choice`, zero `sorry` in all non-Challenge modules, verified across all 6 local kernels.
+- PowerShell bracket-safety: always use `-LiteralPath` on bracketed `Z:\[Vibe Coded (AI)]\...` paths.

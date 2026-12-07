@@ -1,0 +1,101 @@
+{
+  "snapshot_utc": "2026-12-07T12:33:12Z",
+  "upstream_repo": "github.com/lefttosolve2/open-math-agents",
+  "pinned_commit": "f3d9fe87a52ced8cdea062c2e1f9ffda7214fc4b",
+  "live_api_solved_status": 200,
+  "live_api_solved_rows": 48940,
+  "live_api_solved_points": 1379079,
+  "live_non_open_points": 1239113,
+  "live_non_open_pct": 89.85,
+  "by_outcome_rows": {
+    "open": 3093,
+    "pending": 16327,
+    "misstated": 1927,
+    "known": 8350,
+    "warmup": 82,
+    "step": 19161
+  },
+  "by_outcome_points": {
+    "open": 139966,
+    "pending": 751832,
+    "misstated": 93865,
+    "known": 303896,
+    "warmup": 193,
+    "step": 89327
+  },
+  "wave2_total_points": 442,
+  "wave2_targets": [
+    {
+      "problem_id": "itp-broadcast-channel",
+      "points": 143,
+      "polarity": "disproof",
+      "pr": "#219171",
+      "solver": "PhantasticUniverse",
+      "prior_source": "arXiv:2608.19869",
+      "prior_date": "2026-08-20",
+      "statement_file": "data/lts_2026_12_07_wave2_snapshot/itp-broadcast-channel.statement.lean",
+      "statement_sha256": "4a1be53e726dec00ba61e289ca3f56d65d78c05150c9c809e90a73fcc74b79af",
+      "open_issues_at_audit": 0
+    },
+    {
+      "problem_id": "arxiv-2605.21769",
+      "points": 60,
+      "polarity": "proof",
+      "pr": "#202733",
+      "solver": "DanielZagaynov",
+      "prior_source": "arXiv:2605.21769",
+      "prior_date": "2026-05-20",
+      "statement_file": "data/lts_2026_12_07_wave2_snapshot/arxiv-2605.21769.statement.lean",
+      "statement_sha256": "dc19da46b558ab944878806427d428c85332f9f82febb0daeeb930eda835a46b",
+      "open_issues_at_audit": 0
+    },
+    {
+      "problem_id": "arxiv-2502.07031",
+      "points": 60,
+      "polarity": "proof",
+      "pr": "#208030",
+      "solver": "faddat",
+      "prior_source": "arXiv:2502.07031",
+      "prior_date": "2025-02-10",
+      "statement_file": "data/lts_2026_12_07_wave2_snapshot/arxiv-2502.07031.statement.lean",
+      "statement_sha256": "f9667d7fafed446c806e193c9a2a3b84abc9a6068d22c5a2c19bedd45bfabc6f",
+      "open_issues_at_audit": 0
+    },
+    {
+      "problem_id": "arxiv-2610.31655",
+      "points": 60,
+      "polarity": "proof",
+      "pr": "#201452",
+      "solver": "DanielZagaynov",
+      "prior_source": "arXiv:2610.31655",
+      "prior_date": "2026-10-22",
+      "statement_file": "data/lts_2026_12_07_wave2_snapshot/arxiv-2610.31655.statement.lean",
+      "statement_sha256": "6d53b9a38aebf4427eb4f6ceda4c6f388cdc40a5ddc09c0a6dcb5cec790c17f6",
+      "open_issues_at_audit": 0
+    },
+    {
+      "problem_id": "arxiv-2610.39284",
+      "points": 60,
+      "polarity": "proof",
+      "pr": "#203819",
+      "solver": "kaceymon",
+      "prior_source": "arXiv:2610.39284",
+      "prior_date": "2026-10-29",
+      "statement_file": "data/lts_2026_12_07_wave2_snapshot/arxiv-2610.39284.statement.lean",
+      "statement_sha256": "f185d4cb098dbfd362f1ffa42dae045e7dd368064823266a6a66df0bc4d7406a",
+      "open_issues_at_audit": 0
+    },
+    {
+      "problem_id": "arxiv-2411.07564",
+      "points": 59,
+      "polarity": "proof",
+      "pr": "#217568",
+      "solver": "kent234535",
+      "prior_source": "arXiv:2411.07564",
+      "prior_date": "2024-11-12",
+      "statement_file": "data/lts_2026_12_07_wave2_snapshot/arxiv-2411.07564.statement.lean",
+      "statement_sha256": "35cfad7c1fea2d6f64565b8505c12c3f993b1bbd409912271acebc61f2dd8c87",
+      "open_issues_at_audit": 0
+    }
+  ]
+}

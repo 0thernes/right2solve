@@ -1,0 +1,10 @@
+--- a/statements/arxiv-2609.27384.lean
++++ b/statements/arxiv-2609.27384.lean
+@@ -73,6 +73,6 @@
+     ((∀ F G, prior M F → prior M G → regular c K e F → regular c K e G →
+         F.bind K = G.bind K → scale (F.restrict (Icc 0 c.τ)) = scale (G.restrict (Icc 0 c.τ)) ∧
+           F (Icc 0 c.τ) = G (Icc 0 c.τ)) ↔
+-     ∀ F G, prior M F → prior M G → F.bind K = G.bind K → F = G) := by sorry
++     ∀ F G, prior M F → prior M G → regular c K e F → regular c K e G → F.bind K = G.bind K → F = G) := by sorry
+ 
+ end OMA.S_arxiv_2609_27384

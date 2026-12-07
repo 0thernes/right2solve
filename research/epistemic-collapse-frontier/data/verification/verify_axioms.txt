@@ -1,0 +1,38 @@
+'LtsEpistemic.Link1.lts_asymmetry_loophole_refutation' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link1.triangular_edge_global_identifiability' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link1.regular_interior_nonidentifiability_sharp' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link2.cl_prop_irrelevance_erases_method' depends on axioms: [propext]
+'LtsEpistemic.Link2.cl_dim_zero_iff_trivial' depends on axioms: [propext]
+'LtsEpistemic.Link2.cl_dim_field_exact_zero' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link2.cl_poly_down_universal' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link2.cl_poly_field_dim_lt_two_constructive' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link2.cl_poly_field_exact_dim_one' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link2.f5_poly_exact_dim_one' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link3.komlos_dim1_exact_upper' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link3.komlos_dim1_tight' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link3.haarCol_normSq_exact' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link3.haarCol_orthogonal' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link3.kunisky_haar_discrepancy_all_depths' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link3.kunisky_beats_two_at_depth_four' does not depend on any axioms
+'LtsEpistemic.Link3.kunisky_exceeds_232_over_100_at_depth_eight' does not depend on any axioms
+'LtsEpistemic.Link4.hypergeom_step_diff_exact' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link4.absL_strict_increase_before_peak' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link4.absL_strict_decrease_after_peak' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link4.lem_conv2_universal_refutation' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link4.lem_conv2_repaired_unique_global_peak' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link4.lem_conv2_concrete_n1_i4_exact' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link5.lts_review_vote_single_objector_veto' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link5.lts_60_day_gate_and_trusted_bypass' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link5.lts_ledger_42934_exact_conservation' does not depend on any axioms
+'LtsEpistemic.Link5.repaired_governance_soundness' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.Link5.lexer_char_literal_desync_703e2bea' depends on axioms: [propext]
+'LtsEpistemic.Palomar.epistemic_collapse_master_theorem' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.NonVacuity.nonvac_link1_upper_triangular' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.NonVacuity.nonvac_link2_f5_polynomial_ring' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.NonVacuity.nonvac_link3_depth2_kunisky' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.NonVacuity.nonvac_link4_admissible_pairs' does not depend on any axioms
+'LtsEpistemic.NonVacuity.nonvac_link5_escrow_mass' does not depend on any axioms
+'LtsEpistemic.AdversarialTests.adv_link1_dirac_collision' depends on axioms: [propext, Quot.sound]
+'LtsEpistemic.AdversarialTests.adv_link2_trivial_ring_dim_lt_zero' depends on axioms: [propext]
+'LtsEpistemic.AdversarialTests.adv_link4_multi_counterexamples' does not depend on any axioms
+'LtsEpistemic.AdversarialTests.adv_link5_veto_vs_supermajority' does not depend on any axioms

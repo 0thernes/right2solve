@@ -1,0 +1,36 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Epistemic Collapse in Automated Mathematical Leaderboards: A Five-Link Zero-Mathlib, Zero-Choice Formal Errata, Refutation, and Constructive Resolution Suite",
+  "version": "1.0.0",
+  "datePublished": "2026-12-07",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": {
+    "@type": "Person",
+    "name": "Alexander Stephen Donahue",
+    "identifier": "https://orcid.org/0009-0006-8168-9648",
+    "email": "0_0@0thernes.art",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Independent Researcher, Spokane, WA, USA"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Right2Solve Independent Formal Audit Program",
+    "url": "https://Right2Solve.com"
+  },
+  "keywords": [
+    "Lean 4.35.0",
+    "Zero-Mathlib",
+    "Zero-Classical.choice",
+    "Coquand-Lombardi Dimension",
+    "Komlos Constant",
+    "Kunisky Haar Tree",
+    "arXiv:2207.09757",
+    "Left to Solve Audit"
+  ],
+  "abstract": "Commit-pinned forensic audit of Left to Solve (703e2bea, 2026-12-07) paired with a five-link zero-Mathlib, zero-Classical.choice Lean 4.35.0 suite verified independently across six Lean kernels and nine classical polyglot/quantum differential stacks (unanimous FNV-1a64 898c7cd80bcb3456). Not peer reviewed."
+}

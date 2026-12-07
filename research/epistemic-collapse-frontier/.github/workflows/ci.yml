@@ -1,0 +1,69 @@
+# Strictly informational CI workflow (Build Standard v1.2.0 Hard Rules R1-R3: non-blocking, zero push friction).
+name: Informational Verification & Release Checksums
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  verify-matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Python test & lint tools
+        run: pip install pytest hypothesis jsonschema pyyaml ruff
+      - name: Report-only Python static analysis (ruff)
+        continue-on-error: true
+        run: ruff check scripts tests examples
+      - name: Run Python falsifiable, property-based, patch, fixture, and schema tests
+        run: pytest -q
+      - name: Run README/Axiom/Oracle/Paper sync gate
+        run: python scripts/check_readme_axioms.py
+      - name: Verify Build Standard v1.2.0 audit (Ubuntu)
+        if: runner.os == 'Linux'
+        run: bash scripts/audit-repo.sh
+      - name: Verify Build Standard v1.2.0 audit (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/Audit-Repo.ps1
+
+  security-and-checksums:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Report-only secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify SHA256SUMS manifest integrity
+        run: |
+          cp CHECKSUMS.sha256 SHA256SUMS
+          sha256sum -c SHA256SUMS
+          sha256sum -c data/MANIFEST.sha256
+      - name: Attest build provenance for tagged releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/Donahue_2026_lts_epistemic_collapse_frontier.pdf
+            dist/arxiv_submission.tar.gz
+            CHECKSUMS.sha256

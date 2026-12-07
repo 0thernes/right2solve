@@ -1,0 +1,164 @@
+{
+  "schema_version": "right2solve-errata-feed/v1.0",
+  "generated_utc": "2026-12-07T09:50:00Z",
+  "source_repo": "lts-epistemic-collapse-frontier",
+  "author": {
+    "name": "Alexander Stephen Donahue",
+    "affiliation": "Independent Researcher, Spokane, WA, USA",
+    "orcid": "0009-0006-8168-9648",
+    "program": "Right2Solve (Right2Solve.com)"
+  },
+  "upstream_pin": {
+    "repository": "https://github.com/lefttosolve2/open-math-agents",
+    "commit_sha": "703e2bea58a9db0719815619f7453cbea350677a",
+    "wiki_commit_sha": "5886597c3ec493562a608525c26f00d906f75936",
+    "snapshot_utc": "2026-12-07T08:22:34Z"
+  },
+  "verification_summary": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "independent_kernels_passed": 6,
+    "theorems_audited": 38,
+    "classical_choice_count": 0,
+    "sorry_ax_count": 0,
+    "live_negative_tamper_gates_rejected": 3,
+    "polyglot_quantum_stacks_passed": 9,
+    "shared_fnv1a64_consensus_digest": "898c7cd80bcb3456"
+  },
+  "errata_entries": [
+    {
+      "erratum_id": "ERR-01",
+      "problem_id": "arxiv-2609.27384",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/61017",
+      "handle": "marcusbuffett",
+      "points_at_risk": 89,
+      "current_status": "pending",
+      "recommended_status": "misstated",
+      "disproof_taxonomy": "Countermodel / Regularity-Asymmetry Loophole",
+      "publishing_severity": "Expression of Concern / Statement Repair",
+      "rule_r7_class": "bug",
+      "lean_module": "lean/LtsEpistemic/Link1_IdentifiabilityObstruction.lean",
+      "headline_theorems": [
+        "lts_asymmetry_loophole_refutation",
+        "triangular_edge_global_identifiability",
+        "regular_interior_nonidentifiability_sharp"
+      ],
+      "patch_file": "outreach/patches/02_arxiv_2609_27384_regularity.patch",
+      "review_report": "outreach/github_review_reports/01_review_arxiv_2609_27384.md"
+    },
+    {
+      "erratum_id": "ERR-02",
+      "problem_id": "mo-172350",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/143982",
+      "handle": "xor2k",
+      "points_at_risk": 78,
+      "current_status": "pending",
+      "recommended_status": "misstated",
+      "disproof_taxonomy": "Barrier / Proof-Irrelevance Method Erasure",
+      "publishing_severity": "Expression of Concern / Methodology Bypass",
+      "rule_r7_class": "hole",
+      "lean_module": "lean/LtsEpistemic/Link2_CoquandLombardiPrimeFree.lean",
+      "headline_theorems": [
+        "cl_prop_irrelevance_erases_method",
+        "cl_poly_down_universal",
+        "cl_poly_field_dim_lt_two_constructive",
+        "cl_poly_field_exact_dim_one"
+      ],
+      "review_report": "outreach/github_review_reports/02_review_mo_172350.md"
+    },
+    {
+      "erratum_id": "ERR-03",
+      "problem_id": "aist-optimal-komlos-constant",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/164374",
+      "handle": "LocalSymmetry",
+      "points_at_risk": 98,
+      "current_status": "pending",
+      "recommended_status": "known",
+      "disproof_taxonomy": "Goalpost Substitution / Discrepancy Bound",
+      "publishing_severity": "Addendum / Scope Reclassification",
+      "rule_r7_class": "gap",
+      "lean_module": "lean/LtsEpistemic/Link3_KomlosDiscrepancy.lean",
+      "headline_theorems": [
+        "komlos_dim1_exact_upper",
+        "komlos_dim1_tight",
+        "haarCol_normSq_exact",
+        "haarCol_orthogonal",
+        "kunisky_haar_discrepancy_all_depths"
+      ],
+      "review_report": "outreach/github_review_reports/03_review_aist_komlos.md"
+    },
+    {
+      "erratum_id": "ERR-04",
+      "problem_id": "arxiv-2207.09757",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/207018",
+      "handle": "kent234535",
+      "points_at_risk": 57,
+      "current_status": "pending",
+      "recommended_status": "confirmed_literature_corrigendum",
+      "disproof_taxonomy": "Universal Counterexample + Complete Repaired Unimodality Theorem",
+      "publishing_severity": "Corrigendum (Author Off-by-One Peak Index)",
+      "rule_r7_class": "error",
+      "lean_module": "lean/LtsEpistemic/Link4_HypergeometricPeakErratum.lean",
+      "headline_theorems": [
+        "hypergeom_step_diff_exact",
+        "lem_conv2_universal_refutation",
+        "lem_conv2_repaired_unique_global_peak",
+        "lem_conv2_concrete_n1_i4_exact"
+      ],
+      "author_letter": "outreach/author_letters/01_vazquez_arxiv_2207_09757.md",
+      "review_report": "outreach/github_review_reports/04_review_arxiv_2207_09757.md"
+    },
+    {
+      "erratum_id": "ERR-05",
+      "problem_id": "tools/review_vote.py",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/blob/703e2bea58a9db0719815619f7453cbea350677a/tools/review_vote.py",
+      "handle": "platform-governance",
+      "points_at_risk": 93859,
+      "current_status": "live_703e2bea",
+      "recommended_status": "patch_required",
+      "disproof_taxonomy": "No-Go / Single-Objector Veto Obstruction",
+      "publishing_severity": "Hotfix / Governance Patch",
+      "rule_r7_class": "problem",
+      "lean_module": "lean/LtsEpistemic/Link5_GovernanceObstruction.lean",
+      "headline_theorems": [
+        "lts_review_vote_single_objector_veto",
+        "lts_60_day_gate_and_trusted_bypass",
+        "repaired_governance_soundness"
+      ],
+      "patch_file": "outreach/patches/03_review_vote_supermajority.patch"
+    },
+    {
+      "erratum_id": "ERR-06",
+      "problem_id": "pending-arxiv-known-lemma-queue",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/tree/703e2bea58a9db0719815619f7453cbea350677a",
+      "handle": "multi-account-1018-proofs",
+      "points_at_risk": 61227,
+      "current_status": "pending",
+      "recommended_status": "known",
+      "disproof_taxonomy": "Empirical Falsification / Queue Divergence",
+      "publishing_severity": "Systemic Audit / Escrow Reclassification",
+      "rule_r7_class": "concern",
+      "lean_module": "lean/LtsEpistemic/Link5_GovernanceObstruction.lean",
+      "headline_theorems": [
+        "lts_ledger_42934_exact_conservation"
+      ],
+      "review_report": "outreach/github_review_reports/07_review_arxiv_known_lemma_batch.md"
+    },
+    {
+      "erratum_id": "ERR-07",
+      "problem_id": "tools/lint.py",
+      "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/blob/703e2bea58a9db0719815619f7453cbea350677a/tools/lint.py",
+      "handle": "platform-checker",
+      "points_at_risk": 0,
+      "current_status": "live_703e2bea",
+      "recommended_status": "patch_required",
+      "disproof_taxonomy": "Counterexample / Lexer DFA State Desynchronization",
+      "publishing_severity": "Hotfix / Checker Soundness Patch",
+      "rule_r7_class": "bug",
+      "lean_module": "lean/LtsEpistemic/Link5_GovernanceObstruction.lean",
+      "headline_theorems": [
+        "lexer_char_literal_desync_703e2bea"
+      ],
+      "patch_file": "outreach/patches/01_lint_char_literal.patch"
+    }
+  ]
+}

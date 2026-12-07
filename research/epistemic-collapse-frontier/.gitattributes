@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.pdf binary
+*.png binary
+*.wasm binary
+*.tar.gz binary
+*.tsr binary
+CHECKSUMS.sha256 text eol=lf

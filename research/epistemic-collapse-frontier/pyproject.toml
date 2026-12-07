@@ -1,0 +1,24 @@
+[project]
+name = "lts-epistemic-collapse-frontier"
+version = "1.0.0"
+description = "Five-link zero-Mathlib, zero-Classical.choice Lean 4.35.0 formal errata, refutation, and constructive resolution suite auditing Left to Solve (703e2bea, 2026-12-07)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [
+  { name = "Alexander Stephen Donahue", email = "0_0@0thernes.art" },
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "jsonschema>=4.20",
+  "pyyaml>=6.0",
+  "matplotlib>=3.9",
+  "numpy>=2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

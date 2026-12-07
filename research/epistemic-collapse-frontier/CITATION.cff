@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this formalization, audit dataset, or manuscript, please cite it as below."
+type: software
+title: "Epistemic Collapse in Automated Mathematical Leaderboards: A Five-Link Zero-Mathlib, Zero-Choice Formal Errata, Refutation, and Constructive Resolution Suite"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/Right2Solve"
+url: "https://Right2Solve.com"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+keywords:
+  - Lean 4
+  - formal verification
+  - Coquand-Lombardi Krull dimension
+  - Komlos constant
+  - Kunisky Haar tree
+  - arXiv:2207.09757
+  - Left to Solve
+  - Right2Solve
+  - formal errata
+  - constructive algebra
+abstract: >-
+  A commit-pinned forensic errata audit of Left to Solve (703e2bea, 2026-12-07) paired
+  with a five-link zero-Mathlib, zero-Classical.choice Lean 4.35.0 formalization
+  (38 audited theorems across 6 independent Lean kernels + 3 live negative tamper gates),
+  9 classical polyglot and quantum-simulator differential stacks (unanimous FNV-1a64
+  898c7cd80bcb3456), constructive upstream patches, and an AMS-LaTeX monograph.

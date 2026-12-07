@@ -1,0 +1,351 @@
+{
+  "project": "lts-epistemic-collapse-frontier",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "1_lean4_lake_build_wfail": {
+      "rc": 0,
+      "ok": true,
+      "elapsed_s": 13.82
+    },
+    "2_leanchecker_fresh": {
+      "rc": 0,
+      "ok": true,
+      "target": "AllTargets",
+      "elapsed_s": 117.72,
+      "stderr": ""
+    },
+    "3_leanchecker_paranoid_fresh": {
+      "rc": 0,
+      "ok": true,
+      "target": "AllTargets",
+      "elapsed_s": 228.38,
+      "stderr": ""
+    },
+    "4_con_leche_verified": {
+      "rc": 0,
+      "ok": true,
+      "elapsed_s": 26.77,
+      "stdout": "con-leche: accepted 59111 declarations (--verified)"
+    },
+    "5_con_ron_verified": {
+      "rc": 0,
+      "ok": true,
+      "elapsed_s": 28.48,
+      "stdout": "con-ron: accepted 59111 declarations (--verified)"
+    },
+    "6_nanoda_bin": {
+      "rc": 0,
+      "ok": true,
+      "elapsed_s": 168.0,
+      "stdout": "Checked 60584 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    }
+  },
+  "static_hygiene": {
+    "checked_files": [
+      "AdversarialTests.lean",
+      "AllTargets.lean",
+      "LtsEpistemic/Link1_IdentifiabilityObstruction.lean",
+      "LtsEpistemic/Link2_CoquandLombardiPrimeFree.lean",
+      "LtsEpistemic/Link3_KomlosDiscrepancy.lean",
+      "LtsEpistemic/Link4_HypergeometricPeakErratum.lean",
+      "LtsEpistemic/Link5_GovernanceObstruction.lean",
+      "LtsEpistemic/RatExact.lean",
+      "LtsEpistemic.lean",
+      "NonVacuity.lean",
+      "PalomarSolution.lean",
+      "Solution.lean",
+      "VerifyAxioms.lean"
+    ],
+    "excluded_challenge_specs": [
+      "Challenge.lean",
+      "PalomarChallenge.lean"
+    ],
+    "violations": [],
+    "ok": true
+  },
+  "signature_parity": {
+    "challenge_theorems_matched": 11,
+    "palomar_theorems_matched": 1,
+    "ok": true
+  },
+  "axiom_audit": {
+    "theorems_audited": 38,
+    "allowed_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "classical_choice_count": 0,
+    "sorry_ax_count": 0,
+    "zero_axiom_count": 7,
+    "records": [
+      {
+        "theorem": "LtsEpistemic.Link1.lts_asymmetry_loophole_refutation",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link1.triangular_edge_global_identifiability",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link1.regular_interior_nonidentifiability_sharp",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link2.cl_prop_irrelevance_erases_method",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link2.cl_dim_zero_iff_trivial",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link2.cl_dim_field_exact_zero",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link2.cl_poly_down_universal",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link2.cl_poly_field_dim_lt_two_constructive",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link2.cl_poly_field_exact_dim_one",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link2.f5_poly_exact_dim_one",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link3.komlos_dim1_exact_upper",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link3.komlos_dim1_tight",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link3.haarCol_normSq_exact",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link3.haarCol_orthogonal",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link3.kunisky_haar_discrepancy_all_depths",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link3.kunisky_beats_two_at_depth_four",
+        "axioms": []
+      },
+      {
+        "theorem": "LtsEpistemic.Link3.kunisky_exceeds_232_over_100_at_depth_eight",
+        "axioms": []
+      },
+      {
+        "theorem": "LtsEpistemic.Link4.hypergeom_step_diff_exact",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link4.absL_strict_increase_before_peak",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link4.absL_strict_decrease_after_peak",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link4.lem_conv2_universal_refutation",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link4.lem_conv2_repaired_unique_global_peak",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link4.lem_conv2_concrete_n1_i4_exact",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link5.lts_review_vote_single_objector_veto",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link5.lts_60_day_gate_and_trusted_bypass",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link5.lts_ledger_42934_exact_conservation",
+        "axioms": []
+      },
+      {
+        "theorem": "LtsEpistemic.Link5.repaired_governance_soundness",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Link5.lexer_char_literal_desync_703e2bea",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.Palomar.epistemic_collapse_master_theorem",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.NonVacuity.nonvac_link1_upper_triangular",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.NonVacuity.nonvac_link2_f5_polynomial_ring",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.NonVacuity.nonvac_link3_depth2_kunisky",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.NonVacuity.nonvac_link4_admissible_pairs",
+        "axioms": []
+      },
+      {
+        "theorem": "LtsEpistemic.NonVacuity.nonvac_link5_escrow_mass",
+        "axioms": []
+      },
+      {
+        "theorem": "LtsEpistemic.AdversarialTests.adv_link1_dirac_collision",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.AdversarialTests.adv_link2_trivial_ring_dim_lt_zero",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "LtsEpistemic.AdversarialTests.adv_link4_multi_counterexamples",
+        "axioms": []
+      },
+      {
+        "theorem": "LtsEpistemic.AdversarialTests.adv_link5_veto_vs_supermajority",
+        "axioms": []
+      }
+    ],
+    "ok": true
+  },
+  "leanexport_bytes": 353894062,
+  "leanexport_elapsed_s": 39.52,
+  "negative_tamper_gates": {
+    "all_rejected": true,
+    "cases": [
+      {
+        "name": "tamper_1_false_lem_conv2_peak",
+        "exit_code": 1,
+        "rejected_by_kernel": true,
+        "diagnostic_head": "E:\\Temp\\tmpbbvau6q2.lean:2:61: error: Tactic `decide` proved that the proposition"
+      },
+      {
+        "name": "tamper_2_false_komlos_depth4_bound",
+        "exit_code": 1,
+        "rejected_by_kernel": true,
+        "diagnostic_head": "E:\\Temp\\tmpy_y4jgsd.lean:3:110: error: Tactic `decide` proved that the proposition"
+      },
+      {
+        "name": "tamper_3_false_review_vote_veto_bypass",
+        "exit_code": 1,
+        "rejected_by_kernel": true,
+        "diagnostic_head": "E:\\Temp\\tmpk4bwe56_.lean:2:108: error: Tactic `decide` proved that the proposition"
+      }
+    ]
+  },
+  "all_six_kernels_passed": true
+}

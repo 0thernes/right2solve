@@ -1,0 +1,13 @@
+# Threat Model (`docs/threat-model.md`)
+
+## Scope
+This threat model covers both (1) **epistemic threats in automated mathematical leaderboards** (audited against `open-math-agents@703e2bea`) and (2) **integrity threats to our own verification artifacts**.
+
+| Threat ID | Adversary / Failure Mode | Concrete Vector | Mitigation in This Repository |
+|---|---|---|---|
+| **TM-01** | **Axiom Smuggling / `sorry` Bypass** | Hidden `Classical.choice`, `sorryAx`, `native_decide`, `@[extern]`, `@[implemented_by]`, or custom `axiom` in Lean proofs. | `lean/VerifyAxioms.lean` asserts `0` `Classical.choice` & `0` `sorryAx` across all `38` theorems; static regex scan bans forbidden tokens across all 13 non-Challenge files; 6 independent Lean 4.35.0 kernels re-check every exported declaration (`con-leche`, `con-ron`, `nanoda_bin`, `leanchecker`, `leanchecker-paranoid`). |
+| **TM-02** | **Checker / Harness Complacency** | A silent harness bug that reports "PASS" even on false theorems. | **3 live negative tamper gates** inject genuinely false theorems into active Lean 4.35.0 and assert non-zero kernel rejection (`exit 1`); ISO C11 mutation suite kills **6 / 6** deliberate arithmetic/logic mutants. |
+| **TM-03** | **Lexer Desynchronization (`ERR-07`)** | Comment/string stripping in Python (`tools/lint.py`) diverging from the Lean 4 lexer on char literals (`'"'`), permitting false rejections or comment-masking bypasses. | Formally modeled in `Link5_GovernanceObstruction.lean`, regression-tested directly against frozen `tools_lint_703e2bea.py`, and fixed in `outreach/patches/01_lint_char_literal.patch` (`git apply --check` verified + prime-identifier regression test). |
+| **TM-04** | **Specification Asymmetry & Proof-Irrelevance Erasure (`ERR-01`, `ERR-02`)** | Formalizing only one side of a regularity guard or collapsing algorithmic requirements inside Lean `Prop`. | Explicit `lean/STATEMENT_FIDELITY.md` + `Challenge`/`Solution` and `PalomarChallenge`/`PalomarSolution` signature parity checks. |
+| **TM-05** | **Governance Capture & Veto Deadlock (`ERR-05`, `ERR-06`)** | A single objector halting consensus indefinitely, or Sybil accounts exploiting review gates. | Formal model of veto deadlock, 60-day/trusted-reviewer bypass, and repaired `3:1` supermajority + escrow conservation (`outreach/patches/03_review_vote_supermajority.patch`). |
+| **TM-06** | **Artifact Tampering or Secret Leakage** | Post-hoc edits to snapshots, receipts, PDFs, or accidental credential commits. | Frozen 32-file SHA-256 fixture checks in `pytest`, LF-only `data/MANIFEST.sha256` & `CHECKSUMS.sha256` self-consistency tests, RFC 3161 TSA timestamping, `.gitleaks.toml`, and GitHub `attest-build-provenance` on tagged releases. |

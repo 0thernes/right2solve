@@ -1,0 +1,209 @@
+{
+  "project": "lts-epistemic-collapse-frontier",
+  "epistemic_boundary": "All polyglot/quantum engines are classical computational differential checks strictly OUTSIDE the Lean 4.35.0 kernel trust base.",
+  "engines": {
+    "1_safe_rust": {
+      "pass": true,
+      "test_rc": 0,
+      "run_rc": 0,
+      "elapsed_s": 8.644,
+      "parsed": {
+        "engine": "safe_rust",
+        "fails": 0,
+        "link2_f5_pairs": 15376,
+        "link3_haar4_signings": 65536,
+        "link4_pairs": 6519,
+        "link4_triples": 777319,
+        "link5_lexer_fuzz": 100000,
+        "consensus_digest": "898c7cd80bcb3456",
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "2_zig": {
+      "pass": true,
+      "test_rc": 0,
+      "run_rc": 0,
+      "elapsed_s": 0.924,
+      "parsed": {
+        "engine": "zig",
+        "fails": 0,
+        "link2_f5_pairs": 15376,
+        "link3_haar4_signings": 65536,
+        "link4_pairs": 6519,
+        "link4_triples": 777319,
+        "link5_lexer_fuzz": 100000,
+        "consensus_digest": "898c7cd80bcb3456",
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "3_iso_c11_ubsan_mutation": {
+      "pass": true,
+      "ubsan_pass": true,
+      "mutation_suite": {
+        "engine": "c11_mutation_suite",
+        "mutants_total": 6,
+        "mutants_killed": 6,
+        "all_killed": true,
+        "cases": [
+          {
+            "mutant": "M1_link1_rank_count",
+            "killed": true,
+            "reason": "exit_1"
+          },
+          {
+            "mutant": "M2_link2_wrong_sign_a0",
+            "killed": true,
+            "reason": "exit_1"
+          },
+          {
+            "mutant": "M3_link3_wrong_target_zsqrt2",
+            "killed": true,
+            "reason": "exit_1"
+          },
+          {
+            "mutant": "M4_link4_off_by_one_peak",
+            "killed": true,
+            "reason": "exit_1"
+          },
+          {
+            "mutant": "M5_link5_disable_char_mode",
+            "killed": true,
+            "reason": "exit_1"
+          },
+          {
+            "mutant": "M6_link5_ledger_corrupt",
+            "killed": true,
+            "reason": "exit_1"
+          }
+        ]
+      },
+      "elapsed_s": 10.843,
+      "parsed": {
+        "engine": "iso_c11",
+        "fails": 0,
+        "link2_f5_pairs": 15376,
+        "link3_haar4_signings": 65536,
+        "link4_pairs": 6519,
+        "link4_triples": 777319,
+        "link5_lexer_fuzz": 100000,
+        "consensus_digest": "898c7cd80bcb3456",
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "4_cpp20_constexpr": {
+      "pass": true,
+      "elapsed_s": 0.548,
+      "parsed": {
+        "engine": "cpp20_constexpr",
+        "static_asserts_passed": 4,
+        "fails": 0,
+        "link2_f5_pairs": 15376,
+        "link3_haar4_signings": 65536,
+        "link4_pairs": 6519,
+        "link4_triples": 777319,
+        "link5_lexer_fuzz": 100000,
+        "consensus_digest": "898c7cd80bcb3456",
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "5_x86_64_asm": {
+      "pass": true,
+      "elapsed_s": 0.468,
+      "parsed": {
+        "engine": "x86_64_asm",
+        "hypergeom_triples_checked": 658419,
+        "pell_units_checked": 21,
+        "pell_ok": true,
+        "lexer_mask": 9,
+        "lexer_ok": true,
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "6_eshkol_r7rs": {
+      "pass": true,
+      "details": {
+        "balanced": true,
+        "top_level_forms": 9,
+        "runtime_binary": null,
+        "runtime_executed": false,
+        "parsed": null,
+        "honest_note": "No prebuilt Eshkol/R7RS Scheme runtime binary on PATH; S-expression syntax & balance statically verified."
+      }
+    },
+    "7_moonlab_wasm": {
+      "pass": true,
+      "elapsed_s": 0.147,
+      "parsed": {
+        "engine": "moonlab_wasm",
+        "honest_disclosure": "Classical CPU WASM 4-qubit state-vector simulation (NO quantum hardware; outside Lean kernel trust base)",
+        "haar4_basis_dim": 16,
+        "orthogonal_pairs_checked": 120,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_err": 2.7755575615628914e-17,
+        "random_signings_checked": 1000,
+        "theoretical_kunisky_d4_bound": 2.0606601717798214,
+        "observed_min_discrepancy": 2.0606601717798214,
+        "link1_singular_collision_l1": 0,
+        "mixer_first5": [
+          "6a65e179b5c08b70",
+          "54807796ed58e298",
+          "84f7bfc851e8d6c4",
+          "e64681e0921d4ccf",
+          "cef2ca854e0e95ed"
+        ],
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "8_qgtl_c11": {
+      "pass": true,
+      "elapsed_s": 0.463,
+      "parsed": {
+        "engine": "qgtl_c11",
+        "haar4_orth_pairs": 120,
+        "max_fubini_study_err": 0.0,
+        "fs_asym_singular": 0.0,
+        "fs_asym_regular": 0.523599,
+        "fs_deg_regular": 0.0,
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "9_qrng_c11": {
+      "pass": true,
+      "bit_exact_moonlab_match": true,
+      "elapsed_s": 0.432,
+      "parsed": {
+        "engine": "qrng_c11",
+        "kat_passed": true,
+        "randomized_checks": 100000,
+        "fails": 0,
+        "first5": [
+          "6a65e179b5c08b70",
+          "54807796ed58e298",
+          "84f7bfc851e8d6c4",
+          "e64681e0921d4ccf",
+          "cef2ca854e0e95ed"
+        ],
+        "all_passed": true
+      },
+      "error": ""
+    }
+  },
+  "differential_consensus": {
+    "digests": {
+      "safe_rust": "898c7cd80bcb3456",
+      "zig": "898c7cd80bcb3456",
+      "iso_c11": "898c7cd80bcb3456",
+      "cpp20_constexpr": "898c7cd80bcb3456"
+    },
+    "unanimous_match": true,
+    "shared_fnv1a64_digest": "898c7cd80bcb3456"
+  },
+  "all_engines_passed": true
+}

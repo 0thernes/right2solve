@@ -1,0 +1,22 @@
+lts-epistemic-collapse-frontier (v1.0.0)
+Copyright 2026 Alexander Stephen Donahue
+
+Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
+ORCID: https://orcid.org/0009-0006-8168-9648
+Email: 0_0@0thernes.art
+Audit Program: Right2Solve (https://Right2Solve.com)
+Paper Title: "Epistemic Collapse in Automated Mathematical Leaderboards:
+              A Five-Link Zero-Mathlib, Zero-Choice Formal Errata, Refutation,
+              and Constructive Resolution Suite" (December 2026)
+
+This product includes software licensed under the Apache License, Version 2.0
+(see LICENSE). Pursuant to Section 4(d) of the Apache License 2.0, derivative
+distributions must retain this NOTICE file verbatim.
+
+Manuscripts, figures, outreach reports, datasets, and documentation are licensed
+under Creative Commons Attribution 4.0 International (CC-BY-4.0; see LICENSE-DOCS).
+
+Vendored third-party components (MIT License; see THIRD_PARTY_NOTICES.md):
+- tsotchke/moonlab v1.2.1 (prebuilt WASM state-vector simulator, MIT)
+- tsotchke/quantum_geometric_tensor_library (differential_geometry.c, MIT)
+- tsotchke/quantum_rng (deterministic classical 64-bit integer mixers, MIT)

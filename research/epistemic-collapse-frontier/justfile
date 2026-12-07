@@ -1,0 +1,44 @@
+# justfile — One-word reproducible entry points for lts-epistemic-collapse-frontier (Build Standard v1.2.0)
+
+set shell := ["pwsh", "-NoLogo", "-Command"]
+
+# Run all 6 independent Lean 4.35.0 kernels, VerifyAxioms.lean, Palomar parity, and 3 tamper gates
+lean:
+    python scripts/verify_lean_six_kernels.py
+
+# Build, test, and differentially cross-check all 9 polyglot & quantum stacks
+oracles:
+    python scripts/run_polyglot_stack.py
+
+# Regenerate all 4 high-DPI figures and social preview card
+figures:
+    uv run --no-project --with matplotlib --with numpy python scripts/generate_figures.py
+
+# Compile AMS-LaTeX monograph with Tectonic and clean-room verify arXiv tarball
+paper:
+    python scripts/build_paper.py
+
+# Run pytest falsifiable, Hypothesis property-based, patch apply, consensus, and schema test suites
+test:
+    uv run --no-project --with pytest --with hypothesis --with jsonschema --with pyyaml pytest -q
+
+# Report-only static analysis (ruff + cargo clippy)
+lint:
+    uv run --no-project --with ruff ruff check scripts tests examples || true
+    cargo clippy --manifest-path oracles/rust/Cargo.toml --all-targets || true
+
+# Run Build Standard v1.2.0 audit, repo.yaml schema check, and README axiom parity
+audit:
+    pwsh -NoProfile -File scripts/Audit-Repo.ps1
+    python scripts/check_readme_axioms.py
+
+# Refresh data/MANIFEST.sha256, LF-only CHECKSUMS.sha256, and RFC 3161 TSA receipt
+checksums:
+    python scripts/generate_checksums_and_tsa.py
+
+# Full clean-clone reproducible build & verification pipeline
+reproduce: lean oracles figures paper test audit checksums
+
+# Fast end-to-end verification pipeline (assumes receipts already built)
+all:
+    python scripts/verify_all.py

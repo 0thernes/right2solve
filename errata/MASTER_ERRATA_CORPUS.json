@@ -4,10 +4,13 @@
   "lts_handle": "0thernes",
   "lts_profile_url": "https://lefttosolve.com/a/0thernes",
   "canonical_repo": "https://github.com/0thernes/Right2Solve",
-  "snapshot_utc": "2026-12-07T12:19:19Z",
+  "snapshot_utc": "2026-12-07T12:48:00Z",
   "total_workspace_errata_repos": 15,
-  "unique_lts_target_ids_count": 38,
+  "unique_lts_target_ids_count": 45,
   "unique_lts_target_ids": {
+    "aist-optimal-komlos-constant": [
+      "lts-epistemic-collapse-frontier"
+    ],
     "arxiv-2202.11520": [
       "right2solve-adversarial-chain"
     ],
@@ -17,13 +20,28 @@
     "arxiv-2207.09757": [
       "lts-epistemic-collapse-frontier"
     ],
+    "arxiv-2411.07564": [
+      "lts-epistemic-collapse-frontier"
+    ],
+    "arxiv-2502.07031": [
+      "lts-epistemic-collapse-frontier"
+    ],
     "arxiv-2509.03544": [
       "lts-causality-errata-frontier"
     ],
     "arxiv-2603.18243": [
       "lts-forensic-errata-frontier"
     ],
+    "arxiv-2605.21769": [
+      "lts-epistemic-collapse-frontier"
+    ],
     "arxiv-2609.27384": [
+      "lts-epistemic-collapse-frontier"
+    ],
+    "arxiv-2610.31655": [
+      "lts-epistemic-collapse-frontier"
+    ],
+    "arxiv-2610.39284": [
       "lts-epistemic-collapse-frontier"
     ],
     "erdos-1011": [
@@ -31,6 +49,9 @@
     ],
     "erdos-558": [
       "lts-forensic-soundness-frontier"
+    ],
+    "itp-broadcast-channel": [
+      "lts-epistemic-collapse-frontier"
     ],
     "mo-107437": [
       "Right2Solve",
@@ -203,15 +224,22 @@
     },
     {
       "repo": "lts-epistemic-collapse-frontier",
-      "lean_files": 15,
-      "audited_theorems": 38,
+      "lean_files": 16,
+      "audited_theorems": 46,
       "zero_classical_choice": true,
       "frozen_pdfs": [
         "Donahue_2026_lts_epistemic_collapse_frontier.pdf"
       ],
       "target_ids": [
+        "aist-optimal-komlos-constant",
         "arxiv-2207.09757",
+        "arxiv-2411.07564",
+        "arxiv-2502.07031",
+        "arxiv-2605.21769",
         "arxiv-2609.27384",
+        "arxiv-2610.31655",
+        "arxiv-2610.39284",
+        "itp-broadcast-channel",
         "mo-172350"
       ]
     },

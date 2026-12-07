@@ -1,0 +1,28 @@
+name: Bug or Verification Discrepancy
+description: Report a reproducible bug, checksum mismatch, or kernel/oracle verification failure.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Exact reproduction command & observed output
+      description: Include OS, toolchain version (Lean/Rust/Zig/Python), and exact failing output.
+    validations:
+      required: true
+  - type: dropdown
+    id: r7_class
+    attributes:
+      label: Build Standard Rule R7 Finding Class
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true

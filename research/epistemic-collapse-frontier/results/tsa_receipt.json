@@ -1,0 +1,9 @@
+{
+  "tsa_obtained": true,
+  "provider": "DigiCert",
+  "url": "http://timestamp.digicert.com",
+  "tsr_file": "CHECKSUMS.sha256.tsr",
+  "tsr_bytes": 5996,
+  "checksums_sha256": "a9417b7846fbb414b23f5bf3927df622679efb72dacf8ec665b1bb588060b7c7",
+  "tsr_sha256": "017e95767617d1fdc80bf5047787a4c6ea8bbd7f92bc26b9f5ba7c496e97e7ad"
+}

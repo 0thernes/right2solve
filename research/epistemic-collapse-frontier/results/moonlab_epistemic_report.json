@@ -1,0 +1,20 @@
+{
+  "engine": "moonlab_wasm",
+  "honest_disclosure": "Classical CPU WASM 4-qubit state-vector simulation (NO quantum hardware; outside Lean kernel trust base)",
+  "haar4_basis_dim": 16,
+  "orthogonal_pairs_checked": 120,
+  "max_norm_err": 2.220446049250313e-16,
+  "max_orth_err": 2.7755575615628914e-17,
+  "random_signings_checked": 1000,
+  "theoretical_kunisky_d4_bound": 2.0606601717798214,
+  "observed_min_discrepancy": 2.0606601717798214,
+  "link1_singular_collision_l1": 0,
+  "mixer_first5": [
+    "6a65e179b5c08b70",
+    "54807796ed58e298",
+    "84f7bfc851e8d6c4",
+    "e64681e0921d4ccf",
+    "cef2ca854e0e95ed"
+  ],
+  "all_passed": true
+}

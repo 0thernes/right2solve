@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1"
+  ],
+  "id": "did:web:right2solve.com",
+  "alsoKnownAs": [
+    "https://orcid.org/0009-0006-8168-9648",
+    "https://github.com/0thernes",
+    "https://github.com/0thernes/Right2Solve",
+    "https://lefttosolve.com/a/0thernes",
+    "https://0thernes.art"
+  ],
+  "service": [
+    {
+      "id": "did:web:right2solve.com#orcid",
+      "type": "AcademicIdentity",
+      "serviceEndpoint": "https://orcid.org/0009-0006-8168-9648"
+    },
+    {
+      "id": "did:web:right2solve.com#research-program",
+      "type": "FormalErrataRepository",
+      "serviceEndpoint": "https://Right2Solve.com"
+    }
+  ]
+}

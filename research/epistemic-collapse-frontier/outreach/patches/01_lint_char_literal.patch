@@ -1,0 +1,24 @@
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -195,6 +195,21 @@
+             res.append(s[i:j + 1])
+             i = j + 1
+             continue
++        if depth == 0 and s[i] == "'" and (i == 0 or not (s[i - 1].isalnum() or s[i - 1] in "_'")):
++            if i + 2 < n and s[i + 1] != "\\" and s[i + 1] != "'" and s[i + 1] != "\n" and s[i + 2] == "'":
++                res.append(s[i:i + 3])
++                i += 3
++                continue
++            if i + 3 < n and s[i + 1] == "\\" and s[i + 3] == "'":
++                res.append(s[i:i + 4])
++                i += 4
++                continue
++            if i + 5 < n and s[i + 1] == "\\" and s[i + 2] in "xu":
++                end_c = s.find("'", i + 3)
++                if end_c > 0 and "\n" not in s[i:end_c]:
++                    res.append(s[i:end_c + 1])
++                    i = end_c + 1
++                    continue
+         if depth == 0 and s[i] == '"':
+             j = i + 1
+             while j < n and s[j] != '"':

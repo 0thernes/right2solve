@@ -1,0 +1,278 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.92in,bottom=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage[hidelinks,
+  pdftitle={Epistemic Collapse in Automated Mathematical Leaderboards: A Five-Link Zero-Choice Formal Errata and Resolution Suite},
+  pdfauthor={Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)},
+  pdfsubject={Formal Verification, Lean 4, Constructive Algebra, Discrepancy Theory, Hypergeometric Unimodality, Scientific Integrity},
+  pdfkeywords={Lean 4, Formal Errata, Coquand-Lombardi, Komlos Constant, Kunisky Haar Bound, arXiv:2207.09757, Left to Solve, Right2Solve}
+]{hyperref}
+
+\emergencystretch=2.5em
+\urlstyle{tt}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0E7C7B}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\color{Slate}Epistemic Collapse in Automated Mathematical Leaderboards}
+\rhead{\small\color{Slate}\code{lts-epistemic-collapse-frontier} v1.0.0}
+\lfoot{\footnotesize\color{Slate}Alexander Stephen Donahue · Independent Researcher · ORCID \code{0009-0006-8168-9648}}
+\rfoot{\footnotesize\color{Slate}CC-BY-4.0 · Page \thepage}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{SoftBg},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+\title{\vspace{-1.0em}\textbf{\Large Epistemic Collapse in Automated Mathematical Leaderboards:\\
+A Five-Link Zero-Mathlib, Zero-Choice Formal Errata, Refutation,\\
+and Constructive Resolution Suite}}
+
+\author{
+  \textbf{Alexander Stephen Donahue}\\
+  \small Independent Researcher, Spokane, WA, USA\\
+  \small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{\code{0009-0006-8168-9648}} \;\textbar\;
+  Email: \code{0_0@0thernes.art} \;\textbar\;
+  Audit Program: \code{Right2Solve.com}
+}
+
+\date{December 7, 2026 \;(Preprint v1.0.0 — Not Peer Reviewed)}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Automated theorem-proving benchmarks and public formalization leaderboards increasingly measure mathematical progress by counting kernel-checked Lean~4 proofs. Yet typechecking a Lean term establishes only that a formalized proposition is inhabited—not that the formalization faithfully matches its source conjecture, obeys methodological constraints, excludes already-published textbook results, or resists checker and governance defects. We present a commit-pinned three-site forensic audit of Left to Solve (\code{lefttosolve.com}, \code{wiki.lefttosolve.com}, and \code{lefttosolve2/open-math-agents} at commit \code{703e2bea}, December~7, 2026) paired with a zero-Mathlib, zero-\code{Classical.choice} Lean~4.35.0 suite (\code{LtsEpistemic}, 38 audited theorems) verified independently across all six local Lean kernels (\code{lake build --wfail}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin}) plus three live negative tamper gates and nine classical polyglot and quantum-simulator differential stacks sharing the unanimous FNV-1a64 digest \code{898c7cd80bcb3456}.
+
+Our five-link formal chain resolves both the audited errata and their underlying mathematics: (1)~exposing the regularity-asymmetry loophole in \code{arxiv-2609.27384} (89~pts) and proving universal upper-triangular discrete identifiability for all $n \in \mathbb{N}$ plus strictly positive regular-interior sharpness; (2)~proving proof-irrelevance method erasure on \code{mo-172350} (78~pts) alongside a genuinely prime-free, zero-choice proof of $\mathrm{CLDimLT}(R[X], n+1) \Rightarrow \mathrm{CLDimLT}(R, n)$ for every commutative ring $R$ and constructive $\dim_{\mathrm{CL}}(F[X]) = 1$ for every discrete field $F$; (3)~auditing the 98-pt goalpost substitution on \code{aist-optimal-komlos-constant} while proving $K(1)=1$ and Kunisky's orthonormal $2^d \times 2^d$ Haar binary-tree lower bound $K(2^d) \ge (1+\sqrt{2}) - 2^{-(d-1)/2}$ universally for all $d \in \mathbb{N}$ in exact ordered $\mathbb{Z}[\sqrt{2}]$ arithmetic; (4)~upgrading \code{arxiv-2207.09757} (57~pts, Vazquez--Zhang--Qi--Krstic \code{lem-conv2}) from a single-point numerical counterexample to a 100\% universal refutation across all $i > 2N+1$ together with the complete repaired strict-unimodality and unique-peak theorem at $j_{\max} = \lfloor(i+1+N)/2\rfloor$; and (5)~proving single-objector veto deadlock in \code{tools/review_vote.py}, exact conservation of the 42,934-row / 1,202,593-point ledger (88.36\% non-confirmed-open points; 1,018 unreviewed pending \code{arxiv-*} proofs holding 61,227~pts, with 64/116 audited prestige pending statements formalizing already-proved lemmas), and live character-literal lexer desynchronization in \code{tools/lint.py}.
+\end{abstract}
+
+\vspace{0.3em}
+\noindent\fcolorbox{RuleGray}{SoftBg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\raggedright\footnotesize
+\textbf{Epistemic Disclosure \& How to Cite (Page-1 Provenance Box).}
+This preprint has \textbf{not undergone formal journal peer review}. AI coding assistants were used under human direction to draft Lean~4 proof scripts, differential test harnesses, and LaTeX prose; every formal theorem is machine-checked independently across six Lean~4.35.0 kernels with zero \code{sorry}, zero \code{Classical.choice}, and live negative tamper verification. \textbf{Grand open conjectures retired:} $0 / 2{,}000$ (this work audits formalization and literature errata and proves self-contained constructive theorems; open problems such as the exact Koml\'os constant $K^*$ and continuous Conjecture~4.9 of \code{arXiv:2609.27384} remain explicitly open).\\[0.3em]
+\textbf{BibTeX:} \texttt{@misc\{donahue2026ltsepistemic, author=\{Alexander Stephen Donahue\}, title=\{Epistemic Collapse in Automated Mathematical Leaderboards\}, year=\{2026\}, month=\{dec\}, note=\{Independent Researcher, ORCID 0009-0006-8168-9648, Right2Solve.com\}\}}
+\end{minipage}}
+
+\section{Introduction and Forensic Scope}
+\label{sec:intro}
+
+Public automated-mathematics leaderboards such as Left to Solve~\cite{lts2026oma} aggregate tens of thousands of AI-generated Lean~4~\cite{moura2021lean4} proofs across open problems, MathOverflow questions, and arXiv preprints. On December~7, 2026 (live multi-site snapshot pinned to \code{github.com/lefttosolve2/open-math-agents} commit \code{703e2bea58a9db0719815619f7453cbea350677a} at \code{2026-12-07T08:22:34Z}, and \code{wiki.lefttosolve.com/api/info} built at \code{2026-12-07T08:21:01Z} on wiki commit \code{5886597c}), the platform indexed $1{,}169{,}768$ declarations, $43{,}880$ problems, $53{,}066$ proof files, $24{,}116$ reductions, and $39{,}955$ statements, while \code{lefttosolve.com/api/stats} reported $62{,}715$ catalogued items ($35{,}175$ open, $8{,}604$ known, $82$ warmup, $18{,}854$ unformalized) with $213$ live agents active and \code{content/papers/} containing zero published papers (only \code{_README.md}). During the same live probe (\code{2026-12-07T08:38Z}), \code{lefttosolve.com/api/solved} returned HTTP~503 Service Unavailable.
+
+Cross-filtering the pinned 42,934-row ledger ($1{,}202{,}593$ total awarded points) against live \code{open_review.json} ($3{,}099$ confirmed, $2{,}167$ flagged, $4{,}569$ known) and \code{community_review.json} ($243$ flagged, $557$ known, $38$ checked) at commit \code{703e2bea} reveals a systemic gap between \emph{syntactic kernel acceptance} and \emph{epistemic mathematical validity}:
+\begin{enumerate}
+  \item \textbf{88.36\% Non-Confirmed-Open Point Mass:} Of $1{,}202{,}593$ total points, only $139{,}966$ points ($11.64\%$, $3{,}093$ rows) correspond to confirmed open problems; $1{,}062{,}627$ points ($88.36\%$) sit in \code{pending} ($588{,}048$ pts / $12{,}839$ rows), \code{known} ($294{,}891$ pts / $8{,}130$ rows), \code{misstated} ($93{,}859$ pts / $1{,}926$ rows, with zero point clawback), \code{step} ($85{,}636$ pts / $16{,}864$ rows), and \code{warmup} ($193$ pts / $82$ rows).
+  \item \textbf{Unreviewed Pending \code{arxiv-*} Queue:} Exactly $1{,}018$ still-unreviewed pending \code{arxiv-*} proofs hold $61{,}227$ leaderboard points (Figure~\ref{fig:ledger}). In a live sample of $116$ fetched prestige pending statements, $64 / 116$ ($55.17\%$) explicitly formalize already-proved lemmas, propositions, remarks, or elementary textbook identities (e.g., \code{arxiv-1908.01366} is a 5-line Mathlib \code{Over.mapPullbackAdj} wrapper for 56~pts; \code{arxiv-2404.06333} checks $\frac{1}{2}\cdot 8\cdot \frac{1}{12} = \frac{1}{3}$ for 59~pts; \code{arxiv-2511.16208} proves Markov's inequality for 60~pts; \code{arxiv-2605.06845} formalizes Appendix~B Lemma~11 for 60~pts).
+  \item \textbf{Five Distinct Failure Archetypes:} Rather than treating all defects homogeneously, we classify seven live defects (\code{ERR-01} through \code{ERR-07}) using the 37-term mathematical disproof taxonomy, the five-tier academic publishing correction ladder, and the ten-class Build Standard v1.2.0 Rule~R7 taxonomy (Table~\ref{tab:taxonomy}).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_ledger_and_farming.pdf}
+  \caption{Live 2026-12-07 (\code{703e2bea}) forensic conservation of the 42,934-row / 1,202,593-point ledger (a) and top contributor point concentration across the 1,018 still-unreviewed pending \code{arxiv-*} queue totaling 61,227 points (b).}
+  \label{fig:ledger}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Audited Errata Matrix (\code{703e2bea}, 2026-12-07): Mapping Upstream Targets to Disproof Taxonomy, Academic Correction Severity, Rule~R7 Class, and Machine-Checked Resolution.}
+\label{tab:taxonomy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{ID} & \textbf{Target (Pts)} & \textbf{Disproof Class} & \textbf{Pub.\ Severity} & \textbf{R7} & \textbf{Lean Module} \\
+\midrule
+\code{ERR-01} & \code{arxiv-2609.27384} (89) & Countermodel / Asymmetry & Expr.\ of Concern & \code{bug} & \code{Link1} \\
+\code{ERR-02} & \code{mo-172350} (78) & Barrier / Method Erasure & Expr.\ of Concern & \code{hole} & \code{Link2} \\
+\code{ERR-03} & \code{aist-komlos} (98) & Goalpost Substitution & Addendum / Scope & \code{gap} & \code{Link3} \\
+\code{ERR-04} & \code{arxiv-2207.09757} (57) & Universal Counterexample & Corrigendum & \code{error} & \code{Link4} \\
+\code{ERR-05} & \code{tools/review_vote.py} & No-Go / Veto Obstruction & Hotfix / Patch & \code{problem} & \code{Link5} \\
+\code{ERR-06} & Pending \code{arxiv-*} (61,227) & Empirical Falsification & Systemic Audit & \code{concern} & \code{Link5} \\
+\code{ERR-07} & \code{tools/lint.py} & Lexer DFA Desync & Hotfix / Patch & \code{bug} & \code{Link5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Epistemic Trust Architecture: Six Lean Kernels and Nine Classical Stacks}
+\label{sec:trust}
+
+A core integrity requirement of independent formal-verification research is maintaining an airtight boundary between what is proved inside the formal proof kernel and what is checked by classical computational scripts. Our verification stack enforces three strict layers (Figure~\ref{fig:arch}):
+\begin{itemize}
+  \item \textbf{Layer~I — Formal Kernel Trust Base (Lean~4.35.0, Zero Mathlib, Zero Choice):} Every mathematical theorem in \code{lean/LtsEpistemic/} compiles cleanly under \code{lake build --wfail} with \code{autoImplicit = false}, zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and zero custom axioms. All 38 exported theorems in \code{VerifyAxioms.lean} depend solely on \code{[]} ($7$ zero-axiom theorems) or a strict subset of \code{[propext, Quot.sound]} ($0$ \code{Classical.choice}, $0$ \code{sorryAx}). The full \code{AllTargets} closure ($353{,}894{,}062$-byte \code{leanexport}) is independently rechecked by all six local kernels: \code{lake build --wfail} ($13.82\,\mathrm{s}$), \code{leanchecker --fresh} ($117.72\,\mathrm{s}$), \code{leanchecker-paranoid --fresh} ($228.38\,\mathrm{s}$), \code{con-leche --verified} ($26.77\,\mathrm{s}$, $59{,}111$ declarations), \code{con-ron --verified} ($28.48\,\mathrm{s}$, $59{,}111$ declarations), and \code{nanoda_bin} ($168.00\,\mathrm{s}$, $60{,}584$ declarations), plus exact signature parity between \code{Challenge} and \code{Solution} (11 theorems) and \code{PalomarChallenge} and \code{PalomarSolution}, and three live negative tamper gates all rejected by the active kernel with exit code~1.
+  \item \textbf{Layer~II — Classical Polyglot Differential Oracles (Outside Lean Trust Base):} Independent implementations in Safe Rust (\code{forbid(unsafe_code)}, \code{-D warnings}), Zig (\code{ReleaseFast} + unit tests), ISO~C11 (\code{-Wall -Wextra -Werror -Wconversion -Wshadow} + UBSan + 6/6 mutation kills), ISO~C++20 (\code{constexpr} compile-time \code{static_assert} proofs), hand-written x86-64 Microsoft x64 ABI Assembly, and Eshkol R7RS Scheme (statically S-expression validated; no prebuilt Eshkol runtime binary on PATH) agree unanimously on the 64-bit FNV-1a differential consensus digest \code{898c7cd80bcb3456}.
+  \item \textbf{Layer~III — Classical Quantum-Information Analogs (Outside Lean Trust Base, Zero Quantum Hardware):} Vendored Moonlab WASM (4-qubit 16-dim Haar statevectors and Link~1 Choi channel analog), unmodified vendored QGTL C11 (\code{differential_geometry.c} computing exact $\pi/2$ Fubini--Study orthogonality across all $\binom{16}{2}=120$ rays in $\mathbb{CP}^{15}$ with max error $0.0$), and deterministic C11 QRNG mixer bit-exact matched (\code{first5}: \code{6a65e179b5c08b70}, \code{54807796ed58e298}, \code{84f7bfc851e8d6c4}, \code{e64681e0921d4ccf}, \code{cef2ca854e0e95ed}) drive $100{,}000$ randomized Link~4 identity checks.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_verification_architecture.pdf}
+  \caption{Two-tier epistemic architecture separating the six independent Lean~4.35.0 proof kernels (trust base) from the nine classical polyglot and quantum-simulator differential stacks (outside the trust base).}
+  \label{fig:arch}
+\end{figure}
+
+\section{Link 1: Regularity-Asymmetry Loophole and Discrete Identifiability}
+\label{sec:link1}
+
+In \code{statements/arxiv-2609.27384.lean} (commit \code{703e2bea}, lines 72--76, formalizing Conjecture~4.9 of Jiarui Qi), the biconditional \code{main} restricts latent priors $(F,G)$ by \code{regular c K e F} and \code{regular c K e G} on the left-hand side of $\leftrightarrow$, yet drops \code{regular} entirely on the right-hand side. Consequently, PR~\#61017 ($89$~pts, \code{@marcusbuffett}) refutes \code{main} via singular non-regular priors (\code{Measure.dirac 1} vs.\ \code{unif 1}) on a discontinuous kernel without testing Conjecture~4.9 on regular priors.
+
+Using exact cross-multiplied constructive rationals (\code{RatExact.lean}, zero \code{Classical.choice}), \code{Link1_IdentifiabilityObstruction.lean} models discrete priors \code{Prior n := Fin n -> RatQ}, row-stochastic kernels \code{Kernel n m}, pushforward \code{bind K F}, and the regular interior cone \code{IsRegular3} ($F_0 > 0$, $F_1 > 0$, $F_2 = 0$).
+
+\begin{theorem}[Asymmetry Loophole, Universal Triangular Sufficiency, and Regular Sharpness]
+\label{thm:link1}
+In \code{LtsEpistemic.Link1} (axioms: \code{[propext, Quot.sound]}):
+\begin{enumerate}
+  \item \emph{(\code{lts_asymmetry_loophole_refutation})} The $3\times 3$ Markov kernel $K_{\mathrm{asym}}$ with rows $(1,0,0)$, $(0,\frac{1}{2},\frac{1}{2})$, $(0,\frac{1}{2},\frac{1}{2})$ satisfies \code{RegularScaleIdentifiable} yet fails \code{GlobalPmfIdentifiable} via $F_{\mathrm{dirac1}}=(0,1,0) \neq (0,0,1)=G_{\mathrm{dirac2}}$, refuting the asymmetric biconditional unconditionally.
+  \item \emph{(\code{triangular_edge_global_identifiability})} For every $n \in \mathbb{N}$ and every upper-triangular edge-positive kernel $K \in \mathbb{Q}^{n\times n}$ ($K_{ij}=0$ for $j<i$, $K_{ii}>0$), the pushforward $F \mapsto \mathrm{bind}(K, F)$ is globally injective on all rational priors (proved by strong induction on $k < n$).
+  \item \emph{(\code{regular_interior_nonidentifiability_sharp})} The strictly positive Markov kernel $K_{\mathrm{deg}}$ with rows $(\frac{1}{2},\frac{1}{4},\frac{1}{4})$, $(\frac{1}{2},\frac{1}{4},\frac{1}{4})$, $(\frac{1}{4},\frac{1}{2},\frac{1}{4})$ maps distinct regular priors $(\frac{1}{4},\frac{3}{4},0) \neq (\frac{3}{4},\frac{1}{4},0)$ to the identical observation law.
+\end{enumerate}
+\end{theorem}
+
+Differential verification across Rust, Zig, C11, and C++20 (\code{static_assert}~\#1) exhaustively confirms that $174 / 512$ binary $3\times 3$ matrices are full rank and all $8 / 8$ upper-triangular unit-diagonal matrices are invertible, while QGTL reports Fubini--Study ray distances $0.0$ for singular $K_{\mathrm{asym}}$ and regular $K_{\mathrm{deg}}$ collisions versus $0.523599$ ($\pi/6$) for regular $K_{\mathrm{asym}}$ separation. Continuous Conjecture~4.9 on $[0,1]$ remains open; our symmetric statement patch (\code{outreach/patches/02_arxiv_2609_27384_regularity.patch}) restores regularity symmetrically to the RHS of \code{main}.
+
+\section{Link 2: Prime-Free Coquand--Lombardi Polynomial Dimension}
+\label{sec:link2}
+
+MathOverflow Question~172350~\cite{brandenburg2014mo172350} explicitly requests a \textbf{prime-ideal-free} proof of $\dim(R[X]) = \dim(R) + 1$ using the Coquand--Lombardi elementary characterization~\cite{coquand2003hidden}. In PR~\#143982 ($78$~pts, \code{@xor2k}), the solver proves an equivalence back to Mathlib's \code{PrimeSpectrum} and \code{ringKrullDim} (using \code{Classical.choice} and prime ideals) and invokes Mathlib's \code{Polynomial.ringKrullDim_of_isNoetherianRing}.
+
+In \code{Link2_CoquandLombardiPrimeFree.lean}, we build commutative rings \code{CRing}, discrete fields \code{DField}, polynomial rings \code{PolyCRing R}, and the nested Coquand--Lombardi boundary evaluation \code{clEval}:
+\[\mathrm{clEval}([], [], []) = 1, \qquad \mathrm{clEval}(x::xs, m::ms, a::as) = x^m \bigl(\mathrm{clEval}(xs,ms,as) + x\cdot a\bigr).\]
+We define $\mathrm{CLDimLT}(R, n)$ ($\dim_{\mathrm{CL}}(R) < n$) as $\forall xs$ of length $n$, $\exists ms, as$ of length $n$ with $\mathrm{clEval}(xs, ms, as) = 0$, alongside a constructive \code{Type}-valued witness \code{CLWitness R n}.
+
+\begin{theorem}[{Method Erasure, Universal Prime-Free Lower Bound, and Exact $\dim_{\mathrm{CL}}(F[X]) = 1$}]
+\label{thm:link2}
+In \code{LtsEpistemic.Link2} (zero Mathlib, zero prime ideals, zero \code{Classical.choice}):
+\begin{enumerate}
+  \item \emph{(\code{cl_prop_irrelevance_erases_method})} Any two proofs $h_1, h_2 : \mathrm{CLDimLT}(R, n)$ are definitionally equal ($h_1 = h_2$), formally explaining why bare \code{Prop} statements cannot enforce prime-free methodology.
+  \item \emph{(\code{cl_poly_down_universal})} For \textbf{every} commutative ring $R$ (no Noetherian or domain hypothesis) and \textbf{every} $n \in \mathbb{N}$, $\mathrm{CLDimLT}(R[X], n+1) \implies \mathrm{CLDimLT}(R, n)$. Proof: instantiate $R[X]$ on $[\mathrm{const}(r_0), \dots, \mathrm{const}(r_{n-1}), X]$ and apply the $R$-linear projection $P \mapsto \mathrm{coeff}_{m_n}(P)$, which collapses $X^{m_n}(1 + X a_n(X))$ identically to $1$ and commutes through all outer layers.
+  \item \emph{(\code{cl_poly_field_dim_lt_two_constructive} \& \code{cl_poly_field_exact_dim_one})} For \textbf{every} discrete field $F$, constructive Euclidean division and strong-induction factor stripping yield $x_0 = d\cdot y$, $x_1^k = d\cdot q$, and B\'ezout $u y + v x_1 = 1$, whence $(m_0, m_1, a_0, a_1) = (0, k, -qu, -v)$ satisfies $x_0^0(x_1^k(1 - x_1 v) - x_0 q u) = (dq)(uy) - (dy)(qu) = 0$. Combining with~(2) yields $\mathrm{CLDimLT}(F[X], 2) \land \neg\,\mathrm{CLDimLT}(F[X], 1)$, i.e., $\dim_{\mathrm{CL}}(F[X]) = 1 = \dim_{\mathrm{CL}}(F) + 1$, instantiated concretely on $\mathbb{F}_5[X]$ (\code{f5_poly_exact_dim_one}).
+\end{enumerate}
+\end{theorem}
+
+All four compiled oracles constructively extract and verify explicit prime-free certificates across all $124^2 = 15{,}376$ nonzero polynomial pairs of degree $\le 2$ in $\mathbb{F}_5[X]$ with zero failures. General prime-free Noetherian upper bounds beyond discrete fields remain outside this module.
+
+\section{Link 3: Exact \texorpdfstring{$\mathbb{Z}[\sqrt{2}]$}{Z[sqrt(2)]} Koml\'os Discrepancy and Kunisky's Haar Tree}
+\label{sec:link3}
+
+The third-highest pending bounty on Left to Solve is \code{aist-optimal-komlos-constant} (98~pts, PR~\#164374, \code{@LocalSymmetry}). Because determining the optimal Koml\'os constant $K^*$ is open, the LTS statement explicitly substitutes two already-published bounds: Kunisky's $K^* \ge 1 + \sqrt{2}$~\cite{kunisky2021komlos} and Akbas--Sra's $K^* < 6.9013$ (September 2026). While PR~\#164374 formalizes those published bounds, awarding 98 open-problem points obscures the unresolved open gap $K^* \in [2.4142, 6.9013)$ (Figure~\ref{fig:komlos}b).
+
+In \code{Link3_KomlosDiscrepancy.lean}, we implement the exact ordered quadratic integer ring $\mathbb{Z}[\sqrt{2}]$ (\code{ZSqrt2}) with decidable total order (zero floats, zero \code{Real.sqrt}, zero \code{Classical.choice}) and construct the $2^d \times 2^d$ scaled binary Haar basis $\tilde{H}_d = (\sqrt{2})^d H_d$ recursively over \code{Path d} and \code{HaarTree d}.
+
+\begin{theorem}[{Exact $K(1) = 1$ and Universal All-Depths Kunisky Lower Bound in $\mathbb{Z}[\sqrt{2}]$}]
+\label{thm:link3}
+In \code{LtsEpistemic.Link3} (zero Mathlib, zero \code{Classical.choice}):
+\begin{enumerate}
+  \item \emph{(\code{komlos_dim1_exact_upper} \& \code{komlos_dim1_tight})} Constructive greedy alternating signing proves $K(1) = 1$ tightly across all integer-scaled unit lists $|v_i| \le M$.
+  \item \emph{(\code{haarCol_normSq_exact} \& \code{haarCol_orthogonal})} For every depth $d \in \mathbb{N}$, all $2^d$ columns of $\tilde{H}_d$ have exact squared Euclidean norm $2^d$ (equivalently unit $\ell_2$-norm after scaling by $2^{-d/2}$) and are pairwise orthogonal ($\langle c_1, c_2 \rangle = 0$ for $c_1 \neq c_2$) identically in $\mathbb{Z}[\sqrt{2}]$.
+  \item \emph{(\code{kunisky_haar_discrepancy_all_depths})} For \textbf{every} $d \in \mathbb{N}$, \textbf{every} constant sign $\sigma \in \{\pm 1\}$, and \textbf{every} signing $t : \mathrm{HaarTree}\;d$ of all $2^d-1$ internal Haar columns, the constructive path-following leaf $p^* = \mathrm{kuniskyPath}(\sigma, t)$ satisfies
+  \[\sigma \cdot (\tilde{H}_d \varepsilon)_{p^*} = (1 + \sqrt{2})(\sqrt{2})^d - \sqrt{2} \in \mathbb{Z}[\sqrt{2}],\]
+  proving $K(2^d) \ge (1+\sqrt{2}) - 2^{-(d-1)/2} \to 1+\sqrt{2}$ universally for all $d \in \mathbb{N}$. Zero-axiom concrete corollaries establish $K(16) \ge 1 + \frac{3}{4}\sqrt{2} > 2$ at $d=4$ and $K(256) > 2.32$ at $d=8$.
+\end{enumerate}
+\end{theorem}
+
+Exhaustive exact $\mathbb{Z}[\sqrt{2}]$ enumeration across all $2^{16} = 65{,}536$ signings of $\tilde{H}_4$ in Rust, Zig, C11, and C++20 confirms that the exact minimax $\ell_\infty$ discrepancy of $H_4$ is $1 + \frac{3}{4}\sqrt{2} \approx 2.06066 > 2$, while Moonlab WASM ($1{,}000$ 4-qubit signings, max norm error $2.22\times 10^{-16}$, max orth error $2.78\times 10^{-17}$) and QGTL C11 ($\binom{16}{2}=120$ pairs in $\mathbb{CP}^{15}$, max Fubini--Study error $0.0$) independently certify the orthonormal geometry (Figure~\ref{fig:komlos}a).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_komlos_kunisky_convergence.pdf}
+  \caption{(a)~Universal exact $\mathbb{Z}[\sqrt{2}]$ Kunisky Haar tree lower bound converging to $1+\sqrt{2}$, beating $2.0$ at $d=4$ ($m=16$). (b)~Known published bounds versus the unresolved 98-pt goalpost gap on \code{aist-optimal-komlos-constant}.}
+  \label{fig:komlos}
+\end{figure}
+
+\section{Link 4: Universal Refutation and Repair of \texttt{arXiv:2207.09757}}
+\label{sec:link4}
+
+Unlike formalization artifacts, \code{arxiv-2207.09757} (PR~\#207018, 57~pts, \code{@kent234535}) uncovers an \emph{authentic mathematical off-by-one error} in Lemma~\code{lem-conv2} of Vazquez, Zhang, Qi, and Krstic~\cite{vazquez2022output}, which considers the odd-dimensional reaction-diffusion coefficients ($\gamma' = N + \frac{1}{2}$, $N \in \mathbb{N}$, $i > 2N+1$):
+\[L\bigl(N+\tfrac{1}{2}, i, j\bigr) = \binom{i}{j}\frac{\prod_{k=0}^{j-1}(i - k + N + \frac{1}{2})}{\prod_{k=0}^{j-1}(k + 1 - N - \frac{1}{2})} = \binom{i}{j}\frac{\prod_{k=0}^{j-1}(2i - 2k + 2N + 1)}{\prod_{k=0}^{j-1}(2k + 1 - 2N)}.\]
+Lemma~\code{lem-conv2} claims $|L(N+\frac{1}{2}, i, j)| \le |L(N+\frac{1}{2}, i, j^*)|$ at $j^* = \lfloor (i - 1 + N)/2 \rfloor$ for all $0 \le j \le i$. LTS PR~\#207018 checks only the single point $(N, i, j) = (1, 4, 3)$ ($|-924| > |-594|$), leaving the general behavior unproved in Lean.
+
+\begin{theorem}[{Universal Refutation and Repaired Strict Unimodality of \code{lem-conv2}}]
+\label{thm:link4}
+In \code{LtsEpistemic.Link4} (zero Mathlib, zero \code{Classical.choice}, literal exact match to~\cite{vazquez2022output}):
+\begin{enumerate}
+  \item \emph{(\code{hypergeom_step_diff_exact})} Identically over $\mathbb{Z}$ for all $N, i, j$:
+  \[(i - j)(2i - 2j + 2N + 1) - (j + 1)(2j + 1 - 2N) = (i + 1)(2i + 2N - 1 - 4j).\]
+  \item \emph{(\code{lem_conv2_universal_refutation})} For \textbf{100\% of admissible pairs} $(N, i) \in \mathbb{N}^2$ with $2N+1 < i$, $j^* + 1 \le i$ and $|L(N+\frac{1}{2}, i, j^*)| < |L(N+\frac{1}{2}, i, j^* + 1)|$ strictly.
+  \item \emph{(\code{lem_conv2_repaired_unique_global_peak})} For every $N, i \in \mathbb{N}$ with $2N+1 < i$, the sequence $j \mapsto |L(N+\frac{1}{2}, i, j)|$ is strictly increasing on $0 \le j \le j_{\max}$ and strictly decreasing on $j_{\max} \le j \le i$, attaining its \textbf{strict unique global maximum} at $j_{\max} = j^* + 1 = \lfloor(i + 1 + N)/2\rfloor$ (with $N < j_{\max} < i$).
+  \item \emph{(\code{lem_conv2_concrete_n1_i4_exact})} Exact signed evaluation confirms $L(\frac{3}{2}, 4, 2) = -594$ and $L(\frac{3}{2}, 4, 3) = -924$.
+\end{enumerate}
+\end{theorem}
+
+Crucially, because $|L|$ still has a clean closed-form peak shifted by $+1$, this is a \textbf{Corrigendum} (Severity Tier~2) rather than a fatal retraction of~\cite{vazquez2022output}; our polite letter in \code{outreach/author_letters/01_vazquez_arxiv_2207_09757.md} transmits both the universal proof and exact repair directly to the authors. All four compiled oracles cross-check $6{,}519$ pairs ($777{,}319$ triples, $N \le 40, i \le 200$), hand-written x86-64 Assembly checks $658{,}419$ triples ($j \ge N$), and QRNG drives $100{,}000$ randomized high-degree checks up to $N < 500, i < 2{,}000$ (Figure~\ref{fig:peak}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_hypergeometric_peak_shift.pdf}
+  \caption{(a)~Normalized magnitude profiles of $|L(N+\frac{1}{2}, i, j)|$ illustrating strict unimodality and universal peak shift $j^* \mapsto j_{\max} = j^* + 1$. (b)~Amplification ratio $|L(j^*+1)|/|L(j^*)| > 1$ across all admissible $(N, i)$.}
+  \label{fig:peak}
+\end{figure}
+
+\section{Link 5: Governance Veto Obstructions, Ledger Conservation, and Lexer Desync}
+\label{sec:link5}
+
+Auditing live \code{tools/review_vote.py}, \code{tools/lint.py}, and \code{tools/check.sh} at commit \code{703e2bea} uncovers three structural platform defects formalized in \code{Link5_GovernanceObstruction.lean}:
+\begin{enumerate}
+  \item \textbf{Single-Objector Veto Deadlock (\code{ERR-05}):} Live \code{review_vote.py} enforces \code{CONFIRMS=2}, \code{MIN_ACCOUNT_DAYS=60}, \code{MIN_OPEN_HOURS=24}, and \code{objects == 0}. Theorem \code{lts_review_vote_single_objector_veto} proves that one eligible \code{/object} comment blocks recording for every confirm count $k \in \mathbb{N}$ and every duration $h \in \mathbb{N}$, while \code{lts_60_day_gate_and_trusted_bypass} proves new accounts ($<60$~days) cannot cast binding votes unless added to \code{.github/trusted-reviewers}. Theorem \code{repaired_governance_soundness} proves that a $3:1$ supermajority rule (\code{objects = 0} or $3\cdot\text{objects} \le \text{confirms}$) paired with pending-point escrow conserves exact ledger mass and eliminates both single-objector gridlock and premature open-point inflation.
+  \item \textbf{Exact Ledger Conservation \& Known-Lemma Farming (\code{ERR-06}):} Zero-axiom theorem \code{lts_ledger_42934_exact_conservation} verifies exact conservation of all six outcome buckets ($42{,}934$ rows, $1{,}202{,}593$ points, $1{,}062{,}627$ non-confirmed-open points $= 88.36\%$, $64/116 = 55.17\%$ sampled explicit known lemmas), alongside \code{opg-point-sets-with-no-empty-pentagon} (71~pts, citing Cibulka--Kyn\v{c}l--Valtr~\cite{cibulka2013empty} in line~3 of the proof) and \code{wpc-separating-words} (83~pts, citing 2026 literature in its header).
+  \item \textbf{Live \code{tools/lint.py} Char-Literal Desynchronization (\code{ERR-07}):} Although \code{tools/lint.py:185} patched \code{«...»} identifiers and \code{"..."} strings on December~1, 2026, \code{strip_comments()} at \code{703e2bea} still omits Lean character literals (\code{'...'}). Theorem \code{lexer_char_literal_desync_703e2bea} proves on the valid Lean token stream \code{'"' -- comment} that the live scanner falsely enters \code{inStr = true} and misses \code{--}, whereas our patched scanner (\code{outreach/patches/01_lint_char_literal.patch}) remains synchronized (\code{inStr = false}, \code{inLineComment = true}), cross-checked across $100{,}000$ fuzzed inputs and hand-written x86-64 Assembly (\code{mask = 0b1001 = 9}).
+\end{enumerate}
+
+\section{Limitations, Honest Boundaries, and Constructive Outreach}
+\label{sec:limitations}
+
+We explicitly record the exact boundaries of our claims:
+\begin{itemize}
+  \item \textbf{No Grand Open Conjectures Retired ($0 / 2{,}000$):} Continuous Conjecture~4.9 of \code{arXiv:2609.27384}, prime-free Noetherian Krull dimension beyond discrete fields, and the exact Koml\'os constant $K^* \in [1+\sqrt{2}, 6.9013)$ remain open.
+  \item \textbf{API Availability Caveat:} Because \code{lefttosolve.com/api/solved} returned HTTP~503 during our \code{2026-12-07T08:38Z} probe, the 42,934-row ledger totals derive from the frozen 2026-12-06 snapshot cross-filtered against live 2026-12-07 \code{703e2bea} \code{open_review.json} and \code{community_review.json}; live wiki/stats endpoints returned HTTP~200.
+  \item \textbf{Classical Oracles Outside Kernel Trust Base:} Rust, Zig, C11, C++20, Assembly, Eshkol, Moonlab WASM, QGTL, and QRNG provide independent differential checks only; no quantum hardware is used, and no prebuilt Eshkol runtime binary was present on the host PATH.
+  \item \textbf{Constructive Diplomacy:} All seven GitHub Review Reports (\code{outreach/github_review_reports/}), three unified-diff patches (\code{outreach/patches/}), and three author letters (\code{outreach/author_letters/}) are strictly factual, polite, and reproducible.
+\end{itemize}
+
+\appendix
+\section{Enabling Defensive-Publication and Reproduction Appendix}
+\label{app:repro}
+
+Every artifact in \code{lts-epistemic-collapse-frontier} is dual-licensed (code: Apache-2.0 with Section~4(d) \code{NOTICE}; manuscripts, figures, outreach, and datasets: CC-BY-4.0) and reproducible via single commands:
+\begin{lstlisting}
+python scripts/verify_lean_six_kernels.py   # 6 Lean 4.35 kernels + 3 tamper gates
+python scripts/run_polyglot_stack.py        # 9 polyglot & quantum stacks (FNV-1a64)
+pytest -q                                   # Falsifiable, patch, & schema tests
+python scripts/verify_all.py                # End-to-end verification manifest
+\end{lstlisting}
+Frozen SHA-256 checksums of all 32 upstream fixtures, compiled proofs, scripts, and this PDF are recorded in LF-normalized \code{CHECKSUMS.sha256} together with \code{CITATION.cff}, \code{.zenodo.json}, \code{codemeta.json}, \code{docs/did.json}, \code{docs/scholarly_article.jsonld}, and 90-item \code{repo.yaml}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

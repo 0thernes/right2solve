@@ -1,0 +1,18 @@
+{
+  "module": "LtsEpistemic.Link6_LiveWave2Accounting",
+  "lake_build_wfail_rc": 0,
+  "leanchecker_fresh_rc": 0,
+  "theorems_audited": 8,
+  "classical_choice_count": 0,
+  "sorry_ax_count": 0,
+  "axioms_verbatim": [
+    "'LtsEpistemic.Link6.live_48940_row_conservation' does not depend on any axioms",
+    "'LtsEpistemic.Link6.live_48940_point_conservation' does not depend on any axioms",
+    "'LtsEpistemic.Link6.live_48940_non_open_gt_8985_bps' does not depend on any axioms",
+    "'LtsEpistemic.Link6.wave2_zero_issue_points_exact' does not depend on any axioms",
+    "'LtsEpistemic.Link6.sylvester_ge_two' depends on axioms: [propext, Quot.sound]",
+    "'LtsEpistemic.Link6.sylvester_sub_one_eq_prod' depends on axioms: [propext]",
+    "'LtsEpistemic.Link6.sylvester_dvd_d2' depends on axioms: [propext]",
+    "'LtsEpistemic.Link6.arxiv_2502_07031_table_values_exact' does not depend on any axioms"
+  ]
+}

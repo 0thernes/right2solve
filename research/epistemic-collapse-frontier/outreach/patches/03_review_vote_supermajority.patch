@@ -1,0 +1,15 @@
+--- a/tools/review_vote.py
++++ b/tools/review_vote.py
+@@ -448,8 +448,10 @@
+     blockers = []
+     if len(confirms) < CONFIRMS:
+         blockers.append(f"{len(confirms)} of {CONFIRMS} confirmations")
+-    if objections:
+-        blockers.append("objection by " + ", ".join("@" + o for o in objections))
++    if objections and len(confirms) < 3 * len(objections):
++        blockers.append(
++            f"objection by {', '.join('@' + o for o in objections)} (requires {3 * len(objections)} confirmations for 3:1 supermajority)"
++        )
+     if hours < MIN_OPEN_HOURS:
+         # a fixed date, not "open for N h": the tally text then changes only when votes do (no PATCH every pass)
+         ready = (pv.ts(issue["created_at"]) + dt.timedelta(hours=MIN_OPEN_HOURS)).strftime("%Y-%m-%d %H:%M UTC")

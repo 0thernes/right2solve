@@ -1,0 +1,18 @@
+# lts-epistemic-collapse-frontier
+
+> Five-link zero-Mathlib, zero-Classical.choice Lean 4.35.0 formal errata, refutation, and constructive resolution suite auditing Left to Solve (`open-math-agents` commit `703e2bea`, 2026-12-07), verified independently across 6 Lean kernels and 9 classical polyglot/quantum stacks.
+
+- Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID `0009-0006-8168-9648`)
+- Audit Program: `Right2Solve` (`https://Right2Solve.com`)
+- Licenses: Apache-2.0 (`LICENSE` + `NOTICE`) for code; CC-BY-4.0 (`LICENSE-DOCS`) for manuscripts, figures, outreach, and datasets.
+- Status: Preprint v1.0.0 — Not peer reviewed; `0 / 2,000` grand open conjectures retired.
+
+## Key Artifacts
+- [README.md](README.md): Overview, verification results, and reproduction commands.
+- [CLAIMS.md](CLAIMS.md): Falsifiable claims ledger mapping every claim to Lean theorems and oracle outputs.
+- [LIMITATIONS.md](LIMITATIONS.md): Explicit epistemic boundaries and open problems not claimed solved.
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean): Verbatim `#print axioms` audit across 38 theorems (0 `Classical.choice`, 0 `sorryAx`).
+- [dist/Donahue_2026_lts_epistemic_collapse_frontier.pdf](dist/Donahue_2026_lts_epistemic_collapse_frontier.pdf): Compiled AMS-LaTeX monograph (0 undefined refs, 0.00 pt hboxes).
+- [data/right2solve_errata_feed.json](data/right2solve_errata_feed.json): Machine-readable errata feed for `Right2Solve.com`.
+- [docs/LTS_RIGHT2SOLVE_OPERATIONS_MANUAL.md](docs/LTS_RIGHT2SOLVE_OPERATIONS_MANUAL.md): LTS GitHub identity & `Right2Solve` operations guide.
+- [docs/MASTER_ADVERSARIAL_PROMPT_V3_RIGHT2SOLVE.md](docs/MASTER_ADVERSARIAL_PROMPT_V3_RIGHT2SOLVE.md): Upgraded Master Adversarial Prompt v3.0.
