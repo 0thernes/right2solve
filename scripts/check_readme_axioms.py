@@ -68,7 +68,10 @@ def verify_axioms_text(
             raise AssertionError(f"Forbidden axiom/token {tok!r} detected in axiom output")
 
     lines = _normalize_axiom_lines(axioms_text)
-    if expected_count is not None and len(lines) != expected_count:
+    if expected_count is None:
+        if not lines:
+            raise AssertionError("No audited axiom lines found")
+    elif len(lines) != expected_count:
         raise AssertionError(
             f"Expected {expected_count} audited axiom lines, found {len(lines)}"
         )

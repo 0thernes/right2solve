@@ -1123,3 +1123,6 @@ def test_capture_hardening_and_axiom_tamper_verifier() -> None:
             "'tamper_axiom' depends on axioms: [bogus_tamper_axiom]\n",
             expected_count=None,
         )
+    for empty_out in ("", "   \n\t\n"):
+        with pytest.raises(AssertionError, match="No audited axiom lines found"):
+            verify_axioms_text(empty_out, expected_count=None)
