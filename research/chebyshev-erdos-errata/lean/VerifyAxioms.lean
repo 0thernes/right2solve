@@ -1,0 +1,61 @@
+module
+
+public import LtsChebyshevErdos
+public import Solution
+public import NonVacuity
+public import AdversarialTests
+
+/-!
+# Axiom Audit (`VerifyAxioms.lean`)
+
+Prints exact kernel axioms for every headline theorem across all five modules and
+`Solution.lean`. Every single declaration MUST report strictly zero `sorryAx`,
+zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`, zero custom axioms, AND
+zero `Classical.choice` (`[]` or subset of `[propext, Quot.sound]`).
+-/
+
+#print axioms LtsChebyshevErdos.Erdos142.erdos142_R8_H2_false
+#print axioms LtsChebyshevErdos.Erdos142.erdos142_R20_H2_false
+#print axioms LtsChebyshevErdos.Erdos142.erdos142_correct_monotonicity
+#print axioms LtsChebyshevErdos.Erdos142.erdos142_exact_table_r3
+#print axioms LtsChebyshevErdos.Erdos142.erdos142_exact_table_r4
+#print axioms LtsChebyshevErdos.Erdos142.erdos142_R21_H2_refutation_from_ratio_growth
+#print axioms LtsChebyshevErdos.EdenSeparation.eden_variant3_strict_separation
+#print axioms LtsChebyshevErdos.EdenSeparation.cantorComb_not_topologically_transitive
+#print axioms LtsChebyshevErdos.EdenSeparation.cantorComb_not_sensitive
+#print axioms LtsChebyshevErdos.EdenSeparation.doubling_is_sensitive
+#print axioms LtsChebyshevErdos.VerifierSoundness.dummy_reduction_discharges_H1_without_progress
+#print axioms LtsChebyshevErdos.VerifierSoundness.unpatched_lint_bypassed_by_private_def
+#print axioms LtsChebyshevErdos.VerifierSoundness.patched_lint_sound_and_complete
+#print axioms LtsChebyshevErdos.VerifierSoundness.disproof_gating_keeps_false_branch_live
+#print axioms LtsChebyshevErdos.VerifierSoundness.soundOpenNeeded_eq_zero_iff
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.chebC_unit_trace
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.chebC_quad_trace
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.chebSumMod_verified_small_primes
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_crt
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_parity
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_odd_forces_M_zero
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_no_even_le_8
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.strong_signed_giuga_mod3_sign_lock
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.strong_signed_giuga_mod3_no_even_le_35
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.strong_signed_giuga_no_even_le_26
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_105_bare_witness
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.strong_signed_giuga_105_refuted
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.five_prime_signed_primary_pseudoprime_witness
+#print axioms LtsChebyshevErdos.ChebyshevSignedGiuga.five_prime_witness_killed_by_mod3_lock
+#print axioms LtsChebyshevErdos.AgohGiugaParity.agoh_giuga_normal_set
+#print axioms LtsChebyshevErdos.AgohGiugaParity.agoh_giuga_mod3_odd_omega
+#print axioms LtsChebyshevErdos.AgohGiugaParity.agoh_giuga_mod3_kills_k_eq_1
+#print axioms LtsChebyshevErdos.AgohGiugaParity.agoh_giuga_mod3_omega_ge_4097
+#print axioms LtsChebyshevErdos.Challenge.challenge_erdos142_R8_H2_false
+#print axioms LtsChebyshevErdos.Challenge.challenge_strong_signed_giuga_no_even_le_26
+#print axioms LtsChebyshevErdos.Challenge.challenge_agoh_giuga_mod3_kills_k_eq_1
+#print axioms LtsChebyshevErdos.Challenge.challenge_agoh_giuga_mod3_omega_ge_4097
+#print axioms LtsChebyshevErdos.ConfirmedLoopholeAudit.mo107437_multiset_erase_leaves_zero_root
+#print axioms LtsChebyshevErdos.ConfirmedLoopholeAudit.mo107437_filter_nonzero_kills_loophole
+#print axioms LtsChebyshevErdos.ConfirmedLoopholeAudit.mo237999_congruence_preserves_symmetry
+#print axioms LtsChebyshevErdos.ConfirmedLoopholeAudit.mo237999_nonsymmetric_vacuously_irreducible
+#print axioms LtsChebyshevErdos.ConfirmedLoopholeAudit.mo237999_lts_witness_exploits_asymmetry
+#print axioms LtsChebyshevErdos.ConfirmedLoopholeAudit.mo298064_1x1_rank1_forces_nonzero_trace
+#print axioms LtsChebyshevErdos.ConfirmedLoopholeAudit.mo331165_const_density_zero_grad_no_scalar
+#print axioms LtsChebyshevErdos.ConfirmedLoopholeAudit.mo217457_degenerate_marginal_fails_strict_increase

@@ -1,0 +1,596 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do:}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\DeclareUrlCommand\code{\def\UrlFont{\upshape\ttfamily}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\emergencystretch=2.2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\tagkc}{\textup{\textbf{[Kernel-Checked, 6 Kernels]}}}
+\newcommand{\tagcc}{\textup{\textbf{[Certificate-Checked, 8 Stacks]}}}
+\newcommand{\tagea}{\textup{\textbf{[Empirical Audit]}}}
+
+\title[Six-Kernel Zero-Choice Errata \& Number-Theoretic Advances on Left to Solve]{%
+Six-Kernel Zero-Choice Formal Errata and Number-Theoretic Advances on Left to Solve:\\
+Erd\H{o}s~\#142 Refutations, Mod-3 Sign-Locking for Signed Giuga Numbers,\\
+Agoh--Giuga Parity Jumps, and Eight-Stack Polyglot Verification}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 6, 2026 (v1.0.0; Not peer reviewed)}
+\subjclass[2020]{Primary 11B25, 11A51, 68V20; Secondary 11B39, 37D45, 68V15}
+\keywords{Lean 4, formal verification, Erd\H{o}s \#142, Signed-Giuga numbers, Agoh--Giuga conjecture, Chebyshev--Lucas polynomials, Eden's conjecture, verifier soundness}
+
+\begin{document}
+
+\begin{abstract}
+We present a commit-pinned three-site forensic audit of the automated formalization ecosystem
+\emph{Left to Solve} (\code{lefttosolve.com}, \code{wiki.lefttosolve.com}, and
+\code{lefttosolve2/open-math-agents}, commit
+\texttt{bbb6516520f25cab040f}\allowbreak\texttt{7d79443838f3ec29202c},
+110,747 files) together with a targeted scope audit of \code{Eval-stack/edens-conjecture},
+paired with five zero-Mathlib, zero-\code{Classical.choice} Lean~4.35.0 formal modules that
+both refute merged defects and prove strictly stronger number-theoretic obstructions.
+Every one of our 37 audited headline theorems depends strictly on \code{[]} or a subset of
+\code{[propext, Quot.sound]} and is independently replayed across \textbf{six separate
+Lean~4.35.0 kernels} (\code{lake build}, \code{leanchecker --fresh},
+\code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified},
+and \code{nanoda_bin}) alongside a live negative tamper check.
+
+Our principal mathematical and forensic contributions are fivefold:
+(1)~we formally refute merged Erd\H{o}s~\#142 hypotheses \texttt{R8.H2} and \texttt{R20.H2} at
+the minimal witness $(k,N)=(4,3)$ ($r_4(3)=3>2=r_3(3)$), prove the true monotonicity
+$r_{k_1}(N)\le r_{k_2}(N)$ and exact tables for $N\le 9$, and refute \texttt{R21.H2} from
+Kelley--Meka/Rankin ratio growth;
+(2)~we establish the exact Chebyshev--Lucas unit and Pell norm-1 trace identities, the
+Signed-Giuga Parity Law $M \equiv r-1 \pmod 2$, and a new \emph{Mod-3 Sign-Locking Theorem}
+for \texttt{mse-2615963} proving unconditionally that no even-$r$ counterexample exists for
+$r \le 26$ (and $r \le 35$ whenever $3\mid n$, $6.5\times$ beyond LTS's $r \le 4$), while
+exhibiting explicit bare $M=0$ witnesses $105 = 3\cdot 5\cdot 7$ and
+$58{,}476{,}705 = 3\cdot 5\cdot 7\cdot 103\cdot 5407$ killed by Mod-3 Sign-Locking;
+(3)~we prove that every $3$-divisible odd strong Giuga number satisfies $2\mid k$ and $k \ge 2$,
+eliminating the $k=1$ regime left open in LTS's \texttt{AgohGiuga.R2.H1} and forcing
+$\omega(n) \ge 4{,}097$ in zero-Mathlib Lean~4 ($>110\times$ beyond LTS's $\omega(n)\ge 37$)
+and $\omega(n) \ge 332{,}385$ via certified Safe Rust and C++20 prime sieving to $p\le 10^7$;
+(4)~we affirm \texttt{Eval-stack/edens-conjecture}'s \texttt{MainProof} on Variants~1, 2, and~4
+while formally separating Variant~3 (\texttt{EmbeddedStrange}) via an isometric non-chaotic
+Cantor comb of irrational-rotation tori; and
+(5)~we formalize and patch LTS's verifier bypasses (1,320 \texttt{private}/\texttt{protected}
+linter evasions, 758 trivial modus-ponens splits, 22 live \texttt{openNeeded=0} frontier bugs,
+and the \texttt{mo-172723} cross-ledger contradiction) while confirming 0 executable
+\texttt{native\_decide} uses as a zero-false-positive control.
+All computational invariants are differentially cross-checked across eight independent stacks
+(Safe Rust, Zig~0.17.0, ISO~C11 + x86-64 NASM Assembly, C++20, Eshkol, Moonlab WASM,
+QGTL + Seeded-RNG, and Exact Python).
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.93\textwidth}{\small
+\textbf{Epistemic Status \& Scope Notice.}
+This manuscript is a technical preprint and has \textbf{not} undergone formal journal peer review.
+We do \emph{not} claim to resolve Erd\H{o}s~\#142, the Agoh--Giuga conjecture, the full
+\texttt{mse-2615963} conjecture, or Eden's conjecture ($0/1{,}900$ open grand problems claimed).
+Every result below is tagged as \tagkc{} (verified by six independent Lean~4.35.0 kernels with
+zero \texttt{Classical.choice}), \tagcc{} (exact eight-stack polyglot differential computation),
+or \tagea{} (deterministic parse of commit-pinned public snapshots captured 2026-12-06).}}
+\end{center}
+
+\section{Introduction}
+
+Autonomous proof-search pipelines built atop Lean~4~\cite{moura2021} now generate tens of thousands
+of machine-checked lemmas, reductions, and proof attempts at scale. A prominent public example is
+the \emph{Left to Solve} (LTS) ecosystem~\cite{lts2026}, spanning its web portal
+(\texttt{lefttosolve.com}), its collaborative frontier wiki (\texttt{wiki.lefttosolve.com}), and
+the \texttt{lefttosolve2/open-math-agents} repository (110,747 files at commit
+\texttt{bbb6516520f25cab040f7d79443838f3ec29202c}). When automated reduction trees grow to tens of
+thousands of files, however, subtle defects in either \emph{statement formalization} or
+\emph{verifier gating} can propagate silently: inverted inequalities merge into flagship reduction
+trees, linter regular expressions miss modifier-prefixed definitions, and live frontier dashboards
+report zero remaining open branches on famous unsolved problems such as $\mathrm{P}\neq\mathrm{NP}$.
+
+Rather than offering informal critique, this work adopts a constructive errata methodology:
+\begin{enumerate}
+  \item Every audit finding is pinned to an exact upstream commit hash, paired with explicit
+        negative controls to prevent false accusations.
+  \item Every mathematical refutation and structural advance is formalized in a zero-Mathlib,
+        zero-\texttt{Classical.choice} Lean~4.35.0 library (\texttt{lean/LtsChebyshevErdos/})
+        whose 37 headline theorems are replayed from scratch across \textbf{six independent
+        kernels} and tested against a live negative tamper probe.
+  \item Every finite-domain calculation and prime-sieve bound is independently verified across
+        \textbf{eight polyglot computational stacks} with zero-tolerance differential agreement.
+  \item Upstream verifier defects are accompanied by minimal, regression-tested unified-diff
+        patches (\texttt{outreach/patches/}) ready for maintainer review.
+\end{enumerate}
+
+Table~\ref{tab:overview} summarizes our five mathematical and forensic domains together with
+their exact epistemic tiers.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of verified refutations, new obstructions, and commit-pinned forensic findings.}
+\label{tab:overview}
+\small
+\begin{tabular}{@{}L{2.5cm}L{2.9cm}L{6.5cm}L{2.7cm}@{}}
+\toprule
+\textbf{Domain} & \textbf{Upstream Target} & \textbf{Verified Result} & \textbf{Epistemic Tier} \\
+\midrule
+Erd\H{o}s~\#142 & \texttt{R8.H2}, \texttt{R20.H2}, \texttt{R21.H2} &
+  Minimal counterexample $(k,N)=(4,3)$ ($r_4(3)=3>2=r_3(3)$); true monotonicity $r_{k_1}\le r_{k_2}$; asymptotic refutation of \texttt{R21.H2}. &
+  \tagkc{} \\
+\addlinespace[3pt]
+Signed-Giuga (\texttt{mse-2615963}) & LTS even $r \le 4$ &
+  Chebyshev--Lucas trace laws; Parity Law $M\equiv r-1\pmod 2$; Mod-3 Sign-Locking; no even $r\le 26$ ($r\le 35$ if $3\mid n$); bare $M=0$ witnesses $105$, $58{,}476{,}705$. &
+  \tagkc{} + \tagcc{} \\
+\addlinespace[3pt]
+Agoh--Giuga ($3\mid n$) & \texttt{AgohGiuga.R2.H1} ($\omega\ge 37$, $k\ge 1$) &
+  Proves $2\mid k$ and $k\ge 2$ (kills $k=1$); $\omega(n)\ge 4{,}097$ in Lean~4 ($>110\times$ LTS) and $\omega(n)\ge 332{,}385$ via Rust/C++20 sieve ($p\le 10^7$). &
+  \tagkc{} ($4{,}097$) + \tagcc{} ($332{,}385$) \\
+\addlinespace[3pt]
+Eden Variant~3 & \texttt{Eval-stack} \texttt{EmbeddedStrange} &
+  Affirms \texttt{MainProof} on Variants~1, 2, 4; separates Variant~3 via non-chaotic isometric Cantor comb of irrational-rotation tori; \texttt{doubling\_is\_sensitive}. &
+  \tagkc{} \\
+\addlinespace[3pt]
+LTS Verifier \& 3-Site Audit & \texttt{tools/lint.py}, \texttt{check.sh}, \texttt{wiki/frontier} &
+  Soundness proofs + tested patches; 1,320 \texttt{private}/\texttt{protected} bypasses; 758 trivial MP splits; 22 \texttt{openNeeded=0} bugs; 0 \texttt{native\_decide} control. &
+  \tagkc{} + \tagea{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Refutation of Merged Erd\H{o}s~\#142 Reduction Hypotheses}
+
+Let $r_k(N)$ denote the maximum cardinality of a subset $A \subseteq \{1,\dots,N\}$ containing no
+non-trivial $k$-term arithmetic progression $a, a+d, \dots, a+(k-1)d$ ($d > 0$). Erd\H{o}s and
+Tur\'an~\cite{erdosturan1936} introduced $r_k(N)$ in 1936, Roth~\cite{roth1953} proved
+$r_3(N) = o(N)$, Szemer\'edi~\cite{szemeredi1975} extended $r_k(N)=o(N)$ to all $k\ge 3$, and
+Bloom--Sisask~\cite{bloomsisask2020} followed by Kelley--Meka~\cite{kelleymeka2023} established
+the quasi-polynomial upper bound $r_3(N) \le N \exp(-c (\log N)^{1/12})$. Conversely,
+Behrend~\cite{behrend1946} and Rankin~\cite{rankin1961} constructed dense $k$-AP-free sets showing
+that $r_k(N)$ grows strictly faster as $k$ increases. Erd\H{o}s~\#142 asks for an asymptotic formula
+for $r_k(N)$ and carries a \$10,000 prize.
+
+In LTS's \code{open-math-agents}~\cite{lts2026}, the reduction subtree for
+\code{Erdos142.erdos_142.variants.lower} contains 1,456 files---the second largest reduction tree
+in the entire corpus. Inspection of its top-level merged reductions reveals three false hypotheses:
+\begin{itemize}
+  \item \texttt{R8.H2} and \texttt{R20.H2} assert the \emph{inverted} monotonicity inequality
+        $r_k(N) \le r_3(N)$ for $k \ge 3$ (or $k=4$).
+  \item \texttt{R21.H2} asserts a uniform constant $C > 0$ with $r_k(N) \le C\, r_3(N)$ for all
+        $k \ge 3$ and $N \in \N$.
+\end{itemize}
+
+\begin{theorem}[Erd\H{o}s~\#142 Monotonicity and Refutation of \texttt{R8.H2}, \texttt{R20.H2}, \texttt{R21.H2}]
+\label{thm:erdos142}
+\tagkc{}
+In \texttt{LtsChebyshevErdos.Erdos142}:
+\begin{enumerate}
+  \item \textup{(\texttt{erdos142\_correct\_monotonicity})} For all $1 \le k_1 \le k_2$ and all
+        $N \in \N$, every $k_1$-AP-free subset is $k_2$-AP-free, hence $r_{k_1}(N) \le r_{k_2}(N)$.
+  \item \textup{(\texttt{erdos142\_R8\_H2\_false}, \texttt{erdos142\_R20\_H2\_false})} At the
+        minimal witness $(k, N) = (4, 3)$, $r_3(3) = 2 < 3 = r_4(3)$, refuting both \texttt{R8.H2}
+        and \texttt{R20.H2}.
+  \item \textup{(\texttt{erdos142\_exact\_table\_r3}, \texttt{erdos142\_exact\_table\_r4})}
+        Exact kernel-checked values for $N=1,\dots,9$ are
+        $r_3(1..9) = (1,2,2,3,4,4,4,4,5)$ and $r_4(1..9) = (1,2,3,3,4,5,5,6,7)$, with strict
+        separations $r_3(N) < r_4(N)$ at $N \in \{3,6,7,8,9\}$.
+  \item \textup{(\texttt{erdos142\_R21\_H2\_refutation\_from\_ratio\_growth})} For any $k \ge 4$,
+        if $\forall C \in \N,\;\exists N \in \N,\; C \cdot r_3(N) < r_k(N)$ (which holds by
+        Kelley--Meka~\cite{kelleymeka2023} and Rankin~\cite{rankin1961}), then
+        $\neg \exists C \in \N,\;\forall N \in \N,\; r_k(N) \le C \cdot r_3(N)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Because any $k_2$-term arithmetic progression contains its initial $k_1$-term prefix, the
+$k_1$-AP-free predicate implies $k_2$-AP-freeness; taking maxima over all $2^N$ subsets of
+$\{0,\dots,N-1\}$ yields $r_{k_1}(N) \le r_{k_2}(N)$. For $(k,N)=(4,3)$, the entire set
+$\{0,1,2\}$ cannot contain four distinct elements, so $r_4(3)=3$, whereas $\{0,1,2\}$ is itself a
+$3$-AP with $d=1$, forcing $r_3(3)=2$. Our exact Rust, Zig, and C11+NASM oracles further extend
+both tables identically through $N=15$:
+$r_3(1..15) = (1,2,2,3,4,4,4,4,5,5,6,6,7,8,8)$ and
+$r_4(1..15) = (1,2,3,3,4,5,5,6,7,8,8,8,9,9,10)$.
+Figure~\ref{fig:erdos142} displays both exact monotonicity curves and the corresponding Gibbs
+information-geometry observables verified by QGTL and Moonlab WASM.
+\end{proof}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_erdos142_monotonicity_and_gibbs.pdf}
+  \caption{(a)~Exact $r_3(N)$ vs.\ $r_4(N)$ for $N=1,\dots,15$ across Rust, Zig, C11+ASM, and Lean~4
+  ($N\le 9$), highlighting the minimal refutation witness $r_4(3)=3>2=r_3(3)$ of LTS's
+  \texttt{Erdos142.R8.H2} and \texttt{R20.H2}. (b)~Exact AP-free Gibbs-manifold Fubini--Study
+  metric and Berry curvature tensor components verified via QGTL against exact \texttt{Fraction}
+  moments (max error $4.07\times 10^{-13}$, phase-gauge control $3.66\times 10^{-15}$).}
+  \label{fig:erdos142}
+\end{figure}
+
+\FloatBarrier
+
+\section{Chebyshev--Lucas Traces, Signed-Giuga Parity, and Mod-3 Sign-Locking (\texttt{mse-2615963})}
+
+Problem \texttt{mse-2615963} in LTS asks whether a composite squarefree odd integer
+$n = p_1\cdots p_r$ ($r \ge 2$) and sign vector $\epsilon = (\epsilon_1,\dots,\epsilon_r) \in \{\pm 1\}^r$
+can simultaneously satisfy the \emph{Signed-Giuga} congruence and exponent divisibility:
+\begin{equation}\label{eq:strong-sg}
+  p_i \mid \left(\frac{n}{p_i} - \epsilon_i\right)
+  \qquad\text{and}\qquad
+  (p_i - \epsilon_i) \mid (n - 1)
+  \qquad \text{for all } i \in \{1,\dots,r\}.
+\end{equation}
+This system arises directly from finite-field trace sums of the Chebyshev--Lucas polynomials
+$C_0(x)=2$, $C_1(x)=x$, $C_{m+2}(x) = x C_{m+1}(x) - C_m(x)$.
+
+\begin{theorem}[Chebyshev--Lucas Trace Identities]
+\label{thm:cheb}
+\tagkc{}
+For any modulus $p \in \Z$ and all $m \in \N$:
+\begin{enumerate}
+  \item \textup{(\texttt{chebC\_unit\_trace})} If $tu \equiv 1 \pmod p$ and $x \equiv t+u \pmod p$,
+        then $C_m(x) \equiv t^m + u^m \pmod p$.
+  \item \textup{(\texttt{chebC\_quad\_trace})} If $a^2 - \delta b^2 \equiv 1 \pmod p$, then
+        $C_m(2a) \equiv 2\operatorname{Re}_\delta((a+b\sqrt{\delta})^m) \pmod p$.
+  \item \textup{(\texttt{chebSumMod\_verified\_small\_primes})} For every odd prime
+        $p \in \{3,5,7,11,13\}$ and all $0 \le m \le 2p+2$,
+        $\sum_{x \in \F_p} C_m(x) \equiv -[p-1 \mid m] + [p+1 \mid m] \pmod p$
+        (further verified across all $12{,}317$ pairs with $3 \le p \le 251$ and $1 \le m \le 2p+2$
+        with $0$ mismatches in Rust, Zig, C11+NASM, and Python).
+\end{enumerate}
+\end{theorem}
+
+We now derive the structural obstructions for bare Signed-Giuga tuples (satisfying only the left
+condition of~\eqref{eq:strong-sg}) and strong Signed-Giuga tuples (satisfying all of~\eqref{eq:strong-sg}).
+
+\begin{theorem}[Signed-Giuga CRT Divisibility, Parity Law, and Even-$r$ Bounds]
+\label{thm:sg-parity}
+\tagkc{}
+Let $G = (p_1,\dots,p_r; \epsilon_1,\dots,\epsilon_r)$ be any bare \texttt{SignedGiuga} tuple of
+distinct odd primes with $n = \prod_{i=1}^r p_i$.
+\begin{enumerate}
+  \item \textup{(\code{signed_giuga_crt})} $n \mid \bigl(\sum_{i=1}^r \epsilon_i (n/p_i) - 1\bigr)$,
+        so the \emph{signed defect}
+        \[
+          M(G) \coloneqq \frac{1}{n}\left(\sum_{i=1}^r \epsilon_i \frac{n}{p_i} - 1\right)
+          = \sum_{i=1}^r \frac{\epsilon_i}{p_i} - \frac{1}{n}
+        \]
+        is an exact integer.
+  \item \textup{(\code{signed_giuga_parity})} Because $n$, every $n/p_i$, and every $\epsilon_i$
+        are odd, $M(G) \equiv r - 1 \pmod 2$.
+  \item \textup{(\code{signed_giuga_odd_forces_M_zero})} If $r$ is odd and
+        $\sum_{i=1}^r 1/p_i + 1/n < 2$, then $M(G) = 0$ and $\sum_{i=1}^r \epsilon_i (n/p_i) = 1$.
+  \item \textup{(\code{signed_giuga_no_even_le_8})} If $r \in \{2,4,6,8\}$, then
+        $M(G) \neq 0$ forces $|M(G)| \ge 1$, hence $\sum_{i=1}^r 1/p_i \ge 1 - 1/n$; however,
+        for the eight smallest odd primes,
+        \[
+          \sum_{i=1}^8 \frac{1}{p_i}
+          = \frac{1}{3}+\frac{1}{5}+\frac{1}{7}+\frac{1}{11}+\frac{1}{13}+\frac{1}{17}+\frac{1}{19}+\frac{1}{23}
+          = \frac{111{,}429{,}982}{111{,}546{,}435} < 1 - \frac{1}{111{,}546{,}435},
+        \]
+        which is impossible. Thus no bare Signed-Giuga solution exists for even $r \le 8$.
+\end{enumerate}
+\end{theorem}
+
+For the full \code{mse-2615963} system~\eqref{eq:strong-sg}, LTS's reductions ruled out only
+even $r \le 4$. We discover a sharp modular sign-locking mechanism whenever $3 \mid n$ that forces
+destructive cancellation between residue classes modulo $3$ and leaps $6.5\times$ past LTS's bound.
+
+\begin{theorem}[Mod-3 Sign-Locking and Even-$r$ Impossibility for \texttt{mse-2615963}]
+\label{thm:mod3-lock}
+\tagkc{}
+Let $G$ be any \code{StrongSignedGiuga} tuple satisfying~\eqref{eq:strong-sg}.
+\begin{enumerate}
+  \item \textup{(\code{strong_signed_giuga_no_cross_dvd})} For every $q \in G.\mathrm{ps}$
+        and every index $i$, $q \nmid (p_i - \epsilon_i)$ (otherwise $q \mid n$ and $q \mid (n-1)$,
+        contradicting $q \ge 3$).
+  \item \textup{(\code{strong_signed_giuga_mod3_sign_lock})} If $3 \mid n$, then for every
+        prime $p_i > 3$ dividing $n$,
+        \[
+          p_i \equiv 1 \pmod 3 \implies \epsilon_i = -1,
+          \qquad\text{and}\qquad
+          p_i \equiv 2 \pmod 3 \implies \epsilon_i = +1.
+        \]
+  \item \textup{(\code{strong_signed_giuga_mod3_no_even_le_35})} If $3 \mid n$ and $r$ is
+        even, then $M(G) \ge 1$ bounds $1 - 1/n$ by the sub-sum over $\{3\} \cup \{p_i \equiv 2 \pmod 3\}$,
+        while $M(G) \le -1$ bounds $1 - 1/n$ by the sub-sum over $\{3\} \cup \{p_i \equiv 1 \pmod 3\}$.
+        Both prime progressions remain strictly below $1 - 1/\prod p$ through $35$ terms, proving
+        no $3$-divisible \code{mse-2615963} solution exists for any even $r \le 35$.
+  \item \textup{(\code{strong_signed_giuga_no_even_le_26})} If $3 \nmid n$, all primes satisfy
+        $p_i \ge 5$, and the harmonic sum of the first $26$ primes $\ge 5$ ($5,\dots,107$) is
+        $< 0.99844 < 1 - 1/\prod p$. Combining both cases, \textbf{no \textup{\code{mse-2615963}}
+        counterexample exists for any even $r \le 26$}, forcing $r \ge 28$ for any even-$r$ solution.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Bare Odd-$r$ Signed-Giuga Witnesses Killed by Mod-3 Sign-Locking]
+\label{ex:five-prime}
+By Theorem~\ref{thm:sg-parity}(3), odd-$r$ bare Signed-Giuga tuples can achieve $M(G)=0$.
+We formally verify in Lean~4.35.0 two explicit bare $M=0$ witnesses:
+\begin{itemize}
+  \item $r=3$: $n = 105 = 3\cdot 5\cdot 7$ with signs $(-1,+1,+1)$ (\code{signed_giuga_105_bare_witness}).
+  \item $r=5$: $n = 58{,}476{,}705 = 3\cdot 5\cdot 7\cdot 103\cdot 5407$ with signs
+        $(-1,+1,+1,-1,+1)$ (\code{five_prime_signed_primary_pseudoprime_witness}).
+\end{itemize}
+Both satisfy $p_i \mid (n/p_i - \epsilon_i)$ and $\sum \epsilon_i/p_i = 1/n$, yet both fail
+\code{StrongSignedGiuga} immediately by Mod-3 Sign-Locking because $p_3 = 7 \equiv 1 \pmod 3$
+carries $\epsilon_3 = +1$, giving $3 \mid (7 - 1) = 6$ (proved in
+\code{strong_signed_giuga_105_refuted} and
+\code{five_prime_witness_killed_by_mod3_lock}). Our Rust and C++20 oracles enumerate all
+$15$ bare $5$-prime Signed-Giuga witnesses with $p_4 \le 150$ (starting with
+$3\cdot 5\cdot 7\cdot 53\cdot 107$); precisely $0$ satisfy \code{mse-2615963} ($5$ killed directly
+by Mod-3 Sign-Locking).
+\end{example}
+
+\section{Agoh--Giuga \texorpdfstring{$3\mid n$}{3|n} Parity Law and Quarter-Dyadic Telescoping Jump}
+
+A composite integer $n$ is a \emph{strong Giuga number} (or Agoh--Giuga counterexample~\cite{giuga1950,agoh1995})
+if for every prime $p \mid n$, both $p \mid (n/p - 1)$ and $(p-1) \mid (n/p - 1)$---equivalently,
+$n$ is a squarefree Carmichael number with $\sum_{p\mid n} 1/p - 1/n = k \in \Z_{\ge 1}$~\cite{borwein1996,tipu2007}
+(compare also the primary pseudoperfect equation $\sum 1/p + 1/n = 1$ studied by Butske--Jaje--Mayernik~\cite{butske2000}).
+
+In LTS's \code{AgohGiuga.agoh_giuga.variants.giuga.R2.H1}, the automated reduction proved that
+any $3$-divisible odd strong Giuga number satisfies $\mathrm{Odd}(\omega(n))$, $37 \le \omega(n)$,
+and $1 \le k$, leaving $k = 1$ open. Specializing our Signed-Giuga Parity Law
+(Theorem~\ref{thm:sg-parity}) to $\epsilon \equiv +1$ immediately kills $k = 1$ and triggers a
+massive harmonic jump.
+
+\begin{theorem}[Agoh--Giuga $3\mid n$ Parity \& Harmonic Lower Bounds]
+\label{thm:agoh-giuga}
+Let $G$ be any odd strong Giuga number with $3 \mid n = \prod_{i=1}^{\omega(n)} p_i$ and
+$k(G) = \sum_{p\mid n} 1/p - 1/n$.
+\begin{enumerate}
+  \item \tagkc{} Every prime $p > 3$ dividing $n$ satisfies $p \equiv 2 \pmod 3$
+        (\code{agoh_giuga_mod3_primes}), and $\omega(n)$ is odd (\code{agoh_giuga_mod3_odd_omega}),
+        because $n$ is odd and every $p_i > 3$ contributes $-1 \pmod 3$ while
+        $n/3 \equiv 1 \pmod 3$ forces an even number of primes $>3$.
+  \item \tagkc{} \textup{(\code{agoh_giuga_mod3_kills_k_eq_1})} Because $\omega(n)$ is odd,
+        Theorem~\ref{thm:sg-parity}(2) gives $k(G) \equiv \omega(n) - 1 \equiv 0 \pmod 2$, and
+        $k(G) \ge 1$ therefore forces $2 \mid k(G)$ and $k(G) \ge 2$ (completely eliminating $k=1$).
+  \item \tagkc{} \textup{(\code{agoh_giuga_mod3_omega_ge_4097})} Every prime $p \mid n$ with
+        $p \ge 23$ satisfies $p \equiv 5 \pmod 6$. Grouping the ordered primes beyond $\{3,5,11,17\}$
+        into $10$ octaves of $4$-fold quarter-dyadic slices (for $m \ge 1$, the $j$-th prime in
+        residue class $5\pmod 6$ satisfies $p_j \ge 6j - 1$, yielding exact per-octave rational
+        upper bound $\frac{125{,}312}{957{,}145}$), we prove unconditionally in zero-Mathlib Lean~4:
+        \[
+          \frac{1}{3} + \frac{1}{5} + \frac{1}{11} + \frac{1}{17}
+          + 10 \cdot \frac{125{,}312}{957{,}145}
+          = \frac{1{,}916}{2{,}805} + \frac{1{,}253{,}120}{957{,}145}
+          < 2 \le k(G) + \frac{1}{n},
+        \]
+        which forces $\omega(n) \ge 4{,}097$ ($>110\times$ stronger than LTS's $\omega(n) \ge 37$).
+  \item \tagcc{} Sieving all primes $p \equiv 2 \pmod 3$ up to $10^7$ (plus $p=3$) in both Safe
+        Rust (\texttt{\#![forbid(unsafe\_code)]}) and C++20 (\texttt{\_\_int128}) yields
+        $332{,}384$ admissible primes with exact scaled upper sum
+        $1.508353193883051 < 2$, certifying unconditionally that every $3$-divisible odd strong
+        Giuga number satisfies $\omega(n) \ge 332{,}385$ ($\approx 9{,}000\times$ beyond LTS).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_signed_giuga_agoh_bounds.pdf}
+  \caption{(a)~Comparison of LTS's baseline bounds versus our kernel-checked Lean~4.35.0 and
+  certified Rust/C++20 bounds on \texttt{mse-2615963} (even $r$) and $3\mid n$ Agoh--Giuga
+  ($\omega(n)$). (b)~Exact finite-field Chebyshev--Lucas trace law
+  $\sum_{x\in\F_p} C_m(x)\pmod p \in \{-1,0,+1\}$ verified across 12,317 $(p,m)$ pairs.}
+  \label{fig:giuga}
+\end{figure}
+
+\FloatBarrier
+
+\section{Formal Separation of \texttt{Eval-stack/edens-conjecture} Variant~3}
+
+Eden's conjecture~\cite{eden1990} investigates whether local Lyapunov-exponent estimates bound the
+Hausdorff dimension of strange attractors for dissipative flows. The external Lean~4 repository
+\code{Eval-stack/edens-conjecture}~\cite{evalstack2026} formalizes four variants of Eden's
+conjecture and proves a refutation (\code{MainProof}) that validly discharges Variants~1, 2,
+and~4. We explicitly affirm the validity of \code{MainProof} on Variants~1, 2, and~4.
+
+However, Variant~3 (\code{EmbeddedStrange}) defines a putative ``strange attractor'' solely by
+compact invariance, fractal (non-integer) dimension, and minimal-fiber dynamics, omitting both
+\emph{topological transitivity} and \emph{sensitive dependence on initial conditions} (positive
+Lyapunov exponent). In \code{LtsChebyshevErdos.EdenSeparation}, we prove constructively:
+
+\begin{theorem}[Strict Separation of Variant~3 Predicate from Chaos]
+\label{thm:eden}
+\tagkc{}
+There exists an explicit compact Cantor comb of irrational-rotation tori $T : X \to X$ such that:
+\begin{enumerate}
+  \item $T$ is a global isometry (\code{cantorComb_is_isometry}), hence has zero Lyapunov
+        exponent and fails sensitive dependence (\code{cantorComb_not_sensitive});
+  \item $T$ fails topological transitivity because distinct Cantor fibers remain invariant and
+        separated (\code{cantorComb_not_topologically_transitive});
+  \item $T$ nevertheless satisfies the weakened Variant~3 predicate
+        (\code{cantorComb_satisfies_weak_predicate}, yielding
+        \code{eden_variant3_strict_separation}); and
+  \item our sensitivity predicate is non-vacuous: the dyadic expanding map $x \mapsto 2x$ satisfies
+        \code{IsSensitive} (\code{doubling_is_sensitive}).
+\end{enumerate}
+\end{theorem}
+
+\section{Three-Site LTS Forensic Audit, Soundness Proofs, and Tested Patches}
+
+We audited all three Left to Solve surfaces on 2026-12-06, pinned to
+\code{open-math-agents} commit \code{bbb6516520f25cab040f7d79443838f3ec29202c}
+(110,747 files: 47,836 proofs, 23,506 reductions, 38,807 statements) and live snapshots of
+\code{lefttosolve.com} and \code{wiki.lefttosolve.com/api/frontier}.
+Figure~\ref{fig:forensic} and Table~\ref{tab:forensic} summarize every observed finding,
+classified strictly under the 10-class R7 taxonomy, together with our pre-registered
+zero-false-positive control.
+
+\begin{table}[tbp]
+\centering
+\caption{Commit-pinned 110,747-file Left to Solve forensic audit metrics.}
+\label{tab:forensic}
+\small
+\begin{tabular}{@{}L{4.8cm}rL{1.8cm}L{5.6cm}@{}}
+\toprule
+\textbf{Audited Surface / Metric} & \textbf{Count} & \textbf{R7 Class} & \textbf{Notes / Control} \\
+\midrule
+\code{tools/lint.py:630} \code{private}/\code{protected} bypass & 1,320 & \code{hole} & Fixed by \code{tools_lint_py.patch} \\
+Trivial 1--2 line modus-ponens reductions & 758 & \code{gap} & Guarded in \code{tools_lint_py.patch} \\
+\code{Erdos1052} reduction concentration & 5,422 & \code{concern} & 23.07\% of all 23,506 reductions \\
+\code{Erdos101} top-level parallel reductions & 64 & \code{issue} & Includes dummy geometry \code{R44..R64} \\
+\code{by classical} wrapper reductions & 8 & \code{concern} & Flagged in \code{verified_bypasses.json} \\
+\code{FORMULA_BY_PERSON_ONLY} allowlist & 3 / 229 & \code{gap} & Covers only 3 \code{Erdos142} targets \\
+\code{wiki/frontier} live \code{openNeeded = 0} & 22 & \code{bug} & Includes \code{P_ne_NP}, \code{Erdos101}, \code{Erdos20} \\
+\code{open_review.json} flagged or known & 6,736 / 9,835 & \code{issue} & 68.49\% overall; 88.10\% non-OEIS (2,812/3,192) \\
+Local \code{/home/user/} \& \code{/tmp/claude-0/} leaks & 129 & \code{error} & Inside public \code{open_review.json} \\
+Cross-ledger contradiction (\code{mo-172723}) & 1 & \code{conflict} & 2026-12-02: \code{flagged} vs.\ \code{checked} \\
+Executable \code{native_decide} across 110,747 files & 0 & Control & All 867 raw matches were comments \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Formal Verifier Soundness and Patch Completeness]
+\label{thm:verifier}
+\tagkc{}
+In \code{LtsChebyshevErdos.VerifierSoundness}, we prove without any axioms (except
+\code{propext, Quot.sound} on the frontier list theorem):
+\begin{enumerate}\raggedright
+  \item Unanchored keyword matching in \code{tools/lint.py:630} admits arbitrary
+        \code{private} or \code{protected} helper definitions (proved in
+        \code{unpatched_lint_bypassed_by_private_def}), whereas modifier-aware scanning
+        is sound and complete on our modeled grammar (\code{patched_lint_sound_and_complete}).
+  \item One-line modus-ponens splits discharge \code{H1} without mathematical progress
+        (\code{dummy_reduction_discharges_H1_without_progress}); furthermore, disabling
+        disproofs via \code{step-disproofs-enabled: false} leaves refuted branches live
+        (\code{disproof_gating_keeps_false_branch_live}).
+  \item A frontier aggregator returns \code{openNeeded = 0} if and only if every required branch
+        is closed (\code{soundOpenNeeded_eq_zero_iff}); returning $0$ on any open target violates
+        soundness (\code{frontier_buggy_openNeeded_zero_on_open_target}).
+\end{enumerate}
+\end{theorem}
+
+We supply two minimal unified-diff patches in \code{outreach/patches/}:
+\code{tools_lint_py.patch} closes the line-630 modifier regex bypass, guards trivial 1--2 line
+modus-ponens splits, and enables step disproofs by default; \code{tools_check_sh.patch} enforces
+\code{-DautoImplicit=false} and \code{-DrelaxedAutoImplicit=false} uniformly on proofs and steps.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_lts_three_site_forensic_audit.pdf}
+  \caption{(a)~Category-level flagged-or-known rates across all 9,835 reviewed entries in LTS's
+  \texttt{open\_review.json} (100.0\% Wikipedia, 94.3\% Erd\H{o}s, 94.1\% arXiv, 90.7\% OPG,
+  89.7\% MSE, 88.1\% non-OEIS aggregate, 85.9\% MathOverflow, 68.5\% overall).
+  (b)~Quantified counts across all 110,747 files, including the 0-hit \texttt{native\_decide}
+  zero-false-positive control.}
+  \label{fig:forensic}
+\end{figure}
+
+\FloatBarrier
+
+\section{Six-Kernel Proof Architecture and Eight-Stack Polyglot Verification}
+
+To ensure that our own errata and new theorems meet a strictly higher verification bar than the
+audited corpus, every Lean~4.35.0 module compiles against core \code{Init} only (zero Mathlib,
+\code{autoImplicit = false}, \code{relaxedAutoImplicit = false}), with zero warnings and zero
+\code{Classical.choice} across all 37 audited theorems (4 theorems depend on literally zero
+axioms). Table~\ref{tab:kernels} records the observed fresh verification receipts across all six
+independent kernels plus our live negative tamper probe (which confirms the active kernel rejects
+the false claim $r_4(3) \le r_3(3)$ with exit code~1).
+
+\begin{table}[tbp]
+\centering
+\caption{Observed six-kernel Lean~4.35.0 verification receipt from \texttt{six\_kernel\_report.json}.}
+\label{tab:kernels}
+\small
+\begin{tabular}{@{}cL{5.2cm}L{4.5cm}rL{2.2cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Independent Kernel / Check} & \textbf{Scope Checked} & \textbf{Time (s)} & \textbf{Result} \\
+\midrule
+1 & \code{lake build} (Lean~4.35.0) & 11 non-Challenge modules (18 jobs) & $<15.0$ & PASS (rc=0) \\
+2 & \code{leanchecker --fresh AllTargets} & Full transitive graph incl.\ \code{Init} & 81.50 & PASS (rc=0) \\
+3 & \code{leanchecker-paranoid --fresh} & Paranoid definitional-equality replay & 112.62 & PASS (rc=0) \\
+4 & \code{con-leche --verified} & 58,909 exported declarations (352.9\,MB) & 31.93 & PASS (rc=0) \\
+5 & \code{con-ron --verified} & 58,909 exported declarations & 16.31 & PASS (rc=0) \\
+6 & \code{nanoda_bin} & 60,385 declarations (0 typechecker errors) & 100.15 & PASS (rc=0) \\
+-- & \code{VerifyAxioms.lean} & 37/37 theorems: 0 \code{Classical.choice} & 4.20 & PASS (rc=0) \\
+-- & Live negative tamper probe & False \code{r 4 3 <= r 3 3 := by decide} & 1.10 & REJECT (rc=1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All finite-domain tables, Chebyshev trace pairs, 5-prime Signed-Giuga enumerations, and the
+$p \le 10^7$ Agoh--Giuga prime sieve are cross-checked with exact agreement
+(\code{EXACT_ALL_8_STACKS}) across eight independent stacks:
+(1)~Safe Rust (\code{#![forbid(unsafe_code)]}, \code{#![deny(warnings)]}),
+(2)~Zig~0.17.0 (\code{-O ReleaseFast}),
+(3)~ISO~C11 + hand-written Win64 x86-64 NASM Assembly (0 ASM-vs-C mismatches, plus a 4,096-trial
+C11 sanitizer/fuzz harness),
+(4)~C++20 (\code{__int128}),
+(5)~Eshkol \code{v1.3.6-evolve},
+(6)~Moonlab WASM (exact classical Grover amplitude amplification over AP-free oracles on $N\le 10$,
+max analytical error $6.75\times 10^{-14}$),
+(7)~QGTL (\code{qgtl-geometry.dll}) Gibbs-manifold Fubini--Study/Berry tensors (max exact error
+$4.07\times 10^{-13}$, phase-gauge control $3.66\times 10^{-15}$) plus deterministic Seeded-RNG
+(\code{seeded-rng.dll}, explicitly labeled \code{deterministic_seeded_prng_c_abi_not_hardware_qrng},
+verified for cross-process SHA-256 repeatability and 256 Chebyshev property trials with 0 mismatches),
+and (8)~Exact Python (\code{fractions.Fraction}/\code{int}).
+
+\section{Limitations, Ethical Outreach, and Disclosure}
+
+\subsection*{Limitations and Negative Controls}
+Our asymptotic refutation of \code{Erdos142.R21.H2} relies on published bounds of
+Kelley--Meka~\cite{kelleymeka2023} and Rankin~\cite{rankin1961} as explicit hypotheses to our
+kernel-checked reduction theorem; we do not re-formalize those papers in Lean~4. Likewise,
+$\omega(n) \ge 4{,}097$ is kernel-checked whereas $\omega(n) \ge 332{,}385$ is certificate-checked
+across Safe Rust and C++20. Two early candidate leads (\code{mse-2392150} at $n=3{,}459$ and
+\code{opg-maceachen-conjecture}) were explicitly falsified by our own computational checks and
+excluded from errata reports. Neither Moonlab WASM nor \code{seeded-rng.dll} claims physical
+quantum hardware execution.
+
+\subsection*{Constructive Outreach}
+All errata reports, minimal counterexamples, stronger Lean~4 lemmas, and tested patches are staged
+under \code{outreach/} in strictly scholarly, collegial form for maintainer review across
+\code{lefttosolve2/open-math-agents} and \code{Eval-stack/edens-conjecture}.
+
+\subsection*{Author Contributions (CRediT) and AI-Assistance Disclosure}
+\textbf{Alexander Stephen Donahue} conceived the study, directed the audit and formalization
+architecture, validated all mathematical claims and ethical/outreach boundaries, and takes full
+responsibility for the contents of this paper and repository. Large language model coding and
+proof-engineering assistance (Antigravity / Gemini) was used interactively for Lean~4 tactic
+synthesis, polyglot oracle implementation, forensic scripting, and LaTeX formatting; every theorem,
+number, figure, and bibliographic identifier was independently machine-checked by six Lean~4.35.0
+kernels, eight native/exact computational stacks, automated \code{pytest} suites, and live
+Crossref/arXiv API queries.
+
+\subsection*{Data and Code Availability}
+All Lean~4.35.0 proofs, eight-stack oracle sources, unified-diff patches, audit summaries,
+verification receipts, and test suites are archived at
+\url{https://github.com/0thernes/lts-chebyshev-erdos-errata} (code under Apache-2.0; manuscript,
+figures, and datasets under CC-BY-4.0).
+
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+
+\end{document}

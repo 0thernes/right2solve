@@ -1,0 +1,11 @@
+[package]
+name = "lts_chebyshev_erdos_oracle"
+version = "1.0.0"
+edition = "2021"
+authors = ["Alexander Stephen Donahue <0_0@0thernes.art>"]
+license = "Apache-2.0"
+description = "Safe Rust (#![forbid(unsafe_code)]) independent oracle for Erdős #142, Chebyshev-Lucas traces, Signed-Giuga, and Agoh-Giuga obstructions."
+
+[profile.release]
+opt-level = 3
+lto = true

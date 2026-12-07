@@ -1,0 +1,76 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "1_lean4_lake_build": {
+      "rc": 0,
+      "ok": true
+    },
+    "2_leanchecker_fresh": {
+      "rc": 0,
+      "ok": true,
+      "target": "AllTargets",
+      "elapsed_s": 98.1,
+      "stderr": ""
+    },
+    "3_leanchecker_paranoid_fresh": {
+      "rc": 0,
+      "ok": true,
+      "target": "AllTargets",
+      "elapsed_s": 133.05,
+      "stderr": ""
+    },
+    "4_con_leche_verified": {
+      "rc": 0,
+      "ok": true,
+      "elapsed_s": 50.41,
+      "stdout": "con-leche: accepted 58959 declarations (--verified)"
+    },
+    "5_con_ron_verified": {
+      "rc": 0,
+      "ok": true,
+      "elapsed_s": 23.23,
+      "stdout": "con-ron: accepted 58959 declarations (--verified)"
+    },
+    "6_nanoda_bin": {
+      "rc": 0,
+      "ok": true,
+      "elapsed_s": 84.95,
+      "stdout": "Checked 60437 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    }
+  },
+  "static_hygiene": {
+    "checked_files": [
+      "AdversarialTests.lean",
+      "AllTargets.lean",
+      "LtsChebyshevErdos/AgohGiugaParity.lean",
+      "LtsChebyshevErdos/ChebyshevSignedGiuga.lean",
+      "LtsChebyshevErdos/ConfirmedLoopholeAudit.lean",
+      "LtsChebyshevErdos/EdenStrangeSeparation.lean",
+      "LtsChebyshevErdos/Erdos142Refutation.lean",
+      "LtsChebyshevErdos/VerifierSoundness.lean",
+      "LtsChebyshevErdos.lean",
+      "NonVacuity.lean",
+      "Solution.lean",
+      "VerifyAxioms.lean"
+    ],
+    "violations": [],
+    "ok": true
+  },
+  "axiom_audit": {
+    "theorems_audited": 45,
+    "allowed_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "classical_choice_count": 0,
+    "zero_axiom_count": 6,
+    "ok": true
+  },
+  "leanexport_bytes": 353078075,
+  "leanexport_elapsed_s": 23.84,
+  "live_negative_tamper_test": {
+    "tampered_claim": "LtsChebyshevErdos.Erdos142.r 4 3 <= LtsChebyshevErdos.Erdos142.r 3 3",
+    "exit_code": 1,
+    "rejected_as_expected": true
+  }
+}

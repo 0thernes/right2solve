@@ -1,0 +1,36 @@
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -456,8 +456,8 @@
+     if len(proof) + len(disproof) != 1 or len(re.findall(r"\bOMA\.(solution|disproof)\b", code)) != 1:
+         errors.append(f"must contain exactly one `theorem OMA.solution : {target['statement']} := ...` "
+                       f"or `theorem OMA.disproof : ¬ ({target['statement']}) := ...`, and no other mention of them")
+-    if disproof and not Path(__file__).with_name("step-disproofs-enabled").is_file():
+-        errors.append("step disproof submissions are not enabled yet; file a false-step review report")
++    if disproof and Path(__file__).with_name("step-disproofs-disabled").is_file():
++        errors.append("step disproof submissions are temporarily disabled via step-disproofs-disabled")
+     polarity = "disproof" if disproof else "proof"
+     theorem = "OMA." + ("disproof" if disproof else "solution")
+ elif ftype == "statement":
+@@ -627,7 +627,21 @@
+             errors.append(f"H{i} is trivially true or false (True, False, x = x, … → True): a reduction must split the target into real lemmas")
+     if len(set(hs.values())) != len(hs):
+         errors.append("two hypotheses are identical")
+-    others = re.findall(r"^\s*(?:noncomputable\s+)?(def|abbrev|structure|inductive|class|instance)\s+(\S+)", code, re.M)
++    # Reject trivial 1-2 line modus-ponens wrapper reductions where one hypothesis is
++    # an arbitrary auxiliary theorem T and another is merely T -> Target (`fun h1 h2 => h2 h1`).
++    main_m = re.search(r"\btheorem\s+main\b.*?:=\s*(.*?)\nend\s+" + re.escape(ns) + r"\b", code, re.S)
++    if main_m:
++        main_lines = [ln.strip() for ln in main_m.group(1).splitlines() if ln.strip() and not ln.strip().startswith("--")]
++        joined = " ".join(main_lines)
++        if re.fullmatch(r"(?:by\s+)?(?:(?:fun|intro)\s+[\w\s]+=>\s*)?(?:exact\s+)?(?:h\d+\s+)+h\d+", joined):
++            errors.append("main is a trivial modus-ponens application of hypotheses (dummy-theorem split)")
++    others = re.findall(
++        r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*(?:set_option\s+\S+\s+\S+\s+in\s+)*"
++        r"(?:(?:private|protected|noncomputable|partial|nonrec|scoped|local)\s+)*"
++        r"(def|abbrev|structure|inductive|class|instance|opaque)\s+([^\s:({\[⦃]+)",
++        code,
++        re.M,
++    )
+     extra = [name for kind, name in others if not (kind == "def" and re.fullmatch(r"H[1-9]", name))]
+     if extra:
+         errors.append(f"only the H definitions may be declared (lemmas are fine): {', '.join(extra[:5])}")

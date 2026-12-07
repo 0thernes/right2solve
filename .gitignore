@@ -43,9 +43,14 @@ web/next-env.d.ts
 # Lean 4 build cache
 .lake/
 lean/.lake/
+research/chebyshev-erdos-errata/lean/.lake/
 
-# LaTeX build intermediates (dist/ frozen PDF & arXiv tarball are tracked)
+# LaTeX & polyglot oracle build intermediates (dist/ frozen PDF & arXiv tarball are tracked)
 paper/build/
+research/chebyshev-erdos-errata/paper/build/
+research/chebyshev-erdos-errata/oracles/**/target/
+research/chebyshev-erdos-errata/oracles/**/zig-out/
+research/chebyshev-erdos-errata/oracles/**/.zig-cache/
 
 # Python caches and virtualenvs
 __pycache__/

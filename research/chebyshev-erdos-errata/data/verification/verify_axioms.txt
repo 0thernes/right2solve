@@ -1,0 +1,49 @@
+'LtsChebyshevErdos.Erdos142.erdos142_R8_H2_false' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.Erdos142.erdos142_R20_H2_false' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.Erdos142.erdos142_correct_monotonicity' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.Erdos142.erdos142_exact_table_r3' depends on axioms: [propext]
+'LtsChebyshevErdos.Erdos142.erdos142_exact_table_r4' depends on axioms: [propext]
+'LtsChebyshevErdos.Erdos142.erdos142_R21_H2_refutation_from_ratio_growth' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.EdenSeparation.eden_variant3_strict_separation' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.EdenSeparation.cantorComb_not_topologically_transitive' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.EdenSeparation.cantorComb_not_sensitive' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.EdenSeparation.doubling_is_sensitive' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.VerifierSoundness.dummy_reduction_discharges_H1_without_progress' does not depend on any axioms
+'LtsChebyshevErdos.VerifierSoundness.unpatched_lint_bypassed_by_private_def' depends on axioms: [propext]
+'LtsChebyshevErdos.VerifierSoundness.patched_lint_sound_and_complete' does not depend on any axioms
+'LtsChebyshevErdos.VerifierSoundness.disproof_gating_keeps_false_branch_live' does not depend on any axioms
+'LtsChebyshevErdos.VerifierSoundness.soundOpenNeeded_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.chebC_unit_trace' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.chebC_quad_trace' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.chebSumMod_verified_small_primes' does not depend on any axioms
+'LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_crt' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_parity' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_odd_forces_M_zero' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_no_even_le_8' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.strong_signed_giuga_mod3_sign_lock' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.strong_signed_giuga_mod3_no_even_le_35' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.strong_signed_giuga_no_even_le_26' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.signed_giuga_105_bare_witness' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.strong_signed_giuga_105_refuted' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.five_prime_signed_primary_pseudoprime_witness' depends on axioms: [propext,
+ Quot.sound]
+'LtsChebyshevErdos.ChebyshevSignedGiuga.five_prime_witness_killed_by_mod3_lock' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.AgohGiugaParity.agoh_giuga_normal_set' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.AgohGiugaParity.agoh_giuga_mod3_odd_omega' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.AgohGiugaParity.agoh_giuga_mod3_kills_k_eq_1' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.AgohGiugaParity.agoh_giuga_mod3_omega_ge_4097' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.Challenge.challenge_erdos142_R8_H2_false' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.Challenge.challenge_strong_signed_giuga_no_even_le_26' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.Challenge.challenge_agoh_giuga_mod3_kills_k_eq_1' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.Challenge.challenge_agoh_giuga_mod3_omega_ge_4097' depends on axioms: [propext, Quot.sound]
+'LtsChebyshevErdos.ConfirmedLoopholeAudit.mo107437_multiset_erase_leaves_zero_root' depends on axioms: [propext]
+'LtsChebyshevErdos.ConfirmedLoopholeAudit.mo107437_filter_nonzero_kills_loophole' depends on axioms: [propext]
+'LtsChebyshevErdos.ConfirmedLoopholeAudit.mo237999_congruence_preserves_symmetry' depends on axioms: [propext,
+ Quot.sound]
+'LtsChebyshevErdos.ConfirmedLoopholeAudit.mo237999_nonsymmetric_vacuously_irreducible' depends on axioms: [propext,
+ Quot.sound]
+'LtsChebyshevErdos.ConfirmedLoopholeAudit.mo237999_lts_witness_exploits_asymmetry' depends on axioms: [propext,
+ Quot.sound]
+'LtsChebyshevErdos.ConfirmedLoopholeAudit.mo298064_1x1_rank1_forces_nonzero_trace' does not depend on any axioms
+'LtsChebyshevErdos.ConfirmedLoopholeAudit.mo331165_const_density_zero_grad_no_scalar' does not depend on any axioms
+'LtsChebyshevErdos.ConfirmedLoopholeAudit.mo217457_degenerate_marginal_fails_strict_increase' depends on axioms: [propext]

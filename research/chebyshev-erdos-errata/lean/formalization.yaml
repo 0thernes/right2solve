@@ -1,0 +1,26 @@
+schema_version: "1.0"
+title: "Machine-Checked Forensic Errata of Left to Solve and Zero-Choice Signed-Giuga, Agoh-Giuga, and Extremal AP-Free Obstructions"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license: "Apache-2.0"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+mathlib: false
+permitted_axioms:
+  - "propext"
+  - "Quot.sound"
+classical_choice_used: false
+challenge_file: "lean/Challenge.lean"
+solution_file: "lean/Solution.lean"
+axiom_audit_file: "lean/VerifyAxioms.lean"
+non_vacuity_file: "lean/NonVacuity.lean"
+adversarial_tests_file: "lean/AdversarialTests.lean"
+statement_fidelity_file: "lean/STATEMENT_FIDELITY.md"
+upstream_audited_corpus:
+  repository: "https://github.com/lefttosolve2/open-math-agents"
+  pinned_commit: "bbb6516520f25cab040f7d79443838f3ec29202c"
+  formal_conjectures_commit: "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  external_preprint_repo: "https://github.com/Eval-stack/edens-conjecture"
+  audit_date: "2026-12-06"

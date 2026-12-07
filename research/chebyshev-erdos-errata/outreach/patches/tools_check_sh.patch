@@ -1,0 +1,11 @@
+--- a/tools/check.sh
++++ b/tools/check.sh
+@@ -191,7 +191,7 @@
+ # `lake build` compiles with the package's leanOptions (formal-conjectures: autoImplicit = false), `lake env lean` does
+ # not. Reductions and statements are later built as libraries for the files that import them: one that compiled here
+ # only thanks to an auto-bound variable was accepted, then failed to build and blocked every step below it (#126030).
+-OPTS=(); case "$TYPE" in reduction|statement) OPTS=(-DautoImplicit=false -DrelaxedAutoImplicit=false) ;; esac
++OPTS=(-DautoImplicit=false -DrelaxedAutoImplicit=false)
+ # The audit command is the last line of the file and the marker the line before it.
+ AUDIT_LINE="$(wc -l < "$SUB")"
+ INSERTED="$(cat "$SUB.lines" 2>/dev/null || echo 0 0)"; rm -f "$SUB.lines"

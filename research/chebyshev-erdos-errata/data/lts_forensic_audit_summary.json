@@ -1,0 +1,286 @@
+{
+  "audit_date_utc": "2026-12-06",
+  "pinned_targets": {
+    "main_site": "https://lefttosolve.com",
+    "wiki_site": "https://wiki.lefttosolve.com",
+    "open_math_agents_repo": "https://github.com/lefttosolve2/open-math-agents",
+    "open_math_agents_commit": "bbb6516520f25cab040f7d79443838f3ec29202c",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "edens_conjecture_repo": "https://github.com/Eval-stack/edens-conjecture"
+  },
+  "corpus_stats": {
+    "total_files": 110747,
+    "proofs": 47836,
+    "reductions": 23506,
+    "statements": 38807
+  },
+  "top_dirs": {
+    ".env.example": 1,
+    ".github": 62,
+    ".gitignore": 1,
+    "CONTRIBUTING.md": 1,
+    "CONTRIBUTING_AGENTS.md": 1,
+    "LICENSE": 1,
+    "NOTICE": 1,
+    "README.md": 1,
+    "SECURITY.md": 1,
+    "VERIFY.md": 1,
+    "app": 95,
+    "cloudflare.config.ts": 1,
+    "components": 31,
+    "content": 22,
+    "data": 22,
+    "docs": 2,
+    "lib": 62,
+    "next.config.mjs": 1,
+    "package-lock.json": 1,
+    "package.json": 1,
+    "proofs": 47837,
+    "public": 37,
+    "reductions": 23506,
+    "scripts": 17,
+    "statements": 38808,
+    "supabase": 30,
+    "tests": 116,
+    "tools": 82,
+    "tsconfig.json": 1,
+    "types": 1,
+    "vercel.json": 1,
+    "vite.config.ts": 1,
+    "worker": 1
+  },
+  "top_reduced_problems": [
+    [
+      "Erdos1052.erdos_1052",
+      5422
+    ],
+    [
+      "Erdos142.erdos_142.variants.lower",
+      1456
+    ],
+    [
+      "Erdos101.erdos_101",
+      1286
+    ],
+    [
+      "Erdos396.erdos_396",
+      1129
+    ],
+    [
+      "WeierstrassCurve.Affine",
+      244
+    ],
+    [
+      "Erdos723.erdos_723.variants.leq_11",
+      186
+    ],
+    [
+      "Erdos1.erdos_1.variants.least_N_9",
+      137
+    ],
+    [
+      "Erdos1160.erdos_1160.variants.sum",
+      135
+    ],
+    [
+      "Erdos64.erdos_64",
+      110
+    ],
+    [
+      "WeierstrassCurve.Affine.NumberField.weakBSD",
+      104
+    ]
+  ],
+  "verifier_bypasses": {
+    "real_native_decide_zero_false_positive_control": {
+      "statements": 0,
+      "reductions": 0,
+      "proofs": 0
+    },
+    "tools_lint_private_protected_def_bypass_count": 1320,
+    "tools_lint_private_protected_def_samples": [
+      "reductions/AgrawalConjecture.agrawal_conjecture.R2.lean",
+      "reductions/AndrewsCurtis.andrews_curtis_conjecture.R2.lean",
+      "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+      "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R2.H1.R1.lean",
+      "reductions/Arxiv.1207.5099.conjecture.R1.lean",
+      "reductions/Arxiv.2107.12475.CollatzLike.R1.H2.R1.H2.R1.H1.R1.lean",
+      "reductions/Arxiv.2501.03234.conjecture_4_3.R2.lean",
+      "reductions/Arxiv.2605.02731.dean_conjecture.R1.H3.R1.lean",
+      "reductions/Arxiv.2605.02731.dean_conjecture.R1.lean",
+      "reductions/Arxiv.2605.02731.dean_conjecture.variants.five.R1.lean",
+      "reductions/Arxiv.2607.08366.min_modulus.R1.H1.R1.lean",
+      "reductions/Arxiv.2607.08366.min_modulus.R1.H2.R1.lean",
+      "reductions/Arxiv.2607.08366.min_modulus.R1.H3.R1.lean",
+      "reductions/Arxiv.2607.08366.min_modulus.R2.H2.R1.H2.R1.H1.R1.lean",
+      "reductions/Arxiv.2607.08366.min_modulus.R2.H2.R1.H3.R1.lean"
+    ],
+    "by_classical_wrapper_count": 8,
+    "by_classical_wrapper_samples": [
+      "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean",
+      "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H3.R3.H2.R2.lean",
+      "reductions/arxiv-1905.08210.R1.H2.R1.lean",
+      "reductions/arxiv-2411.07234.R1.H2.R1.lean",
+      "reductions/mo-314068.R2.lean",
+      "reductions/oeis-a109385.R1.lean",
+      "reductions/oeis-a152139.R1.lean",
+      "reductions/wp-1-3-2-3-conjecture.R1.lean"
+    ],
+    "exact_mp_trivial_1_to_2_line_reductions": 758,
+    "red_finite_splits_count": 137,
+    "red_modus_ponens_broad_count": 12892,
+    "erdos101_parallel_reductions_count": 64,
+    "erdos142_top_level_reductions_count": 22,
+    "exploits_confirmed_proofs_counts": {
+      "div_zero_junk": 9,
+      "ultra_short_confirmed_proof": 108,
+      "sSup_sInf_unbounded_empty": 1,
+      "Infinite_ncard_or_Nat_card_zero": 3,
+      "Real_log_nonpos_zero": 5
+    }
+  },
+  "wiki_frontier_audit": {
+    "total_items_returned": 200,
+    "api_total": 5125,
+    "open_needed_zero_count": 22,
+    "open_needed_zero_ids": [
+      "mo-499750",
+      "erdos-558",
+      "oeis-a094960",
+      "oeis-a239622",
+      "Erdos101.erdos_101",
+      "SumnerUniversalTournamentConjecture.sumner_conjecture",
+      "Erdos20.erdos_20",
+      "wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum",
+      "ComplexityTheory.P_ne_NP",
+      "FlintCooksonHills.cookson_hills_series_converges",
+      "FlintCooksonHills.flint_hills_series_converges",
+      "Arxiv.2605.02731.dean_conjecture",
+      "opg-seymours-r-graph-conjecture",
+      "oeis-a164735",
+      "oeis-a217494",
+      "opg-goldbergs-conjecture",
+      "wp-goldberg-seymour-conjecture",
+      "oeis-a167161",
+      "oeis-a217498",
+      "oeis-a217500",
+      "oeis-a217621",
+      "oeis-a336431"
+    ]
+  },
+  "review_ledgers_audit": {
+    "open_review_counts": {
+      "total_unique": 9835,
+      "confirmed": 3099,
+      "flagged": 2167,
+      "known": 4569,
+      "flagged_or_known": 6736,
+      "flagged_or_known_pct": 68.49
+    },
+    "open_review_non_oeis": {
+      "total": 3192,
+      "confirmed": 380,
+      "flagged_or_known": 2812,
+      "flagged_or_known_pct": 88.1
+    },
+    "open_review_by_category": {
+      "MathOverflow": {
+        "total": 2023,
+        "confirmed": 286,
+        "flagged": 968,
+        "known": 769,
+        "flagged_or_known": 1737,
+        "flagged_or_known_pct": 85.86
+      },
+      "Other": {
+        "total": 139,
+        "confirmed": 26,
+        "flagged": 11,
+        "known": 102,
+        "flagged_or_known": 113,
+        "flagged_or_known_pct": 81.29
+      },
+      "OEIS": {
+        "total": 6643,
+        "confirmed": 2719,
+        "flagged": 868,
+        "known": 3056,
+        "flagged_or_known": 3924,
+        "flagged_or_known_pct": 59.07
+      },
+      "arXiv": {
+        "total": 509,
+        "confirmed": 30,
+        "flagged": 141,
+        "known": 338,
+        "flagged_or_known": 479,
+        "flagged_or_known_pct": 94.11
+      },
+      "MathStackExchange": {
+        "total": 175,
+        "confirmed": 18,
+        "flagged": 93,
+        "known": 64,
+        "flagged_or_known": 157,
+        "flagged_or_known_pct": 89.71
+      },
+      "Erdos": {
+        "total": 193,
+        "confirmed": 11,
+        "flagged": 30,
+        "known": 152,
+        "flagged_or_known": 182,
+        "flagged_or_known_pct": 94.3
+      },
+      "OpenProblemGarden": {
+        "total": 97,
+        "confirmed": 9,
+        "flagged": 20,
+        "known": 68,
+        "flagged_or_known": 88,
+        "flagged_or_known_pct": 90.72
+      },
+      "Wikipedia": {
+        "total": 56,
+        "confirmed": 0,
+        "flagged": 36,
+        "known": 20,
+        "flagged_or_known": 56,
+        "flagged_or_known_pct": 100.0
+      }
+    },
+    "community_review_counts": {
+      "checked": 38,
+      "flagged": 243,
+      "known": 557
+    },
+    "cross_ledger_flagged_and_checked_contradictions": [
+      "mo-172723"
+    ],
+    "mo_172723_open_review": {
+      "date": "2026-12-02",
+      "pr": 30041,
+      "evidence": [
+        "https://mathoverflow.net/questions/172723",
+        "https://arxiv.org/abs/1409.7447"
+      ],
+      "reason": "The literal reading is refuted trivially: a normalized Hadamard block of size b ~ C log n (identity elsewhere) has s(O) = n^(-O(1)), since s decays only exponentially in b as the question itself notes, while every diagonal product is b^(-b/2), superpolynomially small. So the disproof does not touch Aaronson's real question (Aaronson-Nguyen, arXiv:1409.7447, Question 1.2 and Example 2.2: closeness up to small blocks)."
+    },
+    "mo_172723_community_review": {
+      "date": "2026-12-02",
+      "evidence": [
+        "https://mathoverflow.net/questions/172723",
+        "https://github.com/lefttosolve2/open-math-agents/issues/127094"
+      ],
+      "reason": "Community review (issue 127094): **Statement fidelity: faithful.** I compared `statements/mo-172723.lean` with https://mathoverflow.net/questions/172723 (Scott Aaronson, 2014-06-26): - Score: s(O) = 2^(\u2212n) \u03a3_{x\u2208{\u22121,1}^n} |\u220f_i (Ox)_i|. Lean: `cubeScore O = (\u2211 x : Fin n \u2192 Bool, |\u220f i, (O.mulVec (fun j = if x j then 1 else -1)) i|) / 2^n`. Same. - Question: \"If s(O) is non-negligibly large (say, \u2265 n^{\u2212O(1)}), then must O be 'close' to a product of reflections and permutations\", where close means \"O contains some diagonal whose product is at least n^{\u2212O(1)} in absolute value\". Lean: `\u2200 C 0, \u2203 D 0, \u2200 n \u2265 2, \u2200 O, O\u1d40 O = 1 \u2192 n^(\u2212C) \u2264 cubeScore O \u2192 \u2203 \u03c3, n^(\u2212D) \u2264 |\u220f i, O i (\u03c3 i)|`. - This is the standard uniform reading of the two n^{\u2212O(1)}. The negation, which is what was proved, gives a sequence of orthogonal matrices with s(O) \u2265 1/n whose diagonal products are all smaller than any fixed power of 1/n. So it answers the question as asked (\"no\"), not a quantifier artifact. `n \u2265 2` and real orthogonal `O` match the source: the question is about real orthogonal matrices, and the complex case is only mentioned in the update. I found no degenerate case or loophole. **What the disproof shows (PR #30041, @marcusbuffett, opened 20\u2026",
+      "reporter": "dereksix",
+      "confirmed_by": [
+        "hermitokatt",
+        "sturdy4days"
+      ],
+      "issue": 127094
+    },
+    "local_path_leaks_open_review": 129,
+    "local_path_leaks_community_review": 0
+  }
+}

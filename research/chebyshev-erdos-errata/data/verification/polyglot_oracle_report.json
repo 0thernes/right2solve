@@ -1,0 +1,583 @@
+{
+  "differential_agreement": "EXACT_ALL_8_STACKS",
+  "stacks": {
+    "1_safe_rust": {
+      "engine": "safe_rust_forbid_unsafe",
+      "r3_1_to_15": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        8,
+        8
+      ],
+      "r4_1_to_15": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        10
+      ],
+      "count3_1_to_15": [
+        2,
+        4,
+        7,
+        13,
+        23,
+        40,
+        65,
+        106,
+        169,
+        278,
+        443,
+        705,
+        1117,
+        1760,
+        2692
+      ],
+      "count4_1_to_15": [
+        2,
+        4,
+        8,
+        15,
+        29,
+        56,
+        103,
+        192,
+        364,
+        668,
+        1222,
+        2233,
+        3987,
+        7138,
+        12903
+      ],
+      "cheb_primes_checked": 53,
+      "cheb_pairs_checked": 12317,
+      "cheb_mismatches": 0,
+      "first8_odd_primes_sum_num": 111429982,
+      "first8_odd_primes_sum_den": 111546435,
+      "five_prime_signed_primary_count_p4_le_150": 15,
+      "five_prime_strong_mse2615963_count": 0,
+      "five_prime_first_witness": [
+        3,
+        5,
+        7,
+        53,
+        107
+      ],
+      "agoh_mod3_primes_le_10m_count": 332384,
+      "agoh_mod3_primes_le_10m_sum_f64": 1.508353193717,
+      "agoh_mod3_upper_scaled_1e15": 1508353193883051,
+      "agoh_mod3_certified_omega_min": 332385
+    },
+    "2_zig": {
+      "engine": "zig",
+      "r3_1_to_15": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        8,
+        8
+      ],
+      "r4_1_to_15": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        10
+      ],
+      "count3_1_to_15": [
+        2,
+        4,
+        7,
+        13,
+        23,
+        40,
+        65,
+        106,
+        169,
+        278,
+        443,
+        705,
+        1117,
+        1760,
+        2692
+      ],
+      "count4_1_to_15": [
+        2,
+        4,
+        8,
+        15,
+        29,
+        56,
+        103,
+        192,
+        364,
+        668,
+        1222,
+        2233,
+        3987,
+        7138,
+        12903
+      ],
+      "cheb_primes_checked": 53,
+      "cheb_pairs_checked": 12317,
+      "cheb_mismatches": 0
+    },
+    "3_iso_c11_x86_64_nasm_asm": {
+      "engine": "iso_c11_x86_64_nasm_asm",
+      "r3_1_to_15": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        8,
+        8
+      ],
+      "r4_1_to_15": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        10
+      ],
+      "count3_1_to_15": [
+        2,
+        4,
+        7,
+        13,
+        23,
+        40,
+        65,
+        106,
+        169,
+        278,
+        443,
+        705,
+        1117,
+        1760,
+        2692
+      ],
+      "count4_1_to_15": [
+        2,
+        4,
+        8,
+        15,
+        29,
+        56,
+        103,
+        192,
+        364,
+        668,
+        1222,
+        2233,
+        3987,
+        7138,
+        12903
+      ],
+      "asm_ap_mismatches": 0,
+      "cheb_primes_checked": 53,
+      "cheb_pairs_checked": 12317,
+      "cheb_asm_mismatches": 0,
+      "cheb_mismatches": 0
+    },
+    "4_cpp20_int128": {
+      "engine": "cpp20_int128",
+      "first8_odd_primes_sum_num": 111429982,
+      "first8_odd_primes_sum_den": 111546435,
+      "five_prime_signed_primary_count_p4_le_150": 15,
+      "five_prime_strong_mse2615963_count": 0,
+      "five_prime_killed_by_mod3_lock": 5,
+      "five_prime_first_witness": [
+        3,
+        5,
+        7,
+        53,
+        107
+      ],
+      "agoh_mod3_primes_le_10m_count": 332384,
+      "agoh_mod3_upper_scaled_1e15": 1508353193883051,
+      "agoh_mod3_certified_omega_min": 332385
+    },
+    "5_eshkol_v1_3_6": {
+      "engine": "eshkol_v1_3_6_evolve",
+      "cheb_primes_checked": 10,
+      "cheb_mismatches": 0,
+      "r3_3": 2,
+      "r4_3": 3,
+      "erdos142_r8_r20_refuted": true,
+      "n3_105_signed_defect_num": 0,
+      "n5_58476705_signed_defect_num": 0
+    },
+    "6_moonlab_wasm": {
+      "engine": "moonlab_wasm_grover",
+      "wasm_sha256": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950",
+      "node_version": "v25.8.2",
+      "max_analytical_error": 6.750155989720952e-14,
+      "results": [
+        {
+          "n": 3,
+          "k": 3,
+          "dimension": 8,
+          "r_k_n": 2,
+          "num_extremal_masks": 3,
+          "grover_iterations": 1,
+          "initial_prob": 0.37500000000000017,
+          "final_prob": 0.8437500000000004
+        },
+        {
+          "n": 3,
+          "k": 4,
+          "dimension": 8,
+          "r_k_n": 3,
+          "num_extremal_masks": 1,
+          "grover_iterations": 2,
+          "initial_prob": 0.12500000000000006,
+          "final_prob": 0.9453125000000014
+        },
+        {
+          "n": 6,
+          "k": 3,
+          "dimension": 64,
+          "r_k_n": 4,
+          "num_extremal_masks": 4,
+          "grover_iterations": 3,
+          "initial_prob": 0.06250000000000003,
+          "final_prob": 0.961318969726567
+        },
+        {
+          "n": 6,
+          "k": 4,
+          "dimension": 64,
+          "r_k_n": 5,
+          "num_extremal_masks": 2,
+          "grover_iterations": 4,
+          "initial_prob": 0.031250000000000014,
+          "final_prob": 0.9991823155433003
+        },
+        {
+          "n": 8,
+          "k": 3,
+          "dimension": 256,
+          "r_k_n": 4,
+          "num_extremal_masks": 25,
+          "grover_iterations": 2,
+          "initial_prob": 0.09765625000000001,
+          "final_prob": 0.9996643348131369
+        },
+        {
+          "n": 8,
+          "k": 4,
+          "dimension": 256,
+          "r_k_n": 6,
+          "num_extremal_masks": 4,
+          "grover_iterations": 6,
+          "initial_prob": 0.015625000000000007,
+          "final_prob": 0.9965856807868123
+        },
+        {
+          "n": 10,
+          "k": 3,
+          "dimension": 1024,
+          "r_k_n": 5,
+          "num_extremal_masks": 24,
+          "grover_iterations": 5,
+          "initial_prob": 0.023437500000000003,
+          "final_prob": 0.9856983397679475
+        },
+        {
+          "n": 10,
+          "k": 4,
+          "dimension": 1024,
+          "r_k_n": 8,
+          "num_extremal_masks": 1,
+          "grover_iterations": 25,
+          "initial_prob": 0.0009765625000000004,
+          "final_prob": 0.9994612447444754
+        }
+      ]
+    },
+    "7_qgtl_and_seeded_rng": {
+      "engine": "qgtl_geometry_dll_and_seeded_rng_dll",
+      "rng_epistemic_label": "deterministic_seeded_prng_c_abi_not_hardware_qrng",
+      "dll_sha256": {
+        "qgtl-geometry.dll": "30f524152f0be7d804c71263e87e3596ee418e0c6c4f75f69e2db5f0245c4dc3",
+        "seeded-rng.dll": "a1f4e88b73bf86e8380b8f747f155fa0787817562d0ef2b650b31d543c7905d6"
+      },
+      "qgtl_manifolds": [
+        {
+          "n": 8,
+          "k": 3,
+          "dimension": 256,
+          "num_aps": 12,
+          "r_k_n": 4,
+          "fubini_study_metric": [
+            0.14702756325534094,
+            0.0,
+            0.0,
+            1.257559120907782
+          ],
+          "berry_curvature": [
+            -0.0,
+            0.5328786827338091,
+            -0.5328786827338091,
+            -0.0
+          ],
+          "exact_metric_str": [
+            "54519880756/370814013025",
+            "0",
+            "0",
+            "93264108848/74162802605"
+          ],
+          "exact_berry_str": [
+            "0",
+            "7903955312/14832560521",
+            "-7903955312/14832560521",
+            "0"
+          ],
+          "max_exact_error": 1.5765166949677223e-14,
+          "gauge_control_max_error": 2.1094237467877974e-15
+        },
+        {
+          "n": 8,
+          "k": 4,
+          "dimension": 256,
+          "num_aps": 7,
+          "r_k_n": 6,
+          "fubini_study_metric": [
+            0.04646017108576801,
+            0.0,
+            0.0,
+            1.5510215355131862
+          ],
+          "berry_curvature": [
+            -0.0,
+            0.23890395299031586,
+            -0.23890395299031586,
+            -0.0
+          ],
+          "exact_metric_str": [
+            "35455644/763140625",
+            "0",
+            "0",
+            "1183647544/763140625"
+          ],
+          "exact_berry_str": [
+            "0",
+            "182317312/763140625",
+            "-182317312/763140625",
+            "0"
+          ],
+          "max_exact_error": 9.547918011776346e-15,
+          "gauge_control_max_error": 3.6637359812630166e-15
+        },
+        {
+          "n": 10,
+          "k": 3,
+          "dimension": 1024,
+          "num_aps": 20,
+          "r_k_n": 5,
+          "fubini_study_metric": [
+            0.2207822904748237,
+            0.0,
+            0.0,
+            1.4325825053015464
+          ],
+          "berry_curvature": [
+            -0.0,
+            0.7298750301229967,
+            -0.7298750301229967,
+            -0.0
+          ],
+          "exact_metric_str": [
+            "48223284734005712/218420076312709569",
+            "0",
+            "0",
+            "104301593377405600/72806692104236523"
+          ],
+          "exact_berry_str": [
+            "0",
+            "53139786592735552/72806692104236523",
+            "-53139786592735552/72806692104236523",
+            "0"
+          ],
+          "max_exact_error": 2.3314683517128287e-15,
+          "gauge_control_max_error": 1.7763568394002505e-15
+        },
+        {
+          "n": 10,
+          "k": 4,
+          "dimension": 1024,
+          "num_aps": 12,
+          "r_k_n": 8,
+          "fubini_study_metric": [
+            0.07367595418829473,
+            0.0,
+            0.0,
+            1.8418845188152702
+          ],
+          "berry_curvature": [
+            -0.0,
+            0.3274621097487616,
+            -0.3274621097487616,
+            -0.0
+          ],
+          "exact_metric_str": [
+            "757463028208/10281007372801",
+            "0",
+            "0",
+            "18936428317792/10281007372801"
+          ],
+          "exact_berry_str": [
+            "0",
+            "3366640364640/10281007372801",
+            "-3366640364640/10281007372801",
+            "0"
+          ],
+          "max_exact_error": 4.070077608275824e-13,
+          "gauge_control_max_error": 1.9984014443252818e-15
+        }
+      ],
+      "seeded_rng_reproducibility": {
+        "seeds": [
+          "lts-cheb-erdos-seed-a",
+          "lts-cheb-erdos-seed-a",
+          "lts-cheb-erdos-seed-b"
+        ],
+        "outputs_sha256": [
+          "70b57d1fcea784ff17ad2d1aa5c66d120134015446a2b02d4988259d5e2f5345",
+          "70b57d1fcea784ff17ad2d1aa5c66d120134015446a2b02d4988259d5e2f5345",
+          "aac4e638f870768006041fad3ada2f36074468d4a64fcf676e56d320b3e23655"
+        ],
+        "deterministic_match": true,
+        "distinct_seed_separation": true,
+        "chebyshev_property_trials": 256,
+        "chebyshev_property_mismatches": 0
+      }
+    },
+    "8_exact_python": {
+      "engine": "exact_python_fraction_int",
+      "r3_1_to_12": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "r4_1_to_12": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8
+      ],
+      "count3_1_to_12": [
+        2,
+        4,
+        7,
+        13,
+        23,
+        40,
+        65,
+        106,
+        169,
+        278,
+        443,
+        705
+      ],
+      "count4_1_to_12": [
+        2,
+        4,
+        8,
+        15,
+        29,
+        56,
+        103,
+        192,
+        364,
+        668,
+        1222,
+        2233
+      ],
+      "first8_odd_primes_sum_num": 111429982,
+      "first8_odd_primes_sum_den": 111546435,
+      "first26_ge5_sum_float": 0.9984393900711486,
+      "first35_mod3_eq2_sum_float": 0.9989046576111575,
+      "n3_105_defect_num": 0,
+      "n5_58476705_defect_num": 0
+    }
+  }
+}

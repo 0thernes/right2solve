@@ -1,0 +1,95 @@
+;; Independent Eshkol (v1.3.6-evolve) verification oracle for `lts-chebyshev-erdos-errata`
+;; Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID 0009-0006-8168-9648)
+;; License: Apache-2.0
+;;
+;; Verifies:
+;; 1. Exact Chebyshev-Lucas finite-field trace sum law for odd primes p in {3,5,7,11,13,17,19,23,29,31}
+;;    across all m in [0, 2p + 2].
+;; 2. Exact Erdős #142 R8/R20 refutation witness: r_3(3) = 2 < 3 = r_4(3).
+;; 3. Exact Signed-Giuga defect M = 0 on (3,5,7) with (-1,1,1) and (3,5,7,103,5407) with (-1,1,1,-1,1).
+
+(define (cheb-c-mod p m x)
+  (let loop ((k m) (a (modulo 2 p)) (b (modulo x p)))
+    (if (= k 0)
+        a
+        (loop (- k 1) b (modulo (- (+ (* x b) p) a) p)))))
+
+(define (cheb-sum-mod p m)
+  (let loop ((x 0) (acc 0))
+    (if (= x p)
+        acc
+        (loop (+ x 1) (modulo (+ acc (cheb-c-mod p m x)) p)))))
+
+(define (predicted-cheb-sum p m)
+  (let ((a (if (= (modulo m (- p 1)) 0) -1 0))
+        (b (if (= (modulo m (+ p 1)) 0) 1 0)))
+    (modulo (+ (+ a b) p) p)))
+
+(define (check-prime-law p)
+  (let ((lim (+ (* 2 p) 2)))
+    (let loop ((m 0) (bad 0))
+      (if (> m lim)
+          bad
+          (let ((got (cheb-sum-mod p m))
+                (exp (predicted-cheb-sum p m)))
+            (loop (+ m 1) (if (= got exp) bad (+ bad 1))))))))
+
+;; Exact bitmask AP check for N = 3 (masks 0..7)
+(define (bit-set? mask i)
+  (= (modulo (quotient mask (expt 2 i)) 2) 1))
+
+(define (popcount-n n mask)
+  (let loop ((i 0) (c 0))
+    (if (= i n) c (loop (+ i 1) (+ c (if (bit-set? mask i) 1 0))))))
+
+(define (has-3ap-3? mask)
+  (and (bit-set? mask 0) (bit-set? mask 1) (bit-set? mask 2)))
+
+(define (exact-r3-3)
+  (let loop ((mask 0) (best 0))
+    (if (= mask 8)
+        best
+        (let ((pc (if (has-3ap-3? mask) 0 (popcount-n 3 mask))))
+          (loop (+ mask 1) (if (> pc best) pc best))))))
+
+(define (exact-r4-3)
+  ;; No 4-term AP can exist inside {0, 1, 2}
+  (let loop ((mask 0) (best 0))
+    (if (= mask 8)
+        best
+        (let ((pc (popcount-n 3 mask)))
+          (loop (+ mask 1) (if (> pc best) pc best))))))
+
+(define primes (list 3 5 7 11 13 17 19 23 29 31))
+
+(define total-bad
+  (let loop ((ps primes) (acc 0))
+    (if (null? ps) acc (loop (cdr ps) (+ acc (check-prime-law (car ps)))))))
+
+(define r3_3 (exact-r3-3))
+(define r4_3 (exact-r4-3))
+
+;; Verify bare Signed-Giuga M = 0 identities exactly:
+;; n3 = 3*5*7 = 105: -35 + 21 + 15 - 1 = 0
+(define n3 (* 3 (* 5 7)))
+(define defect3 (+ (- 0 (quotient n3 3)) (+ (quotient n3 5) (- (quotient n3 7) 1))))
+
+;; n5 = 3*5*7*103*5407 = 58476705: -n/3 + n/5 + n/7 - n/103 + n/5407 - 1 = 0
+(define n5 (* n3 (* 103 5407)))
+(define defect5
+  (+ (- 0 (quotient n5 3))
+     (+ (quotient n5 5)
+        (+ (quotient n5 7)
+           (+ (- 0 (quotient n5 103))
+              (- (quotient n5 5407) 1))))))
+
+(display "{\n")
+(display "  \"engine\": \"eshkol_v1_3_6_evolve\",\n")
+(display "  \"cheb_primes_checked\": 10,\n")
+(display "  \"cheb_mismatches\": ") (display total-bad) (display ",\n")
+(display "  \"r3_3\": ") (display r3_3) (display ",\n")
+(display "  \"r4_3\": ") (display r4_3) (display ",\n")
+(display "  \"erdos142_r8_r20_refuted\": ") (display (if (> r4_3 r3_3) "true" "false")) (display ",\n")
+(display "  \"n3_105_signed_defect_num\": ") (display defect3) (display ",\n")
+(display "  \"n5_58476705_signed_defect_num\": ") (display defect5) (display "\n")
+(display "}\n")

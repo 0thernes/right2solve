@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LtsChebyshevErdos.Challenge.challenge_erdos142_R8_H2_false",
+    "LtsChebyshevErdos.Challenge.challenge_erdos142_R20_H2_false",
+    "LtsChebyshevErdos.Challenge.challenge_erdos142_monotonicity",
+    "LtsChebyshevErdos.Challenge.challenge_erdos142_R21_asymptotic_refutation",
+    "LtsChebyshevErdos.Challenge.challenge_eden_variant3_separation",
+    "LtsChebyshevErdos.Challenge.challenge_signed_giuga_parity",
+    "LtsChebyshevErdos.Challenge.challenge_signed_giuga_no_even_le_8",
+    "LtsChebyshevErdos.Challenge.challenge_strong_signed_giuga_no_even_le_26",
+    "LtsChebyshevErdos.Challenge.challenge_strong_signed_giuga_mod3_no_even_le_35",
+    "LtsChebyshevErdos.Challenge.challenge_agoh_giuga_mod3_kills_k_eq_1",
+    "LtsChebyshevErdos.Challenge.challenge_agoh_giuga_mod3_omega_ge_4097",
+    "LtsChebyshevErdos.Challenge.challenge_frontier_soundOpenNeeded"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

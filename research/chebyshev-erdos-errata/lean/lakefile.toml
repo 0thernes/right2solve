@@ -1,0 +1,25 @@
+name = "lts_chebyshev_erdos_errata"
+version = "1.0.0"
+defaultTargets = ["LtsChebyshevErdos", "Solution", "VerifyAxioms", "NonVacuity", "AdversarialTests", "AllTargets"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LtsChebyshevErdos"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "AdversarialTests"
+
+[[lean_lib]]
+name = "AllTargets"
