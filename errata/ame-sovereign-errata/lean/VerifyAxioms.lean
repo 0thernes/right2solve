@@ -1,0 +1,46 @@
+module
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+
+public import LTSAudit
+public import Challenge
+public import Solution
+public import PalomarSolution
+
+#print axioms Palomar.erratum1_mo107437_c4_and_phase_transition
+#print axioms Palomar.erratum2_mo298064_infinite_family_and_finite_counts
+#print axioms Palomar.erratum3_a357127_complete_resolution
+#print axioms Palomar.erratum4_mo331165_nondegenerate_solenoidal
+#print axioms Palomar.erratum5_mo217457_nondegenerate_insurance_det
+#print axioms Palomar.chainB_scott_purity_and_ame6
+#print axioms Palomar.chainB_lean_lexer_soundness
+
+#print axioms LTSAudit.CycleBlockSpectrum.c4_exact_imag_eigenvector
+#print axioms LTSAudit.CycleBlockSpectrum.cycle_spectral_phase_transition
+#print axioms LTSAudit.SymMatrixTraceRank.not_sq_neg_one_mod_prime_3mod4
+#print axioms LTSAudit.SymMatrixTraceRank.mo298064_infinite_family_p_mod4_eq3
+#print axioms LTSAudit.SymMatrixTraceRank.finite_nondegenerate_counterexamples
+#print axioms LTSAudit.A357127Complete.bouras_conjecture1_universal
+#print axioms LTSAudit.A357127Complete.a357127_sum_identity
+#print axioms LTSAudit.A357127Complete.a357127_exact_gcd_obstruction
+#print axioms LTSAudit.A357127Complete.a357127_nondegenerate_refutation_35_61
+#print axioms LTSAudit.SolenoidalCurrentPDE.div_cross_const_eq_neg_dot_curl
+#print axioms LTSAudit.SolenoidalCurrentPDE.witness_rho_and_grad_strictly_pos
+#print axioms LTSAudit.SolenoidalCurrentPDE.witness_not_parallel_anywhere
+#print axioms LTSAudit.InsuranceRecurrenceDet.witness_pmf_nondegenerate
+#print axioms LTSAudit.InsuranceRecurrenceDet.mo217457_nondegenerate_refutation
+#print axioms LTSAudit.ScottPurityAndAME6.scott_purity_bound_and_equality
+#print axioms LTSAudit.ScottPurityAndAME6.w5_all_20_balanced_cuts_perfect
+#print axioms LTSAudit.ScottPurityAndAME6.w5_scott_purity_exact_all_20_cuts
+#print axioms LTSAudit.ScottPurityAndAME6.w5_all_693_low_weight_paulis_vanish
+#print axioms LTSAudit.LeanLexerSoundness.naive_lexer_desync_witness
+#print axioms LTSAudit.LeanLexerSoundness.charAware_immune_to_char_comment_desync
+#print axioms LTSAudit.NonVacuity.nonvacuity_cycle_phase_c4
+#print axioms LTSAudit.NonVacuity.nonvacuity_primes_3mod4
+#print axioms LTSAudit.NonVacuity.nonvacuity_a357127_n2
+#print axioms LTSAudit.NonVacuity.nonvacuity_scott_purity_2x2
+#print axioms LTSAudit.AdversarialTests.adversarial_tampered_w5_fails_ame6
+#print axioms LTSAudit.AdversarialTests.adversarial_const_density_vanishing_grad
+#print axioms LTSAudit.AdversarialTests.adversarial_a357127_n16_degenerate
+#print axioms LTSAudit.AdversarialTests.adversarial_routh_sign_separation
+#print axioms LTSAudit.AdversarialTests.adversarial_non_maximally_mixed_strict_purity

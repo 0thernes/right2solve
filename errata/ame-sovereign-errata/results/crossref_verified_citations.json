@@ -1,0 +1,158 @@
+{
+  "verified": {
+    "10.1103/PhysRevA.69.052330": {
+      "doi": "10.1103/PhysRevA.69.052330",
+      "title": "Multipartite entanglement, quantum-error-correcting codes, and entangling power of quantum evolutions",
+      "authors": [
+        "Scott, A. J."
+      ],
+      "year": 2004,
+      "journal": "Physical Review A",
+      "volume": "69",
+      "issue": "5",
+      "page": ""
+    },
+    "10.1103/PhysRevA.86.052335": {
+      "doi": "10.1103/PhysRevA.86.052335",
+      "title": "Absolute maximal entanglement and quantum secret sharing",
+      "authors": [
+        "Helwig, Wolfram",
+        "Cui, Wei",
+        "Latorre, Jos\u00e9 Ignacio",
+        "Riera, Arnau",
+        "Lo, Hoi-Kwong"
+      ],
+      "year": 2012,
+      "journal": "Physical Review A",
+      "volume": "86",
+      "issue": "5",
+      "page": ""
+    },
+    "10.1103/PhysRevA.55.900": {
+      "doi": "10.1103/PhysRevA.55.900",
+      "title": "Theory of quantum error-correcting codes",
+      "authors": [
+        "Knill, Emanuel",
+        "Laflamme, Raymond"
+      ],
+      "year": 1997,
+      "journal": "Physical Review A",
+      "volume": "55",
+      "issue": "2",
+      "page": "900-911"
+    },
+    "10.1103/PhysRevLett.118.200502": {
+      "doi": "10.1103/PhysRevLett.118.200502",
+      "title": "Absolutely Maximally Entangled States of Seven Qubits Do Not Exist",
+      "authors": [
+        "Huber, Felix",
+        "G\u00fchne, Otfried",
+        "Siewert, Jens"
+      ],
+      "year": 2017,
+      "journal": "Physical Review Letters",
+      "volume": "118",
+      "issue": "20",
+      "page": ""
+    },
+    "10.1103/PhysRevLett.128.080507": {
+      "doi": "10.1103/PhysRevLett.128.080507",
+      "title": "Thirty-six Entangled Officers of Euler: Quantum Solution to a Classically Impossible Problem",
+      "authors": [
+        "Rather, Suhail Ahmad",
+        "Burchardt, Adam",
+        "Bruzda, Wojciech",
+        "Rajchel-Mieldzio\u0107, Grzegorz",
+        "Lakshminarayan, Arul",
+        "\u017byczkowski, Karol"
+      ],
+      "year": 2022,
+      "journal": "Physical Review Letters",
+      "volume": "128",
+      "issue": "8",
+      "page": ""
+    },
+    "10.1088/1751-8121/aaade5": {
+      "doi": "10.1088/1751-8121/aaade5",
+      "title": "Bounds on absolutely maximally entangled states from shadow inequalities, and the quantum MacWilliams identity",
+      "authors": [
+        "Huber, Felix",
+        "Eltschka, Christopher",
+        "Siewert, Jens",
+        "G\u00fchne, Otfried"
+      ],
+      "year": 2018,
+      "journal": "Journal of Physics A: Mathematical and Theoretical",
+      "volume": "51",
+      "issue": "17",
+      "page": "175301"
+    },
+    "10.1007/978-3-030-79876-5_37": {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "authors": [
+        "Moura, Leonardo de",
+        "Ullrich, Sebastian"
+      ],
+      "year": 2021,
+      "journal": "Lecture Notes in Computer Science",
+      "volume": "",
+      "issue": "",
+      "page": "625-635"
+    },
+    "10.1145/3372885.3373824": {
+      "doi": "10.1145/3372885.3373824",
+      "title": "The lean mathematical library",
+      "authors": [
+        "The mathlib Community"
+      ],
+      "year": 2020,
+      "journal": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+      "volume": "",
+      "issue": "",
+      "page": "367-381"
+    },
+    "10.1109/18.796376": {
+      "doi": "10.1109/18.796376",
+      "title": "Quantum shadow enumerators",
+      "authors": [
+        "Rains, E.M."
+      ],
+      "year": 1999,
+      "journal": "IEEE Transactions on Information Theory",
+      "volume": "45",
+      "issue": "7",
+      "page": "2361-2366"
+    },
+    "10.1007/jhep06(2015)149": {
+      "doi": "10.1007/jhep06(2015)149",
+      "title": "Holographic quantum error-correcting codes: toy models for the bulk/boundary correspondence",
+      "authors": [
+        "Pastawski, Fernando",
+        "Yoshida, Beni",
+        "Harlow, Daniel",
+        "Preskill, John"
+      ],
+      "year": 2015,
+      "journal": "Journal of High Energy Physics",
+      "volume": "2015",
+      "issue": "6",
+      "page": ""
+    },
+    "10.1103/prxquantum.3.010101": {
+      "doi": "10.1103/prxquantum.3.010101",
+      "title": "Five Open Problems in Quantum Information Theory",
+      "authors": [
+        "Horodecki, Pawe\u0142",
+        "Rudnicki, \u0141ukasz",
+        "\u017byczkowski, Karol"
+      ],
+      "year": 2022,
+      "journal": "PRX Quantum",
+      "volume": "3",
+      "issue": "1",
+      "page": ""
+    }
+  },
+  "failed": {}
+}

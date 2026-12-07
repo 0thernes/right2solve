@@ -1,0 +1,37 @@
+schema_version: "1.0"
+name: lts-errata-ame-sovereign
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, WA, USA"
+license: "Apache-2.0"
+sovereign_core:
+  toolchain: "leanprover/lean4:v4.35.0"
+  mathlib: false
+  theorem_count: 95
+  file_count: 14
+  kernels_verified:
+    - "lean (lake build --wfail)"
+    - "leanchecker --fresh"
+    - "leanchecker-paranoid --fresh"
+    - "con-leche --verified"
+    - "con-ron --verified"
+    - "nanoda_bin"
+  palomar_signature_theorems: 7
+  negative_tamper_gate: true
+  allowed_axioms: ["propext", "Classical.choice", "Quot.sound"]
+  zero_classical_choice_audited: 26
+mathlib_bridge:
+  toolchain: "leanprover/lean4:v4.33.1"
+  upstream: "google-deepmind/formal-conjectures"
+  file_count: 8
+  allowed_axioms: ["propext", "Classical.choice", "Quot.sound"]
+  targets_discharged:
+    - "OpenQuantumProblem35.ame_10_6_open.R1.H2"
+    - "OpenQuantumProblem35.ame_11_3_open.R1.H2"
+    - "OpenQuantumProblem35.ame_8_6_open.R1.H2"
+    - "OpenQuantumProblem35.ame_11_6_open.R1.H2"
+    - "mo-107437 (non-degenerate C_4 repair)"
+    - "mo-298064 (non-degenerate 2x2 ZMod 3 repair)"
+    - "oeis-a357127 (universal Conj. 1 + non-degenerate (35,61) repair)"
+    - "mo-331165 (non-degenerate exp(x) repair)"
+    - "mo-217457 (non-degenerate period-3 repair)"

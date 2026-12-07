@@ -1,0 +1,50 @@
+standard: "1.2.0"
+name: "lts-errata-ame-sovereign"
+description: "Commit-pinned three-site forensic errata audit of Left to Solve, six-kernel zero-Mathlib Lean 4.35.0 sovereign proofs, Lean 4.33.1 OpenQuantumProblem35 reductions, eleven-engine differential stack, and AMS-LaTeX preprint."
+owner: "Alexander Stephen Donahue"
+year: 2026
+project_type: "research"
+stack:
+  - "python"
+  - "rust"
+  - "zig"
+  - "c-cpp"
+  - "node"
+  - "other"
+flags:
+  public: true
+  package: false
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A19: { status: done, evidence: "repo.yaml description, CITATION.cff keywords, .zenodo.json keywords" }
+  A27: { status: n/a, note: "Static research repository delivering AMS-LaTeX PDF preprint and arXiv tarball; no separate GitHub Pages docs site deployed." }
+  B03: { status: done, evidence: "Deterministic bit-exact QRNG C11 <-> Moonlab JS mixer match (first5), deterministic 3x1000 hardening cycles, deterministic six-kernel Lean exports" }
+  B05: { status: done, evidence: "CLAIMS.md + FALSIFIABILITY.md map every claim C1-C10 to executable checks in tests/test_all.py and scripts/harden_3x1000.py" }
+  B06: { status: done, evidence: "Live negative Lean tamper rejection gate (rc=1), Lean AdversarialTests.lean (5 theorems), Moonlab exact tampered control 71/512, 6/6 C11 mutation kill rate" }
+  B07: { status: done, evidence: "docs/reviews/2026-12-06-self-red-team-audit.md records RT-01..RT-07 regression locks in tests/test_all.py and scripts/harden_3x1000.py" }
+  B08: { status: done, evidence: "Verbatim README.md #print axioms golden snapshot enforced by scripts/check_readme_axioms.py; bit-exact QRNG/Moonlab first5 snapshot" }
+  B11: { status: done, evidence: "11-engine differential cross-checks across Rust, Zig, ISO C11, C++20, x86-64 ASM, Moonlab WASM, QGTL C11, QRNG C11, Eshkol JIT, and Python oracle" }
+  B12: { status: done, evidence: "reference/oracle.py pure exact-arithmetic Fraction oracle cross-checked against all native engines in tests/test_all.py" }
+  B14: { status: done, evidence: "Local SU(2)^6 unitary invariance metamorphic test (50 x 20 = 1,000 cuts, max drift 1.39e-16) and A357127 involution n <-> p-n-1" }
+  B20: { status: done, evidence: "Exact integer/Gaussian-integer/Fraction arithmetic in Lean + Rust/C11/Python; Moonlab max_entry_err < 1e-12; QGTL max_orth_dev = 0.0, g_tt err = 7.903e-8" }
+  B23: { status: n/a, note: "Formal verification uses machine-checked dependent type theory in Lean 4 across 6 independent kernels rather than finite-state TLA+/Alloy protocols." }
+  B24: { status: done, evidence: "Zero-Mathlib Lean 4.35.0 sovereign core (95 theorems, 6 independent kernels) + Safe Rust #![forbid(unsafe_code)] + ISO C++20 compile-time static_assert" }
+  B25: { status: n/a, note: "Critical mathematical claims are verified by full dependent-type Lean 4 proofs (unbounded over Nat/Int/primes) plus live C11 UBSan (-fsanitize=undefined), rather than CBMC/Kani bounded model checking." }
+  B28: { status: done, evidence: "Seeded 50-trial SU(2)^6 local unitary controls + tampered phase control (71/512) + 100,000-case seeded C11 lexer fuzzer + live negative Lean tamper control" }
+  B29: { status: n/a, note: "All mathematical proofs and corpus counts are exact deterministic/exhaustive checks; no stochastic hypothesis testing or p-values claimed." }
+  B30: { status: n/a, note: "Exact deterministic counts and algebraic identities; no statistical sample-estimate effect sizes or confidence intervals claimed." }
+  B31: { status: n/a, note: "No multiple statistical hypothesis tests; every claim is a deterministic proof or complete corpus census." }
+  B32: { status: n/a, note: "Formal errata audit and mathematical theorem-proving work; no randomized human/experimental trial pre-registration." }

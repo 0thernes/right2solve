@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "Palomar.erratum1_mo107437_c4_and_phase_transition",
+    "Palomar.erratum2_mo298064_infinite_family_and_finite_counts",
+    "Palomar.erratum3_a357127_complete_resolution",
+    "Palomar.erratum4_mo331165_nondegenerate_solenoidal",
+    "Palomar.erratum5_mo217457_nondegenerate_insurance_det",
+    "Palomar.chainB_scott_purity_and_ame6",
+    "Palomar.chainB_lean_lexer_soundness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

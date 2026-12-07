@@ -1,0 +1,206 @@
+{
+  "engine": "moonlab-wasm-v1.2.1",
+  "honest_label": "Classical 6-qubit CPU state-vector simulation (NO quantum hardware; outside Lean trust base)",
+  "state": "W_5 5-wheel graph state (AME(6, 2) / [[6, 0, 4]]_2 perfect tensor)",
+  "qubits": 6,
+  "dimension": 64,
+  "balanced_cuts_checked": 20,
+  "max_cut_entry_err": 0,
+  "total_scott_purity": 2.5,
+  "low_weight_paulis_checked": 693,
+  "max_low_weight_pauli_expect": 0,
+  "local_unitary_trials": 50,
+  "max_local_unitary_purity_drift": 1.3877787807814457e-16,
+  "tampered_control_purity": 0.138671875,
+  "mixer_seed": 2026,
+  "mixer_first5": [
+    "e25aada802f76bc6",
+    "7af75fe4343cbf15",
+    "fb2a7ef1f5b290b2",
+    "15f2b4968ccc6e80",
+    "cf757c5761648a52"
+  ],
+  "cut_purities": [
+    {
+      "cut": [
+        0,
+        1,
+        2
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        1,
+        3
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        1,
+        4
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        1,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        2,
+        3
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        2,
+        4
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        2,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        3,
+        4
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        3,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        0,
+        4,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        1,
+        2,
+        3
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        1,
+        2,
+        4
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        1,
+        2,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        1,
+        3,
+        4
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        1,
+        3,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        1,
+        4,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        2,
+        3,
+        4
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        2,
+        3,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        2,
+        4,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    },
+    {
+      "cut": [
+        3,
+        4,
+        5
+      ],
+      "purity": 0.125,
+      "max_entry_err": 0
+    }
+  ],
+  "all_passed": true
+}

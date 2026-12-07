@@ -1,0 +1,103 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_reference_wfail": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.438
+    },
+    "leanchecker_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 99.402,
+      "stderr": ""
+    },
+    "leanchecker_paranoid_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 238.404,
+      "stderr": ""
+    },
+    "lean4lean_note": "skipped: lean4lean binary header incompatible with Lean v4.35.0 module .olean format",
+    "con_leche_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 66.997,
+      "stdout": "con-leche: accepted 58779 declarations (--verified)",
+      "stderr": ""
+    },
+    "con_ron_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 61.531,
+      "stdout": "con-ron: accepted 58779 declarations (--verified)",
+      "stderr": ""
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 117.325,
+      "stdout": "Checked 60254 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+      "stderr": ""
+    }
+  },
+  "gates": {
+    "verify_axioms": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 3.056,
+      "audited_theorems": 36,
+      "zero_cc_enforced_count": 6,
+      "banned_hits": []
+    },
+    "palomar_signature_match": {
+      "pass": true,
+      "count": 7,
+      "theorems": [
+        "chainB_lean_lexer_soundness",
+        "chainB_scott_purity_and_ame6",
+        "erratum1_mo107437_c4_and_phase_transition",
+        "erratum2_mo298064_infinite_family_and_finite_counts",
+        "erratum3_a357127_complete_resolution",
+        "erratum4_mo331165_nondegenerate_solenoidal",
+        "erratum5_mo217457_nondegenerate_insurance_det"
+      ]
+    },
+    "leanexport": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 34.009,
+      "bytes": 351416986,
+      "sha256": "140b764b735ddf91a0d9c9ad547ee4b0ce7bf499fb988b52ea9fd718162ef24e",
+      "stderr": "",
+      "cleaned_large_export": true
+    },
+    "live_negative_tamper": {
+      "pass": true,
+      "rejected_rc": 1,
+      "elapsed_s": 20.546,
+      "diagnostic": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-errata-ame-sovereign\\lean\\tmpmtxf_obz.lean:3:59: error: Tactic `decide` proved that the proposition\n  all20Cuts.length = 19\nis false"
+    }
+  },
+  "stats": {
+    "total_zero_mathlib_theorems": 95,
+    "lean_files_counted": 14,
+    "file_counts": {
+      "Challenge.lean": 0,
+      "LTSAudit/A357127Complete.lean": 11,
+      "LTSAudit/AdversarialTests.lean": 5,
+      "LTSAudit/CycleBlockSpectrum.lean": 12,
+      "LTSAudit/GaussianInt.lean": 7,
+      "LTSAudit/InsuranceRecurrenceDet.lean": 3,
+      "LTSAudit/LeanLexerSoundness.lean": 5,
+      "LTSAudit/NonVacuity.lean": 5,
+      "LTSAudit/ScottPurityAndAME6.lean": 14,
+      "LTSAudit/SolenoidalCurrentPDE.lean": 7,
+      "LTSAudit/SymMatrixTraceRank.lean": 12,
+      "LTSAudit.lean": 0,
+      "PalomarSolution.lean": 7,
+      "Solution.lean": 7
+    }
+  },
+  "all_passed": true
+}

@@ -1,0 +1,13 @@
+{
+  "export_file_path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-errata-ame-sovereign\\results\\palomar_solution.export",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "use_stdin": false,
+  "unpermitted_axiom_hard_error": false,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Formal Errata, Constructive Repairs, and Absolutely Maximally Entangled Reduction Proofs for Collaborative Lean 4 Proof Corpora",
+  "upload_type": "software",
+  "description": "Commit-pinned three-site forensic errata audit of Left to Solve (9db35619), six-kernel zero-Mathlib Lean 4.35.0 sovereign proofs (95 theorems), Lean 4.33.1 Mathlib/FormalConjectures proofs discharging all four unsolved OpenQuantumProblem35 R1.H2 steps and five audited errata repairs, eleven-engine classical differential stack, and companion working preprint (not peer reviewed).",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-06",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "absolutely maximally entangled states",
+    "mathematical errata",
+    "multi-kernel verification"
+  ]
+}

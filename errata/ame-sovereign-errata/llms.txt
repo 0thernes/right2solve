@@ -1,0 +1,17 @@
+# lts-errata-ame-sovereign
+
+> Commit-pinned three-site forensic errata audit of Left to Solve (9db35619), six-kernel zero-Mathlib Lean 4.35.0 sovereign proofs (95 theorems), Lean 4.33.1 Mathlib/FormalConjectures proofs discharging all four unsolved OpenQuantumProblem35 R1.H2 steps and five errata repairs, eleven-engine classical differential stack, and companion working preprint.
+
+- Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID 0009-0006-8168-9648)
+- Code License: Apache-2.0 (`LICENSE`); Docs/Manuscript License: CC-BY-4.0 (`LICENSE-DOCS`)
+
+## Key Entry Points
+- `README.md`: Overview, architecture, and verbatim `#print axioms` output.
+- `CLAIMS.md`: Claim-to-evidence ledger with verification layers and scope boundaries.
+- `FALSIFIABILITY.md`: Concrete falsification tests for every claim.
+- `LIMITATIONS.md`: Honest scope boundaries (note: parent AME existence conjectures remain open; classical simulators are outside the Lean trust base).
+- `REPLICATION.md`: Exact reproduction commands for all kernels, bridge files, engines, and PDF.
+- `lean/LTSAudit/`: Zero-Mathlib Lean 4.35.0 sovereign core (95 theorems, 6 independent kernels).
+- `lean-bridge/`: Lean 4.33.1 Mathlib + `FormalConjectures` bridge (8 files, 0 `sorryAx`).
+- `paper/main.tex` & `dist/Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf`: 11-page zero-overfull AMS-LaTeX preprint.
+- `outreach/`: 10 constructive GitHub issue drafts and email drafts (draft-only for human review).

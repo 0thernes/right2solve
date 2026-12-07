@@ -1,0 +1,172 @@
+{
+  "engines": {
+    "zig": {
+      "pass": true,
+      "test_rc": 0,
+      "run_rc": 0,
+      "elapsed_s": 1.867,
+      "parsed": {
+        "engine": "zig-releasefast",
+        "c4_ok": true,
+        "phase_ok": true,
+        "mo298064_ok": true,
+        "a357127_conj2_ce": 206,
+        "mo217457_ok": true,
+        "w5_cuts": 20,
+        "w5_paulis": 693,
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "iso_c11": {
+      "pass": true,
+      "compile_rc": 0,
+      "run_rc": 0,
+      "ubsan_pass": true,
+      "elapsed_s": 3.924,
+      "parsed": {
+        "engine": "iso-c11",
+        "c4_ok": true,
+        "phase_ok": true,
+        "mo298064_ok": true,
+        "a357127_ok": true,
+        "a357127_conj2_ce": 206,
+        "mo217457_ok": true,
+        "w5_cuts": 20,
+        "w5_paulis": 693,
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "c11_lexer_fuzzer": {
+      "pass": true,
+      "elapsed_s": 0.747,
+      "parsed": {
+        "engine": "c11-lexer-fuzzer",
+        "cases": 100000,
+        "naive_desyncs": 43708,
+        "char_aware_failures": 0,
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "c11_mutation_suite": {
+      "pass": true,
+      "elapsed_s": 16.496,
+      "parsed": {
+        "engine": "c11-mutation-suite",
+        "killed": 6,
+        "total": 6,
+        "all_killed": true
+      },
+      "error": ""
+    },
+    "cpp20_constexpr": {
+      "pass": true,
+      "elapsed_s": 5.61,
+      "parsed": {
+        "engine": "cpp20-constexpr",
+        "constexpr_c4": true,
+        "constexpr_mo217457": true,
+        "constexpr_w5_cuts": 20,
+        "constexpr_w5_paulis": 693,
+        "phase_ok": true,
+        "mo298064_ok": true,
+        "a357127_conj2_ce": 206,
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "x86_64_asm": {
+      "pass": true,
+      "elapsed_s": 8.458,
+      "parsed": {
+        "engine": "x86_64-asm",
+        "amp_matches": 64,
+        "cuts_ok": 20,
+        "gram_entries": 1280,
+        "routh_matches": 10000,
+        "routh_checked": 10000,
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "moonlab_wasm": {
+      "pass": true,
+      "elapsed_s": 0.172,
+      "parsed": {
+        "balanced_cuts_checked": 20,
+        "total_scott_purity": 2.5,
+        "low_weight_paulis_checked": 693,
+        "local_unitary_trials": 50,
+        "max_local_unitary_purity_drift": 1.3877787807814457e-16,
+        "tampered_control_purity": 0.138671875,
+        "mixer_first5": [
+          "e25aada802f76bc6",
+          "7af75fe4343cbf15",
+          "fb2a7ef1f5b290b2",
+          "15f2b4968ccc6e80",
+          "cf757c5761648a52"
+        ],
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "qgtl_c11": {
+      "pass": true,
+      "elapsed_s": 0.447,
+      "parsed": {
+        "engine": "qgtl-diffgeo",
+        "orth_pairs": 171,
+        "max_orth_dev": 0.0,
+        "geodesic_max_g_tt_err": 7.903e-08,
+        "all_passed": true
+      },
+      "error": ""
+    },
+    "qrng_c11": {
+      "pass": true,
+      "bit_exact_moonlab_match": true,
+      "elapsed_s": 12.719,
+      "parsed": {
+        "engine": "qrng-c11-mixer",
+        "honest_label": "Deterministic classical 64-bit mixer (NOT quantum randomness)",
+        "seed": 2026,
+        "first5": [
+          "e25aada802f76bc6",
+          "7af75fe4343cbf15",
+          "fb2a7ef1f5b290b2",
+          "15f2b4968ccc6e80",
+          "cf757c5761648a52"
+        ],
+        "kat_passed": true,
+        "w5_random_cut_checks": 100000
+      },
+      "error": ""
+    },
+    "rust_safe": {
+      "pass": true,
+      "parsed": {
+        "a357127_limit": null,
+        "a357127_conj2_counterexample_count": 206,
+        "w5_ame6_cuts_ok": 20,
+        "w5_ame6_paulis_ok": 693,
+        "all_passed": true
+      }
+    },
+    "eshkol_scheme": {
+      "pass": true,
+      "runtime": "eshkol-run",
+      "balanced_sexprs": true,
+      "elapsed_s": 0.364,
+      "parsed": {
+        "engine": "eshkol-functional",
+        "all_passed": true,
+        "cuts": 20,
+        "gcd_35_61": 1261
+      },
+      "stderr": ""
+    }
+  },
+  "all_passed": true
+}

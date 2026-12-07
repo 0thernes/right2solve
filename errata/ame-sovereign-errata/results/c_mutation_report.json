@@ -1,0 +1,39 @@
+{
+  "engine": "c11-mutation-suite",
+  "total_mutants": 6,
+  "killed_mutants": 6,
+  "kill_rate": 1.0,
+  "all_killed": true,
+  "mutants": [
+    {
+      "mutant": "c4_eigvec_corrupt",
+      "returncode": 1,
+      "killed": true
+    },
+    {
+      "mutant": "w5_edge_drop",
+      "returncode": 1,
+      "killed": true
+    },
+    {
+      "mutant": "w5_purity_target",
+      "returncode": 1,
+      "killed": true
+    },
+    {
+      "mutant": "mo217457_det_flip",
+      "returncode": 1,
+      "killed": true
+    },
+    {
+      "mutant": "mo298064_count_flip",
+      "returncode": 1,
+      "killed": true
+    },
+    {
+      "mutant": "a357127_first_ce_flip",
+      "returncode": 1,
+      "killed": true
+    }
+  ]
+}

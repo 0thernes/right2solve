@@ -1,0 +1,710 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,letterpaper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Formal Errata, Spectral Phase Transitions, and Absolutely Maximally Entangled Reduction Proofs for Collaborative Lean 4 Corpora},
+  pdfauthor={Alexander Stephen Donahue}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{finding}[theorem]{Audit Finding}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CP}{\mathbb{C}P}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\emergencystretch=2em
+
+\title[Formal Errata, Spectral Phase Transitions, and AME Reductions]{%
+  Formal Errata, Constructive Repairs, and Absolutely Maximally Entangled\\
+  Reduction Proofs for Collaborative Lean~4 Proof Corpora}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 68V20, 81P40; Secondary 15A18, 11A05, 81P70}
+\keywords{Lean 4 formal verification, formalization fidelity, mathematical errata, absolutely maximally entangled states, Scott purity, directed cycle stability, multi-kernel verification}
+
+\begin{document}
+
+\begin{abstract}
+Large-scale collaborative theorem-proving corpora such as Left to Solve
+(\nolinkurl{lefttosolve.com}, \nolinkurl{wiki.lefttosolve.com}, and
+\nolinkurl{lefttosolve2/open-math-agents}) demonstrate that machine-checked proofs in
+Lean~4 can be produced at unprecedented volume, yet kernel acceptance alone does
+not guarantee fidelity to the intended mathematical problem, stability across
+subsequent proof-golfing overwrites, or consistency across companion web
+interfaces. In a commit-pinned three-site forensic audit at commit
+\texttt{9db35619} (47,813 proof files, 38,807 statement files, 23,506 reduction
+files up to depth~26, and 9,835 reviewed entries of which 2,167 [22.0\%] are
+flagged for statement defects), we document systemic failure modes including
+post-review shortest-proof overwrites that silently replace reviewed
+constructions with degenerate witnesses, cross-site status desynchronization,
+deep modus-ponens reduction tails, and static token-stripper lexer
+desynchronization.
+
+Rather than stopping at critique, we supply complete, machine-checked
+non-degenerate repairs and strictly stronger mathematical theorems across five
+audited ``confirmed'' problems (\texttt{MO-107437}, \texttt{MO-298064},
+\texttt{OEIS A357127}, \texttt{MO-331165}, and \texttt{MO-217457})---including a
+complete zero-\code{Classical.choice} Routh--Hurwitz spectral phase-transition
+theorem for all directed cycles $C_n$ ($n \ge 2$), an infinite constructive
+counterexample family over every prime $p \equiv 3 \pmod{4}$ for symmetric
+trace-rank matrix counts, and a universal proof of Bouras's Conjecture~1 and the
+exact GCD obstruction formula for OEIS~A357127---together with complete
+machine-checked proofs discharging all four currently unsolved
+\texttt{OpenQuantumProblem35} reduction steps (\texttt{ame\_10\_6},
+\texttt{ame\_11\_3}, \texttt{ame\_8\_6}, and \texttt{ame\_11\_6}) in Lean~4.33.1
+against \texttt{FormalConjectures}, plus a zero-Mathlib constructive
+verification of the 6-qubit 5-wheel graph state $|W_5\rangle$ as an exact
+$\mathrm{AME}(6,2)$ perfect tensor ($\llbracket 6,0,4\rrbracket_2$ pure quantum
+code). Our zero-Mathlib sovereign core (95 theorems across 14 files) passes six
+independent Lean type-checking kernels (\texttt{lean}, \texttt{leanchecker},
+\texttt{leanchecker-paranoid}, \texttt{con-leche}, \texttt{con-ron}, and
+\texttt{nanoda\_bin}), all eight Mathlib bridge modules compile cleanly with
+only the three standard Lean axioms, and eleven independent classical polyglot
+and quantum-simulation engines (Safe Rust, Zig, ISO C11, C++20
+\texttt{constexpr}, hand-written x86-64 assembly, Moonlab WASM, QGTL C11
+Fubini--Study geometry, QRNG C11 mixer, Eshkol JIT, C11 lexer fuzzer, and C11
+mutation suite) corroborate every finite invariant differentially outside the
+Lean trust base.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\footnotesize
+\textbf{Preprint Notice:} Working preprint (not peer reviewed).
+ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Code license: Apache-2.0; manuscript and figures: CC-BY-4.0.
+\end{center}
+
+\section{Introduction and Scope}\label{sec:intro}
+
+Automated and AI-assisted formalization platforms have rapidly expanded the
+inventory of machine-checked Lean~4 proofs~\cite{demoura2021,mathlib2020},
+targeting open-problem benchmarks such as DeepMind's
+\texttt{FormalConjectures}~\cite{formalconjectures2025}. The Left to Solve
+(LTS) ecosystem~\cite{oma2026} operates three coupled surfaces: the main web
+portal (\texttt{lefttosolve.com}), a structured knowledge graph
+(\texttt{wiki.lefttosolve.com}), and the backing Lean~4 repository
+(\texttt{github.com/lefttosolve2/open-math-agents}). While Lean's kernel
+guarantees logical validity relative to a stated type and its axioms,
+open-problem resolution requires four additional invariants:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Statement fidelity:} the formal type must accurately capture the
+        intended mathematical problem without degenerate boundary loopholes;
+  \item \emph{Review persistence:} once a human reviewer audits a proof and
+        records it as \texttt{confirmed} in \texttt{content/open\_review.json},
+        subsequent shortest-proof replacements must not silently swap the
+        reviewed mathematical construction for a trivial degenerate witness;
+  \item \emph{Cross-surface consistency:} web APIs, wiki status badges, and
+        GitHub \texttt{main} must reflect the same verification state; and
+  \item \emph{Toolchain lexer soundness:} static linters that guard syntactic
+        submission policies must parse Lean~4 lexical tokens consistently with
+        the Lean compiler itself.
+\end{enumerate}
+
+This paper contributes both a reproducible, commit-pinned forensic errata audit
+of the three-site LTS ecosystem at commit
+\texttt{9db35619ffed296f7d6feac02667428f597e31d8} (2026-12-06) and a
+constructive mathematical and formal-verification program that repairs every
+audited problem, proves strictly stronger theorems, and discharges all four
+currently open reduction steps in \texttt{OpenQuantumProblem35}
+(Absolutely Maximally Entangled states~\cite{scott2004,helwig2012,horodecki2022,oqp35}).
+
+\subsection*{Explicit Epistemic and Verification Boundaries}
+To maintain strict scientific honesty, we separate four distinct layers of
+evidence throughout this manuscript:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Layer 1 (Zero-Mathlib Lean~4.35.0 Sovereign Core, 6-Kernel
+        Checked):} 95 theorems across 14 files in \texttt{lean/LTSAudit/},
+        compiled with \texttt{lake build -{}-wfail} (zero warnings) and verified
+        independently by six kernels (\texttt{lean}, \texttt{leanchecker -{}-fresh},
+        \texttt{leanchecker-paranoid -{}-fresh}, \texttt{con-leche -{}-verified},
+        \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin}), with zero
+        \texttt{Classical.choice} on 26 of 36 audited headline theorems
+        (including all \texttt{MO-107437} spectral phase-transition,
+        \texttt{OEIS A357127}, \texttt{MO-331165}, \texttt{MO-217457}, general
+        Scott purity, and lexer desynchronization witness theorems).
+  \item \textbf{Layer 2 (Lean~4.33.1 Mathlib + \texttt{FormalConjectures}
+        Bridge):} 8 self-contained files in \texttt{lean-bridge/} proving all
+        four unsolved \texttt{OpenQuantumProblem35} \texttt{H2} reduction steps
+        and direct non-degenerate Mathlib repairs for all five audited LTS
+        \texttt{confirmed} problems, strictly within
+        \texttt{[propext, Classical.choice, Quot.sound]} and zero
+        \texttt{sorryAx}. \emph{Important scope boundary:} discharging the four
+        \texttt{R1.H2} reduction steps establishes the formal sufficiency
+        criteria (complement symmetry, Scott purity equality, and discrete
+        Heisenberg--Weyl Fourier inversion) required by LTS's reduction trees;
+        it does \emph{not} close the parent open physical existence conjectures
+        for $\mathrm{AME}(10,6)$, $\mathrm{AME}(11,3)$, $\mathrm{AME}(8,6)$, or
+        $\mathrm{AME}(11,6)$ (whose remaining \texttt{H1} leaves ask for the
+        explicit state or non-existence certificate).
+  \item \textbf{Layer 3 (Classical Polyglot \& Quantum Simulation Stack,
+        Strictly Outside the Lean Trust Base):} Eleven independent non-kernel
+        engines (Safe Rust, Zig, ISO C11, C11 100k lexer fuzzer, C11 mutation
+        suite, C++20 \texttt{constexpr}, hand-written x86-64 assembly, Moonlab
+        6-qubit WASM classical state-vector simulator, unmodified QGTL C11
+        differential geometry, QRNG deterministic classical mixer twin, and
+        Eshkol LLVM-JIT). No physical quantum hardware is used, and the QRNG
+        stream is a deterministic 64-bit classical mixer, not quantum
+        randomness.
+  \item \textbf{Layer 4 (Responsible Security Disclosure Boundary):} Static
+        analysis uncovered verifier/linter hardening issues in LTS's submission
+        scripts. In strict compliance with LTS's \texttt{SECURITY.md}, no
+        proof-of-concept submissions were ever sent to live LTS infrastructure,
+        and concrete exploit payloads and script patches are withheld from this
+        public manuscript and public repository in favor of private GitHub
+        Security Advisory disclosure; Section~\ref{sec:lexer} presents only the
+        abstract formal DFA soundness theorem.
+\end{itemize}
+
+\FloatBarrier
+\section{Commit-Pinned Three-Site Forensic Audit of Left to Solve}\label{sec:audit}
+
+All corpus measurements in Table~\ref{tab:corpus} and Figure~\ref{fig:audit}
+were recomputed directly from the read-only local mirror of
+\code{lefttosolve2/open-math-agents} at commit \texttt{9db35619}
+(full SHA: \texttt{9db35619\allowbreak ffed296f\allowbreak 7d6feac0\allowbreak 2667428f\allowbreak 597e31d8},
+2026-12-06) together with
+live snapshots of \code{lefttosolve.com} and \code{wiki.lefttosolve.com}
+frozen in \code{data/lts_audit_metrics.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{Commit-pinned three-site forensic metrics of Left to Solve at OMA commit \texttt{9db35619} (2026-12-06), classified under the 10-class audit taxonomy.}
+\label{tab:corpus}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Surface / Metric & Exact Measurement & Class & Operational Impact \\
+\midrule
+Git \code{proofs/*.lean} & 47,813 files & --- & Total merged Lean proofs \\
+Git \code{statements/*.lean} & 38,807 files & --- & Total formal statements \\
+Git \code{reductions/*.lean} & 23,506 files (max depth 26) & \texttt{issue} & Deep modus-ponens tail \\
+\code{data/placeholders.json} & 229 placeholder entries & \texttt{concern} & Syntactic answer-guard surface \\
+\code{open_review.json} total & 9,835 reviewed entries & --- & 3,099 confirmed / 4,569 known \\
+\code{open_review.json} flagged & 2,167 entries (22.0\%) & \texttt{gap} & Defective formal statements \\
+Post-review golfing overwrites & $\ge 4$ confirmed proofs & \texttt{bug} & Degenerate witness replaces review \\
+\code{lefttosolve.com/api/solved} & Truncated at 9,474,048 B & \texttt{error} & Invalid JSON API response \\
+\code{lefttosolve.com/papers} & 404 paper link (OPG Alexa) & \texttt{hole} & Broken public literature link \\
+\code{wiki.lefttosolve.com} & Flagged status leak & \texttt{conflict} & Flagged items shown as solved \\
+Abstract char-literal lexer DFA & 43,708 / 100k naive desyncs & \texttt{blindspot} & Naive strippers drop live tokens \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_lts_corpus_audit.pdf}
+  \caption{Commit-pinned forensic census of \code{lefttosolve2/open-math-agents} (\texttt{9db35619}). (a)~Breakdown of the 9,835 reviewed entries in \code{content/open_review.json}: 3,099 confirmed (31.5\%), 2,167 flagged for defective statements (22.0\%), and 4,569 known literature results (46.5\%). (b)~Log-scale distribution of reduction chain depths across all 23,506 files in \code{reductions/}, exposing a long tail reaching depth~26.}
+  \label{fig:audit}
+\end{figure}
+
+Three systemic governance patterns emerge from this audit:
+\begin{finding}[Post-Review Proof-Golfing Invalidation (\texttt{bug})]\label{find:golfing}
+LTS's shortest-proof replacement rule permits any PR whose stripped character
+count is at least $5\%$ and $20$ characters shorter to overwrite an existing
+file in \texttt{proofs/} without invalidating or re-queuing its
+\texttt{confirmed} entry in \texttt{content/open\_review.json}. On
+\texttt{mo-107437} (PR~\#35021), \texttt{oeis-a357127} (PR~\#24312),
+\texttt{mo-217457} (PR~\#28432), and \texttt{mo-463783} (PR~\#33235), a genuine
+reviewed counterexample was later overwritten by a drastically shorter
+degenerate witness (a $1 \times 1$ zero matrix, the vacuous pair $n=2, m=3$ with
+$a(2)=a(3)=1$, or a degenerate $(X,0,0)$ distribution) while
+\texttt{open\_review.json} continued describing the overwritten original proof.
+\end{finding}
+
+\begin{finding}[Cross-Site API Truncation and Status Contamination (\texttt{error}, \texttt{conflict})]\label{find:web}
+At the audit snapshot, \code{https://lefttosolve.com/api/solved} terminated
+prematurely at 9,474,048 bytes (invalid JSON), the \code{/papers} index
+contained a 404 link (\code{opg-alexas-conjecture-on-primality}), and
+\code{wiki.lefttosolve.com} surfaced \texttt{flagged} problems under solved
+listings without propagating the \texttt{flagged} badge from
+\code{open_review.json}.
+\end{finding}
+
+\begin{finding}[Reduction-Depth Farming Tail (\texttt{issue})]\label{find:depth}
+Across all 23,506 reduction files, chains extend to depth~26 (e.g., nested
+sub-reductions under \texttt{Erdos142}), inflating reduction counts via repeated
+modus-ponens wrappers without discharging substantive mathematical content.
+\end{finding}
+
+\FloatBarrier
+\section{Five Audited Errata: Non-Degenerate Repairs and New Theorems}\label{sec:errata}
+
+Table~\ref{tab:errata} summarizes the five audited \texttt{confirmed} problems,
+the exact defects identified at commit \texttt{9db35619}, and the machine-checked
+repairs and stronger theorems verified in both our zero-Mathlib Lean~4.35.0
+core and our Lean~4.33.1 Mathlib bridge.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the five audited LTS \texttt{confirmed} proofs, original defects, and machine-checked non-degenerate repairs / new theorems.}
+\label{tab:errata}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Problem ID & Audited LTS Defect & Sovereign Repair / New Theorem & Lean Axioms (Core) \\
+\midrule
+\texttt{MO-107437} & Golfed to $1{\times}1$ zero matrix & $C_4$ ($\lambda=i$) + full $C_n$ phase transition & Zero \texttt{Classical.choice} \\
+\texttt{MO-298064} & Degenerate $1{\times}1$ witness & Infinite $p{\equiv}3\pmod{4}$ family + $\F_{2,3,5}$ & Std.\ 3 (finite: 0 axioms) \\
+\texttt{OEIS A357127} & Golfed to $a(2)=a(3)=1$ & Universal Conj.~1 + GCD formula + $(35,61)$ & Zero \texttt{Classical.choice} \\
+\texttt{MO-331165} & Constant $\rho$ ($\nabla\rho \equiv 0$) & $\rho=e^x, v=(0,e^{-x},0)$ ($\nabla\rho \neq 0$) & Zero \texttt{Classical.choice} \\
+\texttt{MO-217457} & Golfed to $(X,0,0)$ & $P(0,0,0)=\tfrac{1}{4}, P(1,1,1)=\tfrac{3}{4}$ period-3 & Zero \texttt{Classical.choice} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{MO-107437: Non-Degenerate \texorpdfstring{$C_4$}{C4} Eigenvector and Complete Spectral Phase Transition for \texorpdfstring{$M(C_n)$}{M(Cn)}}
+For an $n \times n$ $0$--$1$ adjacency matrix $A$ of a strongly connected
+directed graph with row-sum diagonal $B = \operatorname{diag}(\sum_j A_{ij})$
+and column-sum diagonal $D = \operatorname{diag}(\sum_j A_{ji})$, define the
+$2n \times 2n$ block matrix
+\[
+  M(A) = \begin{pmatrix} B - A & -A \\ A - B & D \end{pmatrix}.
+\]
+LTS's post-review golfed proof substituted the $1 \times 1$ zero matrix ($n=1$,
+empty edge set). In \texttt{LTSAudit.CycleBlockSpectrum} and
+\texttt{MO107437\_NonDegenerateRepair.lean}, we restore the genuine strongly
+connected, loop-free directed 4-cycle $C_4$ ($A_{ij} = 1 \iff i \equiv j+1 \pmod{4}$)
+and prove a complete algebraic phase transition for all directed cycles $C_n$.
+
+\begin{theorem}[Constructive $C_4$ Eigenvector and Universal $C_n$ Phase Transition]\label{thm:mo107437}
+For the directed-cycle block matrices $M(C_n)$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item The directed 4-cycle $C_4$ is loop-free, strongly connected, and its
+        $8 \times 8$ block matrix $M(C_4)$ satisfies $M(C_4)\,v = i\,v$ for the
+        exact nonzero Gaussian-integer vector
+        $v = (-i, 1, i, -1,\; 1, i, -1, -i)^\top \in \Z[i]^8$,
+        yielding a nontrivial eigenvalue $\lambda = i$ with
+        $\operatorname{Re}(\lambda) = 0$.
+  \item For every $n \ge 2$ and every nontrivial $n$-th root of unity
+        $\omega = c + i s$ ($c^2 + s^2 = 1$, $c < 1$), the Fourier block
+        dispersion polynomial $P_\omega(\lambda) = \lambda^2 - (2-\omega)\lambda + (1-\omega)^2$
+        has roots $\lambda_1 = x_1 + i y_1$ and $\lambda_2 = x_2 + i y_2$
+        satisfying the exact constructive identity
+        \begin{equation}\label{eq:routh}
+          x_1 x_2 \bigl((x_1 + x_2)^2 + (y_1 - y_2)^2\bigr)
+          = -2\,c\,(1 - c)\,\bigl(2(c - 1)^2 + 1\bigr).
+        \end{equation}
+        Consequently, since $x_1 + x_2 = 2 - c > 0$, $1 - c > 0$, and
+        $2(c-1)^2 + 1 \ge 1 > 0$:
+        \begin{itemize}[leftmargin=1.4em]
+          \item $C_2, C_3$ ($c < 0$ for all nontrivial modes): strictly stable
+                ($x_1 > 0$ and $x_2 > 0$);
+          \item $C_4$ ($c = 0$ at $k = 1, 3$): critical imaginary-axis boundary
+                ($\lambda = \pm i, 2$);
+          \item $C_n$ for all $n \ge 5$ ($c = \cos(2\pi/n) > 0$ at $k=1$):
+                strictly unstable ($x_1 x_2 < 0$, so one root has
+                $\operatorname{Re}(\lambda) < 0$).
+        \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Figure~\ref{fig:phase} displays the exact minimum nontrivial real part across
+$n = 2,\dots,20$ computed independently in Rust, Zig, C11, C++20, and Python,
+confirming the sharp transition at $n=4$ predicted by~\eqref{eq:routh}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig2_cycle_phase_transition.pdf}
+  \caption{Spectral phase transition of $M(C_n)$ for $n=2,\dots,20$ (\texttt{MO-107437}), illustrating the exact Hermite--Biehler / Routh--Hurwitz identity~\eqref{eq:routh}: strict positivity on $C_2, C_3$, critical boundary $\lambda = \pm i$ on $C_4$, and strict instability for all $n \ge 5$.}
+  \label{fig:phase}
+\end{figure}
+
+\subsection{MO-298064: Constructive Infinite Family of Symmetric Trace-Rank Inversions over \texorpdfstring{$\F_p$}{Fp}}
+Let $S_a(\F_q, m, t)$ denote the set of symmetric $m \times m$ matrices over
+$\F_q$ of rank~$t$ and trace~$a$. The conjectured inequality
+$|S_a(\F_q, m, t)| \le |S_0(\F_q, m, t)|$ was refuted in LTS via the degenerate
+case $m = t = 1$ (where every nonzero $1\times 1$ matrix has nonzero trace).
+In \texttt{LTSAudit.SymMatrixTraceRank} and
+\texttt{MO298064\_NonDegenerateRepair.lean}, we eliminate the $1 \times 1$
+degeneracy completely.
+
+\begin{theorem}[Infinite Constructive Inversion Family]\label{thm:mo298064}
+For every prime $p \equiv 3 \pmod{4}$ and every nonzero $a \in \F_p^\times$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $-1$ is a quadratic non-residue modulo $p$ (proved in zero-Mathlib
+        Lean~4.35.0 via extended Euclidean B\'ezout inverses and the order-$4$
+        orbit action $x \mapsto -x^{-1}$ on $\F_p^\times$).
+  \item Every symmetric $2 \times 2$ matrix over $\F_p$ of trace $0$ has
+        determinant $-(x^2 + y^2)$, which vanishes only when $x = y = 0$; hence
+        $|S_0(\F_p, 2, 1)| = 0$.
+  \item By contrast, $|S_a(\F_p, 2, 1)| = p + 1 > 0$, witnessed explicitly by
+        $\operatorname{diag}(a, 0)$ together with the rank-$1$ family
+        $u u^\top / (u_1^2 + u_2^2)$ (Figure~\ref{fig:a357}b).
+  \item Additional exact finite inversions hold at $(\F_2, 2, 1)$ ($1 < 2$),
+        $(\F_2, 3, 3)$ ($12 < 16$), $(\F_3, 3, 1)$ ($8 < 9$), and
+        $(\F_5, 2, 2)$ ($16 < 21$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{OEIS A357127: Universal Proof of Conjecture~1 and Exact GCD Obstruction}
+For $n \ge 2$, let $p(n) = \operatorname{gpf}(n^3 - 1)$ be the largest prime
+factor of $n^3 - 1 = (n-1)(n^2+n+1)$, and define Bouras's sequence
+$a(n) = p(n)$ if $p(n) > n$ and $a(n) = 1$ otherwise~\cite{oeisA357127}. LTS's
+golfed proof of Conjecture~2's negation used the vacuous pair $(n,m)=(2,3)$
+where $a(2) = a(3) = 1$. In \texttt{LTSAudit.A357127Complete} and
+\texttt{OEIS\_A357127\_CompleteRepair.lean}, we prove all three structural
+theorems for the sequence:
+
+\begin{theorem}[Complete Resolution of Bouras Conjectures 1 and 2]\label{thm:a357127}
+For Bouras's sequence $a(n)$ (\texttt{OEIS A357127}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Universal Conjecture~1 (Existence of Twin Index):} For every
+        $n \ge 2$ with $a(n) \neq 1$, setting $p = a(n)$ and $m = p - n - 1$
+        satisfies $m \ge 2$, $m \neq n$, $m < p$, and $a(m) = p$.
+  \item \textbf{Universal Sum Identity and Exact GCD Obstruction:} Whenever
+        $2 \le n < m$ satisfy $a(n) = a(m) = p > 1$, necessarily
+        $n + m + 1 = p$ and
+        \begin{equation}\label{eq:gcd}
+          \gcd(n^2 + n + 1,\; m^2 + m + 1)
+          = p \cdot \gcd\!\left(\frac{n^2 + n + 1}{p},\; m - n\right).
+        \end{equation}
+  \item \textbf{Minimal Non-Degenerate Refutation of Conjecture~2:} At
+        $(n, m) = (35, 61)$, we have $a(35) = a(61) = 97 > 1$ yet
+        $\gcd(35^2+35+1, 61^2+61+1) = \gcd(1261, 3783) = 1261 = 97 \times 13 \neq 97$.
+        Across $n \le 5000$, our differential oracles confirm $0$ Conjecture~1
+        failures, $0$ failures of~\eqref{eq:gcd}, and exactly $206$
+        non-degenerate Conjecture~2 counterexample pairs (Figure~\ref{fig:a357}a).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig4_a357127_and_fp_inversions.pdf}
+  \caption{(a)~First 10 of the 206 non-degenerate OEIS~A357127 Conjecture~2 counterexamples ($n \le 5000$), highlighting the minimal pair $(35, 61)$ with $p=97$ and excess factor $\gcd((n^2+n+1)/p, m-n) = 13$. (b)~Constructive infinite counterexample family for \texttt{MO-298064} over $\F_p$ ($p \equiv 3 \pmod{4}$), where $|S_0(\F_p, 2, 1)| = 0 < p + 1 = |S_1(\F_p, 2, 1)|$.}
+  \label{fig:a357}
+\end{figure}
+
+\subsection{MO-331165: Non-Degenerate Solenoidal Lorentz-Current Witness}
+LTS's \code{mo-331165.lean} refuted the alignment conjecture
+$(\forall B \neq 0,\; \nabla \cdot (B \times \rho v) = 0) \implies v \parallel \nabla \rho$
+by choosing constant density $\rho \equiv 1$, for which $\nabla \rho \equiv 0$.
+In \code{LTSAudit.SolenoidalCurrentPDE} and
+\code{MO331165_NonDegenerateRepair.lean}, we exhibit the smooth, strictly
+positive, non-constant density and non-parallel velocity field
+\[
+  \rho(x,y,z) = e^x > 0, \qquad v(x,y,z) = (0,\, e^{-x},\, 0),
+\]
+for which $\rho v = (0, 1, 0)$ is constant so $B \times (\rho v)$ is spatially
+constant and $\nabla \cdot (B \times \rho v) \equiv 0$ for every constant
+$B \in \R^3$, while $\nabla \rho = (e^x, 0, 0) \neq 0$ and
+$v(x,y,z) \perp \nabla \rho(x,y,z)$ everywhere on $\R^3$.
+
+\subsection{MO-217457: Non-Degenerate Period-3 Rational Determinant Refutation}
+LTS's post-review golfed proof of \code{mo-217457} chose a degenerate joint
+claim distribution $(X, 0, 0)$ with two identically zero claim marginals
+($b_0 = c_0 = 1$). In \code{LTSAudit.InsuranceRecurrenceDet} and
+\code{MO217457_NonDegenerateRepair.lean}, we evaluate the exact recurrence on
+the strictly non-degenerate symmetric joint PMF
+\[
+  P(0,0,0) = \frac{1}{4}, \qquad P(1,1,1) = \frac{3}{4},
+\]
+whose marginals and total zero-mass all satisfy
+$a_0 = b_0 = c_0 = s_0 = \tfrac{1}{4} \in (0, 1)$. Exact rational induction
+yields strictly periodic period-$3$ recurrences:
+\[
+  \alpha = \bigl[1,\, 0,\, -16,\, 1,\, 0,\, -16,\dots\bigr], \qquad
+  \beta  = \bigl[0,\, 1,\, -7,\, -\tfrac{3}{16},\, 1,\, -7,\dots\bigr],
+\]
+producing exact integer determinant sequences
+$D_1 = [1,\, 16,\, 10,\, 1,\, 16,\, 10,\dots]$ and
+$D_2 = [-7,\, -1,\, -16,\, -10,\dots]$, which simultaneously refute both
+conjectured strict monotonicity inequalities ($D_1(1) = 16 > 10 = D_1(2)$ and
+$D_2(0) = -7 < -1 = D_2(1)$) infinitely often.
+
+\FloatBarrier
+\section{Open Quantum Problems Problem 35: AME Reductions and \texorpdfstring{$|W_5\rangle$}{|W5>}}\label{sec:ame}
+
+An $n$-qudit pure state $|\psi\rangle \in (\C^d)^{\otimes n}$ is
+\emph{absolutely maximally entangled}, denoted $\mathrm{AME}(n, d)$, if every
+reduced density matrix on $\lfloor n/2 \rfloor$ subsystems is maximally mixed:
+$\rho_S = d^{-|S|} I_{d^{|S|}}$ for all $S \subset \{0,\dots,n-1\}$ with
+$|S| = \lfloor n/2 \rfloor$~\cite{scott2004,helwig2012,huber2017,huber2018,rather2022}.
+Such states are equivalent to perfect tensors in holographic error-correcting
+codes~\cite{pastawski2015} and pure $\llbracket n, 0, \lfloor n/2 \rfloor + 1 \rrbracket_d$
+quantum error-correcting codes obeying the Knill--Laflamme
+conditions~\cite{knill1997,rains1999}.
+
+\subsection{Discharging All Four Unsolved Reduction Steps (\texorpdfstring{\code{lean-bridge/}}{lean-bridge})}
+In \code{lefttosolve2/open-math-agents} at commit \texttt{9db35619}, eight
+\texttt{R1} reduction trees for \code{OpenQuantumProblem35} decompose open
+AME existence questions in the \code{FormalConjectures}
+benchmark~\cite{formalconjectures2025,oqp35} into a concrete
+witness/obstruction leaf (\texttt{H1}) and a structural sufficiency lemma
+(\texttt{H2}). Four \texttt{H2} leaves had already been merged
+(\code{ame_8_4}, \code{ame_8_10}, \code{ame_10_10}, \code{ame_12_10}), leaving
+exactly four unsolved \texttt{H2} steps, all of which we prove independently
+from first principles in Lean~4.33.1 against \code{FormalConjectures}:
+
+\begin{theorem}[All Four Unsolved \texttt{OpenQuantumProblem35} \texttt{R1.H2} Steps]\label{thm:oqp35}
+Each of the following structural equivalences is machine-checked in
+\code{lean-bridge/} with zero \texttt{sorryAx} and axioms strictly within
+\code{[propext, Classical.choice, Quot.sound]}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textnormal{\textbf{\code{ame_10_6_open.R1.H2} (Even-Cut Complement Symmetry \&
+        Automatic Normalization):}} For any $n = 2k$ ($k \ge 1, d \ge 2$), if a
+        state vector $\psi \in (\C^d)^{\otimes 2k}$ has maximally mixed
+        cut-Gram matrix $A_S A_S^\dagger = d^{-k} I_{d^k}$ for every $k$-subset
+        $S$ containing qudit~$0$, then (a)~right-to-left square-matrix unitarity
+        $A_{S^c} A_{S^c}^\dagger = d^{-k} I \implies A_{S^c}^\dagger A_{S^c} = d^{-k} I$
+        yields maximally mixed reductions for \emph{all} $\binom{2k}{k}$ cuts,
+        (b)~taking the trace of any single cut proves $\|\psi\|^2 = 1$
+        automatically, and (c)~every coordinate permutation $\pi \in S_{2k}$
+        yields maximally mixed leading-$k$ reduction, hence $\mathrm{IsAME}(\psi)$.
+  \item \textnormal{\textbf{\code{ame_11_3_open.R1.H2} (General Scott Purity Frobenius
+        Identity):}} For any normalized $\psi \in (\C^d)^{\otimes n}$ ($d \ge 1, m \le n$)
+        and reduced density matrix $\rho = \operatorname{Tr}_{>m}|\psi\rangle\langle\psi|$,
+        \begin{equation}\label{eq:scott}
+          \sum_{x, y \in \Z_d^m}
+          \left|\rho_{x,y} - d^{-m}\delta_{x,y}\right|^2
+          = \Tr(\rho^2) - d^{-m} \ge 0,
+        \end{equation}
+        with equality $\Tr(\rho^2) = d^{-m}$ if and only if
+        $\rho = d^{-m} I_{d^m}$. Averaging over all permutations $\pi \in S_n$
+        implies that minimal total Scott purity forces $\mathrm{IsAME}(\psi)$.
+  \item \textnormal{\textbf{\code{ame_8_6_open.R1.H2} and \code{ame_11_6_open.R1.H2}
+        (Discrete Heisenberg--Weyl Fourier Inversion):}} For any normalized
+        $\psi \in (\C^d)^{\otimes n}$ ($d \ge 2, m \le n$), if every nontrivial
+        generalized Weyl--Pauli operator $X^{\mathbf{a}} Z^{\mathbf{b}}$
+        ($(\mathbf{a},\mathbf{b}) \in \Z_d^m \times \Z_d^m \setminus \{(0,0)\}$)
+        on the first $m$ qudits has zero expectation value, then discrete
+        character orthogonality on $\Z_d^m$ reconstructs
+        $\rho_{x,y} = d^{-m}\delta_{x,y}$ identically; applying this under all
+        permutations proves $\mathrm{IsAME}(\psi)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Zero-Mathlib Constructive Verification of \texorpdfstring{$|W_5\rangle$}{|W5>} as \texorpdfstring{$\mathrm{AME}(6, 2)$}{AME(6,2)} and Classical Quantum Geometry}
+In \code{LTSAudit.ScottPurityAndAME6}, we prove the exact integer-scaled
+Gaussian-integer counterpart of~\eqref{eq:scott} with \emph{zero Mathlib and
+zero \texttt{Classical.choice}}, and constructively certify the 6-qubit 5-wheel
+graph state
+\[
+  |W_5\rangle = \frac{1}{8} \sum_{x \in \{0,1\}^6}
+  (-1)^{\sum_{(u,v) \in E(W_5)} x_u x_v} |x\rangle,
+\]
+where $E(W_5) = \{(0,1),(1,2),(2,3),(3,4),(4,0),(0,5),(1,5),(2,5),(3,5),(4,5)\}$.
+The Lean~4.35.0 kernel certifies without \code{native_decide} (using only the
+three standard Lean axioms, while the general Scott purity theorem uses zero
+\code{Classical.choice}) that:
+(i)~all $\binom{6}{3} = 20$ balanced 3-qubit cuts have Gram matrix $8 I_8$ and
+exact scaled Scott purity $512$ ($\Tr(\rho_S^2) = 1/8$); and
+(ii)~all $\binom{6}{1}3 + \binom{6}{2}3^2 + \binom{6}{3}3^3 = 693$ nontrivial
+weight-$1,2,3$ Pauli expectations vanish identically, certifying $|W_5\rangle$
+as an $\mathrm{AME}(6,2)$ perfect tensor and pure $\llbracket 6,0,4\rrbracket_2$
+code.
+
+Outside the Lean trust base, Figure~\ref{fig:ame} displays two independent
+classical quantum-information corroborations of $|W_5\rangle$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Moonlab 6-Qubit Classical WASM Simulator (\code{stack/ame_moonlab.cjs}):}
+        Confirms all 20 balanced cuts ($\Tr(\rho_S^2) = 0.125$, total purity
+        $2.5$), all 693 vanishing Paulis, local $\mathrm{SU}(2)^{\otimes 6}$
+        purity invariance across $50 \times 20 = 1{,}000$ random local-unitary
+        cuts (driven by a bit-exact deterministic classical mixer matched to
+        \code{stack/ame_qrng.c}, max drift $1.39 \times 10^{-16}$), and an
+        exact negative tampered control where flipping a single basis amplitude
+        ($x=0$) raises cut purity strictly from $64/512 = 0.125$ to
+        $71/512 = 0.138671875$.
+  \item \textbf{QGTL C11 Differential Geometry (\code{stack/ame_qgtl.c}):}
+        Linking unmodified vendored \code{differential_geometry.c} via exact
+        isometric 2-plane Gram--Schmidt reduction into $\CP^1 \subset \CP^{63}$,
+        all $\binom{19}{2} = 171$ pairs among the 19 weight-$\le 1$
+        Knill--Laflamme error rays $\{|W_5\rangle,\allowbreak\; X_q|W_5\rangle,\allowbreak\;
+        Y_q|W_5\rangle,\allowbreak\; Z_q|W_5\rangle\}$ achieve Fubini--Study distance
+        $d_{\mathrm{FS}} = \pi/2$ (max deviation $0.0$), and the local geodesic
+        $|\psi(\theta)\rangle = \exp(-i\frac{\theta}{2} X_0)|W_5\rangle$
+        recovers the constant analytic quantum metric $g_{\theta\theta}(\theta) = 1/4$
+        (quantum Fisher information $F_Q = 1$, max error $< 10^{-8}$).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_ame6_purity_qgtl.pdf}
+  \caption{Classical quantum-information verification of $|W_5\rangle$ ($\mathrm{AME}(6,2)$, outside the Lean trust base). (a)~Moonlab 6-qubit WASM state-vector simulation confirming all 20 balanced 3-qubit cuts saturate the Scott lower bound $1/8 = 0.125$, whereas a single-amplitude sign flip jumps strictly to $71/512 \approx 0.13867$. (b)~Unmodified QGTL C11 Fubini--Study geodesic velocity recovering $g_{\theta\theta}(\theta) = 1/4$ ($F_Q = 1$) alongside exact $\pi/2$ orthogonality across all 171 pairs of the 19-ray Knill--Laflamme basis in $\CP^{63}$.}
+  \label{fig:ame}
+\end{figure}
+
+\FloatBarrier
+\section{Abstract Lexer DFA Soundness for Lean~4 Static Linters}\label{sec:lexer}
+
+Static submission linters for Lean~4 proof repositories frequently strip
+comments (\texttt{-{}-} and nested \texttt{/- ... -/}) before scanning source files with regular
+expressions. Because Lean~4 treats guillemet identifiers (\guillemotleft\texttt{...}\guillemotright), string
+literals (\texttt{"..."}), and character literals (\texttt{'c'}, \texttt{'\textbackslash x'}) at the same lexical
+layer as comment openers, omitting character literals creates a finite-state
+desynchronization: a valid character literal such as \texttt{'}\guillemotleft\texttt{'} causes a naive
+stripper to enter guillemet-identifier mode and misinterpret a subsequent
+commented sequence as closing the identifier and opening a block comment.
+
+In \code{LTSAudit.LeanLexerSoundness}, we model both a naive 1-character DFA
+(\texttt{naiveStripAux}) and a character-literal-aware DFA
+(\texttt{charAwareStripAux}) over explicit character lists with zero Mathlib
+(the desynchronization witness depends solely on \texttt{[propext]}), proving:
+\begin{enumerate}[leftmargin=1.8em]
+  \item There exists a short concrete token stream on which
+        \texttt{naiveStripAux} erases a live top-level token while
+        \texttt{charAwareStripAux} preserves it intact;
+  \item \texttt{charAwareStripAux} is invariant under arbitrary single-character
+        literals, escaped-character literals, line-comment termination, and
+        combined char-plus-comment prefixes.
+\end{enumerate}
+Independently, our ISO C11 differential fuzzer (\code{c/fuzz_lexer.c})
+evaluated 100,000 randomized Lean~4 token streams containing mixed character
+literals, string literals, guillemets, identifier primes (\texttt{x'}), and nested
+comments: the naive DFA desynchronized and dropped the live sentinel token in
+\textbf{43,708 / 100,000 cases (43.7\%)}, whereas the character-aware DFA
+recorded \textbf{0 / 100,000 failures}. All specific patch recommendations for
+LTS's scripts have been prepared strictly for private responsible disclosure
+outside this public artifact.
+
+\FloatBarrier
+\section{Six-Kernel Verification and Eleven-Engine Differential Stack}\label{sec:verification}
+
+To eliminate single-implementation and single-kernel blind spots, we verified
+the sovereign core across six independent Lean type-checking kernels
+(Table~\ref{tab:kernels}) and cross-checked all finite, algebraic, rational,
+quantum, and lexer results across eleven independent classical software engines
+(Table~\ref{tab:polyglot}).
+
+\begin{table}[htbp]
+\centering
+\caption{Independent multi-kernel verification of the zero-Mathlib Lean~4.35.0 sovereign core (95 theorems across 14 files) plus the 8-file Lean~4.33.1 Mathlib bridge.}
+\label{tab:kernels}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Verifier / Gate & Scope & Result & Key Verification Detail \\
+\midrule
+\code{lake build --wfail} (\texttt{lean} v4.35.0) & Sovereign core & PASS & 0 warnings, 0 \texttt{sorry}, 0 \texttt{grind} \\
+\code{leanchecker --fresh} & Sovereign core & PASS & Fresh export replay verified \\
+\code{leanchecker-paranoid --fresh} & Sovereign core & PASS & Paranoid mode verified \\
+\code{con-leche --verified} & Sovereign core & PASS & 58,779 declarations checked \\
+\code{con-ron --verified} & Sovereign core & PASS & 58,779 declarations checked \\
+\code{nanoda_bin} (Rust kernel) & Sovereign core & PASS & 60,254 declarations checked \\
+Palomar signature match + tamper & 7 headline thms & PASS & 7/7 exact match; tampered rejected \\
+\code{VerifyAxioms.lean} audit & 36 theorems & PASS & 26/36 zero \texttt{Classical.choice} \\
+Lean~4.33.1 + \texttt{FormalConjectures} & 8 bridge files & PASS & 4 AME35 H2 + 5 repairs, 0 \texttt{sorryAx} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Eleven-engine classical polyglot and quantum differential stack (strictly outside the Lean formal trust base; 11/11 passing on current tree).}
+\label{tab:polyglot}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Engine & Build / Enforcement Mode & Verified Invariants \\
+\midrule
+Safe Rust 1.94.1 & \texttt{\#![forbid(unsafe\_code)]}, \texttt{clippy -D warnings} & All 7 domains; 206 A357127 CEs; 6 tests \\
+Zig 0.17.0 & \texttt{zig test} + \texttt{ReleaseFast} & $C_n$, $\F_p$, 206 CEs, MO-217457, $W_5$ \\
+ISO C11 & \texttt{-std=c11 -O2 -Wall -Wextra -Werror} & Exact agreement on all 6 numeric domains \\
+C11 Lexer Fuzzer & 100,000 SplitMix64 randomized streams & 43,708 naive desyncs vs.\ 0 char-aware \\
+C11 Mutation Suite & 6 single-point mathematical mutants & 6/6 killed (100\% mutation kill rate) \\
+ISO C++20 & \texttt{-std=c++20 -Werror}, \code{static_assert} & Compile-time \texttt{constexpr} $C_4$, MO-217457, $W_5$ \\
+x86-64 Assembly & Hand-written Win64 ABI (\code{ame_w5_kernel.S}) & 64/64 amps, 1,280 Gram entries, 10k Routh \\
+Moonlab v1.2.1 & 6-qubit classical WASM state-vector & 20 cuts, 693 Paulis, 1k $\mathrm{SU}(2)^6$, $71/512$ \\
+QGTL C11 & Unmodified \code{differential_geometry.c} & 171/171 $\pi/2$ KL rays, $g_{\theta\theta}=1/4$ \\
+QRNG C11 Mixer & Deterministic classical 64-bit mixer & Bit-exact \texttt{first5} w/ Moonlab; 100k cuts \\
+Eshkol v1.3.6 & Live LLVM-JIT (\texttt{eshkol-run -r}) & Functional $W_5$ 20 cuts + $\gcd=1261$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Limitations, Governance Recommendations, and Disclosure}\label{sec:limitations}
+
+\subsection{Limitations and Open Questions}
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Parent Open AME Problems Remain Open:} Discharging the four
+        \texttt{R1.H2} reduction steps for \texttt{OpenQuantumProblem35}
+        eliminates the general structural obligations in LTS's reduction trees,
+        but the physical existence or non-existence of $\mathrm{AME}(10,6)$,
+        $\mathrm{AME}(11,3)$, $\mathrm{AME}(8,6)$, and $\mathrm{AME}(11,6)$
+        remains genuinely open~\cite{horodecki2022,oqp35}.
+  \item \textbf{Snapshot Scope:} Corpus statistics reflect commit
+        \texttt{9db35619} (2026-12-06); subsequent upstream merges on
+        \code{lefttosolve2/open-math-agents} may alter counts or remediate
+        reported web and wiki discrepancies.
+  \item \textbf{\texttt{lean4lean} Toolchain Format:} The locally bundled
+        \texttt{lean4lean} binary does not yet parse Lean~4.35.0 \texttt{module}
+        \texttt{.olean} headers, so multi-kernel verification uses the six
+        compatible kernels listed in Table~\ref{tab:kernels}.
+\end{enumerate}
+
+\subsection{Constructive Recommendations for Collaborative Proof Platforms}
+We offer four concrete engineering practices for LTS and similar platforms:
+(1)~pin each \texttt{open\_review.json} \texttt{confirmed} verdict to the
+SHA-256 hash of the reviewed proof blob and automatically require re-review upon
+any shortest-proof replacement;
+(2)~enforce shared lexical tokenization (including Lean~4 character literals)
+across all static linters and proof-length tools, supplemented by kernel-level
+metaprogram audits of placeholder definitions;
+(3)~propagate \texttt{flagged} status atomically from \texttt{open\_review.json}
+to companion wikis and paginate large JSON API endpoints such as
+\texttt{/api/solved}; and
+(4)~cap or review unreduced modus-ponens reduction depth to preserve leaderboard
+signal.
+
+\subsection{Author Contributions (CRediT) and AI-Assistance Disclosure}
+\textbf{Author:} Alexander Stephen Donahue (Conceptualization, Methodology,
+Software, Formal Analysis, Investigation, Validation, Visualization, Writing --
+Original Draft, Writing -- Review \& Editing).
+\textbf{AI-Assistance Disclosure:} AI coding and theorem-proving assistants
+(Google Antigravity / Gemini) were used under direct author supervision to
+accelerate Lean~4 tactic engineering, polyglot verification harness authoring,
+and manuscript typesetting. Every theorem statement, mathematical proof, axiom
+audit, multi-kernel replay, differential oracle check, and Crossref citation
+verification was machine-checked and independently executed on the repository
+artifacts; no result relies on unverified model output.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

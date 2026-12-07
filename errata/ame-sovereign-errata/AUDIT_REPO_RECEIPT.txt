@@ -1,0 +1,97 @@
+Build Standard v1.2.0 audit: lts-errata-ame-sovereign
+================================================================
+PASS  A01  core        README with a one-line purpose                       matched in README.md
+PASS  A02  recommended Badge ribbon                                         matched in README.md
+PASS  A03  core        Quickstart that works from a clean clone             matched in README.md
+PASS  A04  core        Usage examples                                       matched in README.md
+PASS  A05  recommended Demo media                                           matched in README.md
+PASS  A06  core        LICENSE                                              found: LICENSE
+PASS  A07  core        CHANGELOG                                            matched in CHANGELOG.md
+PASS  A08  core        Semantic version, tags and a single version source   VERSION 1.0.0 matches CHANGELOG and CITATION
+PASS  A09  core        Automated tests that pass                            test files found
+PASS  A10  core        Informational CI                                     workflow runs on push
+PASS  A11  recommended Releases                                             matched in .github/workflows/ci.yml
+PASS  A12  core        .gitignore                                           found: .gitignore
+PASS  A13  recommended .gitattributes and .editorconfig                     found: .gitattributes, .editorconfig
+PASS  A14  recommended CONTRIBUTING guide                                   found: CONTRIBUTING.md
+PASS  A15  recommended CODE_OF_CONDUCT                                      found: CODE_OF_CONDUCT.md
+PASS  A16  core        SECURITY.md                                          found: SECURITY.md
+PASS  A17  recommended SUPPORT.md                                           found: SUPPORT.md
+PASS  A18  recommended Issue templates                                      issue forms present, no PR template
+PASS  A19  core        About description and topics                         declared done in repo.yaml
+PASS  A20  recommended docs/ folder                                         found: docs/architecture.md
+PASS  A21  recommended Architecture Decision Records                        found: docs/adr/0001-dual-lean-toolchain-isolation.md
+PASS  A22  advanced    CITATION.cff                                         found: CITATION.cff
+PASS  A23  core        Clean history and correct identity                   on main; author identities look real
+PASS  A24  core        No secrets, build output or huge files committed     no big files, build output, .env or obvious secrets
+PASS  A25  recommended Cross-platform CI                                    matched in .github/workflows/ci.yml
+PASS  A26  recommended Social preview image                                 found: docs/media/social-preview.png
+ n/a  A27  advanced    Pages demo or docs site                              declared n/a in repo.yaml
+ n/a  A28  recommended Package manifest                                     not applicable (flag 'package' is off)
+PASS  A29  recommended ROADMAP.md                                           found: ROADMAP.md
+PASS  A30  recommended Labels for the finding classes                       matched in .github/labels.tsv
+PASS  A31  core        Task runner with one-word commands                   found: justfile
+PASS  A32  core        Agent entry points: AGENTS.md canonical, plus CLAUDE AGENTS.md canonical; pointers consistent; llms.txt present
+PASS  A33  core        Environment and configuration documented             found: docs/configuration.md
+ n/a  A34  recommended Observability basics: logs, errors, health           not applicable (flag 'service' is off)
+PASS  A35  recommended Data, migrations, backups and an offsite repo mirror matched in docs/operations.md
+ n/a  A36  recommended One-command deploy and rollback                      not applicable (flag 'deployed' is off)
+ n/a  A37  advanced    Performance budgets                                  not applicable (flag 'perf' is off)
+ n/a  A38  core        Accessibility and internationalization               not applicable (flag 'ui' is off)
+PASS  A39  recommended Third-party licensing and attribution                found: THIRD_PARTY_NOTICES.md
+ n/a  A40  core        AI components pinned, evaluated and budgeted         not applicable (flag 'ai' is off)
+ n/a  A41  advanced    Deprecation and upgrade path                         not applicable (flag 'package' is off)
+PASS  A42  recommended Maintenance status                                   matched in README.md
+ n/a  A43  recommended examples/ directory                                  not applicable (flag 'package' is off)
+PASS  A44  recommended FAQ and glossary                                     found: docs/faq.md, docs/glossary.md
+ n/a  A45  core        Privacy and personal-data handling                   not applicable (flag 'personal_data' is off)
+PASS  B01  core        Reproducible build from a clean clone                matched in justfile
+PASS  B02  core        Pinned toolchains and lockfiles                      lockfile found
+PASS  B03  core        Determinism checks                                   declared done in repo.yaml
+PASS  B04  core        CLAIMS.md ledger                                     found: CLAIMS.md
+PASS  B05  core        Falsifiable tests per claim                          declared done in repo.yaml
+PASS  B06  core        Negative tests                                       declared done in repo.yaml
+PASS  B07  core        Regression test per fixed bug                        declared done in repo.yaml
+PASS  B08  recommended Golden and snapshot tests                            declared done in repo.yaml
+ n/a  B09  recommended Contract and API tests                               not applicable (flag 'api' is off)
+PASS  B10  core        Property-based tests                                 evidence found in code or config
+PASS  B11  recommended Differential testing                                 declared done in repo.yaml
+PASS  B12  recommended Reference implementation as test oracle              declared done in repo.yaml
+PASS  B13  recommended Mutation testing                                     evidence found in code or config
+PASS  B14  advanced    Metamorphic testing                                  declared done in repo.yaml
+PASS  B15  recommended Fuzzing                                              evidence found in code or config
+PASS  B16  core        Sanitizers and runtime checkers                      evidence found in code or config
+PASS  B17  recommended Static analysis and linters, report-only             evidence found in code or config
+PASS  B18  recommended Strict type checking                                 evidence found in code or config
+ n/a  B19  advanced    Concurrency and race testing                         not applicable (flag 'concurrent' is off)
+PASS  B20  advanced    Numeric and floating-point stability                 declared done in repo.yaml
+ n/a  B21  advanced    Failure injection                                    not applicable (flag 'service' is off)
+PASS  B22  advanced    Formal specification and proof                       found: lean/
+ n/a  B23  advanced    Design model checking                                declared n/a in repo.yaml
+PASS  B24  advanced    Verified implementation language                     declared done in repo.yaml
+ n/a  B25  advanced    Bounded model checking of real code                  declared n/a in repo.yaml
+ n/a  B26  core        Honest benchmarks                                    not applicable (flag 'perf' is off)
+ n/a  B27  advanced    Performance tracking over time, report-only          not applicable (flag 'perf' is off)
+PASS  B28  core        Controls and multiple seeds                          declared done in repo.yaml
+ n/a  B29  core        Significance testing                                 declared n/a in repo.yaml
+ n/a  B30  core        Effect sizes and confidence intervals                declared n/a in repo.yaml
+ n/a  B31  recommended Multiple-comparison correction                       declared n/a in repo.yaml
+ n/a  B32  advanced    Pre-registration of hypotheses                       declared n/a in repo.yaml
+ n/a  B33  core        ML evaluation on held-out data                       not applicable (flag 'ml' is off)
+ n/a  B34  core        AI hallucination and regression evals                not applicable (flag 'ai' is off)
+PASS  B35  recommended Security scanning, report-only, with optional SBOM   matched in .github/workflows/ci.yml
+PASS  B36  recommended Threat model                                         found: docs/threat-model.md
+PASS  B37  core        Release hashes and checksums                         matched in .github/workflows/ci.yml
+PASS  B38  recommended Build provenance and attestations                    matched in .github/workflows/ci.yml
+PASS  B39  recommended Data checksums and dataset versioning                found: data/MANIFEST.sha256
+PASS  B40  recommended Audit trail                                          found: docs/run-log.md
+PASS  B41  core        Limitations and real-vs-metaphor                     limitations documented
+PASS  B42  core        What would prove us wrong                            matched in CLAIMS.md
+PASS  B43  core        Replication protocol                                 found: REPLICATION.md
+PASS  B44  advanced    Independent replication                              matched in REPLICATION.md
+PASS  B45  recommended Peer and red-team review                             found: docs/reviews/2026-12-06-self-red-team-audit.md
+================================================================
+Applicable and checked: 67   pass 67   partial 0   fail 0   n/a 23   unknown (manual, no status) 0
+Structure score (artifact present):   100.0%  (67/67)
+Completion score (present and filled): 100.0%  (67/67)
+Core items complete:                   100.0%  (30/30)

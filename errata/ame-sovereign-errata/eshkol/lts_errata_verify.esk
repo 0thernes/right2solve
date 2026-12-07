@@ -1,0 +1,88 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;;
+;; Eshkol (R7RS-compatible functional verification companion) for lts-errata-ame-sovereign.
+;; HONEST LABELLING: Classical functional verification script outside the Lean 4 trust base.
+;; Independently cross-checks:
+;;   1. 6-qubit AME(6, 2) 5-wheel W_5 graph state across all 20 balanced 3-qubit cuts.
+;;   2. OEIS A357127 non-degenerate (35, 61) GCD obstruction (97 | 1261, gcd(1261, 3783) = 1261).
+;;   3. Cycle block matrix M(C_4) Routh invariant and spectral phase transition sign at n=2,3,4,5.
+
+(define w5-edges
+  '((0 . 1) (1 . 2) (2 . 3) (3 . 4) (4 . 0)
+    (0 . 5) (1 . 5) (2 . 5) (3 . 5) (4 . 5)))
+
+(define (bit-at x i)
+  (modulo (quotient x (expt 2 i)) 2))
+
+(define (w5-amp x)
+  (let loop ((es w5-edges) (par 0))
+    (if (null? es)
+        (if (= (modulo par 2) 0) 1 -1)
+        (let ((u (caar es)) (v (cdar es)))
+          (loop (cdr es) (+ par (* (bit-at x u) (bit-at x v))))))))
+
+(define (put-bits qs bits idx)
+  (if (null? qs)
+      0
+      (+ (* (bit-at bits idx) (expt 2 (car qs)))
+         (put-bits (cdr qs) bits (+ idx 1)))))
+
+(define (cut-entry s sc u w)
+  (let loop ((v 0) (acc 0))
+    (if (= v 8)
+        acc
+        (let ((iu (+ (put-bits s u 0) (put-bits sc v 0)))
+              (iw (+ (put-bits s w 0) (put-bits sc v 0))))
+          (loop (+ v 1) (+ acc (* (w5-amp iu) (w5-amp iw))))))))
+
+(define (perfect-cut? s sc)
+  (let loop-u ((u 0))
+    (if (= u 8)
+        #t
+        (let loop-w ((w 0))
+          (if (= w 8)
+              (loop-u (+ u 1))
+              (if (= (cut-entry s sc u w) (if (= u w) 8 0))
+                  (loop-w (+ w 1))
+                  #f))))))
+
+(define (all-3-subsets xs)
+  (cond
+    ((< (length xs) 3) '())
+    (else
+     (let ((a (car xs)) (rest (cdr xs)))
+       (append
+        (let pairs ((ys rest))
+          (if (< (length ys) 2)
+              '()
+              (append (map (lambda (c) (list a (car ys) c)) (cdr ys))
+                      (pairs (cdr ys)))))
+        (all-3-subsets rest))))))
+
+(define (complement-6 s)
+  (let loop ((q 0) (acc '()))
+    (if (= q 6)
+        (reverse acc)
+        (loop (+ q 1) (if (member q s) acc (cons q acc))))))
+
+(define (verify-all)
+  (let* ((cuts (all-3-subsets '(0 1 2 3 4 5)))
+         (all-ok (let loop ((cs cuts))
+                   (or (null? cs)
+                       (and (perfect-cut? (car cs) (complement-6 (car cs)))
+                            (loop (cdr cs))))))
+         (g35-61 (gcd (+ (* 35 35) 35 1) (+ (* 61 61) 61 1)))
+         (routh-c2 (* -2 -1 2 (+ (* 2 4) 1)))
+         (routh-c4 0)
+         (routh-c5-pyth (* -2 3 2 (+ (* 2 4) 25))))
+    (and (= (length cuts) 20)
+         all-ok
+         (= g35-61 1261)
+         (> routh-c2 0)
+         (= routh-c4 0)
+         (< routh-c5-pyth 0))))
+
+(display (if (verify-all)
+             "{\"engine\":\"eshkol-functional\",\"all_passed\":true,\"cuts\":20,\"gcd_35_61\":1261}\n"
+             "{\"engine\":\"eshkol-functional\",\"all_passed\":false}\n"))

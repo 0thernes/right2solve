@@ -1,0 +1,58 @@
+# lts-errata-ame-sovereign
+
+> Commit-pinned three-site forensic errata audit of Left to Solve (9db35619), six-kernel zero-Mathlib Lean 4.35.0 sovereign proofs (95 theorems), Lean 4.33.1 Mathlib/FormalConjectures proofs discharging all four unsolved OpenQuantumProblem35 R1.H2 steps and five errata repairs, eleven-engine classical differential stack, and companion working preprint.
+
+- Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID 0009-0006-8168-9648)
+- Code License: Apache-2.0 (`LICENSE`); Docs/Manuscript License: CC-BY-4.0 (`LICENSE-DOCS`)
+
+## Key Entry Points
+- `README.md`: Overview, architecture, and verbatim `#print axioms` output.
+- `CLAIMS.md`: Claim-to-evidence ledger with verification layers and scope boundaries.
+- `FALSIFIABILITY.md`: Concrete falsification tests for every claim.
+- `LIMITATIONS.md`: Honest scope boundaries (note: parent AME existence conjectures remain open; classical simulators are outside the Lean trust base).
+- `REPLICATION.md`: Exact reproduction commands for all kernels, bridge files, engines, and PDF.
+- `lean/LTSAudit/`: Zero-Mathlib Lean 4.35.0 sovereign core (95 theorems, 6 independent kernels).
+- `lean-bridge/`: Lean 4.33.1 Mathlib + `FormalConjectures` bridge (8 files, 0 `sorryAx`).
+- `paper/main.tex` & `dist/Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf`: 11-page zero-overfull AMS-LaTeX preprint.
+- `outreach/`: 10 constructive GitHub issue drafts and email drafts (draft-only for human review).
+
+## Machine-Checked Results Summary
+
+# FALSIFIABILITY.md — How Every Claim Could Be Refuted
+
+Every theorem, audit measurement, and computational check in `lts-errata-ame-sovereign` has an explicit falsification condition:
+
+1. **Zero-Mathlib Lean 4.35.0 Proofs (`lean/LTSAudit/`):**
+   - **Falsification:** Any failure in `lake build --wfail`, any non-standard axiom in `lean/VerifyAxioms.lean`, any rejection by any of the 6 independent kernels (`lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`), or failure of the live negative tamper gate to reject a mutated theorem (`all20Cuts.length = 19`).
+2. **Lean 4.33.1 Mathlib + `FormalConjectures` Bridge (`lean-bridge/`):**
+   - **Falsification:** Any compilation error, `sorryAx`, `Lean.ofReduceBool`, or statement-signature mismatch against upstream `FormalConjectures.OpenQuantumProblems.35` or `lefttosolve2/open-math-agents` commit `9db35619`.
+3. **Polyglot & Quantum Differential Stack (11 Engines):**
+   - **Falsification:** Any disagreement across Safe Rust, Zig, ISO C11, C++20 `constexpr`, x86-64 Assembly, Moonlab WASM, QGTL C11, QRNG C11, Eshkol JIT, and Python on:
+     - `M(C_4) v = i v` or the cycle phase transition boundary at `n = 4`;
+     - `|S_0(F_p, 2, 1)| = 0 < p + 1 = |S_1(F_p, 2, 1)|` for primes `p ≡ 3 (mod 4)`;
+     - `206` non-degenerate OEIS A357127 Conjecture 2 counterexamples for `n <= 5000` (minimal `(35, 61)`, `gcd = 1261`);
+     - exact period-3 `MO-217457` determinants `D_1 = [1, 16, 10, ...]`, `D_2 = [-7, -1, -16, -10, ...]`;
+     - `20/20` maximally mixed cuts and `693/693` vanishing Paulis for `|W_5>`, or `71/512` tampered purity;
+     - `171/171` orthogonal Knill–Laflamme rays and `g_{tt} = 1/4` in QGTL;
+     - bit-exact `first5` mixer agreement between C11 `ame_qrng.c` and JS `ame_moonlab.cjs`;
+     - `6/6` (100%) mutant kill rate in `c/c_mutate.py`;
+     - `0/100,000` failures for `char_aware_strip` in `c/fuzz_lexer.c`.
+4. **Three-Site LTS Forensic Audit (`data/lts_audit_metrics.json`):**
+   - **Falsification:** Checkout `github.com/lefttosolve2/open-math-agents` at commit `9db35619ffed296f7d6feac02667428f597e31d8` and re-run `scripts/analyze_lts_evidence.py`; any count discrepancy refutes the audit table.
+5. **Literature Citations (`paper/refs.bib`):**
+   - **Falsification:** Run `scripts/verify_bib_crossref.py`; any HTTP error or metadata mismatch against `https://api.crossref.org/works/` refutes the bibliography.
+
+# LIMITATIONS.md — Honest Scope and Verification Boundaries
+
+1. **Parent Open AME Existence Conjectures Remain Open:**
+   Our Lean 4.33.1 proofs in `lean-bridge/` discharge all four currently unsolved `OpenQuantumProblem35.*.R1.H2` structural sufficiency steps (`ame_10_6_open`, `ame_11_3_open`, `ame_8_6_open`, `ame_11_6_open`). They do **not** construct or rule out the open physical states `AME(10,6)`, `AME(11,3)`, `AME(8,6)`, or `AME(11,6)` (whose `H1` leaves remain open).
+2. **Classical Simulation & Mixer Boundary:**
+   `Moonlab` (`stack/ame_moonlab.cjs`), `QGTL` (`stack/ame_qgtl.c`), `QRNG` (`stack/ame_qrng.c`), and `Eshkol` (`eshkol/lts_errata_verify.esk`) execute strictly on a classical CPU and are **strictly outside the Lean formal proof trust base**. No physical quantum hardware is used, and the QRNG mixer is a deterministic 64-bit classical PRNG (`seed = 2026`), not quantum randomness.
+3. **Commit-Pinned Audit Snapshot:**
+   All Left to Solve counts are pinned to `lefttosolve2/open-math-agents` commit `9db35619ffed296f7d6feac02667428f597e31d8` (2026-12-06) and concurrent snapshots of `lefttosolve.com` and `wiki.lefttosolve.com`. Upstream updates after that commit may remediate web/wiki bugs or merge repairs.
+4. **`lean4lean` v4.35.0 `.olean` Header Incompatibility:**
+   The locally installed `lean4lean` binary predates Lean 4.35.0 `module` `.olean` headers and exits with `incompatible header`. Multi-kernel checking therefore uses the 6 compatible independent kernels (`lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`).
+5. **Working Preprint Status:**
+   `dist/Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf` is a working preprint and has **not** undergone external peer review.
+6. **Responsible Disclosure Withholding:**
+   Concrete exploit recipes and patches for `lefttosolve2/open-math-agents` submission scripts are withheld from this public repository per LTS `SECURITY.md` for private GitHub Security Advisory disclosure.

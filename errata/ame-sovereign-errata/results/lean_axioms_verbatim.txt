@@ -1,0 +1,46 @@
+'Palomar.erratum1_mo107437_c4_and_phase_transition' depends on axioms: [propext, Quot.sound]
+'Palomar.erratum2_mo298064_infinite_family_and_finite_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.erratum3_a357127_complete_resolution' depends on axioms: [propext, Quot.sound]
+'Palomar.erratum4_mo331165_nondegenerate_solenoidal' depends on axioms: [propext, Quot.sound]
+'Palomar.erratum5_mo217457_nondegenerate_insurance_det' depends on axioms: [propext, Quot.sound]
+'Palomar.chainB_scott_purity_and_ame6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.chainB_lean_lexer_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSAudit.CycleBlockSpectrum.c4_exact_imag_eigenvector' depends on axioms: [propext, Quot.sound]
+'LTSAudit.CycleBlockSpectrum.cycle_spectral_phase_transition' depends on axioms: [propext, Quot.sound]
+'LTSAudit.SymMatrixTraceRank.not_sq_neg_one_mod_prime_3mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSAudit.SymMatrixTraceRank.mo298064_infinite_family_p_mod4_eq3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LTSAudit.SymMatrixTraceRank.finite_nondegenerate_counterexamples' does not depend on any axioms
+'LTSAudit.A357127Complete.bouras_conjecture1_universal' depends on axioms: [propext, Quot.sound]
+'LTSAudit.A357127Complete.a357127_sum_identity' depends on axioms: [propext, Quot.sound]
+'LTSAudit.A357127Complete.a357127_exact_gcd_obstruction' depends on axioms: [propext, Quot.sound]
+'LTSAudit.A357127Complete.a357127_nondegenerate_refutation_35_61' depends on axioms: [propext, Quot.sound]
+'LTSAudit.SolenoidalCurrentPDE.div_cross_const_eq_neg_dot_curl' depends on axioms: [propext, Quot.sound]
+'LTSAudit.SolenoidalCurrentPDE.witness_rho_and_grad_strictly_pos' depends on axioms: [propext]
+'LTSAudit.SolenoidalCurrentPDE.witness_not_parallel_anywhere' depends on axioms: [propext, Quot.sound]
+'LTSAudit.InsuranceRecurrenceDet.witness_pmf_nondegenerate' depends on axioms: [propext, Quot.sound]
+'LTSAudit.InsuranceRecurrenceDet.mo217457_nondegenerate_refutation' depends on axioms: [propext, Quot.sound]
+'LTSAudit.ScottPurityAndAME6.scott_purity_bound_and_equality' depends on axioms: [propext, Quot.sound]
+'LTSAudit.ScottPurityAndAME6.w5_all_20_balanced_cuts_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSAudit.ScottPurityAndAME6.w5_scott_purity_exact_all_20_cuts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LTSAudit.ScottPurityAndAME6.w5_all_693_low_weight_paulis_vanish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LTSAudit.LeanLexerSoundness.naive_lexer_desync_witness' depends on axioms: [propext]
+'LTSAudit.LeanLexerSoundness.charAware_immune_to_char_comment_desync' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LTSAudit.NonVacuity.nonvacuity_cycle_phase_c4' does not depend on any axioms
+'LTSAudit.NonVacuity.nonvacuity_primes_3mod4' depends on axioms: [propext, Quot.sound]
+'LTSAudit.NonVacuity.nonvacuity_a357127_n2' depends on axioms: [propext, Quot.sound]
+'LTSAudit.NonVacuity.nonvacuity_scott_purity_2x2' depends on axioms: [propext]
+'LTSAudit.AdversarialTests.adversarial_tampered_w5_fails_ame6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LTSAudit.AdversarialTests.adversarial_const_density_vanishing_grad' does not depend on any axioms
+'LTSAudit.AdversarialTests.adversarial_a357127_n16_degenerate' depends on axioms: [propext, Quot.sound]
+'LTSAudit.AdversarialTests.adversarial_routh_sign_separation' does not depend on any axioms
+'LTSAudit.AdversarialTests.adversarial_non_maximally_mixed_strict_purity' depends on axioms: [propext]

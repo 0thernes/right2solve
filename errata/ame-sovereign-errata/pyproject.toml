@@ -1,0 +1,12 @@
+[project]
+name = "lts-errata-ame-sovereign"
+version = "1.0.0"
+description = "Machine-verified three-site forensic errata audit of Left to Solve and constructive AME(6,2) / OpenQuantumProblem35 reduction proofs"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "Alexander Stephen Donahue", email = "0_0@0thernes.art"}]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["third_party", "build", ".lake", "target", ".git", ".hypothesis"]
+addopts = "-q"

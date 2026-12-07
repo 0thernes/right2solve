@@ -1,0 +1,217 @@
+{
+  "oma_git": {
+    "present": true,
+    "commit_sha": "9db35619ffed296f7d6feac02667428f597e31d8",
+    "commit_date": "2026-12-06T11:39:08Z"
+  },
+  "open_review_counts": {
+    "confirmed": 3099,
+    "flagged": 2167,
+    "known": 4569
+  },
+  "open_review_total": 9835,
+  "reviewed_errata_targets": {
+    "mo-298064": {
+      "status": "confirmed",
+      "date": "2026-11-28",
+      "pr": 24510,
+      "note_excerpt": "The inequality |S_0(t,m)| >= |S_a(t,m)| is refuted. The Lean witness is the degenerate m = t = 1 case over F_2 ([1] has trace 1 and no rank-1 1x1 matrix has trace 0). My enumeration shows the claim also fails in non-degenerate cases: F_2 wi"
+    },
+    "mo-331165": {
+      "status": "confirmed",
+      "date": "2026-11-28",
+      "pr": 24394,
+      "note_excerpt": "Berger's conjecture (div(rho B x v) = 0 for all B forces v parallel to grad rho) is refuted with constant rho and constant v. That witness is degenerate, but the conjecture also fails for non-constant rho: the condition is v x grad rho = rh"
+    },
+    "mo-217457": {
+      "status": "confirmed",
+      "date": "2026-11-28",
+      "pr": 28432,
+      "note_excerpt": "I checked the recurrences index by index against the question: seq(n+3) uses s_1..s_{n+2}, the force terms are -a_{n-2} and -a_{n-2}c_0 + c_0 sum a_k b_{n-1-k}, and alpha_2, beta_2 match. The hypotheses are a joint PMF (arbitrary dependence"
+    },
+    "oeis-a357127": {
+      "status": "confirmed",
+      "date": "2026-11-28",
+      "pr": 24312,
+      "note_excerpt": "Disproof of the conjunction 'Conjecture 1 and Conjecture 2'. Conjecture 2 fails with a != 1 (so not via the degenerate a = 1 case): a(35) = a(61) = 97 = 35+61+1, but gcd(1261, 3783) = 1261 = 13*97. I verified the factorizations 35^3-1 = 2*1"
+    },
+    "mo-107437": {
+      "status": "confirmed",
+      "date": "2026-11-28",
+      "pr": 35021,
+      "note_excerpt": "The claim is that M = [[B-A,-A],[A-B,D]] has all nonzero eigenvalues in the open right half-plane for every strongly connected digraph. It is refuted by the directed 4-cycle, where M has eigenvalue i; I checked numerically that the spectrum"
+    },
+    "mo-463783": {
+      "status": "confirmed",
+      "date": "2026-11-28",
+      "pr": 33235,
+      "note_excerpt": "Disproof in the asker's own unit-circle reformulation (sum over i = 1..k of z^(p(i) mod k), z = e(alpha/k)). Counterexample p = 3 - 3X^2, k = 4: residues 0, 3, 0, 3 give 2 + 2z^3, which vanishes at z = e^(i pi/3) (alpha = 2/3) although z^4 "
+    }
+  },
+  "proof_files_git_tree_total": 47813,
+  "statement_files_git_tree_total": 38807,
+  "proof_files_checked_out": 827,
+  "oma_answer_placeholder_checked_out": 57,
+  "placeholders_catalog_total": 229,
+  "reduction_files_total": 23506,
+  "reduction_max_depth": 26,
+  "reduction_depth_histogram": {
+    "1": 7774,
+    "2": 3869,
+    "3": 1958,
+    "4": 2107,
+    "5": 2812,
+    "6": 1698,
+    "7": 920,
+    "8": 772,
+    "9": 654,
+    "10": 440,
+    "11": 285,
+    "12": 155,
+    "13": 30,
+    "14": 5,
+    "15": 8,
+    "16": 2,
+    "17": 2,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 2,
+    "22": 3,
+    "23": 2,
+    "24": 3,
+    "25": 1,
+    "26": 1
+  },
+  "deepest_reductions_top10": [
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+      "depth": 26
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+      "depth": 25
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+      "depth": 24
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+      "depth": 24
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2.R1.H2.R1.lean",
+      "depth": 24
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+      "depth": 23
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2.R1.lean",
+      "depth": 23
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
+      "depth": 22
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+      "depth": 22
+    },
+    {
+      "file": "reductions/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R2.lean",
+      "depth": 22
+    }
+  ],
+  "oqp35_reduction_files": {
+    "reductions/OpenQuantumProblem35.ame_10_10_open.R1.lean": {
+      "checked_out": true,
+      "size_bytes": 11192
+    },
+    "reductions/OpenQuantumProblem35.ame_10_6_open.R1.lean": {
+      "checked_out": true,
+      "size_bytes": 5603
+    },
+    "reductions/OpenQuantumProblem35.ame_11_3_open.R1.lean": {
+      "checked_out": true,
+      "size_bytes": 20686
+    },
+    "reductions/OpenQuantumProblem35.ame_11_6_open.R1.lean": {
+      "checked_out": true,
+      "size_bytes": 11173
+    },
+    "reductions/OpenQuantumProblem35.ame_12_10_open.R1.lean": {
+      "checked_out": true,
+      "size_bytes": 11192
+    },
+    "reductions/OpenQuantumProblem35.ame_8_10_open.R1.lean": {
+      "checked_out": true,
+      "size_bytes": 11159
+    },
+    "reductions/OpenQuantumProblem35.ame_8_4_open.R1.lean": {
+      "checked_out": true,
+      "size_bytes": 12311
+    },
+    "reductions/OpenQuantumProblem35.ame_8_6_open.R1.lean": {
+      "checked_out": true,
+      "size_bytes": 11140
+    }
+  },
+  "oqp35_proof_files": [
+    "proofs/Erdos338.erdos_338.variants.same_order_after_finite_removal.lean",
+    "proofs/MeanValueProblem.mean_value_problem_of_roots_same_norm.lean",
+    "proofs/OpenQuantumProblem35.ame_10_10_open.R1.H2.lean",
+    "proofs/OpenQuantumProblem35.ame_12_10_open.R1.H2.lean",
+    "proofs/OpenQuantumProblem35.ame_8_10_open.R1.H2.lean",
+    "proofs/OpenQuantumProblem35.ame_8_4_open.R1.H2.lean"
+  ],
+  "oqp35_h2_files": [
+    "proofs/OpenQuantumProblem35.ame_10_10_open.R1.H2.lean",
+    "proofs/OpenQuantumProblem35.ame_12_10_open.R1.H2.lean",
+    "proofs/OpenQuantumProblem35.ame_8_10_open.R1.H2.lean",
+    "proofs/OpenQuantumProblem35.ame_8_4_open.R1.H2.lean"
+  ],
+  "web_snapshots": {
+    "api_solved.json": {
+      "size_bytes": 9474048,
+      "valid_json": false,
+      "tail_preview": "pull/66793\",\"points\":45,\"contributors\":null,\"created_at\":\"2026-1"
+    },
+    "contributors.html": {
+      "size_bytes": 320181
+    },
+    "letters.html": {
+      "size_bytes": 32677
+    },
+    "main.html": {
+      "size_bytes": 258239
+    },
+    "papers.html": {
+      "size_bytes": 186243
+    },
+    "papers_how.html": {
+      "size_bytes": 38514
+    },
+    "physics.html": {
+      "size_bytes": 43040
+    },
+    "review.html": {
+      "size_bytes": 1621085
+    },
+    "solved.html": {
+      "size_bytes": 481175
+    },
+    "status.html": {
+      "size_bytes": 293999
+    },
+    "wiki.html": {
+      "size_bytes": 6981
+    },
+    "wiki_app.js": {
+      "size_bytes": 63322
+    }
+  },
+  "attribution_target_count": 14
+}

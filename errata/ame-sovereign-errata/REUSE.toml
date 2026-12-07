@@ -1,0 +1,16 @@
+version = 1
+
+[[annotations]]
+path = ["lean/**", "lean-bridge/**", "rust/**", "zig/**", "c/**", "cpp/**", "asm/**", "stack/**", "eshkol/**", "reference/**", "tests/**", "scripts/**", "justfile", "pyproject.toml"]
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["paper/**", "dist/**", "outreach/**", "data/**", "results/**", "*.md", "llms*.txt", "CITATION.cff", ".zenodo.json", "repo.yaml"]
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["third_party/**"]
+SPDX-FileCopyrightText = "Original MIT upstream authors (see THIRD_PARTY_NOTICES.md)"
+SPDX-License-Identifier = "MIT"

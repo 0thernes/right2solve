@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these formal proofs, audit datasets, or verification tools, please cite this work as below."
+type: software
+title: "Formal Errata, Constructive Repairs, and Absolutely Maximally Entangled Reduction Proofs for Collaborative Lean 4 Proof Corpora"
+version: 1.0.0
+date-released: 2026-12-06
+license: Apache-2.0
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+url: "https://0thernes.art"
+repository-code: "https://github.com/0thernes/lts-errata-ame-sovereign"
+keywords:
+  - lean4
+  - formal-verification
+  - multi-kernel-verification
+  - absolutely-maximally-entangled-states
+  - mathematical-errata
+  - scott-purity

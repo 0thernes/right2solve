@@ -1,0 +1,11 @@
+# Glossary
+
+- **AME($n, d$):** Absolutely Maximally Entangled state of $n$ qudits of local dimension $d$ whose reduced density matrix on every bipartition of size $\lfloor n/2 \rfloor$ is maximally mixed ($I_{d^{\lfloor n/2 \rfloor}} / d^{\lfloor n/2 \rfloor}$).
+- **Build Standard v1.2.0:** The 90-item verification and repository governance standard (with Hard Rules `R1`–`R8` and the 10-class finding taxonomy) audited by `Audit-Repo.ps1` and `repo-standard.schema.json`.
+- **Fubini–Study Metric:** The canonical Riemannian metric on complex projective space $\mathbb{C}P^{N-1}$ governing geodesic distances between pure quantum rays; verified via unmodified QGTL C11 over $\binom{19}{2} = 171$ Knill–Laflamme rays and $g_{\theta\theta} = 1/4$.
+- **Knill–Laflamme Conditions:** Necessary and sufficient orthogonality and equal-weight conditions for a quantum error-correcting code $\llbracket n, k, \delta \rrbracket_d$; $|W_5\rangle$ is an exact $\llbracket 6, 0, 4 \rrbracket_2$ pure code.
+- **Palomar Challenge/Solution Architecture:** Clean separation between specification signatures (`Challenge.lean` / `PalomarChallenge.lean`) and implementations (`Solution.lean` / `PalomarSolution.lean`) verified by signature matching.
+- **Post-Review Proof-Golfing Overwrite:** Defect observed on Left to Solve (`mo-107437`, `oeis-a357127`, `mo-217457`, `mo-463783`) where a later shortest-proof PR replaces a genuine reviewed proof with a shorter degenerate witness while `content/open_review.json` retains `"confirmed"` with stale prose describing the overwritten proof.
+- **Scott Purity Bound:** The Frobenius lower bound $\mathrm{Tr}(\rho)^2 \le N \cdot \mathrm{Tr}(\rho^2)$ for an $N \times N$ Hermitian matrix $\rho$, with equality iff $\rho = (\mathrm{Tr}(\rho)/N) I_N$; proved constructively in Lean 4.35.0 without `Classical.choice`.
+- **Six-Kernel Verification:** Independent type-checking of the same Lean 4.35.0 export across `lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified`, `con-ron --verified`, and `nanoda_bin` (Rust kernel).
+- **Weyl / Heisenberg–Weyl Basis:** Unitary clock-and-shift Pauli operator basis $\{X^a Z^b\}$ on $\mathbb{C}^d$ whose orthogonality yields discrete matrix Fourier inversion (`OpenQuantumProblem35` `ame_8_6_open.R1.H2` and `ame_11_6_open.R1.H2`).

@@ -1,0 +1,20 @@
+# Build caches & temporary files
+lean/.lake/
+rust/target/
+build/
+paper/build/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+*.pyc
+*.exe
+*.o
+*.obj
+*.olean
+*.ilean
+*.trace
+*.log
+a.exe
+a.out
+.tmp_*
+_private_disclosure_sovereign/
