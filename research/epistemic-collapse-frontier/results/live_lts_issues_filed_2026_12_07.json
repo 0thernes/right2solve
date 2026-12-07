@@ -1,0 +1,80 @@
+{
+  "filed_utc": "2026-12-07T12:52:00Z",
+  "github_actor": "0thernes",
+  "author_legal_name": "Alexander Stephen Donahue",
+  "canonical_repo_commit": "https://github.com/0thernes/Right2Solve/commit/93cbdb77720140900180333feae2fc4c86a657db",
+  "total_filed": 7,
+  "total_points_audited": 442,
+  "issues": [
+    {
+      "target": "itp-broadcast-channel",
+      "points": 143,
+      "status": "filed",
+      "issue_number": 221519,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221519",
+      "title": "Review: itp-broadcast-channel \u2014 Disproof formalizes already-published arXiv:2608.19869 (Huang, Liu & Liu, Aug 2026)",
+      "created_at": "2026-12-07T12:52:21Z",
+      "author": "0thernes"
+    },
+    {
+      "target": "arxiv-2605.21769",
+      "points": 60,
+      "status": "filed",
+      "issue_number": 221522,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221522",
+      "title": "Review: arxiv-2605.21769 \u2014 Formalizes only the already-proved quadratic sign analysis of Corollary 4 (May 2026), omitting the PDE result",
+      "created_at": "2026-12-07T12:52:26Z",
+      "author": "0thernes"
+    },
+    {
+      "target": "arxiv-2502.07031",
+      "points": 60,
+      "status": "filed",
+      "issue_number": 221523,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221523",
+      "title": "Review: arxiv-2502.07031 \u2014 Formalizes only elementary already-proved Sylvester arithmetic from Section 3 & 4 table entries of Theorem 0.1 (Feb 2025)",
+      "created_at": "2026-12-07T12:52:31Z",
+      "author": "0thernes"
+    },
+    {
+      "target": "arxiv-2610.31655",
+      "points": 60,
+      "status": "filed",
+      "issue_number": 221526,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221526",
+      "title": "Review: arxiv-2610.31655 \u2014 Formalizes already-proved Proposition A.4, equation (A.8) of Li, Perlstein & Tessler (Oct 2026)",
+      "created_at": "2026-12-07T12:52:36Z",
+      "author": "0thernes"
+    },
+    {
+      "target": "arxiv-2610.39284",
+      "points": 60,
+      "status": "filed",
+      "issue_number": 221528,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221528",
+      "title": "Review: arxiv-2610.39284 \u2014 Formalizes already-proved Lemma 1.6 of Runxuan Gao (Oct 2026)",
+      "created_at": "2026-12-07T12:52:42Z",
+      "author": "0thernes"
+    },
+    {
+      "target": "arxiv-2411.07564",
+      "points": 59,
+      "status": "filed",
+      "issue_number": 221531,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221531",
+      "title": "Review: arxiv-2411.07564 \u2014 Formalizes already-proved Proposition 2.3 & Theorem 3.1 of Mangoubi & Rosenblatt (Nov 2024), not the motivating open question",
+      "created_at": "2026-12-07T12:52:47Z",
+      "author": "0thernes"
+    },
+    {
+      "target": "infra-review-vote-veto",
+      "points": 0,
+      "status": "filed",
+      "issue_number": 221534,
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221534",
+      "title": "[infra] review_vote: single-objector permanent veto deadlock in tools/review_vote.py (lines 451\u2013452)",
+      "created_at": "2026-12-07T12:52:52Z",
+      "author": "0thernes"
+    }
+  ]
+}
