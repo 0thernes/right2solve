@@ -1,0 +1,15 @@
+{
+  "engine": "moonlab-wasm-classical-companion",
+  "classical_companion_only": true,
+  "outside_lean_trust_base": true,
+  "moonlab_version": "1.2.1",
+  "moonlab_wasm_sha256": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950",
+  "ybe_violations_s4_tetra_q4": 0,
+  "ybe_violations_dih4_reflections": 0,
+  "global_purity_tetra": 1,
+  "global_purity_dih4": 1,
+  "state_fidelity_tetra_vs_dih4": 0.25,
+  "bipartite_reduced_purity_s4_tetra": 0.5,
+  "bipartite_reduced_purity_dih4": 1,
+  "entangling_contrast_detected": true
+}

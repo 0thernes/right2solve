@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-07T08:35:00Z",
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "sender_email": "0_0@0thernes.art",
+  "policy": "human_review_required_before_send",
+  "items": [
+    {
+      "id": "ERRATUM-ARXIV-2509.03544",
+      "recipient": "Zining Fan <Zncubefan@gmail.com>",
+      "channel": "gmail_draft",
+      "payload": "outreach/ERRATUM_arXiv_2509_03544_Fan_Chernov_Maguire.md",
+      "gmail_draft_id": "r4604985161622279919",
+      "status": "draft_staged_pending_human_review"
+    },
+    {
+      "id": "LTS-REVIEW-ARXIV-2509.03544",
+      "recipient": "lefttosolve2/open-math-agents (author: shingokmg)",
+      "channel": "github_issue",
+      "issue_title": "Review: arxiv-2509.03544",
+      "payload": "outreach/LTS_REVIEW_arxiv_2509_03544.md",
+      "status": "ready_pending_gh_auth"
+    },
+    {
+      "id": "LTS-REVIEW-WP-SKEWES",
+      "recipient": "lefttosolve2/open-math-agents (author: cdev9, PR #213545)",
+      "channel": "github_issue",
+      "issue_title": "Review: wp-what-is-the-smallest-skewes-s-number",
+      "payload": "outreach/LTS_REVIEW_wp_skewes.md",
+      "status": "ready_pending_gh_auth"
+    },
+    {
+      "id": "LTS-REVIEW-MO-263955",
+      "recipient": "lefttosolve2/open-math-agents (author: marcusbuffett)",
+      "channel": "github_issue",
+      "issue_title": "Review: mo-263955",
+      "payload": "outreach/LTS_REVIEW_mo_263955.md",
+      "status": "ready_pending_gh_auth"
+    },
+    {
+      "id": "LTS-ADVISORY-LINT-EVAL-DOS",
+      "recipient": "lefttosolve2/open-math-agents maintainers",
+      "channel": "github_security_advisory_or_pr",
+      "payload": "outreach/LTS_ADVISORY_lint_eval_dos.md",
+      "patch": "patches/lint_py_ast_and_placeholder_fix.diff",
+      "status": "ready_pending_gh_auth"
+    }
+  ]
+}

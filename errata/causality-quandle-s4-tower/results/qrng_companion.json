@@ -1,0 +1,10 @@
+{
+  "engine": "qrng-deterministic-mixer-classical-companion",
+  "classical_companion_only": true,
+  "outside_lean_trust_base": true,
+  "deterministic_seeded": true,
+  "total_trials": 100000,
+  "dihedral_trials_passed": 50000,
+  "s4_trials_passed": 50000,
+  "counterexamples_found": 0
+}

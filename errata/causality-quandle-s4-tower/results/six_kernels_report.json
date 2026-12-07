@@ -1,0 +1,92 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_4_35_wfail": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 1.786,
+      "stderr_tail": ""
+    },
+    "leanchecker_fresh": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 208.874,
+      "stderr_tail": ""
+    },
+    "leanchecker_paranoid_fresh": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 188.55,
+      "stderr_tail": ""
+    },
+    "con_leche_verified": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 4.194,
+      "stdout_tail": "con-leche: accepted 2478 declarations (--verified)\n",
+      "stderr_tail": ""
+    },
+    "con_ron_verified": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 2.421,
+      "stdout_tail": "con-ron: accepted 2478 declarations (--verified)\n",
+      "stderr_tail": ""
+    },
+    "nanoda_bin": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 8.475,
+      "stdout_tail": "Checked 2731 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+      "stderr_tail": ""
+    }
+  },
+  "static_scan": {
+    "passed": true,
+    "files_scanned": 12,
+    "hits": []
+  },
+  "axioms": {
+    "passed": true,
+    "rc": 0,
+    "seconds": 64.465,
+    "theorem_count": 60,
+    "zero_axiom_count": 9,
+    "unique_axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "bad_axioms": []
+  },
+  "signature_locks": [
+    {
+      "passed": true,
+      "challenge": "Challenge.lean",
+      "solution": "Solution.lean",
+      "theorem_count": 7,
+      "mismatches": []
+    },
+    {
+      "passed": true,
+      "challenge": "PalomarChallenge.lean",
+      "solution": "PalomarSolution.lean",
+      "theorem_count": 2,
+      "mismatches": []
+    }
+  ],
+  "tamper_gate": {
+    "passed": true,
+    "rejected_with_rc": 1,
+    "seconds": 2.289,
+    "diagnostic": "E:\\Temp\\lts_leanexport_grvemnix\\TamperTest.lean:1:50: error: Tactic `decide` proved that the proposition\n  1032 = 160\nis false"
+  },
+  "all_passed": true,
+  "leanexport": {
+    "passed": true,
+    "rc": 0,
+    "bytes": 15321497,
+    "targets": 69,
+    "seconds": 4.522,
+    "stderr_tail": ""
+  }
+}

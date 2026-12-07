@@ -1,0 +1,27 @@
+{
+  "tectonic_bin": "C:\\Users\\Alexa\\.local\\bin\\tectonic.exe",
+  "pdf_path": "dist\\Donahue_2026_lts_causality_errata_frontier.pdf",
+  "pdf_bytes": 296649,
+  "page_count": 9,
+  "log_audit": {
+    "overfull_count": 0,
+    "max_overfull_pt": 0.0,
+    "underfull_count": 0,
+    "undefined_refs": [],
+    "clean": true
+  },
+  "arxiv_tarball": "dist\\arxiv_submission.tar.gz",
+  "arxiv_tarball_bytes": 118488,
+  "arxiv_clean_room_compile": true,
+  "preview_pngs": [
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_01.png",
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_02.png",
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_03.png",
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_04.png",
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_05.png",
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_06.png",
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_07.png",
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_08.png",
+    "C:\\Users\\Alexa\\.gemini\\antigravity\\brain\\0bdde386-13d3-4350-aeaf-0858c24a939f\\scratch\\pdf_pages\\page_09.png"
+  ]
+}

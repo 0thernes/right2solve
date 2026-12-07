@@ -1,0 +1,395 @@
+{
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "lts_handle": "0thernes",
+  "lts_profile_url": "https://lefttosolve.com/a/0thernes",
+  "canonical_repo": "https://github.com/0thernes/Right2Solve",
+  "snapshot_utc": "2026-12-07T12:19:19Z",
+  "total_workspace_errata_repos": 15,
+  "unique_lts_target_ids_count": 38,
+  "unique_lts_target_ids": {
+    "arxiv-2202.11520": [
+      "right2solve-adversarial-chain"
+    ],
+    "arxiv-2207.08322": [
+      "lts-murakami-errata-frontier"
+    ],
+    "arxiv-2207.09757": [
+      "lts-epistemic-collapse-frontier"
+    ],
+    "arxiv-2509.03544": [
+      "lts-causality-errata-frontier"
+    ],
+    "arxiv-2603.18243": [
+      "lts-forensic-errata-frontier"
+    ],
+    "arxiv-2609.27384": [
+      "lts-epistemic-collapse-frontier"
+    ],
+    "erdos-1011": [
+      "lts-errata-collapse-suite"
+    ],
+    "erdos-558": [
+      "lts-forensic-soundness-frontier"
+    ],
+    "mo-107437": [
+      "Right2Solve",
+      "formal-errata-sentinel",
+      "lts-errata-ame-sovereign",
+      "lts-forensic-errata-frontier",
+      "lts-formal-errata-atlas",
+      "lts-spectral-errata-atlas",
+      "lts-toctou-spectral-chain"
+    ],
+    "mo-137989": [
+      "lts-forensic-errata-frontier"
+    ],
+    "mo-172350": [
+      "lts-epistemic-collapse-frontier"
+    ],
+    "mo-172684": [
+      "lts-spectral-errata-atlas"
+    ],
+    "mo-172723": [
+      "lts-chebyshev-erdos-errata",
+      "lts-errata-collapse-suite"
+    ],
+    "mo-196390": [
+      "lts-spectral-errata-atlas"
+    ],
+    "mo-217457": [
+      "formal-errata-sentinel",
+      "lts-errata-ame-sovereign",
+      "lts-forensic-errata-frontier",
+      "lts-spectral-errata-atlas",
+      "lts-toctou-spectral-chain"
+    ],
+    "mo-237999": [
+      "lts-spectral-errata-atlas"
+    ],
+    "mo-260379": [
+      "lts-forensic-errata-frontier"
+    ],
+    "mo-263955": [
+      "lts-causality-errata-frontier"
+    ],
+    "mo-266659": [
+      "lts-forensic-errata-frontier"
+    ],
+    "mo-288872": [
+      "right2solve-adversarial-chain"
+    ],
+    "mo-298064": [
+      "Right2Solve",
+      "formal-errata-sentinel",
+      "lts-errata-ame-sovereign",
+      "lts-forensic-errata-frontier",
+      "lts-formal-errata-atlas",
+      "lts-spectral-errata-atlas",
+      "lts-toctou-spectral-chain"
+    ],
+    "mo-326021": [
+      "lts-murakami-errata-frontier",
+      "right2solve-adversarial-chain"
+    ],
+    "mo-331165": [
+      "Right2Solve",
+      "formal-errata-sentinel",
+      "lts-errata-ame-sovereign",
+      "lts-forensic-errata-frontier",
+      "lts-formal-errata-atlas",
+      "lts-spectral-errata-atlas",
+      "lts-toctou-spectral-chain"
+    ],
+    "mo-371684": [
+      "lts-forensic-errata-frontier",
+      "lts-toctou-spectral-chain"
+    ],
+    "mo-427161": [
+      "lts-forensic-errata-frontier"
+    ],
+    "mo-45330": [
+      "right2solve-adversarial-chain"
+    ],
+    "mo-463783": [
+      "lts-errata-ame-sovereign",
+      "lts-forensic-errata-frontier"
+    ],
+    "mo-474314": [
+      "lts-forensic-soundness-frontier"
+    ],
+    "mse-2615963": [
+      "lts-chebyshev-erdos-errata"
+    ],
+    "oeis-a022292": [
+      "lts-errata-collapse-suite"
+    ],
+    "oeis-a161323": [
+      "lts-forensic-errata-frontier"
+    ],
+    "oeis-a161323.r1": [
+      "lts-forensic-errata-frontier"
+    ],
+    "oeis-a164735": [
+      "lts-forensic-soundness-frontier"
+    ],
+    "oeis-a357127": [
+      "lts-errata-ame-sovereign"
+    ],
+    "wp-bost-conjecture": [
+      "formal-errata-sentinel",
+      "lts-errata-collapse-suite",
+      "lts-formal-errata-frontier",
+      "lts-toctou-spectral-chain"
+    ],
+    "wp-holyhedron": [
+      "formal-errata-sentinel"
+    ],
+    "wp-manin-conjecture": [
+      "formal-errata-sentinel",
+      "lts-errata-collapse-suite",
+      "lts-formal-errata-frontier",
+      "lts-toctou-spectral-chain"
+    ],
+    "wp-what-is-the-smallest-skewes-s-number": [
+      "lts-causality-errata-frontier"
+    ]
+  },
+  "repositories": [
+    {
+      "repo": "formal-errata-sentinel",
+      "lean_files": 12,
+      "audited_theorems": 43,
+      "zero_classical_choice": true,
+      "frozen_pdfs": [
+        "Donahue_2026_Formal_Errata_Sentinel.pdf"
+      ],
+      "target_ids": [
+        "mo-107437",
+        "mo-217457",
+        "mo-298064",
+        "mo-331165",
+        "wp-bost-conjecture",
+        "wp-holyhedron",
+        "wp-manin-conjecture"
+      ]
+    },
+    {
+      "repo": "lts-causality-errata-frontier",
+      "lean_files": 15,
+      "audited_theorems": 60,
+      "zero_classical_choice": true,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_causality_errata_frontier.pdf"
+      ],
+      "target_ids": [
+        "arxiv-2509.03544",
+        "mo-263955",
+        "wp-what-is-the-smallest-skewes-s-number"
+      ]
+    },
+    {
+      "repo": "lts-chebyshev-erdos-errata",
+      "lean_files": 13,
+      "audited_theorems": 0,
+      "zero_classical_choice": null,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_chebyshev_erdos_errata.pdf"
+      ],
+      "target_ids": [
+        "mo-172723",
+        "mse-2615963"
+      ]
+    },
+    {
+      "repo": "lts-epistemic-collapse-frontier",
+      "lean_files": 15,
+      "audited_theorems": 38,
+      "zero_classical_choice": true,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_epistemic_collapse_frontier.pdf"
+      ],
+      "target_ids": [
+        "arxiv-2207.09757",
+        "arxiv-2609.27384",
+        "mo-172350"
+      ]
+    },
+    {
+      "repo": "lts-errata-ame-sovereign",
+      "lean_files": 16,
+      "audited_theorems": 36,
+      "zero_classical_choice": false,
+      "frozen_pdfs": [
+        "Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf"
+      ],
+      "target_ids": [
+        "mo-107437",
+        "mo-217457",
+        "mo-298064",
+        "mo-331165",
+        "mo-463783",
+        "oeis-a357127"
+      ]
+    },
+    {
+      "repo": "lts-errata-collapse-suite",
+      "lean_files": 15,
+      "audited_theorems": 0,
+      "zero_classical_choice": null,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_errata_collapse.pdf"
+      ],
+      "target_ids": [
+        "erdos-1011",
+        "mo-172723",
+        "oeis-a022292",
+        "wp-bost-conjecture",
+        "wp-manin-conjecture"
+      ]
+    },
+    {
+      "repo": "lts-forensic-errata-frontier",
+      "lean_files": 14,
+      "audited_theorems": 0,
+      "zero_classical_choice": null,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_forensic_errata_frontier.pdf"
+      ],
+      "target_ids": [
+        "arxiv-2603.18243",
+        "mo-107437",
+        "mo-137989",
+        "mo-217457",
+        "mo-260379",
+        "mo-266659",
+        "mo-298064",
+        "mo-331165",
+        "mo-371684",
+        "mo-427161",
+        "mo-463783",
+        "oeis-a161323",
+        "oeis-a161323.r1"
+      ]
+    },
+    {
+      "repo": "lts-forensic-soundness-frontier",
+      "lean_files": 13,
+      "audited_theorems": 68,
+      "zero_classical_choice": true,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_forensic_soundness_frontier.pdf"
+      ],
+      "target_ids": [
+        "erdos-558",
+        "mo-474314",
+        "oeis-a164735"
+      ]
+    },
+    {
+      "repo": "lts-formal-errata-atlas",
+      "lean_files": 11,
+      "audited_theorems": 20,
+      "zero_classical_choice": false,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_formal_errata_atlas.pdf"
+      ],
+      "target_ids": [
+        "mo-107437",
+        "mo-298064",
+        "mo-331165"
+      ]
+    },
+    {
+      "repo": "lts-formal-errata-frontier",
+      "lean_files": 15,
+      "audited_theorems": 64,
+      "zero_classical_choice": true,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_formal_errata_frontier.pdf"
+      ],
+      "target_ids": [
+        "wp-bost-conjecture",
+        "wp-manin-conjecture"
+      ]
+    },
+    {
+      "repo": "lts-murakami-errata-frontier",
+      "lean_files": 13,
+      "audited_theorems": 52,
+      "zero_classical_choice": false,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_murakami_errata_frontier.pdf"
+      ],
+      "target_ids": [
+        "arxiv-2207.08322",
+        "mo-326021"
+      ]
+    },
+    {
+      "repo": "lts-spectral-errata-atlas",
+      "lean_files": 13,
+      "audited_theorems": 0,
+      "zero_classical_choice": null,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_spectral_errata_atlas.pdf"
+      ],
+      "target_ids": [
+        "mo-107437",
+        "mo-172684",
+        "mo-196390",
+        "mo-217457",
+        "mo-237999",
+        "mo-298064",
+        "mo-331165"
+      ]
+    },
+    {
+      "repo": "lts-toctou-spectral-chain",
+      "lean_files": 13,
+      "audited_theorems": 0,
+      "zero_classical_choice": null,
+      "frozen_pdfs": [
+        "Donahue_2026_lts_toctou_spectral_chain.pdf"
+      ],
+      "target_ids": [
+        "mo-107437",
+        "mo-217457",
+        "mo-298064",
+        "mo-331165",
+        "mo-371684",
+        "wp-bost-conjecture",
+        "wp-manin-conjecture"
+      ]
+    },
+    {
+      "repo": "Right2Solve",
+      "lean_files": 11,
+      "audited_theorems": 20,
+      "zero_classical_choice": false,
+      "frozen_pdfs": [
+        "Donahue_2026_Right2Solve.pdf"
+      ],
+      "target_ids": [
+        "mo-107437",
+        "mo-298064",
+        "mo-331165"
+      ]
+    },
+    {
+      "repo": "right2solve-adversarial-chain",
+      "lean_files": 14,
+      "audited_theorems": 0,
+      "zero_classical_choice": null,
+      "frozen_pdfs": [
+        "Donahue_2026_right2solve_adversarial_chain.pdf"
+      ],
+      "target_ids": [
+        "arxiv-2202.11520",
+        "mo-288872",
+        "mo-326021",
+        "mo-45330"
+      ]
+    }
+  ]
+}

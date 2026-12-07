@@ -1,0 +1,9 @@
+{
+  "engine": "iso-c11-x86-64-nasm",
+  "dihedral_d1_to_d30_asm_matches_c": true,
+  "dihedral_d3_to_d9": [66, 224, 220, 528, 518, 1024, 1008],
+  "s4_576_pairs_mult1": 288,
+  "s4_576_pairs_mult4": 288,
+  "s4_wing_bad_outputs": 0,
+  "s4_tower_l0_l4_asm": [1032, 5352, 74472, 1180392, 18875112]
+}

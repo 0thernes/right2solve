@@ -1,0 +1,38 @@
+{
+  "total_mutants": 6,
+  "killed": 6,
+  "kill_rate_pct": 100.0,
+  "all_killed": true,
+  "details": [
+    {
+      "mutant": "M1_asm_odd_coeff_3_to_2",
+      "killed": true,
+      "reason": "runtime_rc=1: FAIL: D_1 mismatch c=8 asm_f=7 asm_bf=8"
+    },
+    {
+      "mutant": "M2_asm_even_shift_16_to_8",
+      "killed": true,
+      "reason": "runtime_rc=1: FAIL: D_2 mismatch c=64 asm_f=48 asm_bf=64"
+    },
+    {
+      "mutant": "M3_asm_commutes_flip_setne",
+      "killed": true,
+      "reason": "runtime_rc=1: FAIL: D_1 mismatch c=8 asm_f=8 asm_bf=0"
+    },
+    {
+      "mutant": "M4_asm_tower_base_16_to_8",
+      "killed": true,
+      "reason": "runtime_rc=2: FAIL: S4 ASM tower mismatch at m=1"
+    },
+    {
+      "mutant": "M5_asm_tower_const_744_to_745",
+      "killed": true,
+      "reason": "runtime_rc=2: FAIL: S4 ASM tower mismatch at m=0"
+    },
+    {
+      "mutant": "M6_c_formula_odd_4n_to_5n",
+      "killed": true,
+      "reason": "runtime_rc=1: FAIL: D_1 mismatch c=9 asm_f=8 asm_bf=8"
+    }
+  ]
+}

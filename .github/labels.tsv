@@ -1,0 +1,11 @@
+name	color	description
+bug	d73a4a	Code or tooling defect (e.g., tools/lint.py:600 eval() DoS)
+error	b60205	Mathematical or formalization falsehood (e.g., Skewes offset Li collapse)
+issue	fbca04	Operational or configuration defect (e.g., check.sh mutating lakefile.toml)
+problem	e99695	Structural workflow flaw (e.g., step disproofs hard-disabled)
+concern	f9d0c4	Quality or incentive risk (e.g., pending arXiv body-lemma farming)
+dilemma	5319e7	Mechanism-design trade-off (e.g., scoreboard point retention without clawback)
+conflict	c2e0c6	Cross-system inconsistency (e.g., 4,590-proof wiki vs. main desync)
+gap	0075ca	Incomplete proof or coverage (e.g., refuting 160 without resolving L_1 or S_4)
+hole	0052cc	Vacuous or unsound assumption (e.g., mo-263955 T2 + Sierpinski forcing X = empty)
+blindspot	d4c5f9	Unmonitored check omission (e.g., placeholder guard covering 3/229 entries)

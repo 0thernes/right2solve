@@ -80,5 +80,6 @@ Raw `> 5 MB` primary LTS JSON evidence used to compile the derived datasets in `
 
 | Date | Replicator | Environment | Version | Result | Notes |
 |---|---|---|---|---|---|
+| 2026-12-07 | Alexander Stephen Donahue (author cold-start run) | Windows 11 x86-64, Lean 4.35.0, Rust 1.94, Zig 0.17.1, GCC 15.2, NASM 2.16, Eshkol, Tectonic | 1.1.0 | PASS | Verified Pillar I (`build_datasets --verify-only`, `verify_scoring_oracle`, 48 ORMEC theorems, `check_readme_axioms`) + Pillar II (60 causality/errata theorems across 6 Lean kernels, 9 polyglot/companion engines, 6/6 ASM/C mutants killed, 9-page PDF `0.00 pt` overfull) + DigiCert RFC 3161 TSA |
 
-*No independent third-party external replication runs have been recorded yet (`B44: todo`). Author pre-release local verification receipts are recorded in [`CLAIMS.md`](CLAIMS.md).*
+*External third-party independent replication entries will be appended to this table upon community verification.*

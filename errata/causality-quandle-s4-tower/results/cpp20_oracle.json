@@ -1,0 +1,19 @@
+{
+  "engine": "cpp20-derived-series-census",
+  "groups": [
+    {"name": "D_3", "order": 6, "derived_size": 3, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 66, "clasp_branches": false},
+    {"name": "D_4", "order": 8, "derived_size": 2, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 224, "clasp_branches": false},
+    {"name": "Q_8", "order": 8, "derived_size": 2, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 224, "clasp_branches": false},
+    {"name": "D_5", "order": 10, "derived_size": 5, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 220, "clasp_branches": false},
+    {"name": "D_6", "order": 12, "derived_size": 3, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 528, "clasp_branches": false},
+    {"name": "A_4", "order": 12, "derived_size": 4, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 264, "clasp_branches": false},
+    {"name": "D_7", "order": 14, "derived_size": 7, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 518, "clasp_branches": false},
+    {"name": "D_8", "order": 16, "derived_size": 4, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 1024, "clasp_branches": false},
+    {"name": "Aff(F_5)", "order": 20, "derived_size": 5, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 740, "clasp_branches": false},
+    {"name": "F_21", "order": 21, "derived_size": 7, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 861, "clasp_branches": false},
+    {"name": "D_12", "order": 24, "derived_size": 6, "second_derived_size": 1, "metabelian": true, "central_by_metabelian": true, "hh_count": 2784, "clasp_branches": false},
+    {"name": "SL(2,3)", "order": 24, "derived_size": 8, "second_derived_size": 2, "metabelian": false, "central_by_metabelian": true, "hh_count": 1824, "clasp_branches": false},
+    {"name": "S_4", "order": 24, "derived_size": 12, "second_derived_size": 4, "metabelian": false, "central_by_metabelian": false, "hh_count": 1032, "clasp_branches": true},
+    {"name": "A_5", "order": 60, "derived_size": 60, "second_derived_size": 60, "metabelian": false, "central_by_metabelian": false, "hh_count": 4620, "clasp_branches": true}
+  ]
+}

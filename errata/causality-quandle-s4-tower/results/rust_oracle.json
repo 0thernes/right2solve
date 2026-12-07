@@ -1,0 +1,42 @@
+{
+  "engine": "safe-rust",
+  "forbid_unsafe": true,
+  "dihedral_d1_to_d30_all_match": true,
+  "dihedral_d3_to_d9": [66, 224, 220, 528, 518, 1024, 1008],
+  "dihedral_l1_d3_to_d7": [66, 224, 220, 528, 518],
+  "d5_true_subquandle_poly": "{1: 10, 2: 90, 3: 60, 6: 20, 8: 40}",
+  "d5_arc_count_poly": "{1: 10, 2: 90, 3: 60, 5: 20, 6: 20, 8: 20}",
+  "s4": {
+    "order": 24,
+    "hh_count": 1032,
+    "nonbranch_hh": 744,
+    "branch_hh": 288,
+    "wing_mult_1": 66,
+    "wing_mult_4": 80,
+    "wing_bad_outputs": 0,
+    "tower_l0_l4": [1032, 5352, 74472, 1180392, 18875112]
+  },
+  "sl23": {
+    "order": 24,
+    "hh_count": 1824,
+    "branch_hh": 0,
+    "wing_bad_outputs": 0,
+    "tower_l0_l4": [1824, 1824, 1824, 1824, 1824]
+  },
+  "a5": {
+    "order": 60,
+    "hh_count": 4620,
+    "nonbranch_hh": 1320,
+    "branch_hh": 3300,
+    "wing_mult_1": 60,
+    "wing_mult_gt1": 854,
+    "wing_bad_outputs": 1800,
+    "l1_exact": 131220
+  },
+  "skewes_n_to_10000": {
+    "offset_Li_failures": [2, 3, 4, 5, 7],
+    "principal_li_always_exceeds_pi": true,
+    "min_margin_li_minus_pi": 0.045164
+  },
+  "safe_lint_dos_rejected": true
+}

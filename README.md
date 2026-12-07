@@ -1,10 +1,17 @@
-# right2solve (`0thernes/right2solve`)
+# Right2Solve (`0thernes/Right2Solve`)
+
+[![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20(108%20theorems%2C%200%20Choice)-2c6cb0.svg)](lean/lean-toolchain)
+[![Six Kernels](https://img.shields.io/badge/Lean%20Kernels-6%2F6%20PASS-brightgreen.svg)](errata/causality-quandle-s4-tower/results/six_kernels_report.json)
+[![Polyglot Oracles](https://img.shields.io/badge/Polyglot%20Engines-9%2F9%20PASS%20(6%2F6%20mutants)-2a7f62.svg)](errata/causality-quandle-s4-tower/results/all_oracles_summary.json)
+[![Version](https://img.shields.io/badge/version-1.1.0-informational.svg)](VERSION)
+[![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
+[![Docs: CC-BY-4.0](https://img.shields.io/badge/papers%20%26%20docs-CC--BY--4.0-lightgrey.svg)](LICENSE-DOCS)
 
 > **Independent scientific & forensic audit — not peer reviewed.** `0 / 2,000` Mega-Atlas grand problems retired; `0` Clay Millennium Prizes claimed. See [LIMITATIONS.md](LIMITATIONS.md) for full epistemic boundaries and where `lefttosolve.com` wins.
 
-Entity-blind formal benchmarking platform, zero-Mathlib Lean 4.35.0 verification suite, passive web/SRE forensic counter-architecture, and 23-page Tectonic AMS-LaTeX monograph auditing `lefttosolve.com` (`open-math-agents`) against the `0thernes` multi-kernel research corpus.
+Entity-blind formal benchmarking platform, **108 zero-Mathlib zero-`Classical.choice` Lean 4.35.0 theorems** verified across six independent Lean kernels (`48` ORMEC scoring/conservation theorems + `60` spacetime-causality quandle $S_4$ tower & live Dec 7 LTS errata theorems), passive web/SRE forensic counter-architecture, nine polyglot/companion engines, and two frozen Tectonic AMS-LaTeX preprints (23-page audit monograph + 9-page causality-quandle discovery paper) auditing `lefttosolve.com` (`open-math-agents`) under GitHub / LTS handle **`0thernes`** ([`lefttosolve.com/a/0thernes`](https://lefttosolve.com/a/0thernes)).
 
-- **Maintenance status:** `active-development` (pre-release `1.0.0`, Build Pipeline Phase `P7` — local verification, 6-kernel Lean proofs, Next.js 16 production build & Playwright E2E, 23-page frozen PDF/arXiv bundle, and SHA-256 + DigiCert RFC 3161 provenance complete; public GitHub release, live Vercel deployment & DNS cutover pending release).
+- **Maintenance status:** `active-development` (`v1.1.0`, published to `https://github.com/0thernes/Right2Solve` `main` — 6-kernel Lean proofs across Pillars I & II, 9 polyglot/companion engines with 6/6 ASM/C mutation kills, Next.js 16 production build & Playwright E2E, two frozen PDFs + clean-room arXiv bundles, and SHA-256 + DigiCert RFC 3161 TSA provenance complete).
 - **Author & Maintainer:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA` · ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) · `0_0@0thernes.art`)
 - **Dual Open License:** Code (`web/`, `lean/`, `scripts/`, `.github/`) under [`Apache-2.0`](LICENSE); manuscripts, PDFs, datasets, and documentation (`paper/`, `dist/`, `docs/`, `data/`, `README.md`) under [`CC-BY-4.0`](LICENSE-DOCS).
 
@@ -24,7 +31,19 @@ Every locally verifiable claim (`C01`–`C12`) is audited in [`CLAIMS.md`](CLAIM
 | **Dual 10-Class Rule R7 Audit** | `52` strictly unique single-class findings (`32` Math/Formal + `20` Passive Cyber/SRE/Web), every one of the 10 Rule R7 classes populated in both domains | [`data/audit.json`](data/audit.json) |
 | **Hardened Next.js 16 Platform** | All 7 routes (`/`, `/scorecard`, `/audit`, `/explorer`, `/forensics`, `/paper`, `/verify`) + 7 `/api/*` endpoints + machine discovery verified locally via `next build` + Playwright E2E (`0` broken links, `0` console/CSP errors, Grade A+ headers, `375px` mobile zero-overflow, Dual-Voice parity) | [`web/`](web/), [`api/openapi.yaml`](api/openapi.yaml), [`web/tests/e2e.spec.ts`](web/tests/e2e.spec.ts) |
 | **23-Page AMS-LaTeX Monograph** | Frozen PDF (`726,858 B`, 23 pages, `0` undefined refs/citations, `0.00 pt` overfull/underfull hboxes), SHA-256 `6d81e996973c7681e4ba29cea0bf86e39aa90e0d0d7574a8819d35e6847c732a` (byte-identical in `dist/` and `web/public/paper/`); clean-room `arxiv_submission.tar.gz` (`489,111 B`, SHA-256 `a258b1b6a117581e707a7f3c5355832dca0c28474c4f06c0598bf1f32af80c29`) | [`dist/Donahue_2026_right2solve_forensic_audit.pdf`](dist/Donahue_2026_right2solve_forensic_audit.pdf), [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz) |
-| **Cryptographic Provenance** | Deterministic LF-only `CHECKSUMS.sha256` == `MANIFEST.sha256` (18 frozen artifacts) + DigiCert RFC 3161 TSA timestamp (`MANIFEST.sha256.tsr`) + informational GitHub Actions SLSA `attest-build-provenance@v2` | [`CHECKSUMS.sha256`](CHECKSUMS.sha256), [`MANIFEST.sha256`](MANIFEST.sha256), [`MANIFEST.sha256.tsr`](MANIFEST.sha256.tsr) |
+| **Cryptographic Provenance** | Deterministic LF-only `CHECKSUMS.sha256` == `MANIFEST.sha256` + DigiCert RFC 3161 TSA timestamp (`MANIFEST.sha256.tsr`) + informational GitHub Actions SLSA `attest-build-provenance@v2` | [`CHECKSUMS.sha256`](CHECKSUMS.sha256), [`MANIFEST.sha256`](MANIFEST.sha256), [`MANIFEST.sha256.tsr`](MANIFEST.sha256.tsr) |
+
+## Pillar II — New Major Discovery: Spacetime-Causality Quandles ($S_4$ $16^m$ Tower) & Live Dec 7 LTS Errata (`v1.1.0`)
+
+Integrated in [`errata/causality-quandle-s4-tower/`](errata/causality-quandle-s4-tower/) with zero target overlap against Pillar I or prior sub-repos (frozen 9-page AMS-LaTeX preprint: [`dist/Donahue_2026_lts_causality_errata_frontier.pdf`](dist/Donahue_2026_lts_causality_errata_frontier.pdf), clean-room arXiv bundle: [`dist/arxiv_submission_causality_s4.tar.gz`](dist/arxiv_submission_causality_s4.tar.gz)):
+
+| Discovery / Erratum | Verified Mathematical & Engineering Result | Artifacts |
+|---|---|---|
+| **Exact Dihedral Formula & Fan Errata** | Proves $|\mathrm{Hom}(Q(H\#H), \mathrm{Conj}(D_n))| = n^3+3n^2+4n$ ($n$ odd) / $n^3+6n^2+16n$ ($n$ even), giving `66, 224, 220, 528, 518` for $D_3 \dots D_7$ and refuting all five counts (`48, 176, 160, 384, 392`) in Fan (`arXiv:2509.03544v1`). | `errata/causality-quandle-s4-tower/lean/LtsCausality/GroupCore.lean` |
+| **Universal Central-by-Metabelian No-Go** | Proves every group with $[G'', G] = 1$ admits a constructive image-subquandle-preserving bijection $\mathrm{Hom}(Q(H\#H), \mathrm{Conj}(G)) \simeq \mathrm{Hom}(Q(L_m), \mathrm{Conj}(G))$ for all $m \ge 0$ — covering all $D_n$ and non-metabelian $\mathrm{SL}(2,\mathbb{F}_3)$ (`1,824 = 1,824`). | `errata/causality-quandle-s4-tower/lean/LtsCausality/AllenSwenbergClasp.lean` |
+| **Minimal Separating Group $S_4$ ($16^m$ Tower)** | Proves $S_4 \cong V_4 \rtimes S_3$ (order 24) is the unique minimal separating group with constructive fiber-bundle bijection $|\mathrm{Hom}(Q(L_m), \mathrm{Conj}(S_4))| = 744 + 288 \cdot 16^m$ (`1,032; 5,352; 74,472; 1,180,392; 18,875,112`; `0/576` wing output mismatches vs. `1,800` in $A_5$). | `errata/causality-quandle-s4-tower/lean/LtsCausality/S4CausalityTower.lean` |
+| **Live Dec 7 LTS Errata (`Skewes`, `mo-263955`, `lint.py:600`)** | Formalizes PR `#213545` (96 pts) offset $\mathrm{Li}(2)=0$ collapse to $N=2$ vs. 237 kernel-certified $\mathrm{li}(n) > \pi(n)$ bounds ($2 \le n \le 200$), `mo-263955` (62 pts) empty-space vacuity ($X=\emptyset$), scoreboard incentive inversion (`93,865` retained misstated pts), and `tools/lint.py:600` `eval()` DoS + tested offline AST fix. | `errata/causality-quandle-s4-tower/patches/lint_py_ast_and_placeholder_fix.diff`, `outreach/LTS_ACCOUNT_AND_NON_PR_REVIEW_GUIDE.md` |
+| **6 Kernels + 9 Polyglot/Companion Engines** | `60/60` theorems verified across 6 independent Lean 4.35.0 kernels (`0` `Classical.choice`, strictly `[propext, Quot.sound]`), 9/9 engines PASS (Safe Rust, Zig 0.17.1, C11+x86-64 NASM ASM with `6/6` mutants killed, C++20, Eshkol, Python, plus strictly classical companions Moonlab/QGTL/QRNG outside trust base). | `errata/causality-quandle-s4-tower/results/six_kernels_report.json`, `all_oracles_summary.json`, `errata/MASTER_ERRATA_CORPUS.md` |
 
 ## Measured `/api/*` Payload Budgets (Table 9 Parity)
 

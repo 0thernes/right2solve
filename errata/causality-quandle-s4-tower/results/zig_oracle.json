@@ -1,0 +1,18 @@
+{
+  "engine": "zig",
+  "dihedral_d1_to_d25_all_match": true,
+  "dihedral_d3_to_d9": [66, 224, 220, 528, 518, 1024, 1008],
+  "s4": {
+    "hh_count": 1032,
+    "nonbranch_hh": 744,
+    "branch_hh": 288,
+    "distinct_conj_pairs_m1": 66,
+    "distinct_conj_pairs_m4": 80,
+    "all_576_pairs_m1": 288,
+    "all_576_pairs_m4": 288,
+    "wing_bad_outputs": 0,
+    "tower_l0_l4": [1032, 5352, 74472, 1180392, 18875112]
+  },
+  "sl23_hh_count": 1824,
+  "skewes_pi_checkpoints": { "pi_2": 1, "pi_100": 25, "pi_200": 46, "pi_2000": 303 }
+}

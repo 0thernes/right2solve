@@ -1,0 +1,41 @@
+{
+  "engine": "python-exact-reference",
+  "dihedral_d1_to_d30_all_match": true,
+  "dihedral_d3_to_d9": [
+    66,
+    224,
+    220,
+    528,
+    518,
+    1024,
+    1008
+  ],
+  "s4": {
+    "order": 24,
+    "hh_count": 1032,
+    "nonbranch_hh": 744,
+    "branch_hh": 288,
+    "all_576_pairs_m1": 288,
+    "all_576_pairs_m4": 288,
+    "wing_bad_outputs": 0,
+    "tower_l0_l4": [
+      1032,
+      5352,
+      74472,
+      1180392,
+      18875112
+    ]
+  },
+  "skewes": {
+    "li_2_computed": 1.045163780117492,
+    "offset_Li_failures_2_to_2000": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "principal_li_always_exceeds_pi_2_to_2000": true,
+    "min_margin_li_minus_pi": 0.04516378
+  }
+}

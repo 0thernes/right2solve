@@ -1,0 +1,16 @@
+name = "lts-causality-errata-frontier"
+version = "1.0.0"
+defaultTargets = ["LtsCausality", "Solution", "PalomarSolution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LtsCausality"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "PalomarSolution"

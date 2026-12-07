@@ -1,0 +1,32 @@
+schema_version: "1.0.0"
+project: lts-causality-errata-frontier
+author: Alexander Stephen Donahue
+orcid: "0009-0006-8168-9648"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+zero_classical_choice: true
+modules:
+  - LtsCausality.GroupCore
+  - LtsCausality.AllenSwenbergClasp
+  - LtsCausality.S4CausalityTower
+  - LtsCausality.SkewesCollapse
+  - LtsCausality.SierpinskiVacuity
+  - LtsCausality.LtsSoundnessMetatheory
+  - LtsCausality.NonVacuity
+  - LtsCausality.AdversarialTests
+  - Solution
+kernels:
+  - lean-4.35.0-wfail
+  - leanchecker-fresh
+  - leanchecker-paranoid-fresh
+  - con-leche-verified
+  - con-ron-verified
+  - nanoda-bin
+allowed_axioms:
+  - propext
+  - Quot.sound
+forbidden_axioms:
+  - Classical.choice
+  - sorryAx
+  - Lean.ofReduceBool
+  - Lean.trustCompiler

@@ -1,0 +1,58 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;; Native Eshkol verification oracle: D_3..D_15 exact H#H counts, S_4 16^m tower, and Skewes pi(n).
+
+(define (dih-hh n)
+  (if (= (modulo n 2) 1)
+      (+ (* n n n) (* 3 n n) (* 4 n))
+      (+ (* n n n) (* 6 n n) (* 16 n))))
+
+(define (pow16 m)
+  (if (= m 0)
+      1
+      (* 16 (pow16 (- m 1)))))
+
+(define (s4-tower m)
+  (+ 744 (* 288 (pow16 m))))
+
+(define (has-div n d)
+  (if (> (* d d) n)
+      #f
+      (if (= (modulo n d) 0)
+          #t
+          (has-div n (+ d 1)))))
+
+(define (is-prime n)
+  (if (< n 2)
+      #f
+      (not (has-div n 2))))
+
+(define (prime-pi-aux n acc)
+  (if (= n 0)
+      acc
+      (prime-pi-aux (- n 1) (+ acc (if (is-prime n) 1 0)))))
+
+(define (prime-pi n)
+  (prime-pi-aux n 0))
+
+(display "{") (newline)
+(display "  \"engine\": \"eshkol\",") (newline)
+(display "  \"dihedral_d3_to_d9\": [")
+(display (dih-hh 3)) (display ", ")
+(display (dih-hh 4)) (display ", ")
+(display (dih-hh 5)) (display ", ")
+(display (dih-hh 6)) (display ", ")
+(display (dih-hh 7)) (display ", ")
+(display (dih-hh 8)) (display ", ")
+(display (dih-hh 9)) (display "],") (newline)
+(display "  \"dihedral_d15\": ") (display (dih-hh 15)) (display ",") (newline)
+(display "  \"s4_tower_l0_l4\": [")
+(display (s4-tower 0)) (display ", ")
+(display (s4-tower 1)) (display ", ")
+(display (s4-tower 2)) (display ", ")
+(display (s4-tower 3)) (display ", ")
+(display (s4-tower 4)) (display "],") (newline)
+(display "  \"skewes_pi_2\": ") (display (prime-pi 2)) (display ",") (newline)
+(display "  \"skewes_pi_100\": ") (display (prime-pi 100)) (display ",") (newline)
+(display "  \"skewes_pi_200\": ") (display (prime-pi 200)) (newline)
+(display "}") (newline)

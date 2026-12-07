@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "project": "lts-causality-errata-frontier",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "challenge_file": "Challenge.lean",
+  "solution_file": "Solution.lean",
+  "targets": [
+    "LtsCausality.Challenge.challenge_dihedral_nogo",
+    "LtsCausality.Challenge.challenge_sl23_nogo",
+    "LtsCausality.Challenge.challenge_s4_global_bijection",
+    "LtsCausality.Challenge.challenge_s4_exponential_tower",
+    "LtsCausality.Challenge.challenge_skewes_offset_collapse",
+    "LtsCausality.Challenge.challenge_mo_263955_vacuity",
+    "LtsCausality.Challenge.challenge_lint_eval_dos_and_safe_eval"
+  ],
+  "allowed_axioms": ["propext", "Quot.sound"],
+  "forbidden_axioms": ["Classical.choice", "sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"]
+}

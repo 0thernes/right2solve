@@ -1,0 +1,66 @@
+{
+  "engines": {
+    "rust": {
+      "passed": true,
+      "test_s": 2.68,
+      "clippy_s": 1.51,
+      "build_s": 9.865,
+      "run_s": 0.747,
+      "err": ""
+    },
+    "zig": {
+      "passed": true,
+      "build_s": 22.509,
+      "run_s": 0.137,
+      "err": ""
+    },
+    "c11_x86_64_nasm": {
+      "passed": true,
+      "run_s": 0.076,
+      "mutation_s": 7.565,
+      "mutants_6_of_6_killed": true,
+      "err": ""
+    },
+    "cpp20": {
+      "passed": true,
+      "build_s": 4.481,
+      "run_s": 0.126,
+      "err": ""
+    },
+    "eshkol": {
+      "passed": true,
+      "run_s": 0.337,
+      "err": ""
+    },
+    "python_exact": {
+      "passed": true,
+      "run_s": 0.771,
+      "err": ""
+    },
+    "moonlab_companion": {
+      "passed": true,
+      "classical_companion_only": true,
+      "run_s": 0.22,
+      "err": ""
+    },
+    "qgtl_companion": {
+      "passed": true,
+      "classical_companion_only": true,
+      "run_s": 0.107,
+      "err": ""
+    },
+    "qrng_companion": {
+      "passed": true,
+      "classical_companion_only": true,
+      "run_s": 0.631,
+      "err": ""
+    }
+  },
+  "differential_checks": {
+    "dihedral_d3_to_d9_agree_across_rust_zig_casm_eshkol_python": true,
+    "s4_tower_l0_l4_agree_across_rust_zig_casm_eshkol_python": true,
+    "sl23_1824_agree_across_rust_zig_cpp20": true,
+    "skewes_offset_failures_agree_rust_python": true
+  },
+  "all_passed": true
+}

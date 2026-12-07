@@ -1,0 +1,63 @@
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -16,6 +16,7 @@
+ execute code at compile time is refused outright. Keep the naming rules identical to lib/steps.ts.
+ """
+ from functools import lru_cache
++import ast
+ import gzip
+ import hashlib
+ import json
+@@ -415,7 +416,10 @@
+ # itself (a brute-force count, a partition function, ...) "proves" it, so Lean cannot tell a real answer from the
+ # question. A specialist pointed this out for Erdős #142 (28 Nov 2026), and one such answer had already been merged and
+ # then flagged. These are not accepted automatically: a candidate formula goes to a person, as a GitHub issue.
++_FBP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "formula_by_person_only.json")
+ FORMULA_BY_PERSON_ONLY = {"Erdos142.erdos_142", "Erdos142.erdos_142.variants.isTheta", "Erdos142.erdos_142.variants.three"}
++if os.path.exists(_FBP_FILE):
++    FORMULA_BY_PERSON_ONLY |= set(json.load(open(_FBP_FILE, encoding="utf-8")))
+ if ph and pid in FORMULA_BY_PERSON_ONLY:
+     errors.append("this problem asks for an explicit asymptotic formula, which the Lean statement cannot check (any restatement of "
+                   "the quantity would pass), so proofs of it are not accepted automatically. Open a GitHub issue titled "
+@@ -596,9 +600,38 @@
+             if lhs and lhs == rhs: return "F" if op in ("≠", "<", ">") else "T"
+             closed = r"[\d\s+*()]+"
+             if lhs and rhs and re.fullmatch(closed, lhs) and re.fullmatch(closed, rhs):
+-                try:
+-                    x, y = eval(lhs, {"__builtins__": {}}), eval(rhs, {"__builtins__": {}})
+-                except Exception:
++                def _safe_arith(expr):
++                    if len(expr) > 256 or "**" in expr:
++                        return None
++                    try:
++                        tree = ast.parse(expr, mode="eval")
++                    except SyntaxError:
++                        return None
++                    budget = [0]
++                    def _walk(node):
++                        budget[0] += 1
++                        if budget[0] > 64:
++                            raise ValueError("ast_limit")
++                        if isinstance(node, ast.Expression):
++                            return _walk(node.body)
++                        if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
++                            if abs(node.value) > 10**18:
++                                raise ValueError("mag_limit")
++                            return int(node.value)
++                        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.UAdd):
++                            return _walk(node.operand)
++                        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mult)):
++                            val = (_walk(node.left) + _walk(node.right)) if isinstance(node.op, ast.Add) else (_walk(node.left) * _walk(node.right))
++                            if abs(val) > 10**18:
++                                raise ValueError("mag_limit")
++                            return val
++                        raise ValueError("forbidden_op")
++                    try:
++                        return _walk(tree)
++                    except ValueError:
++                        return None
++                x, y = _safe_arith(lhs), _safe_arith(rhs)
++                if x is None or y is None:
+                     return "?"
+                 v = {"==": x == y, "=": x == y, "≠": x != y, "≤": x <= y, "<=": x <= y, "≥": x >= y, ">=": x >= y, "<": x < y, ">": x > y}[op]
+                 return "T" if v else "F"

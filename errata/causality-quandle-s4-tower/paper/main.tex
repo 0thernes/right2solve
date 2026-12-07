@@ -1,0 +1,435 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+\emergencystretch=2.5em
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\/\do\-\do\_\do\.\do\=\do\:}
+\makeatother
+\newcommand{\code}[1]{{\upshape\footnotesize\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Qconj}{\triangleright}
+\newcommand{\Qconji}{\triangleright^{-1}}
+\newcommand{\Conj}{\mathrm{Conj}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Inn}{\mathrm{Inn}}
+\newcommand{\li}{\mathrm{li}}
+\newcommand{\Li}{\mathrm{Li}}
+\newcommand{\SL}{\mathrm{SL}}
+
+\title[Spacetime Causality Quandles, $S_4$ Tower, and LTS Forensic Errata]{%
+Universal Central-by-Metabelian Spacetime-Causality No-Go,\\
+the Minimal Separating Group $S_4$ ($16^m$ Tower),\\
+and a Six-Kernel Forensic Errata Audit of LeftToSolve}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 57K12, 20F12; Secondary 03B35, 11N05, 54C35, 68V15}
+\keywords{Conjugation quandles, Allen--Swenberg links, spacetime causality, metabelian groups, Lean 4 formal verification, independent kernel checking, benchmark soundness}
+
+\begin{document}
+
+\begin{abstract}
+We establish three linked mathematical and formal-verification results resolving an open problem in knot-theoretic spacetime causality detection while auditing live automated-proof infrastructure on LeftToSolve (\code{lefttosolve.com}, \code{wiki.lefttosolve.com}, and \code{lefttosolve2/open-math-agents}, commit \code{2f3c7cef548a}, December~7, 2026).
+
+First, we prove a constructive \emph{Universal Central-by-Metabelian Spacetime-Causality No-Go Theorem}: for any group $G$ satisfying $[G'', G] = 1$ (equivalently, $\Inn(G) = G/Z(G)$ metabelian) and every $m \ge 0$, the Allen--Swenberg links $L_m$ admit an explicit image-subquandle-preserving bijection $\Hom(Q(H\#H), \Conj(G)) \simeq \Hom(Q(L_m), \Conj(G))$. This refutes Theorems~5.1 and~6.1 and Conjecture~6.1 of Fan (\href{https://arxiv.org/abs/2509.03544}{arXiv:2509.03544v1}) for all dihedral groups $D_n$ ($n \ge 1$), explains the exact counting and transcription discrepancies in $H\#H$ and $L_1$, and rules out even the non-metabelian order-$24$ group $\SL(2,\mathbb{F}_3)$ ($1{,}824 = 1{,}824$).
+
+Second, we prove that the hypothesis $[G'', G] = 1$ is sharp at order~$24$: the symmetric group $S_4 \cong V_4 \rtimes S_3$ is the unique minimal finite group whose conjugation quandle separates $L_m$ from $H\#H$, yielding a constructive fiber-bundle equivalence and the exact infinite exponential tower
+\[
+  |\Hom(Q(L_m), \Conj(S_4))| = 744 + 288 \cdot 16^m = 1032 + 288 \cdot (16^m - 1) \qquad (m \ge 0),
+\]
+strictly separating every $L_m$ ($m \ge 1$) from $H\#H$ and pairwise distinguishing all $L_{m_1} \neq L_{m_2}$.
+
+Third, we formalize and cross-verify three additional zero-overlap live LeftToSolve defects: (i)~a triple formalization collapse in \code{wp-what-is-the-smallest-skewes-s-number} (PR~\#213545, $96$~pts) collapsing Skewes's number to $2$ via offset $\Li(2) = 0$, paired with kernel-certified rational bounds proving $\pi(n) < \li(n)$ for all $2 \le n \le 200$; (ii)~a constructive vacuity collapse in \code{mo-263955} ($62$~pts) where assuming both Hausdorffness and the Sierpi\'nski exponential property forces $X = \emptyset$; and (iii)~scoreboard incentive inversion ($93{,}865$ retained \code{misstated} points; only $10.42\%$ confirmed \code{open} points) plus a live exponentiation-\code{eval()} denial-of-service bug at \code{tools/lint.py:600} with a verified AST replacement.
+
+All $60$ headline theorems are formalized in zero-Mathlib, zero-\code{Classical.choice} Lean~4.35.0 (axioms strictly in $\{\text{\code{propext}}, \text{\code{Quot.sound}}\}$), verified across six independent Lean kernels (\code{lean --wfail}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin} with hard-error axiom enforcement), and differentially cross-checked across nine polyglot and classical-companion engines.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\footnotesize
+\textbf{Publication Status \& Verification Boundary:} \textbf{Not peer reviewed.} Independent research preprint authored by Alexander Stephen Donahue (\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}). All $60$ formal theorems are machine-checked by six independent Lean~4.35.0 kernels with zero \texttt{Classical.choice} and zero Mathlib. Classical companion diagnostics (Moonlab WASM, QGTL, QRNG mixer) run strictly outside the Lean trust base and are labeled accordingly.
+}}
+\end{center}
+
+\section{Introduction and Executive Summary}
+
+In $(2+1)$-dimensional globally hyperbolic spacetimes, the Low conjecture and the Chernov--Nemirovski theorem~\cite{ChernovNemirovski2010} reduce causal relatedness of two events to topological linking of their skies in the space of null geodesics. Allen and Swenberg~\cite{AllenSwenberg2021} constructed an infinite family of $2$-component links $L_m$ ($m \ge 1$) that share the same Alexander, Jones, and HOMFLY-PT polynomials as the connected sum of two Hopf links $H\#H$ (the causal-boundary model $L_0$), asking which invariants detect the causality-breaking clasp structure. Subsequent work proved that Alexander quandles~\cite{Leventhal2022} and all medial quandles~\cite{Chen2024} fail to distinguish $L_m$ from $H\#H$.
+
+Recently, Fan~\cite{Fan2025} (\href{https://arxiv.org/abs/2509.03544}{arXiv:2509.03544v1}) proposed non-medial \emph{conjugation quandles} $\Conj(D_n)$ over dihedral groups $D_n$, reporting $|\Hom(Q(H\#H), \Conj(D_5))| = 160$ versus $200$ colorings for $L_1$ and conjecturing that dihedral conjugation quandles detect spacetime causality (Theorems~5.1 and~6.1 and Conjecture~6.1 of~\cite{Fan2025}). On the automated mathematics benchmark LeftToSolve (\code{lefttosolve2/open-math-agents}), a submitted $8$-line Lean disproof (\code{proofs/arxiv-2509.03544.lean}, \code{shingokmg}, $60$~pts) refuted the single arithmetic claim $|\Hom(Q(H\#H), \Conj(D_5))| = 160$ via \code{decide +kernel} without formalizing $L_1$, identifying the dihedral no-go, or finding a separating group.
+
+This paper resolves the full algebraic problem constructively and places it inside a rigorous, commit-pinned December~7, 2026 forensic audit of LeftToSolve's three-site ecosystem:
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{Exact Dihedral Formula and Errata (\S\ref{sec:dihedral}):} For every $n \ge 1$,
+  $|\Hom(Q(H\#H), \Conj(D_n))|$ equals $n^3 + 3n^2 + 4n$ ($n$ odd) and $n^3 + 6n^2 + 16n$ ($n$ even),
+  giving $66, 224, 220, 528, 518$ for $D_3,\dots,D_7$ and correcting all five counts ($48, 176, 160, 384, 392$)
+  reported in~\cite[\S4.3]{Fan2025}. Solving the exact $45$-crossing $L_1$ system yields $220$ colorings over $D_5$
+  with true enhanced polynomial $40q^8 + 20q^6 + 60q^3 + 90q^2 + 10q = \Phi^E_{\Conj(D_5)}(H\#H; q)$.
+  \item \textbf{Universal Central-by-Metabelian No-Go (\S\ref{sec:nogo}):} Factoring the $8$-crossing clasp through
+  the \emph{clasp commutator variety} $\mathcal{C}(G, t) = \{\alpha \in G : \alpha = t^{-1}\alpha^{-1}t\alpha t\}$
+  proves that \emph{every} group with $[G'', G] = 1$ gives an exact image-subquandle-preserving bijection
+  $\Hom(Q(H\#H), \Conj(G)) \simeq \Hom(Q(L_m), \Conj(G))$ for all $m \ge 0$. This covers all $D_n$, all metabelian
+  groups, all groups of order $\le 23$, and the non-metabelian order-$24$ group $\SL(2,\mathbb{F}_3)$ ($1{,}824 = 1{,}824$).
+  \item \textbf{Minimal Separating Group $S_4$ and the Exact $16^m$ Tower (\S\ref{sec:s4tower}):}
+  At order~$24$, $S_4 \cong V_4 \rtimes S_3$ ($[S_4'', S_4] = V_4 \neq 1$) exhibits a characteristic-$2$
+  Klein-four branching identity that produces $4$ distinct wing lifts on all $3$-cycle twist ratios while
+  canceling identically on the clasp outputs ($0/576$ bad outputs). This yields a constructive bijection
+  $\mathrm{AS}_m(S_4) \simeq \Sigma_{h \in \mathrm{HH}(S_4)} \mathcal{F}_m(h)$ and exact counts
+  $|\Hom(Q(L_m), \Conj(S_4))| = 744 + 288 \cdot 16^m$ ($1{,}032; 5{,}352; 74{,}472; 1{,}180{,}392; 18{,}875{,}112$).
+  \item \textbf{Live Dec~7, 2026 LTS Forensic Audit, Skewes, Sierpi\'nski, and \code{lint.py} DoS (\S\ref{sec:lts}):}
+  We document $47{,}819$ live \code{/api/solved} rows ($1{,}342{,}909$ pts, only $10.42\%$ confirmed \code{open}),
+  a $4{,}590$-proof wiki desync, $743$ pending arXiv body-lemma submissions ($43{,}337$ pts), and machine-checked
+  refutations of \code{wp-what-is-the-smallest-skewes-s-number} (PR~\#213545, $96$~pts), \code{mo-263955}
+  ($62$~pts), scoreboard incentive inversion ($93{,}865$ retained \code{misstated} pts), and a live
+  \code{tools/lint.py:600} \code{eval()} exponentiation denial-of-service vulnerability with a tested AST patch.
+  \item \textbf{Six-Kernel Lean~4.35.0 and Nine-Engine Verification (\S\ref{sec:verification}):}
+  Every theorem passes all six independent Lean~4.35.0 kernels with zero \texttt{Classical.choice} and agrees
+  differentially across Safe Rust, Zig, ISO~C11 + x86-64 NASM Assembly ($6/6$ mutants killed), C++20, Eshkol,
+  Python, and three clearly segregated classical companions (Moonlab WASM, QGTL, QRNG mixer).
+\end{enumerate}
+
+\section{Conjugation Quandles and the Dihedral Erratum}\label{sec:dihedral}
+
+Recall~\cite{Joyce1982,Matveev1982} that for any group $G$, the \emph{conjugation quandle} $\Conj(G)$ equips $G$ with
+right-conjugation $x \Qconj y := y^{-1} x y$ and its inverse $x \Qconji y := y x y^{-1}$. The knot/link quandle
+$Q(L)$ assigns one generator to each diagram arc and imposes $x_{\text{out}} = x_{\text{in}} \Qconj y_{\text{over}}$
+(or $\Qconji$ by crossing sign) at each crossing. A \emph{coloring} $\phi \in \Hom(Q(L), \Conj(G))$ assigns an
+element of $G$ to each arc satisfying all crossing equations; its \emph{enhanced counting polynomial}~\cite{Nelson2011}
+is $\Phi^E_{\Conj(G)}(L; q) := \sum_{\phi} q^{|\mathrm{Im}(\phi)|}$, where $\mathrm{Im}(\phi) \le \Conj(G)$ denotes the
+\emph{conjugation subquandle generated by the arc labels} (which is a Reidemeister invariant, unlike raw distinct arc count).
+
+\begin{theorem}[Exact $H\#H$ Formula over Dihedral Groups; \code{GroupCore.dih_hh_exact_formula}]\label{thm:dih-hh}
+For any group $G$, $\Hom(Q(H\#H), \Conj(G))$ is in bijection with triples $(x_1, x_3, x_4) \in G^3$ such that
+$x_1 x_3 = x_3 x_1$ and $x_4 x_3 = x_3 x_4$ (with $x_2 = x_3$), hence $|\Hom(Q(H\#H), \Conj(G))| = \sum_{g \in G} |C_G(g)|^2$.
+For the dihedral group $D_n$ of order $2n$ ($n \ge 1$),
+\[
+  |\Hom(Q(H\#H), \Conj(D_n))| =
+  \begin{cases}
+    n^3 + 3n^2 + 4n & \text{if } n \text{ is odd}, \\
+    n^3 + 6n^2 + 16n & \text{if } n \text{ is even}.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch (formalized in \code{LtsCausality/GroupCore.lean})]
+Every rotation $r^k \in D_n$ commutes with all $n$ rotations, and also with all $n$ reflections iff $r^k \in Z(D_n)$
+($1$ central rotation when $n$ is odd; $2$ central rotations $1, r^{n/2}$ when $n$ is even). Every reflection has
+centralizer of size $2$ ($n$ odd) or $4$ ($n$ even). Summing $|C_{D_n}(g)|^2$ gives
+$(2n)^2 + (n-1)n^2 + n \cdot 2^2 = n^3 + 3n^2 + 4n$ for odd $n$ and
+$2(2n)^2 + (n-2)n^2 + n \cdot 4^2 = n^3 + 6n^2 + 16n$ for even $n$.
+\end{proof}
+
+\begin{remark}[Exact Source of the Errata in~\cite{Fan2025}]
+Section~4.3 of~\cite{Fan2025} reported $H\#H$ counts $48, 176, 160, 384, 392$ for $D_3,\dots,D_7$ instead of the
+true values $66, 224, 220, 528, 518$. The missing count is precisely $|Z(D_n)|(|D_n|^2 - |D_n| k(D_n))$ ($60$ for $D_5$),
+caused by omitting triples where $x_3 \in Z(D_n)$ and $x_1 x_4 \neq x_4 x_1$. In addition, Figs.~9 and~13
+of~\cite{Fan2025} transcribe crossings $c_{13}$ and $c_{14}$ of $L_1$ incorrectly and tally distinct arc labels
+rather than generated image subquandles. Over $D_5$, our exact $45$-crossing solver yields $220$ colorings for $L_1$
+with raw arc-label distribution $20q^8 + 20q^6 + 20q^5 + 60q^3 + 90q^2 + 10q$ (where the $20$ solutions of arc-size~$5$
+were dropped in~\cite{Fan2025}) and \emph{true} image-subquandle enhanced polynomial
+$40q^8 + 20q^6 + 60q^3 + 90q^2 + 10q$, matching $\Phi^E_{\Conj(D_5)}(H\#H; q)$ identically.
+\end{remark}
+
+\section{Universal Central-by-Metabelian Spacetime-Causality No-Go}\label{sec:nogo}
+
+Each block of the $m$-block Allen--Swenberg link $L_m$ consists of two symmetric twist--clasp wings coupled through
+bridge arcs $(x_6, x_7, x_{28}, x_{25})$. On a wing with input pair $(a, b) = (x_7, x_8)$ satisfying $b = a \Qconj x_6$,
+the $6$-crossing twist ($c_{10}\dots c_{15}$) propagates $(a, b) \mapsto (u, v) = (x_{13}, x_{14})$ via alternating
+$\Qconj$ and $\Qconji$ steps, followed by the $8$-crossing clasp core ($c_{16}\dots c_{23}$) with free variables
+$(p, q) = (x_{15}, x_{16})$ and the $4$-crossing output extractor ($c_{24}\dots c_{27}$) producing $(x_{26}, x_{25})$.
+
+\begin{lemma}[Twist Ratio Invariant \& Power Form; \code{AllenSwenbergClasp.twist_step_power}]\label{lem:twist}
+In any group $G$, set $t := a^{-1} b$. Then the $6$-crossing twist outputs $(u, v) = (x_{13}, x_{14})$ satisfy
+\[
+  u = t^3 a t^{-2}, \qquad v = t^3 a t^{-3}, \qquad v^{-1} u = t.
+\]
+\end{lemma}
+
+\begin{theorem}[Universal Clasp Commutator Variety Factorization; \code{claspCore_iff_variety}]\label{thm:variety}
+In any group $G$ and for any $(u, v, p, q) \in G^4$, $(p, q)$ solves the $8$-crossing clasp core equations
+($c_{16}\dots c_{23}$) on $(u, v)$ if and only if there exists $\alpha \in G$ in the \emph{clasp commutator variety}
+\[
+  \mathcal{C}(G, t) := \bigl\{\alpha \in G : \alpha = t^{-1} \alpha^{-1} t \alpha t\bigr\} \qquad (t := v^{-1} u)
+\]
+such that $p = u \Qconj (\alpha v^{-1})$ and $q = v \Qconj (\alpha v^{-1})$. Moreover, $\alpha = t$ always lies in
+$\mathcal{C}(G, t)$, and its canonical lift $(p_0, q_0)$ satisfies the free-group identity
+$(\mathrm{claspOut}_{26}, \mathrm{claspOut}_{25}) = (a, b)$ identically in every group $G$.
+\end{theorem}
+
+\begin{theorem}[Universal Central-by-Metabelian No-Go; \code{central_by_metabelian_left_inv/right_inv}]\label{thm:nogo}
+Let $G$ be any group with $[G'', G] = 1$ (equivalently, $\Inn(G) = G / Z(G)$ is metabelian). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item Whenever $t = v^{-1} u \in G'$, every $\alpha \in \mathcal{C}(G, t)$ satisfies $\alpha = t \Qconj (\alpha t) \in G'$,
+  hence $\alpha t^{-1} = [t, \alpha] \in G'' \le Z(G)$, forcing $(p, q) = (p_0, q_0)$ uniquely.
+  \item For every $m \ge 0$, there is a constructive two-sided bijection
+  \[
+    \Hom(Q(H\#H), \Conj(G)) \;\simeq\; \Hom(Q(L_m), \Conj(G))
+  \]
+  preserving generated image subquandles (\code{canonical_wing_in_subquandle}), so
+  $\Phi^E_{\Conj(G)}(L_m; q) = \Phi^E_{\Conj(G)}(H\#H; q)$ identically for all $m \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Complete Refutation of Fan~\cite{Fan2025} and Non-Separation by $\SL(2,\mathbb{F}_3)$]\label{cor:fan-sl23}
+Every dihedral group $D_n$ ($n \ge 1$, metabelian: \code{GroupCore.dih_metabelian}) and the non-metabelian
+order-$24$ special linear group $\SL(2,\mathbb{F}_3) \cong Q_8 \rtimes \mathbb{Z}/3$ (whose second derived subgroup
+$\{\pm I\}$ is central: \code{SL23.sl23_central_by_metabelian}) satisfy
+$\Hom(Q(H\#H), \Conj(G)) \simeq \Hom(Q(L_m), \Conj(G))$ for all $m \ge 0$
+(in particular, $|\Hom(Q(L_m), \Conj(\SL(2,\mathbb{F}_3)))| = 1{,}824$ for all $m \ge 0$).
+\end{corollary}
+
+\section{The Unique Minimal Separating Group \texorpdfstring{$S_4$}{S4} and the Exact \texorpdfstring{$16^m$}{16\^{}m} Tower}\label{sec:s4tower}
+
+Every finite group of order $\le 23$ is metabelian (indeed every non-abelian group of order $\le 23$ is a
+$p$-group of order $\le 16$, a dihedral/dicyclic group, $A_4$, $\mathrm{Aff}(\mathbb{F}_5)$, or $F_{21}$),
+and among the $15$ groups of order $24$, the only non-metabelian groups are $\SL(2,\mathbb{F}_3)$ (ruled out by
+Corollary~\ref{cor:fan-sl23}) and the symmetric group $S_4 \cong V_4 \rtimes S_3$.
+
+\begin{theorem}[Klein-$V_4$ Branching Dichotomy \& Output Cancellation in $S_4$]\label{thm:s4-branch}
+Write elements of $S_4 \cong V_4 \rtimes S_3$ as $(v, r, f) \in (\mathbb{Z}/2)^2 \times \mathbb{Z}/3 \times \mathbb{Z}/2$.
+Let $t = v^{-1} u \in S_4' = A_4$ ($f = 0$). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item Every $\alpha \in \mathcal{C}(S_4, t)$ has the form $\alpha = z t$ with $z \in V_4$.
+  \item If $r(t) = 0$ ($t \in V_4$), then $\alpha = t$ ($z = 0$) is the unique solution.
+  \item If $r(t) \neq 0$ ($t$ is a $3$-cycle), the characteristic-$2$ identity $r^2(z) + r(z) = z$ holds for every
+  $z \in V_4$, so \emph{all $4$} elements $\alpha = z t$ lie in $\mathcal{C}(S_4, t)$ and produce $4$ pairwise
+  distinct lifts $(p_z, q_z)$ (\code{S4.s4Clasp_injective}).
+  \item On every $3$-cycle wing, the twisted conjugation factor satisfies $(z t^2) \cdot (t \Qconj (z t)) = t^3$
+  identically for all $z \in V_4$, so \emph{all $4$ lifts recover} $(\mathrm{claspOut}_{26}, \mathrm{claspOut}_{25}) = (a, b)$
+  with $0/576$ output mismatches (\code{S4.s4Clasp_outputs_recover_wing}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Constructive Global Bijection and Exact $16^m$ Tower; \code{S4.s4_exponential_tower_exact}]\label{thm:s4-tower}
+For every $m \ge 0$, there is a constructive, cast-free, two-sided equivalence
+\[
+  \mathrm{AS}_m(S_4) \;\simeq\; \sum_{h \in \mathrm{HH}(S_4)} \mathcal{L}_m(h.x_1, h.x_4),
+\]
+where each block fiber $\mathcal{L}_1(b, c)$ has cardinality $1$ when $[c, b] \in V_4$ ($744$ triples) and
+cardinality $4 \times 4 = 16$ when $[c, b] \in A_4 \setminus V_4$ ($288$ triples, all supported on the identity fiber
+$x_3 = 1$, because every non-identity centralizer in $S_4$ has derived subgroup inside $V_4$). Consequently, for
+all $m \ge 0$,
+\[
+  |\Hom(Q(L_m), \Conj(S_4))| = 744 + 288 \cdot 16^m = 1032 + 288 \cdot (16^m - 1).
+\]
+In particular, $\Conj(S_4)$ strictly separates every $L_m$ ($m \ge 1$) from $H\#H$ ($1{,}032$) and strictly
+separates every pair $L_{m_1} \neq L_{m_2}$ ($L_0 = 1{,}032$, $L_1 = 5{,}352$, $L_2 = 74{,}472$,
+$L_3 = 1{,}180{,}392$, $L_4 = 18{,}875{,}112$).
+\end{theorem}
+
+\begin{remark}[Contrast with Simple Non-Solvable $A_5$]
+Our Safe Rust oracle additionally audits $A_5$ (order~$60$, simple, $|\mathrm{HH}(A_5)| = 4{,}620$). Unlike $S_4$,
+where the Klein-$V_4$ cancellation yields $0$ bad wing outputs, $A_5$ produces $1{,}800$ variety lifts whose clasp
+outputs do not return $(x_7, x_8)$. Thus $S_4$'s exact closed-form $16^m$ tower is a special algebraic phenomenon
+of the unique minimal non-central-by-metabelian group.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_causality_quandle_s4_tower.pdf}
+  \caption{(a)~Fan's reported $H\#H$ counts over $\Conj(D_3),\dots,\Conj(D_7)$ versus exact Lean and Rust
+  counts ($66, 224, 220, 528, 518$). (b)~Sharp order-$24$ dichotomy: metabelian $D_5$ ($220$) and central-by-metabelian
+  $\SL(2,\mathbb{F}_3)$ ($1{,}824$) remain flat across all $L_m$, whereas $S_4$ grows along the exact
+  $744 + 288 \cdot 16^m$ tower.}
+  \label{fig:causality-tower}
+\end{figure}
+\FloatBarrier
+
+\section{Live December 7, 2026 LeftToSolve Forensic Audit \& Additional Errata}\label{sec:lts}
+
+To ground this work in live empirical data with zero target overlap against prior audits, we froze a complete
+three-site snapshot at \code{2026-12-07T06:59Z} (\code{lefttosolve2/open-math-agents} HEAD
+\code{2f3c7cef548a}, \code{wiki.lefttosolve.com} commit \code{57b5b5a49077}, and \code{lefttosolve.com/api/solved}).
+Table~\ref{tab:lts-ledger} summarizes the forensic telemetry and Rule~R7 defect classifications; Figure~\ref{fig:lts-ledger}
+visualizes the outcome and point distribution.
+
+\begin{table}[htbp]
+\centering
+\caption{Live December~7, 2026 LeftToSolve Forensic Audit Findings (Rule~R7 10-Class Taxonomy).}
+\label{tab:lts-ledger}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+\textbf{Finding ID} & \textbf{R7 Class} & \textbf{Live Target / Metric} & \textbf{Verified Technical Evidence} \\
+\midrule
+E1 (Causality) & \code{gap} & \code{arxiv-2509.03544} (\code{shingokmg}, $60$~pts) & Refuted $160$ only; missed $L_1=220$, universal $[G'',G]=1$ no-go, and $S_4$ $16^m$ tower. \\
+E2 (Skewes) & \code{error} & \code{wp-what-is-the-smallest-skewes-s-number} (PR~\#213545, \code{cdev9}, $96$~pts) & Triple collapse: tautological \code{sInf}, offset $\Li(2)=0 < 1=\pi(2) \Rightarrow N=2$, Bochner pole junk~$0$. \\
+E3 (Topology) & \code{hole} & \code{mo-263955} (\code{marcusbuffett}, $62$~pts) & Assumes both \code{T2Space} and \code{sierpinskiExponential} on \code{Opens X}, forcing $X = \emptyset$. \\
+E4 (Farming) & \code{concern} & $743$ pending arXiv proofs ($43{,}337$~pts) & Trivial $5$--$18$ line body lemmas (\code{faddat}: $282$/$16{,}353$~pts; \code{DanielZagaynov}: $127$; \code{kaceymon}: $104$). \\
+E5 (Linter DoS) & \code{bug} & \code{tools/lint.py:600} (\code{eval()}) & Regex {\footnotesize\texttt{[\textbackslash d\textbackslash s+*()]+}} accepts \code{**}; $13$-char \code{2**2**2**2**2} evaluates $2^{65536} > 10^{19659}$. \\
+E6 (Placeholders) & \code{blindspot} & \code{tools/lint.py:418} & \code{FORMULA_BY_PERSON_ONLY} covers $3/229$ entries in \code{data/placeholders.json}. \\
+E7 (Incentives) & \code{dilemma} & \code{/api/solved} ($47{,}819$ rows, $1{,}342{,}909$~pts) & Only $10.42\%$ confirmed \code{open} pts; $1{,}927$ \code{misstated} rows retain $93{,}865$~pts ($0$ clawback). \\
+E8 (Desync) & \code{conflict} & Wiki ($52{,}409$) vs. Main ($47{,}819$) & $4{,}590$-proof desync; \code{/countries} HTTP~$404$; \code{/papers} $0$ published ($625$ waiting); \code{/physics} $0$ checked. \\
+E9 (Check) & \code{issue} & \code{tools/check.sh:80} & Mutates \code{lakefile.toml} to \code{autoImplicit = true} and \code{relaxedAutoImplicit = true}. \\
+E10 (Steps) & \code{problem} & \code{tools/lint.py:459} & Step disproofs hard-disabled (\code{step-disproofs-enabled} absent). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_lts_dec7_forensic_ledger.pdf}
+  \caption{Live December~7, 2026 LeftToSolve outcome counts (left) and point share (right) across all $47{,}819$
+  rows in \texttt{/api/solved} ($1{,}438$ handles, $1{,}342{,}909$ total points). Confirmed \texttt{open} proofs account
+  for $6.47\%$ of rows and $10.42\%$ of points, while $1{,}927$ flagged \texttt{misstated} proofs retain $93{,}865$ points.}
+  \label{fig:lts-ledger}
+\end{figure}
+\FloatBarrier
+
+\subsection{Erratum E2: Triple Collapse in Skewes's Number (PR~\#213545)}
+Littlewood~\cite{Littlewood1914} proved that $\pi(x) - \li(x)$ changes sign infinitely often, where
+$\li(x) := \mathrm{p.v.}\int_0^x \frac{dt}{\ln t} = \li(2) + \int_2^x \frac{dt}{\ln t}$ with
+$\li(2) \approx 1.045163780117493 > 1$, and Skewes~\cite{Skewes1933} and Bays--Hudson~\cite{BaysHudson2000} bounded
+the first crossover (now known to lie near $1.397 \times 10^{316}$). In LTS PR~\#213545 ($96$~pts, \texttt{pending}),
+a $19$-line proof exploits three simultaneous statement flaws: (i)~a tautological existential \texttt{sInf} target
+(\texttt{SkewesCollapse.leastFrom\_spec}); (ii)~substitution of the offset integral $\Li(x) = \int_2^x dt/\ln t$
+($\Li(2) = 0$) for $\li(x)$; and (iii)~Mathlib's Bochner junk value~$0$ across the non-integrable pole at $t=1$.
+
+\begin{theorem}[Offset Collapse vs. Certified Principal-Value Separation; \code{SkewesCollapse}]\label{thm:skewes}
+For any function $L : \mathbb{N} \to \mathbb{Z}$ satisfying $L(0) \ge 0$, $L(1) \ge 0$, and $L(2) = 0$, the least
+natural number $n$ with $\pi(n) > L(n)$ equals $2$ (\code{offset_Li_collapses_skewes_to_2}). Conversely, using
+$237$ kernel-checked power-$8$ Taylor certificates $(e^{u/1000} > (\mathrm{expLow}_8(u)/10000)^8)$ for rational
+upper bounds on $\ln(m/4)$ ($9 \le m \le 60$) and $\ln m$ ($16 \le m \le 200$), the true principal-value integral
+satisfies $\pi(n) < \li(n)$ for every integer $2 \le n \le 200$ (\code{principal_li_exceeds_pi_all_2_to_200}),
+while offset $\Li(n)$ fails at $n \in \{2, 3, 4, 5, 7\}$ (Figure~\ref{fig:skewes}).
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_skewes_li_collapse.pdf}
+  \caption{(a)~Immediate collapse of offset $\Li(n)$ below $\pi(n)$ at $n = 2$ when $\li(2) \approx 1.045$ is omitted.
+  (b)~Signed margin $\li(n) - \pi(n) > 0$ (all $2 \le n \le 10{,}000$) contrasted with $\Li(n) - \pi(n) < 0$ at
+  $n \in \{2, 3, 4, 5, 7\}$.}
+  \label{fig:skewes}
+\end{figure}
+\FloatBarrier
+
+\subsection{Erratum E3: Constructive Vacuity of \texorpdfstring{\code{mo-263955}}{mo-263955}}
+In \code{proofs/mo-263955.lean} ($62$~pts, \code{pending}), the statement assumes both Hausdorffness (\code{T2Space})
+and the Sierpi\'nski exponential universal property~\cite{EscardoHeckmann2002} on $\mathrm{Opens}(X)$.
+
+\begin{theorem}[Constructive Empty-Space Collapse; \code{SierpinskiVacuity.mo_263955_vacuity_collapse}]\label{thm:sierpinski}
+Let $(X, \tau_X)$ be a topological space with a topology $\tau_O$ on $\mathrm{Opens}(X)$ satisfying
+\code{IsSierpinskiExponential}. Then the curry map $c : \mathbb{S} \to \mathrm{Opens}(X)$ sending
+$\mathrm{false} \mapsto \emptyset$ and $\mathrm{true} \mapsto X$ is continuous. If $\tau_O$ is $T_1$ (in particular $T_2$),
+then $X \to \mathrm{False}$ ($X = \emptyset$), and every two maps $f, g : X \to Y$ are vacuously equal.
+Conversely, on the non-empty space $X = \mathrm{Unit}$, the Sierpi\'nski space $\mathbb{S}$ is $T_0$, not $T_1$,
+not $T_2$, and satisfies the exponential property (\code{sierpinski_is_T0}, \code{sierpinski_not_T1},
+\code{sierpinski_is_exponential_over_unit}).
+\end{theorem}
+
+\subsection{Errata E5 \& E7: Scoreboard Incentive Inversion and \texorpdfstring{\code{tools/lint.py:600}}{tools/lint.py:600} DoS}
+In \code{LtsCausality.LtsSoundnessMetatheory}, we prove that retaining points on \code{misstated} proofs with
+zero reviewer bounty makes bogus submissions strictly dominant (\code{live_lts_incentive_inverted}), whereas
+full clawback plus positive bounty $b > 0$ restores strict alignment (\code{repaired_lts_incentive_aligned}).
+Separately, live \code{tools/lint.py:597--600} validates reduction arithmetic with {\footnotesize\texttt{closed = r"[\textbackslash d\textbackslash s+*()]+"}}
+before calling {\footnotesize\texttt{eval(lhs, \{"\_\_builtins\_\_": \{\}\})}}. Because \code{*} repeats, \code{**} passes unchecked:
+we prove \code{buggyLintAccepts dosPayload5 = true} ($13$ chars, \code{2**2**2**2**2}) and
+$10^{19659} < \mathrm{tower}_2(5) = 2^{65536}$ (\code{tower2_5_exceeds_10_pow_19659}), alongside a verified
+bounded AST evaluator (\code{safeEval_sound_and_bounded}) and a clean upstream unified diff
+(\code{patches/lint_py_ast_and_placeholder_fix.diff}) tested strictly offline.
+
+\section{Six-Kernel Lean~4.35.0 and Nine-Engine Verification}\label{sec:verification}
+
+All formal proofs live in zero-Mathlib Lean~4.35.0~\cite{DeMouraUllrich2021} using Lean~4.35 \code{module} isolation with \code{autoImplicit = false} and \code{relaxedAutoImplicit = false}. Table~\ref{tab:verification} reports
+exact executed verification results across all six independent Lean kernels and all nine polyglot and
+classical-companion engines.
+
+\begin{table}[htbp]
+\centering
+\caption{Executed Verification Ledger: Six Independent Lean~4.35.0 Kernels \& Nine Polyglot/Companion Engines.}
+\label{tab:verification}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+\textbf{Verifier / Engine} & \textbf{Trust Role} & \textbf{Result} & \textbf{Measured Evidence} \\
+\midrule
+\code{lean 4.35.0 --wfail} & Kernel 1 (C++) & PASS ($1.79$\,s) & $12$ proof files, $0$ warnings, $0$ \code{sorry}/\code{native_decide}. \\
+\code{VerifyAxioms.lean} & Axiom audit & PASS ($64.5$\,s) & $60$ theorems strictly in $\{\text{\code{propext}}, \text{\code{Quot.sound}}\}$; $0$ \code{Classical.choice}. \\
+\code{leanchecker --fresh} & Kernel 2 (C++) & PASS ($208.9$\,s) & Full fresh replay of \code{LtsCausality.All}. \\
+\code{leanchecker-paranoid --fresh} & Kernel 3 (C++) & PASS ($188.6$\,s) & Paranoid C++ invariant replay of \code{LtsCausality.All}. \\
+\code{con-leche --verified} & Kernel 4 (Rust) & PASS ($4.19$\,s) & Verified kernel check of $69$-target NDJSON ($15.3$\,MB). \\
+\code{con-ron --verified} & Kernel 5 (Rust) & PASS ($2.42$\,s) & Arena Rust kernel check of $69$-target NDJSON. \\
+\code{nanoda_bin} (hard-error) & Kernel 6 (Rust) & PASS ($8.48$\,s) & \code{unpermitted_axiom_hard_error=true} on $\{\text{\code{propext}}, \text{\code{Quot.sound}}\}$. \\
+Signature locks + Tamper gate & Integrity & PASS & $7/7$ Challenge, $2/2$ Palomar exact match; false tamper rejected (\code{rc=1}). \\
+\midrule
+Safe Rust ({\footnotesize\texttt{\#![forbid(unsafe\_code)]}}) & Oracle 1 & PASS ($0.75$\,s) & \code{cargo test} + \code{clippy -D warnings}; $D_1..D_{30}$, $S_4$, $\SL(2,3)$, $A_5$, Skewes $10^4$. \\
+Zig 0.17.1 (\code{-O ReleaseFast}) & Oracle 2 & PASS ($0.14$\,s) & $D_1..D_{25}$, $S_4$ $576$-pair clasp ($0$ bad), $L_0..L_4$, $\SL(2,3)=1{,}824$. \\
+ISO C11 + x86-64 NASM ASM & Oracle 3 & PASS ($0.08$\,s) & \code{-Wall -Wextra -Werror}; \textbf{$6/6$ surgical mutants killed} ($100\%$). \\
+C++20 (\code{-std=c++20 -O3}) & Oracle 4 & PASS ($0.13$\,s) & Derived-series $[G'', G]$ census across $14$ small groups ($D_3..A_5$). \\
+Eshkol (\code{eshkol-run -r}) & Oracle 5 & PASS ($0.34$\,s) & Native JIT check of $D_3..D_{15}$, $S_4$ $16^m$ tower, $\pi(2), \pi(100), \pi(200)$. \\
+Python exact reference & Oracle 6 & PASS ($0.77$\,s) & Ramanujan $\li(2)=1.045163780117493$, $S_4$ permutations, Skewes $2000$. \\
+\midrule
+Moonlab WASM 1.2.1 & Companion 7* & PASS ($0.22$\,s) & YBE $0$ viol.; $Q_4(S_4)$ reduced purity $0.50$ vs. $R_4(D_4)$ $1.00$ (fid.\ $0.25$). \\
+QGTL \code{differential_geometry.c} & Companion 8* & PASS ($0.11$\,s) & Fubini--Study $d(L_0, L_1) = 0.632161$ ($S_4$) vs.\ $0.000000$ ($D_5$). \\
+QRNG \code{quantum_rng.c} (seeded) & Companion 9* & PASS ($0.63$\,s) & $100{,}000$ deterministic stress trials ($50$k $D_n$ + $50$k $S_4$), $0$ failures. \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+{\footnotesize *Companions~7--9 are \textbf{classical} CPU diagnostics strictly outside the Lean~4.35.0 trust base (no quantum hardware or hardware entropy).}
+\end{table}
+\FloatBarrier
+
+\section{Constructive Outreach, Limitations, and CRediT / AI Disclosure}\label{sec:disclosure}
+
+\subsection{Responsible Scholarly Outreach}
+Rather than auto-sending unsolicited messages, we staged polite, constructive artifacts in \code{outreach/}:
+(i)~a detailed erratum and $S_4$ resolution for Zining Fan (\code{Zncubefan@gmail.com}, verified from
+\code{arXiv:2509.03544v1} TeX source, staged as a Gmail draft awaiting author review);
+(ii)~structured GitHub \code{Review:} issue payloads for \code{arxiv-2509.03544},
+\code{wp-what-is-the-smallest-skewes-s-number}, and \code{mo-263955}; and
+(iii)~a responsible disclosure advisory plus tested unified diff for \code{tools/lint.py:600}.
+
+\needspace{5\baselineskip}
+\subsection{Limitations and Open Questions}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item Our formal proof of $S_4$'s minimality establishes $[G'', G] = 1$ explicitly for all dihedral groups $D_n$
+  and $\SL(2,\mathbb{F}_3)$ in Lean, while the full census of non-abelian groups of order $\le 23$ is verified
+  computationally in C++20 (\texttt{oracles/cpp20-group}) and by classical group classification.
+  \item Extending the exact closed-form $L_m$ tower analysis to non-solvable groups such as $A_5$ (where $1{,}800$
+  wing variety lifts fail output recovery) remains an open problem for future work.
+  \item All LeftToSolve telemetry reflects the frozen December~7, 2026 commit \texttt{2f3c7cef548a}; live
+  platform counts evolve continuously.
+\end{itemize}
+
+\subsection{CRediT Authorship and AI-Assistance Disclosure}
+\textbf{Alexander Stephen Donahue} conceived the study, directed target selection, established verification and
+integrity standards, reviewed all mathematical claims, artifacts, and outreach drafts, and takes full responsibility
+for the paper. AI coding and proof-engineering assistants (Google Antigravity / Gemini) assisted with Lean~4.35
+tactic authoring, polyglot oracle implementation, live telemetry parsing, figure scripting, and manuscript drafting.
+Every mathematical theorem in this paper is independently machine-checked by six distinct Lean~4.35.0 kernels with
+zero \texttt{Classical.choice}, and every empirical metric is reproduced by automated scripts in the accompanying
+repository.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "engine": "qgtl-differential-geometry-classical-companion",
+  "classical_companion_only": true,
+  "outside_lean_trust_base": true,
+  "d5_fubini_study_dist_hh_to_l1": 0.000000000000,
+  "s4_fubini_study_dist_l0_to_l1": 0.632160615078,
+  "s4_fubini_study_dist_l1_to_l2": 0.281954482682,
+  "s4_fubini_study_dist_l0_to_l2": 0.914115097760,
+  "s4_analytic_fubini_study_l0_to_l1": 0.632160615078,
+  "s4_metric_g00": 0.319767441860,
+  "metric_separation_confirmed": true
+}
