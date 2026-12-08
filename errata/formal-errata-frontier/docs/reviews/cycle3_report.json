@@ -1,10 +1,10 @@
 {
   "cycle": 3,
-  "timestamp_utc": "2026-12-07T12:39:29Z",
+  "timestamp_utc": "2026-12-08T01:52:58Z",
   "total_checks": 1000,
   "passed": 1000,
   "failed": 0,
-  "links_checked": 195,
+  "links_checked": 197,
   "links_broken": 0,
   "by_section": {
     "S1": 150,
@@ -17,13 +17,13 @@
   },
   "by_r7_class": {
     "blindspot": 1,
-    "bug": 293,
+    "bug": 286,
     "concern": 50,
-    "conflict": 42,
-    "error": 270,
-    "gap": 154,
+    "conflict": 36,
+    "error": 283,
+    "gap": 152,
     "hole": 19,
-    "issue": 171
+    "issue": 173
   },
   "failures": []
 }

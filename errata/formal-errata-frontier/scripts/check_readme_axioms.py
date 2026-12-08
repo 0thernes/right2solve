@@ -32,7 +32,7 @@ def main() -> None:
         for l in ax_norm.splitlines()
         if l.strip().startswith("'Palomar.")
     ]
-    assert len(palomar_lines) == 7, f"Expected 7 Palomar flagship axiom lines, found {len(palomar_lines)}"
+    assert len(palomar_lines) == 9, f"Expected 9 Palomar flagship axiom lines, found {len(palomar_lines)}"
 
     readme_norm = re.sub(r"\n\s+", " ", readme_raw)
     missing = [l for l in palomar_lines if l not in readme_norm]

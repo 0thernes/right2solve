@@ -139,6 +139,8 @@ def main() -> None:
         "Palomar.main_e6_holyhedron_repair",
         "Palomar.main_e7_e8_lint_and_placeholder_soundness",
         "Palomar.main_e9_quantum_sic_and_purity",
+        "Palomar.main_link8_syntax_hazards",
+        "Palomar.main_link9_diophantine_frontier",
         "LTSFormalErrata.OrderInvariantRepair.shadowed_semantics_every_sentence_invariant",
         "LTSFormalErrata.OrderInvariantRepair.shadowed_phi_false_disproof_fin2",
         "LTSFormalErrata.PolarityCollapse.cyclotomic_eval_n12",

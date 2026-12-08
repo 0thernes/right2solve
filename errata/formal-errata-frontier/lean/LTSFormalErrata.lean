@@ -9,5 +9,7 @@ public import LTSFormalErrata.BostTopologyRepair
 public import LTSFormalErrata.HolyhedronRepair
 public import LTSFormalErrata.LintAndPlaceholderSoundness
 public import LTSFormalErrata.QuantumAuditBridge
+public import LTSFormalErrata.LeanSyntaxHazardsRepair
+public import LTSFormalErrata.DiophantineAndArithmeticFrontier
 public import LTSFormalErrata.NonVacuity
 public import LTSFormalErrata.AdversarialTests

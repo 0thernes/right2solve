@@ -49,6 +49,35 @@
 'LTSFormalErrata.QuantumAuditBridge.hesse_sic_completeness' depends on axioms: [propext]
 'LTSFormalErrata.QuantumAuditBridge.cauchy_schwarz_purity_floor' depends on axioms: [propext, Quot.sound]
 'LTSFormalErrata.QuantumAuditBridge.bell_reduced_purity_saturates_floor' does not depend on any axioms
+'LTSFormalErrata.LeanSyntaxHazardsRepair.nat_sub_truncation_collapse' depends on axioms: [propext]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.nat_sub_vacuous_bound' depends on axioms: [propext]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.nat_sub_concrete_witness' does not depend on any axioms
+'LTSFormalErrata.LeanSyntaxHazardsRepair.int_sub_order_reflecting' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.nat_sub_loses_strict_negativity' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.nat_div_zero_collapse' depends on axioms: [propext]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.unguarded_div_zero_refuted' depends on axioms: [propext]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.guarded_div_eq_zero_iff' depends on axioms: [propext]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.arrow_iff_precedence_divergence' does not depend on any axioms
+'LTSFormalErrata.LeanSyntaxHazardsRepair.arrow_iff_bool_equiv_iff' does not depend on any axioms
+'LTSFormalErrata.LeanSyntaxHazardsRepair.arrow_iff_exact_divergence_witnesses' does not depend on any axioms
+'LTSFormalErrata.LeanSyntaxHazardsRepair.listSup_empty_vacuous' does not depend on any axioms
+'LTSFormalErrata.LeanSyntaxHazardsRepair.le_listSup_of_mem' depends on axioms: [propext]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.listSup_attained_of_nonempty' depends on axioms: [propext]
+'LTSFormalErrata.LeanSyntaxHazardsRepair.link8_syntax_hazards_soundness' depends on axioms: [propext]
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.sun_two_param_identity' depends on axioms: [propext]
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.sunK_ge_three' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.sunK_strict_mono' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.lt_sunK' depends on axioms: [propext, Quot.sound]
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.sun_exponential_infinite_family' depends on axioms: [propext,
+ Quot.sound]
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.sun_exponential_unbounded_solutions' depends on axioms: [propext,
+ Quot.sound]
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.sun_family_concrete_milestones' does not depend on any axioms
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.mse2359790_primorial_obstruction' does not depend on any axioms
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.zelinsky_refactorable_divisibility_step' depends on axioms: [propext,
+ Quot.sound]
+'LTSFormalErrata.DiophantineAndArithmeticFrontier.link9_diophantine_and_arithmetic_frontier' depends on axioms: [propext,
+ Quot.sound]
 'LTSFormalErrata.NonVacuity.link1_concrete_collapse_witness' depends on axioms: [propext, Quot.sound]
 'LTSFormalErrata.NonVacuity.discrete_one_t1_connected' depends on axioms: [propext, Quot.sound]
 'LTSFormalErrata.AdversarialTests.adv_e1_order_flip' depends on axioms: [propext, Quot.sound]
@@ -63,3 +92,5 @@
 'Palomar.main_e6_holyhedron_repair' depends on axioms: [propext, Quot.sound]
 'Palomar.main_e7_e8_lint_and_placeholder_soundness' depends on axioms: [propext]
 'Palomar.main_e9_quantum_sic_and_purity' depends on axioms: [propext, Quot.sound]
+'Palomar.main_link8_syntax_hazards' depends on axioms: [propext]
+'Palomar.main_link9_diophantine_frontier' depends on axioms: [propext, Quot.sound]

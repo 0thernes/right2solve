@@ -9,9 +9,9 @@
 
 - Version: `1.3.0` (`VERSION`).
 - Lean toolchain for the scoring package: `leanprover/lean4:v4.35.0`.
-- Lean files: 250.
+- Lean files: 252.
 - Lake packages: 12.
-- Theorem declarations outside challenge stubs and upstream snapshots: 1552.
+- Theorem declarations outside challenge stubs and upstream snapshots: 1579.
 - Mathematical findings in `findings.json`: 11.
 - By kind: disproof by counterexample 1, vacuous hypothesis 2, degenerate witness 5, statement drift 2, erratum or typo 1.
 - By status: fixed_upstream 0, no_longer_applies 2, open 9.

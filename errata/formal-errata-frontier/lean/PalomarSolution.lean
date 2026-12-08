@@ -22,6 +22,8 @@ open LTSFormalErrata.BostTopologyRepair
 open LTSFormalErrata.HolyhedronRepair
 open LTSFormalErrata.LintAndPlaceholderSoundness
 open LTSFormalErrata.QuantumAuditBridge
+open LTSFormalErrata.LeanSyntaxHazardsRepair
+open LTSFormalErrata.DiophantineAndArithmeticFrontier
 
 theorem main_e1_order_invariant_collapse_tw0 :
     (¬ IsOrderInvariant ltsPhi) ∧
@@ -82,5 +84,22 @@ theorem main_e9_quantum_sic_and_purity :
     (∀ r s : Fin 3, hesseFrameEntry r s = if r = s then ⟨6, 0⟩ else Eis.zero) ∧
     (∀ ps : List Int, intSum ps * intSum ps ≤ (ps.length : Int) * intSumSq ps) :=
   ⟨qubit_sic_equiangular, hesse_sic_equiangular, hesse_sic_completeness, cauchy_schwarz_purity_floor⟩
+
+theorem main_link8_syntax_hazards :
+    (∀ a b c : Nat, a ≤ b → 1 ≤ c → a - b < c) ∧
+    (¬ ∀ n d : Nat, n / d = 0 → n < d) ∧
+    (∀ n d : Nat, 0 < d → (n / d = 0 ↔ n < d)) ∧
+    ((False → (False ↔ False)) ∧ ¬ ((False → False) ↔ False)) ∧
+    (∀ xs : List Nat, xs ≠ [] → ∃ m, m ∈ xs ∧ m = listSup xs) :=
+  link8_syntax_hazards_soundness
+
+theorem main_link9_diophantine_frontier :
+    (∀ N : Nat, ∃ x y z : Nat, N < z ∧ 2 ≤ x ∧ 2 ≤ y ∧ 2 ≤ z ∧ x ≠ z ∧ x ^ y * y ^ z = z ^ x) ∧
+    (∀ b m k : Nat, k ^ m = (b + m + 1) ^ b * b →
+      ((b + m + 1) * k) ^ (b * k) * (b * k) ^ k = k ^ ((b + m + 1) * k)) ∧
+    ((mseTuple.all fun a => Nat.gcd a 30 == 1) = true ∧
+      ((List.range 7).all fun r => mseTuple.any fun a => a % 7 == r) = true) ∧
+    (∀ n d p : Nat, d ∣ n → 2 ≤ p → d * p ∣ n * p ^ (p - 1)) :=
+  link9_diophantine_and_arithmetic_frontier
 
 end Palomar

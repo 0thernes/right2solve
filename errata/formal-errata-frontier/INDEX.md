@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Repository Index & Table of Contents (`INDEX.md`)
 
-Auto-generated deterministic index of `175` source, proof, evidence, receipt, paper, outreach, and documentation files in `lts-formal-errata-frontier`.
+Auto-generated deterministic index of `177` source, proof, evidence, receipt, paper, outreach, and documentation files in `lts-formal-errata-frontier`.
 
 ## Top-Level Directory Map
 
@@ -18,7 +18,7 @@ Auto-generated deterministic index of `175` source, proof, evidence, receipt, pa
 | `docs` | 22 | Architecture, ADRs, verification methodology, threat model, run log, preregistration, reviews, static Pages site, and social media card |
 | `eshkol` | 1 | Native Eshkol exact integer verification script (`errata_verify.esk`) |
 | `examples` | 1 | Standalone offline quickstart verification demo |
-| `lean` | 20 | 7-link zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formal suite, Palomar/Comparator targets, and axiom auditor |
+| `lean` | 22 | 7-link zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formal suite, Palomar/Comparator targets, and axiom auditor |
 | `outreach` | 10 | Collegial, commit-pinned GitHub issue drafts, email template, and dry-run-default dispatcher |
 | `paper` | 10 | AMS-LaTeX monograph (`main.tex`), Crossref-verified `references.bib`, and 4 Okabe-Ito vector figures |
 | `reference` | 1 | Exact zero-float Python reference oracle (`naive_oracle.py`) |
@@ -37,11 +37,11 @@ Auto-generated deterministic index of `175` source, proof, evidence, receipt, pa
 - [`.editorconfig`](.editorconfig) (313 B)
 - [`.env.example`](.env.example) (401 B)
 - [`.gitattributes`](.gitattributes) (509 B)
-- [`.gitignore`](.gitignore) (764 B)
+- [`.gitignore`](.gitignore) (833 B)
 - [`.zenodo.json`](.zenodo.json) (1,433 B)
 - [`AGENTS.md`](AGENTS.md) (4,404 B)
 - [`CHANGELOG.md`](CHANGELOG.md) (2,971 B)
-- [`CHECKSUMS.sha256`](CHECKSUMS.sha256) (4,099 B)
+- [`CHECKSUMS.sha256`](CHECKSUMS.sha256) (4,209 B)
 - [`CITATION.cff`](CITATION.cff) (912 B)
 - [`CLAIMS.md`](CLAIMS.md) (6,363 B)
 - [`CLAUDE.md`](CLAUDE.md) (11 B)
@@ -53,17 +53,17 @@ Auto-generated deterministic index of `175` source, proof, evidence, receipt, pa
 - [`formalization.yaml`](formalization.yaml) (3,339 B)
 - [`GEMINI.md`](GEMINI.md) (13 B)
 - [`HARDENING_LOG.md`](HARDENING_LOG.md) (1,218 B)
-- [`INDEX.md`](INDEX.md) (16,108 B)
+- [`INDEX.md`](INDEX.md) (16,363 B)
 - [`justfile`](justfile) (1,765 B)
 - [`LICENSE`](LICENSE) (11,355 B)
 - [`LICENSE-DOCS`](LICENSE-DOCS) (751 B)
 - [`LIMITATIONS.md`](LIMITATIONS.md) (3,411 B)
-- [`LINK_STATUS.tsv`](LINK_STATUS.tsv) (13,473 B)
+- [`LINK_STATUS.tsv`](LINK_STATUS.tsv) (13,717 B)
 - [`llms-full.txt`](llms-full.txt) (4,620 B)
 - [`llms.txt`](llms.txt) (1,863 B)
-- [`MANIFEST.sha256`](MANIFEST.sha256) (17,928 B)
+- [`MANIFEST.sha256`](MANIFEST.sha256) (18,373 B)
 - [`pyproject.toml`](pyproject.toml) (530 B)
-- [`README.md`](README.md) (6,128 B)
+- [`README.md`](README.md) (6,678 B)
 - [`REPLICATION.md`](REPLICATION.md) (1,954 B)
 - [`repo-standard.schema.json`](repo-standard.schema.json) (5,417 B)
 - [`repo.yaml`](repo.yaml) (8,717 B)
@@ -135,7 +135,7 @@ Auto-generated deterministic index of `175` source, proof, evidence, receipt, pa
 - [`data/lts_evidence/fixtures/E7_ym.lean`](data/lts_evidence/fixtures/E7_ym.lean) (2,224 B)
 - [`data/lts_evidence/fixtures/E8_komlos.lean`](data/lts_evidence/fixtures/E8_komlos.lean) (2,874 B)
 - [`data/lts_evidence/whole_corpus_census.json`](data/lts_evidence/whole_corpus_census.json) (8,063 B)
-- [`data/MANIFEST.sha256`](data/MANIFEST.sha256) (2,136 B)
+- [`data/MANIFEST.sha256`](data/MANIFEST.sha256) (2,241 B)
 
 ### `docs`
 
@@ -179,19 +179,21 @@ Auto-generated deterministic index of `175` source, proof, evidence, receipt, pa
 - [`lean/lean-toolchain`](lean/lean-toolchain) (25 B)
 - [`lean/LTSFormalErrata/AdversarialTests.lean`](lean/LTSFormalErrata/AdversarialTests.lean) (4,478 B)
 - [`lean/LTSFormalErrata/BostTopologyRepair.lean`](lean/LTSFormalErrata/BostTopologyRepair.lean) (13,455 B)
+- [`lean/LTSFormalErrata/DiophantineAndArithmeticFrontier.lean`](lean/LTSFormalErrata/DiophantineAndArithmeticFrontier.lean) (10,329 B)
 - [`lean/LTSFormalErrata/HolyhedronRepair.lean`](lean/LTSFormalErrata/HolyhedronRepair.lean) (10,723 B)
+- [`lean/LTSFormalErrata/LeanSyntaxHazardsRepair.lean`](lean/LTSFormalErrata/LeanSyntaxHazardsRepair.lean) (7,808 B)
 - [`lean/LTSFormalErrata/LintAndPlaceholderSoundness.lean`](lean/LTSFormalErrata/LintAndPlaceholderSoundness.lean) (10,888 B)
 - [`lean/LTSFormalErrata/ManinRepair.lean`](lean/LTSFormalErrata/ManinRepair.lean) (32,357 B)
 - [`lean/LTSFormalErrata/NonVacuity.lean`](lean/LTSFormalErrata/NonVacuity.lean) (4,996 B)
 - [`lean/LTSFormalErrata/OrderInvariantRepair.lean`](lean/LTSFormalErrata/OrderInvariantRepair.lean) (91,633 B)
 - [`lean/LTSFormalErrata/PolarityCollapse.lean`](lean/LTSFormalErrata/PolarityCollapse.lean) (14,443 B)
 - [`lean/LTSFormalErrata/QuantumAuditBridge.lean`](lean/LTSFormalErrata/QuantumAuditBridge.lean) (12,659 B)
-- [`lean/LTSFormalErrata.lean`](lean/LTSFormalErrata.lean) (526 B)
-- [`lean/PalomarChallenge.lean`](lean/PalomarChallenge.lean) (2,967 B)
-- [`lean/PalomarSolution.lean`](lean/PalomarSolution.lean) (3,749 B)
+- [`lean/LTSFormalErrata.lean`](lean/LTSFormalErrata.lean) (643 B)
+- [`lean/PalomarChallenge.lean`](lean/PalomarChallenge.lean) (3,954 B)
+- [`lean/PalomarSolution.lean`](lean/PalomarSolution.lean) (4,791 B)
 - [`lean/Solution.lean`](lean/Solution.lean) (3,704 B)
 - [`lean/STATEMENT_FIDELITY.md`](lean/STATEMENT_FIDELITY.md) (6,221 B)
-- [`lean/VerifyAxioms.lean`](lean/VerifyAxioms.lean) (5,932 B)
+- [`lean/VerifyAxioms.lean`](lean/VerifyAxioms.lean) (8,313 B)
 
 ### `outreach`
 
@@ -226,12 +228,12 @@ Auto-generated deterministic index of `175` source, proof, evidence, receipt, pa
 ### `results`
 
 - [`results/citation_verification.json`](results/citation_verification.json) (4,454 B)
-- [`results/lean_axioms.txt`](results/lean_axioms.txt) (6,450 B)
+- [`results/lean_axioms.txt`](results/lean_axioms.txt) (9,288 B)
 - [`results/moonlab_receipt.json`](results/moonlab_receipt.json) (1,259 B)
 - [`results/polyglot_receipts.json`](results/polyglot_receipts.json) (16,251 B)
 - [`results/qgtl_receipt.json`](results/qgtl_receipt.json) (561 B)
 - [`results/qrng_statistical_report.json`](results/qrng_statistical_report.json) (2,684 B)
-- [`results/six_kernel_report.json`](results/six_kernel_report.json) (1,087 B)
+- [`results/six_kernel_report.json`](results/six_kernel_report.json) (1,085 B)
 
 ### `rust`
 
@@ -253,7 +255,7 @@ Auto-generated deterministic index of `175` source, proof, evidence, receipt, pa
 - [`scripts/replay_moonlab_wasm.mjs`](scripts/replay_moonlab_wasm.mjs) (8,119 B)
 - [`scripts/run_quantum_stack.py`](scripts/run_quantum_stack.py) (7,055 B)
 - [`scripts/verify_citations.py`](scripts/verify_citations.py) (2,718 B)
-- [`scripts/verify_lean_six_kernels.py`](scripts/verify_lean_six_kernels.py) (9,547 B)
+- [`scripts/verify_lean_six_kernels.py`](scripts/verify_lean_six_kernels.py) (9,643 B)
 - [`scripts/verify_lean_six_kernels.sh`](scripts/verify_lean_six_kernels.sh) (233 B)
 
 ### `spec`
@@ -267,7 +269,7 @@ Auto-generated deterministic index of `175` source, proof, evidence, receipt, pa
 
 ### `tests`
 
-- [`tests/test_all.py`](tests/test_all.py) (15,739 B)
+- [`tests/test_all.py`](tests/test_all.py) (16,958 B)
 
 ### `zig`
 

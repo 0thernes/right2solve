@@ -56,10 +56,12 @@ Or run `just reproduce` (see [`justfile`](justfile)).
 | `E7` | `hole` | `tools/lint.py` + 24 live `@Oceanswave` MP reductions (5/7 Clay Millennium) | `Palomar.main_e7_e8_lint_and_placeholder_soundness` + `scripts/lts_lint_patch.py` |
 | `E8` | `error` | `data/placeholders.json` (226/229 unguarded), Komlós, `/papers` 404 | `Palomar.main_e7_e8_lint_and_placeholder_soundness` (`GuardedPlaceholder`) |
 | `E9` | `error` | `KoaOkano` 8 unflagged OEIS proofs; `/physics` empty | `Palomar.main_e9_quantum_sic_and_purity` ($d=2,3$ SIC-POVMs + purity floor + Moonlab/QGTL) |
+| `L8` | `hole` | Whole-corpus `lib/auditstatic.ts` hazards (`nat_sub`, `nat_div`, `→/↔`, `sSup ∅`) | `Palomar.main_link8_syntax_hazards` (constructive truncation, div-0, 8-row `→/↔`, nonempty sup) |
+| `L9` | `gap` | Generalizing `mo-387042` (`x^y y^z = z^x`), `mse-2359790`, Zelinsky | `Palomar.main_link9_diophantine_frontier` (infinite Sun family $\forall b \ge 1$ + primorial/Zelinsky) |
 
 ## Verbatim Six-Kernel Axiom Audit (`results/lean_axioms.txt`)
 
-All 64 exported theorems pass **zero Mathlib** and **zero `Classical.choice`** across `lean 4.35.0`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `nanoda_bin` (`permitted_axioms = ["propext", "Quot.sound"]`), `con-leche --verified`, and `con-ron --verified`. Verbatim flagship output checked by `scripts/check_readme_axioms.py`:
+All 91 exported theorems pass **zero Mathlib** and **zero `Classical.choice`** across `lean 4.35.0`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `nanoda_bin` (`permitted_axioms = ["propext", "Quot.sound"]`), `con-leche --verified`, and `con-ron --verified`. Verbatim flagship output checked by `scripts/check_readme_axioms.py`:
 
 ```text
 'Palomar.main_e1_order_invariant_collapse_tw0' depends on axioms: [propext, Quot.sound]
@@ -69,6 +71,8 @@ All 64 exported theorems pass **zero Mathlib** and **zero `Classical.choice`** a
 'Palomar.main_e6_holyhedron_repair' depends on axioms: [propext, Quot.sound]
 'Palomar.main_e7_e8_lint_and_placeholder_soundness' depends on axioms: [propext]
 'Palomar.main_e9_quantum_sic_and_purity' depends on axioms: [propext, Quot.sound]
+'Palomar.main_link8_syntax_hazards' depends on axioms: [propext]
+'Palomar.main_link9_diophantine_frontier' depends on axioms: [propext, Quot.sound]
 ```
 
 ## Monograph & Verification Links

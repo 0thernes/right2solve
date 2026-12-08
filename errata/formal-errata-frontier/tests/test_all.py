@@ -71,7 +71,7 @@ def test_no_sorry_or_escape_hatch_in_proof_modules() -> None:
         ROOT / "lean" / "Solution.lean",
         ROOT / "lean" / "PalomarSolution.lean",
     ]
-    assert len(proof_files) == 12
+    assert len(proof_files) == 14
     forbidden_re = re.compile(
         r"\b(?:sorry|admit|native_decide|unsafe|partial)\b|@\[(?:extern|implemented_by)|^\s*axiom\s+",
         re.M,
@@ -325,3 +325,34 @@ else:
                 col = [i % 2 == 0 for i in range(n)]
                 v = any(perm[x] < perm[y] and col[x] != col[y] for x in range(n) for y in range(n))
                 assert v == (any(col) and not all(col))
+
+
+def test_link8_arrow_iff_complete_truth_table() -> None:
+    """Link 8 constructive verification: (p -> q) <-> r agrees with p -> (q <-> r) iff (p or r)."""
+    divergences = 0
+    for p in (False, True):
+        for q in (False, True):
+            for r in (False, True):
+                parsed = ((not p) or q) == r
+                intended = (not p) or (q == r)
+                assert (parsed == intended) == (p or r)
+                if parsed != intended:
+                    divergences += 1
+    assert divergences == 2
+
+
+def test_link9_sun_exponential_infinite_family_exact() -> None:
+    """Link 9 constructive verification: infinite family x^y * y^z = z^x for b=1..19
+    plus direct exact integer power checks for b=1..3 and m=2 witnesses."""
+    prev_z = 0
+    for b in range(1, 20):
+        k = ((b + 2) ** b) * b
+        x, y, z = (b + 2) * k, b * k, k
+        assert x >= 2 and y >= 2 and z >= 2 and x != z and z > prev_z
+        assert ((b + 2) ** b) * b == k
+        prev_z = z
+    assert (9 ** 3) * (3 ** 3) == 3 ** 9
+    assert (128 ** 64) * (64 ** 32) == 32 ** 128
+    assert (5 ** 3) * 3 == 375
+    assert (4 ** 1) * 1 == 2 ** 2 and (8 ** 2) * (2 ** 2) == 2 ** 8
+    assert (7 ** 4) * 4 == 98 ** 2

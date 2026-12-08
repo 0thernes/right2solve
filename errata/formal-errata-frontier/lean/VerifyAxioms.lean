@@ -77,6 +77,35 @@ ZERO `Lean.ofReduceBool`, and ZERO custom axioms (`[]` or subset of `[propext, Q
 #print axioms LTSFormalErrata.QuantumAuditBridge.cauchy_schwarz_purity_floor
 #print axioms LTSFormalErrata.QuantumAuditBridge.bell_reduced_purity_saturates_floor
 
+-- Link 8: Lean 4 Syntax & Static-Hazard Semantic Soundness
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.nat_sub_truncation_collapse
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.nat_sub_vacuous_bound
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.nat_sub_concrete_witness
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.int_sub_order_reflecting
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.nat_sub_loses_strict_negativity
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.nat_div_zero_collapse
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.unguarded_div_zero_refuted
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.guarded_div_eq_zero_iff
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.arrow_iff_precedence_divergence
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.arrow_iff_bool_equiv_iff
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.arrow_iff_exact_divergence_witnesses
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.listSup_empty_vacuous
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.le_listSup_of_mem
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.listSup_attained_of_nonempty
+#print axioms LTSFormalErrata.LeanSyntaxHazardsRepair.link8_syntax_hazards_soundness
+
+-- Link 9: Diophantine & Number-Theoretic Frontier Generalizations (MO-387042, MSE-2359790, Zelinsky)
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.sun_two_param_identity
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.sunK_ge_three
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.sunK_strict_mono
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.lt_sunK
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.sun_exponential_infinite_family
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.sun_exponential_unbounded_solutions
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.sun_family_concrete_milestones
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.mse2359790_primorial_obstruction
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.zelinsky_refactorable_divisibility_step
+#print axioms LTSFormalErrata.DiophantineAndArithmeticFrontier.link9_diophantine_and_arithmetic_frontier
+
 -- Non-Vacuity & Adversarial Tests
 #print axioms LTSFormalErrata.NonVacuity.link1_concrete_collapse_witness
 #print axioms LTSFormalErrata.NonVacuity.discrete_one_t1_connected
@@ -94,3 +123,5 @@ ZERO `Lean.ofReduceBool`, and ZERO custom axioms (`[]` or subset of `[propext, Q
 #print axioms Palomar.main_e6_holyhedron_repair
 #print axioms Palomar.main_e7_e8_lint_and_placeholder_soundness
 #print axioms Palomar.main_e9_quantum_sic_and_purity
+#print axioms Palomar.main_link8_syntax_hazards
+#print axioms Palomar.main_link9_diophantine_frontier

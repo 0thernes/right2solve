@@ -377,7 +377,7 @@ def run_1000_checks(cycle: int) -> tuple[list[dict], list[tuple[str, str, str, s
         rec("S2", "error", f"kernel:{kname}", f"Independent Lean kernel {kname} PASSED", sk["kernels"][kname]["status"] == "PASS")
     rec("S2", "hole", "kernel:negative_tamper", "Negative tamper test rejected (rc != 0)", sk["negative_tamper_test"]["status"] == "PASS" and sk["negative_tamper_test"]["rejected_rc"] != 0)
     rec("S2", "concern", "kernel:nanoda_policy", "nanoda_bin forbids Classical.choice explicitly", sk["kernels"]["nanoda_bin"]["permitted_axioms"] == ["propext", "Quot.sound"])
-    rec("S2", "error", "kernel:leanexport", "leanexport emitted 16 roots and >15 MB cone", sk["export_roots"] == 16 and sk["export_bytes"] > 15_000_000)
+    rec("S2", "error", "kernel:leanexport", "leanexport emitted 18 roots and >15 MB cone", sk["export_roots"] == 18 and sk["export_bytes"] > 15_000_000)
 
     rd_txt = (ROOT / "README.md").read_text(encoding="utf-8")
     palomar_lines = [ln for ln in ax_lines if ln.startswith("'Palomar.")]
@@ -403,7 +403,7 @@ def run_1000_checks(cycle: int) -> tuple[list[dict], list[tuple[str, str, str, s
         s2_meta.append(("bug", mod.relative_to(ROOT).as_posix(), "Module contains machine-checked theorem declarations", cnt > 0))
     pc_thms = re.findall(r"theorem\s+(main_[a-z0-9_]+)", (ROOT / "lean/PalomarChallenge.lean").read_text(encoding="utf-8"))
     ps_thms = re.findall(r"theorem\s+(main_[a-z0-9_]+)", (ROOT / "lean/PalomarSolution.lean").read_text(encoding="utf-8"))
-    s2_meta.append(("conflict", "Palomar:parity", "PalomarChallenge & PalomarSolution expose identical 7 theorem names", pc_thms == ps_thms and len(pc_thms) == 7))
+    s2_meta.append(("conflict", "Palomar:parity", "PalomarChallenge & PalomarSolution expose identical 9 theorem names", pc_thms == ps_thms and len(pc_thms) == 9))
     for thm_name in pc_thms:
         s2_meta.append(("conflict", f"Palomar:{thm_name}", f"{thm_name} present in PalomarSolution and audited in lean_axioms.txt", (thm_name in ps_thms) and (f"Palomar.{thm_name}" in ax_txt)))
     for cls, tgt, dsc, ok in s2_meta:
@@ -411,7 +411,7 @@ def run_1000_checks(cycle: int) -> tuple[list[dict], list[tuple[str, str, str, s
             rec("S2", cls, tgt, dsc, ok)
     while len(checks) < 290:
         idx = len(checks) - 270
-        rec("S2", "error", f"lean:audited_count_{idx}", "Total audited Lean theorems == 64", len(ax_lines) == 64)
+        rec("S2", "error", f"lean:audited_count_{idx}", "Total audited Lean theorems == 91", len(ax_lines) == 91)
 
     # =========================================================================
     # S3: SHA-256 Locked LTS Evidence Corpus & Upstream Lint Patch (130 checks -> 420)

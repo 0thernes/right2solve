@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Hardening Cycle 3 Report (`1,000` Programmatic Checks)
 
-- **Timestamp (UTC):** `2026-12-07T12:39:29Z`
+- **Timestamp (UTC):** `2026-12-08T01:52:58Z`
 - **Score:** **`1000 / 1000 PASS`** (`0` FAIL)
-- **Internal Markdown Links Verified:** `195` (`0` broken)
+- **Internal Markdown Links Verified:** `197` (`0` broken)
 
 ## Section Breakdown
 
@@ -22,14 +22,14 @@
 | R7 Class | Checks | Failures |
 | :--- | ---: | ---: |
 | `blindspot` | 1 | 0 |
-| `bug` | 293 | 0 |
+| `bug` | 286 | 0 |
 | `concern` | 50 | 0 |
-| `conflict` | 42 | 0 |
+| `conflict` | 36 | 0 |
 | `dilemma` | 0 | 0 |
-| `error` | 270 | 0 |
-| `gap` | 154 | 0 |
+| `error` | 283 | 0 |
+| `gap` | 152 | 0 |
 | `hole` | 19 | 0 |
-| `issue` | 171 | 0 |
+| `issue` | 173 | 0 |
 | `problem` | 0 | 0 |
 
 ## Result

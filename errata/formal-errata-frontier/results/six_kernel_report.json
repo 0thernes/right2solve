@@ -5,9 +5,9 @@
   "kernels": {
     "lean4_primary": {
       "status": "PASS",
-      "build_seconds": 1.8,
-      "axioms_seconds": 2.06,
-      "audited_theorems": 64,
+      "build_seconds": 0.28,
+      "axioms_seconds": 1.05,
+      "audited_theorems": 91,
       "observed_axioms": [
         "Quot.sound",
         "propext"
@@ -15,11 +15,11 @@
     },
     "leanchecker": {
       "status": "PASS",
-      "seconds": 84.73
+      "seconds": 47.0
     },
     "leanchecker_paranoid": {
       "status": "PASS",
-      "seconds": 100.85
+      "seconds": 68.74
     },
     "nanoda_bin": {
       "status": "PASS",
@@ -27,20 +27,20 @@
         "propext",
         "Quot.sound"
       ],
-      "seconds": 4.25
+      "seconds": 3.05
     },
     "con_leche": {
       "status": "PASS",
-      "seconds": 1.5
+      "seconds": 1.6
     },
     "con_ron": {
       "status": "PASS",
-      "seconds": 0.99
+      "seconds": 1.4
     }
   },
-  "export_bytes": 17020966,
-  "export_roots": 16,
-  "export_seconds": 1.93,
+  "export_bytes": 17343379,
+  "export_roots": 18,
+  "export_seconds": 2.17,
   "negative_tamper_test": {
     "status": "PASS",
     "rejected_rc": 1,

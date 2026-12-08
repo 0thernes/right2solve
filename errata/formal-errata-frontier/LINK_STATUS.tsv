@@ -117,7 +117,9 @@ INDEX.md	lean/lakefile.toml	OK	lean/lakefile.toml
 INDEX.md	lean/lean-toolchain	OK	lean/lean-toolchain
 INDEX.md	lean/LTSFormalErrata/AdversarialTests.lean	OK	lean/LTSFormalErrata/AdversarialTests.lean
 INDEX.md	lean/LTSFormalErrata/BostTopologyRepair.lean	OK	lean/LTSFormalErrata/BostTopologyRepair.lean
+INDEX.md	lean/LTSFormalErrata/DiophantineAndArithmeticFrontier.lean	OK	lean/LTSFormalErrata/DiophantineAndArithmeticFrontier.lean
 INDEX.md	lean/LTSFormalErrata/HolyhedronRepair.lean	OK	lean/LTSFormalErrata/HolyhedronRepair.lean
+INDEX.md	lean/LTSFormalErrata/LeanSyntaxHazardsRepair.lean	OK	lean/LTSFormalErrata/LeanSyntaxHazardsRepair.lean
 INDEX.md	lean/LTSFormalErrata/LintAndPlaceholderSoundness.lean	OK	lean/LTSFormalErrata/LintAndPlaceholderSoundness.lean
 INDEX.md	lean/LTSFormalErrata/ManinRepair.lean	OK	lean/LTSFormalErrata/ManinRepair.lean
 INDEX.md	lean/LTSFormalErrata/NonVacuity.lean	OK	lean/LTSFormalErrata/NonVacuity.lean
