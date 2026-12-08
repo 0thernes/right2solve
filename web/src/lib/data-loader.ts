@@ -35,7 +35,7 @@ export const PROCESS_STARTED_AT_MS = Date.now();
 export const EXPECTED_DATASET_SHA256: Readonly<Record<string, string>> = Object.freeze({
   "audit.json": "b06a649d188cee93f7d0d0a887c8e2a1309fadc7d4a8d03aab649a6ca66e0916",
   "explorer.json": "7d19d75269848100926d186fd6a8751509008e77567a321442443202eb390e09",
-  "lts_errata.json": "93d4440a59251cea90b44d222ce5853204006b3093b3a3c87edf21bca61f88a0",
+  "lts_errata.json": "fafb62be3cf741c9da42bd3bde4d71ec25a5391e1e21cc5b232e498c4022f0cb",
   "scorecard.json": "3ec6987566dd3150fc743919a72dc0aec68ab4c778b330e2a5271dfa570ec7e4",
   "solvers.json": "d1fa6fd2d3f73ba515cae0f333058605b85d91eba6501a33bf9645fb686896a5",
   "web_forensics_baseline.json":
