@@ -180,7 +180,7 @@ def test_lean_axioms_allowlist_and_zero_drift() -> None:
             assert m is not None, f"Malformed axiom line: {ln}"
             found = {tok.strip() for tok in m.group(1).split(",") if tok.strip()}
             assert found <= allowed, f"Disallowed axiom(s) {found - allowed} in: {ln}"
-    assert decl_count == 30, f"Expected 30 audited declarations, got {decl_count}"
+    assert decl_count == 37, f"Expected 37 audited declarations, got {decl_count}"
 
 
 def test_negative_lean_kernel_rejects_false_theorems() -> None:
@@ -274,6 +274,20 @@ def test_metamorphic_permutation_invariance_track_b() -> None:
             assert oracle_py.eval_has_red_and_two(m, mask, ord1) == oracle_py.eval_has_red_and_two(
                 m, perm_mask, ord2
             )
+
+
+def test_live_scoreboard_consistency() -> None:
+    sb_json = REPO_ROOT / "results" / "live_scoreboard.json"
+    sb_md = REPO_ROOT / "SCOREBOARD.md"
+    assert sb_json.exists() and sb_md.exists(), "Run scripts/generate_scoreboard.py"
+    data = json.loads(sb_json.read_text(encoding="utf-8"))
+    fv = data["formal_verification"]
+    assert fv["audited_declarations"] == 37
+    assert fv["comparator_challenge_theorems"] == 11
+    assert fv["independent_kernels_verified"] == 6
+    assert fv["forbidden_axiom_violations"] == 0
+    assert data["live_lts_pr_points"] == 0
+    assert data["errata_audit_coverage"]["live_verified_github_receipts_count"] == 8
 
 
 if HAS_HYPOTHESIS:

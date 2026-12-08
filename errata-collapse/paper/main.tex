@@ -96,12 +96,16 @@ Theorem} for treewidth $k = 0$ across all color counts $c \in \mathbb{N}$, all q
 ranks $q \in \mathbb{N}$, all finite domain sizes $m \in \mathbb{N}$, and all strict linear
 orders, complete with an executable normal-form compiler \code{compileToUnordered} proved
 sound and complete via a constructive $(2^q - 1)$-threshold Ehrenfeucht--Fra\"iss\'e game.
-All 30 headline declarations depend strictly on standard Lean axioms
-(\code{propext}, \code{Classical.choice}, \code{Quot.sound}) with zero \code{sorry},
-zero \code{admit}, and zero \code{native_decide}, and all 9 challenge theorems are
-independently accepted by all six Lean~4.35.0 kernels (\code{lean},
-\code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda}, \code{con-leche --verified},
-and \code{con-ron --verified}) via \code{lake comparator --paranoid}. All computational invariants are differentially
+All 37 headline declarations depend strictly on standard Lean axioms
+(\code{propext}, \code{Classical.choice}, \code{Quot.sound}; 6 zero-axiom, 26
+zero-\code{Classical.choice}) with zero \code{sorry},
+zero \code{admit}, and zero \code{native_decide}, and all 11 challenge theorems (including
+an arbitrary-dimension exact global $\mathbb{Z}^n$ pivot triangulation iff theorem via
+fraction-free integer Gaussian elimination and an infinite-family $(2^q - 1)$ sharpness
+theorem for all $q \ge 1$) are independently accepted by all six Lean~4.35.0 kernels
+(\code{lean}, \code{leanchecker-paranoid}, \code{lean4lean}, \code{nanoda},
+\code{con-leche --verified}, and \code{con-ron --verified}) via
+\code{lake comparator --paranoid}. All computational invariants are differentially
 cross-checked bit-for-bit across five independent implementations: safe Rust, Zig~0.17.0,
 ISO~C11 linked with hand-written x86-64 NASM assembly (30{,}000 differential tests, 0
 mismatches), a C++20 exhaustive minimax Ehrenfeucht--Fra\"iss\'e game solver (625 $q=2$
@@ -379,19 +383,27 @@ satisfy \code{Set.InjOn} vacuously with $m = 0 < n + 1$ pivots in every dimensio
 merged 13-line disproof (\code{proofs/mo-476567.lean}) uses $S = [0,\infty) \subset \mathbb{R}$
 with $m = 1$.
 
-In \code{LTSErrataCollapse.E8} (\code{PivotTriangulationErratum.lean}, strictly within
-\code{[propext, Quot.sound]} with zero \code{Classical.choice}), we formalize both the
+In \code{LTSErrataCollapse.E8} and \code{LTSErrataCollapse.IntLinAlg}
+(\code{PivotTriangulationErratum.lean} and \code{IntegerKernel.lean}), we formalize both the
 vacuity refutations (empty set via \code{e8_empty_subset_vacuous_zero_pivots}, singleton via
-\code{e8_singleton_vacuous_zero_pivots}, and positive open ray via
-\code{e8_open_halfline_one_pivot_injective}) and the repaired sharp global threshold on
-$\mathbb{Z}^n$: globally on $\mathbb{Z}^1$, no single pivot is injective
-(\code{e8_global_1d_one_pivot_fails}), whereas globally on $\mathbb{Z}^n$ for every
-$n \in \mathbb{N}$, the $n + 1$ simplex pivots $\{0, e_1, \dots, e_n\}$ uniquely identify
-every point $x \in \mathbb{Z}^n$ via the exact polarization identity
-\[
-  2 x_j = \|x\|_2^2 + 1 - \|x - e_j\|_2^2,
-\]
-proved in \code{e8_global_nd_n_plus_one_pivots_injective}.
+\code{e8_singleton_vacuous_zero_pivots}, 0-dimensional space via
+\code{e8_dim0_zero_pivots_injective}, and positive open ray via
+\code{e8_open_halfline_one_pivot_injective}) and the \emph{complete arbitrary-dimension
+global triangulation characterization} on $\mathbb{Z}^n$:
+\begin{theorem}[Exact Global $\mathbb{Z}^n$ Triangulation Threshold]
+\label{thm:triang}
+Formalized as \code{e8_exact_global_triangulation_iff}: for every $n \ge 1$ and $m \in \mathbb{N}$,
+there exists $p : \mathrm{Fin}\; m \to \mathbb{Z}^n$ whose squared Euclidean distance map is
+globally injective on $\mathbb{Z}^n$ if and only if $n + 1 \le m$.
+\end{theorem}
+The sufficiency direction uses the $n + 1$ simplex pivots $\{0, e_1, \dots, e_n\}$ and the
+exact polarization identity $2 x_j = \|x\|_2^2 + 1 - \|x - e_j\|_2^2$
+(\code{e8_global_nd_n_plus_one_pivots_injective}, zero \code{Classical.choice}). The
+necessity direction proves a self-contained fraction-free integer Gaussian elimination theorem
+(\code{exists_nonzero_int_kernel}: every $r \times n$ integer matrix with $r < n$ has a
+nonzero integer kernel vector $v$) to construct two distinct reflected points
+$p_0 \pm v \in \mathbb{Z}^n$ equidistant from all $m \le n$ pivots
+(\code{e8_global_nd_le_n_pivots_fail}).
 
 \FloatBarrier
 
@@ -486,6 +498,18 @@ the treewidth-0 hypothesis of \code{opg-order-invariant-queries}. Non-vacuity wi
 (\code{hasOrderPair} for $c = 0$ and \code{hasRedAndTwo} for $c = 1$) confirm that the
 compiler operates nontrivially on order-invariant sentences genuinely using $<$.
 
+\begin{theorem}[Infinite-Family Exact Sharpness of the $(2^q - 1)$ Threshold]
+\label{thm:sharpness}
+Formalized in \code{ThresholdSharpness.lean} as \code{ef_threshold_sharp}: for every
+quantifier rank $q \ge 1$, there exists an explicit binary-splitting ordered first-order
+sentence $\psi_q := \mathrm{hasAtLeastPow2Sub1}(q)$ with exact quantifier rank
+$\mathrm{qrank}(\psi_q) = q$ (\code{hasAtLeastPow2Sub1_qrank}) that satisfies
+$(\mathrm{Fin}\; m, <) \models \psi_q \iff 2^q - 1 \le m$ (\code{hasAtLeastPow2Sub1_eval}).
+In particular, $\psi_q$ separates $m = 2^q - 2$ from $m = 2^q - 1$, proving that the
+Ehrenfeucht--Fra\"iss\'e threshold $T_q = 2^q - 1$ of Theorem~\ref{thm:ef} is unimprovable
+by even $1$ for every $q \ge 1$.
+\end{theorem}
+
 \FloatBarrier
 
 \section{Six-Kernel Formal Replay and Five-Language Differential Verification}
@@ -505,21 +529,21 @@ plus hand-written x86-64 assembly.
 \toprule
 \textbf{Verifier / Engine} & \textbf{Scope} & \textbf{Fresh Verified Result} \\
 \midrule
-\code{lean} v4.35.0\newline (\code{lake build}) & 21 build jobs & 0 errors, 0 warnings, \code{autoImplicit = false}, Palomar \code{module} headers \\
+\code{lean} v4.35.0\newline (\code{lake build}) & 23 build jobs & 0 errors, 0 warnings, \code{autoImplicit = false}, Palomar \code{module} headers \\
 \code{leanchecker --fresh} & 4 root modules & Clean fresh kernel replay (\code{Solution}, \code{LTSErrataCollapse}, \code{NonVacuity}, \code{AdversarialTests}) \\
-\code{lake comparator}\newline \code{--paranoid} & 6 kernels on 9 \code{Challenge} vs.\ \code{Solution} theorems & \code{Lean paranoid}, \code{lean4lean} (2{,}588 decls), \code{nanoda}, \code{con-leche --verified} (2{,}591 decls), \code{con-ron --verified} (2{,}591 decls), \code{Lean default}: ALL ACCEPTED (exit 0) \\
-\code{VerifyAxioms.lean} & 30 headline theorems & Strictly within \code{propext}, \code{Classical.choice}, \code{Quot.sound}; 6 theorems use zero axioms; E8 (6 theorems) uses zero \code{Classical.choice}; zero \code{sorryAx}, zero \code{_native} \\
+\code{lake comparator}\newline \code{--paranoid} & 6 kernels on 11 \code{Challenge} vs.\ \code{Solution} theorems & \code{Lean paranoid}, \code{lean4lean} (2{,}727 decls), \code{nanoda}, \code{con-leche --verified} (2{,}730 decls), \code{con-ron --verified} (2{,}730 decls), \code{Lean default}: ALL ACCEPTED (exit 0) \\
+\code{VerifyAxioms.lean} & 37 headline theorems & Strictly within \code{propext}, \code{Classical.choice}, \code{Quot.sound}; 6 zero-axiom, 26 zero-\code{Classical.choice}; zero \code{sorryAx}, zero \code{_native} \\
 Safe Rust\newline (\code{rustc 1.94.1}) & \code{forbid(unsafe_code)} & 4/4 tests, \code{clippy -D warnings} clean; 4{,}283 exhaustive Track~B checks, 0 mismatches \\
 Zig (\code{zig 0.17.0}) & \code{ReleaseSafe} + \code{zig test} & 1/1 test pass; bit-for-bit match on all 16 oracle keys \\
 ISO C11 + x86-64 NASM ASM & \code{gcc 16.1 -Werror}, \code{nasm 2.16.03} & 30{,}000 live ASM vs.\ C11 differential tests (branchless \code{cmova}, \code{bt/bts}, 128-bit \code{imul}/\code{sub}/\code{sbb}): 0 mismatches; 16/16 oracle match \\
 C++20 (\code{g++ 16.1 -Werror}) & Exhaustive minimax EF solver & 625 $q=2$ colored-pair EF games (0 mismatches vs.\ $T=3$); $q=3$ sharpness verified ($6$ vs.\ $7$: Spoiler wins; $7$ vs.\ $8$: Duplicator wins); 16/16 match \\
-Python (\code{pytest} + \code{Hypothesis}) & B05--B14, B39 & 11/11 tests pass including live Lean negative tamper rejections; 5/5 controlled mutants killed (100\% kill rate) \\
+Python (\code{pytest} + \code{Hypothesis}) & B05--B14, B39 & 12/12 tests pass including live Lean negative tamper rejections and live scoreboard checks; 5/5 controlled mutants killed (100\% kill rate) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{remark}[Verbatim Axiom Audit]
-The exact output of \code{lake env lean VerifyAxioms.lean} is frozen in \code{results/AXIOMS.txt}, embedded verbatim in \code{README.md}, and drift-checked by \code{scripts/check_readme_axioms.py}. Six theorems (\textbf{E1}, \textbf{E2}, and \code{indiscrete_bool_not_t2}) use zero axioms; \textbf{E3}, \textbf{E4}, \textbf{E6}, all six \textbf{E8} theorems, \code{e5_buggy_polygon_impossible}, and \code{hasOrderPair_isOrderInvariant} rely solely on \code{propext} and \code{Quot.sound}; and the Track~B collapse theorems use strictly \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+The exact output of \code{lake env lean VerifyAxioms.lean} (37 audited declarations) is frozen in \code{results/AXIOMS.txt}, embedded verbatim in \code{README.md}, and drift-checked by \code{scripts/check_readme_axioms.py}. Six theorems (\textbf{E1}, \textbf{E2}, and \code{indiscrete_bool_not_t2}) use zero axioms; 20 additional theorems (including \textbf{E3}, \textbf{E4}, \textbf{E6}, seven \textbf{E8} theorems, \code{e5_buggy_polygon_impossible}, \code{hasOrderPair_isOrderInvariant}, and \code{hasAtLeastPow2Sub1_qrank}) rely solely on \code{propext} and \code{Quot.sound} (26 zero-\code{Classical.choice} theorems in total); and the remaining 11 theorems use strictly \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
 \end{remark}
 
 \FloatBarrier

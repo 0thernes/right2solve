@@ -1,0 +1,65 @@
+{
+  "author": "Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)",
+  "differential_and_mutation_testing": {
+    "cpp20_minimax_q2_games_verified": 625,
+    "mutation_kill_rate_percent": 100.0,
+    "mutation_killed": 5,
+    "mutation_total": 5,
+    "native_and_script_engines": 5,
+    "shared_keys_bit_exact": 16,
+    "x86_64_nasm_asm_differential_checks": 30000
+  },
+  "errata_audit_coverage": {
+    "formalized_errata_count": 7,
+    "formalized_errata_modules": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E8"
+    ],
+    "live_verified_github_receipts": [
+      "https://github.com/lefttosolve2/open-math-agents/issues/194884#issuecomment-7482871252",
+      "https://github.com/lefttosolve2/open-math-agents/issues/195877#issuecomment-7482903600",
+      "https://github.com/lefttosolve2/open-math-agents/issues/197480#issuecomment-7482832479",
+      "https://github.com/lefttosolve2/open-math-agents/issues/198835#issuecomment-7482886298",
+      "https://github.com/lefttosolve2/open-math-agents/issues/204086#issuecomment-7482856554",
+      "https://github.com/lefttosolve2/open-math-agents/issues/204345#issuecomment-7482844404",
+      "https://github.com/lefttosolve2/open-math-agents/issues/221535#issuecomment-7482921033",
+      "https://github.com/lefttosolve2/open-math-agents/issues/221607"
+    ],
+    "live_verified_github_receipts_count": 8,
+    "systemic_contradiction_items_e7": 4,
+    "upstream_commit_pinned": "c9fb3b6d83a450096f4325113516a49ad83bf59a",
+    "upstream_flagged_still_on_main": 1786,
+    "upstream_proofs_audited_in_census": 47813
+  },
+  "formal_verification": {
+    "audited_declarations": 37,
+    "axioms_sha256": "dadcf6fc2b3f8fe420fb594d5d931c75725d5612b7b3b72e4a4a63ae4379ba75",
+    "comparator_challenge_theorems": 11,
+    "forbidden_axiom_violations": 0,
+    "independent_kernels_verified": 6,
+    "lean_source_files": 18,
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "uses_classical_choice_theorems": 11,
+    "zero_axiom_theorems": 6,
+    "zero_classical_choice_theorems": 26,
+    "zero_mathlib": true
+  },
+  "generated_utc": "2026-12-08T01:54:11Z",
+  "github_and_lts_handle": "0thernes",
+  "live_lts_pr_points": 0,
+  "live_lts_pr_points_note": "Zero pull requests submitted by design; non-PR review-report and corroboration channels used strictly per VERIFY.md \u00a73.",
+  "positive_frontier_theorems": [
+    "LTSErrataCollapse.IntLinAlg.exists_nonzero_int_kernel (fraction-free integer Gaussian elimination for every r x n matrix with r < n)",
+    "LTSErrataCollapse.E8.e8_exact_global_triangulation_iff (exact global Z^n triangulation iff m >= n+1 for all n >= 1, plus n=0 boundary)",
+    "LTSErrataCollapse.EF.ef_sentence_threshold_invariant (exact (2^q - 1)-threshold Ehrenfeucht-Fraisse invariance)",
+    "LTSErrataCollapse.Collapse.order_invariant_collapse_tw0 (constructive k=0 Order-Invariant FO Collapse + executable compiler)",
+    "LTSErrataCollapse.Sharpness.ef_threshold_sharp (infinite-family exact sharpness of 2^q - 1 for every q >= 1 via binary-splitting FO formulas)"
+  ],
+  "repository": "https://github.com/0thernes/right2solve (errata-collapse/)",
+  "schema_version": "1.0.0"
+}

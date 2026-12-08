@@ -2,6 +2,8 @@
 -- Copyright (c) 2026 Alexander Stephen Donahue
 module
 
+public import LTSErrataCollapse.IntegerKernel
+
 /-!
 # Erratum E8 (`mo-476567`): Unconstrained Subset Vacuity and Sharp Triangulation Threshold
 
@@ -220,9 +222,132 @@ theorem e8_global_nd_n_plus_one_pivots_injective (n : Nat) :
   have py := sqDist_polarization n y j
   omega
 
+/-- Auxiliary difference of squared norms under reflection `w ↦ w ± v`:
+`sqDistAux k q (p0 + v) - sqDistAux k q (p0 - v) = -4 * dot k (q - p0) v`. -/
+private theorem sqDistAux_reflect_diff :
+    ∀ (k : Nat) (q p0 v : Fin k → Int),
+      sqDistAux k q (fun i => p0 i + v i) - sqDistAux k q (fun i => p0 i - v i) =
+      -4 * LTSErrataCollapse.IntLinAlg.dot k (fun i => q i - p0 i) v
+  | 0, _, _, _ => by
+      simp [sqDistAux, LTSErrataCollapse.IntLinAlg.dot, LTSErrataCollapse.IntLinAlg.finSum]
+  | k + 1, q, p0, v => by
+      simp only [sqDistAux, LTSErrataCollapse.IntLinAlg.dot, LTSErrataCollapse.IntLinAlg.finSum]
+      have ih := sqDistAux_reflect_diff k
+        (fun i => q ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
+        (fun i => p0 ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
+        (fun i => v ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
+      simp only [LTSErrataCollapse.IntLinAlg.dot] at ih
+      let w : Int := q ⟨k, Nat.lt_succ_self k⟩ - p0 ⟨k, Nat.lt_succ_self k⟩
+      let u : Int := v ⟨k, Nat.lt_succ_self k⟩
+      have h1 : q ⟨k, Nat.lt_succ_self k⟩ - (p0 ⟨k, Nat.lt_succ_self k⟩ + v ⟨k, Nat.lt_succ_self k⟩) = w - u := by
+        dsimp [w, u]; omega
+      have h2 : q ⟨k, Nat.lt_succ_self k⟩ - (p0 ⟨k, Nat.lt_succ_self k⟩ - v ⟨k, Nat.lt_succ_self k⟩) = w + u := by
+        dsimp [w, u]; omega
+      rw [h1, h2]
+      have hsq : ∀ (a b : Int), (a - b) * (a - b) - (a + b) * (a + b) = -4 * (a * b) := by
+        intro a b
+        rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm b a]
+        omega
+      have hterm := hsq w u
+      have hrhs : -4 * (LTSErrataCollapse.IntLinAlg.finSum k
+          (fun i => (q ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩ - p0 ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) *
+                    v ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) + w * u) =
+        -4 * LTSErrataCollapse.IntLinAlg.finSum k
+          (fun i => (q ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩ - p0 ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) *
+                    v ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) + -4 * (w * u) := Int.mul_add (-4) _ _
+      change (sqDistAux k _ _ + (w - u) * (w - u)) - (sqDistAux k _ _ + (w + u) * (w + u)) = _
+      rw [hrhs]
+      omega
+
+/-- **Erratum E8 (Arbitrary-Dimension Lower Bound):** For EVERY dimension `n ≥ 1`, EVERY `m ≤ n`,
+and EVERY choice of `m` pivots `p : Fin m → (Fin n → Int)`, global injectivity on `ℤⁿ` FAILS
+(via fraction-free integer Gaussian elimination producing a nonzero reflection vector
+`v` orthogonal to all `m - 1 < n` pivot differences `p_i - p_0`). -/
+theorem e8_global_nd_le_n_pivots_fail (n m : Nat) (hn : 1 ≤ n) (hm : m ≤ n)
+    (p : Fin m → (Fin n → Int)) :
+    ¬ InjOn (distVec p) (fun _ => True) := by
+  intro hinj
+  cases m with
+  | zero =>
+      let x : Fin n → Int := zeroVec n
+      let y : Fin n → Int := basisVec n ⟨0, hn⟩
+      have heq : distVec p x = distVec p y := by funext i; exact nomatch i
+      have hxy := hinj x y trivial trivial heq
+      have h0 := congrFun hxy ⟨0, hn⟩
+      simp [x, y, zeroVec, basisVec] at h0
+  | succ r =>
+      have hrlt : r < n := by omega
+      let p0 : Fin n → Int := p ⟨0, Nat.zero_lt_succ r⟩
+      let A : Fin r → Fin n → Int := fun i j =>
+        p ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ j - p0 j
+      obtain ⟨v, ⟨j0, hj0⟩, hvker⟩ := LTSErrataCollapse.IntLinAlg.exists_nonzero_int_kernel r n hrlt A
+      let x : Fin n → Int := fun j => p0 j + v j
+      let y : Fin n → Int := fun j => p0 j - v j
+      have heq : distVec p x = distVec p y := by
+        funext i
+        unfold distVec sqDist
+        have hdiff := sqDistAux_reflect_diff n (p i) p0 v
+        have hdot : LTSErrataCollapse.IntLinAlg.dot n (fun j => p i j - p0 j) v = 0 := by
+          by_cases hi0 : i.val = 0
+          · have hiEq : i = ⟨0, Nat.zero_lt_succ r⟩ := Fin.ext hi0
+            rw [hiEq]
+            unfold LTSErrataCollapse.IntLinAlg.dot
+            have hcongr :
+                LTSErrataCollapse.IntLinAlg.finSum n (fun j => (p ⟨0, Nat.zero_lt_succ r⟩ j - p0 j) * v j) =
+                LTSErrataCollapse.IntLinAlg.finSum n (fun _ => 0) := by
+              apply LTSErrataCollapse.IntLinAlg.finSum_congr
+              intro j
+              dsimp [p0]
+              rw [Int.sub_self, Int.zero_mul]
+            rw [hcongr, LTSErrataCollapse.IntLinAlg.finSum_zero]
+          · let i' : Fin r := ⟨i.val - 1, by omega⟩
+            have hiEq : i = ⟨i'.val + 1, Nat.succ_lt_succ i'.isLt⟩ := by
+              apply Fin.ext; dsimp [i']; omega
+            rw [hiEq]
+            exact hvker i'
+        rw [hdot, Int.mul_zero] at hdiff
+        dsimp [x, y]
+        omega
+      have hxy := hinj x y trivial trivial heq
+      have h0 := congrFun hxy j0
+      dsimp [x, y] at h0
+      omega
+
+/-- **Erratum E8 (Complete Exact Global Triangulation Threshold Theorem):**
+For EVERY dimension `n ≥ 1` and EVERY pivot count `m : Nat`, `ℤⁿ` admits a globally injective
+`m`-pivot Euclidean distance map IF AND ONLY IF `n + 1 ≤ m`. Zero Mathlib. -/
+theorem e8_exact_global_triangulation_iff (n m : Nat) (hn : 1 ≤ n) :
+    (∃ p : Fin m → (Fin n → Int), InjOn (distVec p) (fun _ => True)) ↔ n + 1 ≤ m := by
+  constructor
+  · rintro ⟨p, hinj⟩
+    by_cases hle : m ≤ n
+    · exact False.elim (e8_global_nd_le_n_pivots_fail n m hn hle p hinj)
+    · omega
+  · intro hge
+    let p : Fin m → (Fin n → Int) := fun i =>
+      if h : i.val < n + 1 then simplexPivots n ⟨i.val, h⟩ else zeroVec n
+    refine ⟨p, ?_⟩
+    intro x y _ _ hEq
+    apply e8_global_nd_n_plus_one_pivots_injective n x y trivial trivial
+    funext k
+    have hk : k.val < m := Nat.lt_of_lt_of_le k.isLt hge
+    have hval := congrFun hEq ⟨k.val, hk⟩
+    simp only [distVec, p, k.isLt, ↓reduceDIte] at hval
+    exact hval
+
+/-- **Erratum E8 (0-Dimensional Boundary Defect):** For `n = 0`, `m = 0` pivots already suffice
+globally on `ℤ⁰` (`Subsingleton`), refuting `0 + 1 ≤ m` even when `S = Set.univ`. -/
+theorem e8_dim0_zero_pivots_injective :
+    InjOn (distVec (fun i : Fin 0 => nomatch i : Fin 0 → (Fin 0 → Int))) (fun _ => True) ∧
+    ¬ (0 + 1 ≤ 0) := by
+  refine ⟨?_, by omega⟩
+  intro x y _ _ _
+  funext i
+  exact nomatch i
+
 /-- Combined headline theorem for Erratum E8 (`mo-476567`): unconstrained `S` collapses to `m = 0`
-and even open rays admit `m = 1 < 2`, whereas globally on `ℤ¹` `m = 1` always fails and globally
-on `ℤⁿ` `n + 1` simplex pivots always suffice. -/
+and even open rays admit `m = 1 < 2`, whereas globally on `ℤⁿ` (`n ≥ 1`) `m`-pivot injectivity
+holds if and only if `n + 1 ≤ m`. -/
 theorem e8_pivot_triangulation_erratum_and_repair :
     (∀ n, ∃ (S : (Fin n → Int) → Prop) (p : Fin 0 → (Fin n → Int)),
       InjOn (distVec p) S ∧ ¬ (n + 1 ≤ 0)) ∧

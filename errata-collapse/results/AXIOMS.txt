@@ -16,11 +16,15 @@
 'LTSErrataCollapse.E6.e6_lean4_letI_shadowing_demo' depends on axioms: [propext]
 'LTSErrataCollapse.E6.e6_phiLTS_not_order_invariant' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E6.e6_phiLTS_not_unordered_definable' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.IntLinAlg.exists_nonzero_int_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LTSErrataCollapse.E8.e8_empty_subset_vacuous_zero_pivots' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_singleton_vacuous_zero_pivots' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_open_halfline_one_pivot_injective' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_global_1d_one_pivot_fails' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_global_nd_n_plus_one_pivots_injective' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E8.e8_global_nd_le_n_pivots_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.E8.e8_exact_global_triangulation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.E8.e8_dim0_zero_pivots_injective' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_pivot_triangulation_erratum_and_repair' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.EF.ef_formula_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LTSErrataCollapse.EF.ef_sentence_threshold_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -32,3 +36,6 @@
 'LTSErrataCollapse.Collapse.hasOrderPair_compiled_separates_1_2' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LTSErrataCollapse.Sharpness.hasAtLeastPow2Sub1_qrank' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.Sharpness.hasAtLeastPow2Sub1_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.Sharpness.ef_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

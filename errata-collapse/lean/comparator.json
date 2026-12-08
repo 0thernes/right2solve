@@ -9,8 +9,10 @@
     "lts_erratum_e5_holyhedron_precedence_and_repair",
     "lts_erratum_e6_shadowing_and_witness_refutation",
     "lts_erratum_e8_pivot_triangulation_and_repair",
+    "lts_erratum_e8_exact_global_triangulation_iff",
     "frontier_b2_ef_threshold_invariance",
-    "frontier_b4_order_invariant_collapse_tw0"
+    "frontier_b4_order_invariant_collapse_tw0",
+    "frontier_b5_ef_threshold_sharp"
   ],
   "definition_names": [],
   "permitted_axioms": [

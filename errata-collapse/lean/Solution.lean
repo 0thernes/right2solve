@@ -23,6 +23,7 @@ open LTSErrataCollapse.E8
 open LTSErrataCollapse.FO
 open LTSErrataCollapse.EF
 open LTSErrataCollapse.Collapse
+open LTSErrataCollapse.Sharpness
 
 theorem lts_erratum_e1_vacuity :
     ∃ g : AnalyticGeneratorSchema Empty Nat,
@@ -70,6 +71,11 @@ theorem lts_erratum_e8_pivot_triangulation_and_repair :
     (∀ n, InjOn (distVec (simplexPivots n)) (fun _ => True)) :=
   e8_pivot_triangulation_erratum_and_repair
 
+theorem lts_erratum_e8_exact_global_triangulation_iff :
+    ∀ (n m : Nat), 1 ≤ n →
+      ((∃ p : Fin m → (Fin n → Int), InjOn (distVec p) (fun _ => True)) ↔ n + 1 ≤ m) :=
+  e8_exact_global_triangulation_iff
+
 theorem frontier_b2_ef_threshold_invariance :
     ∀ (c m₁ m₂ : Nat) (L₁ : Coloring c m₁) (L₂ : Coloring c m₂) (φ : OrderedSentence c),
       (∀ t : Nat, t < 2 ^ c → threshEq (2 ^ φ.qrank - 1) (blockCount L₁ t) (blockCount L₂ t)) →
@@ -82,3 +88,11 @@ theorem frontier_b4_order_invariant_collapse_tw0 :
       ∀ (m : Nat) (L : Coloring c m) (ord : SLO m),
         OrderedSentence.eval L ord φ ↔ UnorderedSentence.eval L (compileToUnordered c φ) :=
   order_invariant_collapse_tw0
+
+theorem frontier_b5_ef_threshold_sharp :
+    ∀ (q : Nat), 1 ≤ q →
+      ∃ ψ : OrderedSentence 0,
+        ψ.qrank = q ∧
+        ¬ OrderedSentence.eval (emptyColoring (2 ^ q - 2)) (stdSLO (2 ^ q - 2)) ψ ∧
+        OrderedSentence.eval (emptyColoring (2 ^ q - 1)) (stdSLO (2 ^ q - 1)) ψ :=
+  ef_threshold_sharp

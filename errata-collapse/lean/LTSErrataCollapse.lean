@@ -9,6 +9,8 @@ public import LTSErrataCollapse.ManinErratum
 public import LTSErrataCollapse.HolyhedronErratum
 public import LTSErrataCollapse.FOLanguage
 public import LTSErrataCollapse.OrderInvariantErratum
+public import LTSErrataCollapse.IntegerKernel
 public import LTSErrataCollapse.PivotTriangulationErratum
 public import LTSErrataCollapse.EhrenfeuchtFraisse
 public import LTSErrataCollapse.ThresholdNormalForm
+public import LTSErrataCollapse.ThresholdSharpness

@@ -16,7 +16,7 @@ Machine-checked formal errata (E1--E8) for LeftToSolve (`lefttosolve2/open-math-
 
 ## Five-Second Formal Proof Verification (`#print axioms` + 6 Kernels)
 
-All 30 headline declarations in `lean/` compile with zero `sorry`, zero `admit`, zero `native_decide`, zero Mathlib, `autoImplicit = false`, and Palomar `module` headers. All 9 challenge theorems in `lean/Challenge.lean` are accepted against `lean/Solution.lean` by **all six bundled Lean 4.35.0 kernels** (`Lean paranoid`, `lean4lean` 2,588 decls, `nanoda`, `con-leche --verified` 2,591 decls, `con-ron --verified` 2,591 decls, `Lean default`) via `lake comparator --paranoid`.
+All 37 headline declarations in `lean/` compile with zero `sorry`, zero `admit`, zero `native_decide`, zero Mathlib, `autoImplicit = false`, and Palomar `module` headers (6 zero-axiom, 26 zero-`Classical.choice`, 0 forbidden). All 11 challenge theorems in `lean/Challenge.lean` are accepted against `lean/Solution.lean` by **all six bundled Lean 4.35.0 kernels** (`Lean paranoid`, `lean4lean` 2,727 decls, `nanoda`, `con-leche --verified` 2,730 decls, `con-ron --verified` 2,730 decls, `Lean default`) via `lake comparator --paranoid`. See [`SCOREBOARD.md`](SCOREBOARD.md) for the live deterministic verification ledger.
 
 Verbatim output of `lake env lean VerifyAxioms.lean` (frozen in [`results/AXIOMS.txt`](results/AXIOMS.txt) and drift-checked by `scripts/check_readme_axioms.py`):
 
@@ -39,11 +39,15 @@ Verbatim output of `lake env lean VerifyAxioms.lean` (frozen in [`results/AXIOMS
 'LTSErrataCollapse.E6.e6_lean4_letI_shadowing_demo' depends on axioms: [propext]
 'LTSErrataCollapse.E6.e6_phiLTS_not_order_invariant' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E6.e6_phiLTS_not_unordered_definable' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.IntLinAlg.exists_nonzero_int_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LTSErrataCollapse.E8.e8_empty_subset_vacuous_zero_pivots' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_singleton_vacuous_zero_pivots' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_open_halfline_one_pivot_injective' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_global_1d_one_pivot_fails' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_global_nd_n_plus_one_pivots_injective' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.E8.e8_global_nd_le_n_pivots_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.E8.e8_exact_global_triangulation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.E8.e8_dim0_zero_pivots_injective' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.E8.e8_pivot_triangulation_erratum_and_repair' depends on axioms: [propext, Quot.sound]
 'LTSErrataCollapse.EF.ef_formula_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LTSErrataCollapse.EF.ef_sentence_threshold_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -55,6 +59,9 @@ Verbatim output of `lake env lean VerifyAxioms.lean` (frozen in [`results/AXIOMS
 'LTSErrataCollapse.Collapse.hasOrderPair_compiled_separates_1_2' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LTSErrataCollapse.Sharpness.hasAtLeastPow2Sub1_qrank' depends on axioms: [propext, Quot.sound]
+'LTSErrataCollapse.Sharpness.hasAtLeastPow2Sub1_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTSErrataCollapse.Sharpness.ef_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Quickstart
@@ -111,7 +118,7 @@ python scripts/oracle_py.py
 |---|---|---|
 | Corpus Census (`c9fb3b6d83a4`) | `data/lts_corpus_census.json` | 47,813 Lean proofs (28,460 direct + 19,353 steps), 38,807 statements, 23,506 reductions; 1,786 / 2,167 flagged problems still on `main`; `audit_solved.txt` covers 560 lines (1.17%); `mo-172723` review contradiction (E7) |
 | Formal Errata E1--E6, E8 | `lean/LTSErrataCollapse/*Erratum.lean` | 7 unflagged live-`solved` problems machine-checked across 6 Lean kernels: phantom `Prop` record (E1), unconstrained model (E2), non-T2/rank degeneracy (E3), missing `n >= 2` guard (E4), precedence bug `j + 1 % n != i` + `n = 3, 4` repair (E5), compound `letI` shadowing (E6), and zero-prior-issue unconstrained subset / uncoupled metric on `mo-476567` + sharp `Z^n` triangulation theorem (E8) |
-| Positive Frontier Chain | `lean/LTSErrataCollapse/{FOLanguage,EhrenfeuchtFraisse,ThresholdNormalForm}.lean` | Full constructive Order-Invariant FO Collapse Theorem for treewidth `k = 0` (all `c, q, m, ord`) with executable compiler `compileToUnordered`, 6/6 kernels accepted |
+| Positive Frontier Chain | `lean/LTSErrataCollapse/{FOLanguage,EhrenfeuchtFraisse,ThresholdNormalForm,ThresholdSharpness,IntegerKernel}.lean` | Full constructive Order-Invariant FO Collapse Theorem for treewidth `k = 0` (`order_invariant_collapse_tw0` + executable compiler `compileToUnordered`), infinite-family exact `(2^q - 1)` sharpness (`ef_threshold_sharp` for all `q >= 1`), and arbitrary-dimension exact global `Z^n` triangulation iff theorem (`e8_exact_global_triangulation_iff` via fraction-free integer Gaussian elimination `exists_nonzero_int_kernel`), 6/6 kernels accepted |
 | 5-Language Differential Oracles | `engines/{rust,zig,c_asm,cpp}`, `scripts/oracle_py.py` | 16/16 exact bit-for-bit match; 30,000 live x86-64 NASM ASM vs. C11 tests (0 mismatches); 625 C++20 minimax `q = 2` EF games (0 mismatches) + exact `q = 3` sharpness (`6` vs. `7` false, `7` vs. `8` true); 5/5 mutants killed |
 | White Paper | `paper/main.tex` -> `dist/Donahue_2026_lts_errata_collapse.pdf` | 9-page AMS-LaTeX preprint compiled with Tectonic: 0 overfull/underfull hboxes, 0 warnings, 0 missing glyphs, clean-room arXiv tarball verified |
 
