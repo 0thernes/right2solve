@@ -36,8 +36,8 @@ def main() -> int:
         return 1
 
     lines = [l.strip() for l in axioms_txt.splitlines() if l.strip()]
-    if len(lines) != 10:
-        print(f"FAIL: Expected 10 Palomar theorem axiom lines, got {len(lines)}", file=sys.stderr)
+    if len(lines) != 12:
+        print(f"FAIL: Expected 12 Palomar theorem axiom lines, got {len(lines)}", file=sys.stderr)
         return 1
 
     for line in lines:

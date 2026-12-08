@@ -11,7 +11,9 @@
     "Palomar.main_fixed_cutoff_and_verifier_soundness",
     "Palomar.main_nonvacuity_and_adversarial_sharpness",
     "Palomar.main_bouras_a357127_universal",
-    "Palomar.main_live_census_2026_12_07"
+    "Palomar.main_live_census_2026_12_07",
+    "Palomar.main_ordowski_a298076_universal",
+    "Palomar.main_grand_conjecture_vacuity_collapses"
   ],
   "definition_names": [],
   "permitted_axioms": [

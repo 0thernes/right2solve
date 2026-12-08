@@ -43,6 +43,7 @@
   "mo217457_full_support_D2": ["-3", "-12/7", "-288/49", "-2412/343"],
   "mod3_ring_9_all_ok": true,
   "bouras_a357127_5000": {"nontrivial": 4046, "conj1_fails": 0, "conj2_pairs": 419, "conj2_sum_fails": 0, "gcd_refutations": 29, "obstruction_law_ok": true},
+  "ordowski_a298076_pos_base": {"fwd_fails": 0, "rev_refutations_count": 7, "rev_refutations": [[72, 8], [88, 8], [96, 8], [112, 8], [136, 8], [12, 12], [108, 12]]},
   "w4_all": [
     [2, 0],
     [3, 2],

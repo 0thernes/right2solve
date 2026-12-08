@@ -8,3 +8,5 @@
 'Palomar.main_nonvacuity_and_adversarial_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Palomar.main_bouras_a357127_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Palomar.main_live_census_2026_12_07' does not depend on any axioms
+'Palomar.main_ordowski_a298076_universal' depends on axioms: [propext, Quot.sound]
+'Palomar.main_grand_conjecture_vacuity_collapses' does not depend on any axioms

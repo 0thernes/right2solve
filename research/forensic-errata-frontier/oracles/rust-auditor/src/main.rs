@@ -471,6 +471,98 @@ fn main() {
         bouras_conj1_fails == 0 && bouras_conj2_sum_fails == 0 && bouras_obstruction_law_ok
     );
 
+    // 9. E15: Ordowski OEIS A298076 positive-base forward verification & cyclotomic refutations
+    // Scan composite n in {4, 6, 8, 9, 10, 12} and positive bases 2 <= b <= 150 where (b^n-1)/(b-1) fits in u128.
+    let mut ordowski_fwd_fails = 0u64;
+    let mut ordowski_rev_refutations: Vec<(u64, u64)> = Vec::new();
+    let composite_ns: [u64; 6] = [4, 6, 8, 9, 10, 12];
+    let prime_divs_of = |n: u64| -> Vec<u64> {
+        let mut out = Vec::new();
+        let mut x = n;
+        let mut d = 2u64;
+        while d * d <= x {
+            if x.is_multiple_of(d) {
+                out.push(d);
+                while x.is_multiple_of(d) {
+                    x /= d;
+                }
+            }
+            d += 1;
+        }
+        if x > 1 {
+            out.push(x);
+        }
+        out
+    };
+    let geom_sum_u128 = |b: u64, n: u64| -> u128 {
+        let mut acc = 0u128;
+        let b128 = b as u128;
+        for _ in 0..n {
+            acc = acc * b128 + 1;
+        }
+        acc
+    };
+    let small_prime_factors_u128 = |mut x: u128| -> Vec<u128> {
+        let mut fs = Vec::new();
+        let mut d = 2u128;
+        while d * d <= x && d <= 200_000 {
+            if x.is_multiple_of(d) {
+                fs.push(d);
+                while x.is_multiple_of(d) {
+                    x /= d;
+                }
+            }
+            d += if d == 2 { 1 } else { 2 };
+        }
+        if x > 1 {
+            fs.push(x);
+        }
+        fs
+    };
+    for &n in &composite_ns {
+        let pdivs = prime_divs_of(n);
+        for b in 2u64..=150 {
+            let bn_mod_n = mod_pow(b, n, n);
+            let weak_fermat = bn_mod_n == (b % n);
+            let mut rhs_primes_ok = weak_fermat;
+            if rhs_primes_ok {
+                for &p in &pdivs {
+                    let vp = geom_sum_u128(b, p);
+                    for q in small_prime_factors_u128(vp) {
+                        if q % (n as u128) != 1 {
+                            rhs_primes_ok = false;
+                            break;
+                        }
+                    }
+                    if !rhs_primes_ok {
+                        break;
+                    }
+                }
+            }
+            let vn = geom_sum_u128(b, n);
+            // Check forward direction: if vn % n == 1, verify weak Fermat holds universally
+            if vn % (n as u128) == 1 && !weak_fermat {
+                ordowski_fwd_fails += 1;
+            }
+            // Check reverse direction for pairs passing RHS
+            if rhs_primes_ok {
+                let mut has_bad_div = false;
+                for q in small_prime_factors_u128(vn) {
+                    if q % (n as u128) != 1 {
+                        has_bad_div = true;
+                        break;
+                    }
+                }
+                if has_bad_div {
+                    ordowski_rev_refutations.push((b, n));
+                }
+            }
+        }
+    }
+    assert!(ordowski_fwd_fails == 0);
+    assert!(ordowski_rev_refutations.contains(&(12, 12)));
+    assert!(ordowski_rev_refutations.contains(&(72, 8)));
+
     // Format compact deterministic JSON
     let mut json = String::new();
     json.push_str("{\n");
@@ -539,6 +631,16 @@ fn main() {
         bouras_conj2_sum_fails,
         bouras_gcd_refutations,
         bouras_obstruction_law_ok
+    ));
+    json.push_str(&format!(
+        "  \"ordowski_a298076_pos_base\": {{\"fwd_fails\": {}, \"rev_refutations_count\": {}, \"rev_refutations\": [{}]}},\n",
+        ordowski_fwd_fails,
+        ordowski_rev_refutations.len(),
+        ordowski_rev_refutations
+            .iter()
+            .map(|(b, n)| format!("[{}, {}]", b, n))
+            .collect::<Vec<_>>()
+            .join(", ")
     ));
     json.push_str("  \"w4_all\": [\n");
     let all_lines: Vec<String> = w4_entries

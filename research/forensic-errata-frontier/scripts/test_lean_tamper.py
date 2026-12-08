@@ -30,6 +30,8 @@ CLAIMS = [
     ("main_nonvacuity_and_adversarial_sharpness", "Claim_NonVacuityAndAdversarialSharpness"),
     ("main_bouras_a357127_universal", "Claim_BourasA357127Universal"),
     ("main_live_census_2026_12_07", "Claim_LiveCensus20261207"),
+    ("main_ordowski_a298076_universal", "Claim_OrdowskiA298076Universal"),
+    ("main_grand_conjecture_vacuity_collapses", "Claim_GrandConjectureVacuityCollapses"),
 ]
 
 
@@ -91,7 +93,7 @@ def main() -> int:
         if r.returncode != 0:
             print(f"FAIL: {mod} signature check failed:\n" + r.stdout + r.stderr, file=sys.stderr)
             return 1
-    print("[PASS] Tamper Gate 4: PalomarChallenge and PalomarSolution match all 10 ChallengeSpec types definitionally")
+    print("[PASS] Tamper Gate 4: PalomarChallenge and PalomarSolution match all 12 ChallengeSpec types definitionally")
     return 0
 
 

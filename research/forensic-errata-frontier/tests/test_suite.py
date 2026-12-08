@@ -138,6 +138,11 @@ def test_six_language_differential_oracle_results_zero_discrepancies() -> None:
     assert res["rust"]["bouras_a357127_5000"]["conj2_sum_fails"] == 0
     assert res["rust"]["bouras_a357127_5000"]["gcd_refutations"] == 29
     assert res["rust"]["bouras_a357127_5000"]["obstruction_law_ok"] is True
+    assert res["rust"]["ordowski_a298076_pos_base"]["fwd_fails"] == 0
+    assert res["rust"]["ordowski_a298076_pos_base"]["rev_refutations_count"] == 7
+    assert [12, 12] in res["rust"]["ordowski_a298076_pos_base"]["rev_refutations"]
+    assert [72, 8] in res["rust"]["ordowski_a298076_pos_base"]["rev_refutations"]
+    assert res["rust"]["ordowski_a298076_pos_base"] == res["python_exact"]["ordowski_a298076_pos_base"]
     assert res["c11_x64_nasm"]["w4_vanishing_primes"] == [2, 5]
     assert res["c11_x64_nasm"]["asm_kernel_selftest_ok"] is True
     assert res["zig"]["mod3_ring_9_all_ok"] is True
@@ -236,7 +241,7 @@ def test_deliverables_monograph_figures_and_outreach_present() -> None:
         assert (ROOT / "paper" / "figures" / f"{stem}.pdf").is_file()
         assert (ROOT / "paper" / "figures" / f"{stem}.png").is_file()
     dossiers = sorted((ROOT / "outreach").glob("[0-9][0-9]_*.md"))
-    assert len(dossiers) == 10
+    assert len(dossiers) == 15
 
 
 def test_no_unreplaced_template_placeholders() -> None:

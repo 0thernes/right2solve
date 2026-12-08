@@ -6,15 +6,15 @@ LeftToSolve commit `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c` (`2026-12-08T00:22
 
 ## Counts
 
-- Findings: 11
+- Findings: 16
 - LTS-ready (compiled by `tools/check.sh`): 0
-- Drop-ins prepared but not executed: 1
+- Drop-ins prepared but not executed: 2
 
 | Kind | Count |
 | --- | ---: |
 | disproof by counterexample | 1 |
-| vacuous hypothesis | 2 |
-| degenerate witness | 5 |
+| vacuous hypothesis | 4 |
+| degenerate witness | 8 |
 | statement drift | 2 |
 | erratum or typo | 1 |
 
@@ -22,7 +22,7 @@ LeftToSolve commit `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c` (`2026-12-08T00:22
 | --- | ---: |
 | fixed_upstream | 0 |
 | no_longer_applies | 2 |
-| open | 9 |
+| open | 14 |
 
 ## Index
 
@@ -39,6 +39,11 @@ LeftToSolve commit `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c` (`2026-12-08T00:22
 | F09 | `erdos-689` | erratum or typo | open | no | `proper_ghost_filter_collapses_to_universal` |
 | F10 | `mo-474314` | statement drift | no_longer_applies | no | `mo474314_complete_connectivity_refutation` |
 | F11 | `wp-what-is-the-smallest-skewes-s-number` | statement drift | no_longer_applies | no | `offset_Li_collapses_skewes_to_2` |
+| F12 | `oeis-a298076` | degenerate witness | open | no | `ordowski_forward_universal_pos_base` |
+| F13 | `wpc-hilbert-twelfth-problem` | vacuous hypothesis | open | no | `existential_phantom_prop_always_provable` |
+| F14 | `wpc-final-state-conjecture` | vacuous hypothesis | open | no | `universal_phantom_interface_always_refutable` |
+| F15 | `wp-first-order-theories` | degenerate witness | open | no | `zero_cardinal_lower_bound_collapse` |
+| F16 | `wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true` | degenerate witness | open | no | `dpc_holds_at_dimension_zero` |
 
 ## F01 `mo-107437`
 
@@ -193,4 +198,74 @@ The live theorem is: a 1-planar graph that is 7-connected or has minimum degree 
 - **LTS-ready:** no. There is no proof here of the live theorem or of its negation.
 
 The live theorem quantifies `Nat.primeCounting` against `li`. `offset_Li_collapses_skewes_to_2` proves that any function `L` with `L 2 = 0` and nonnegative values at 0 and 1 is first crossed by `primePi` at 2. That hypothesis is a different function from `li`, so the theorem is not a refutation of the live statement. The merged proof file was not re-downloaded on this pass.
+
+## F12 `oeis-a298076`
+
+- **Kind:** degenerate witness
+- **Status:** open. Statement and 2-line `b = -2, n = 4` proof match commit `a88cb2ed` byte-for-byte.
+- **LTS file:** `proofs/oeis-a298076.lean` at `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c`
+- **Statement file:** `statements/oeis-a298076.lean`
+- **Theorem:** `OMA.S_oeis_a298076.main`
+- **Statement SHA-256:** `f116f2b5849c8da9b6e1bcca0ffcbd76faa4b4a52b30a007dd337884a466149d`
+- **Checked file SHA-256:** `9ef4c6f77831ef6093883c7bbe7ffa3558af05d8657dd048e2ccb26d3c80a88b`
+- **Lean:** `research/forensic-errata-frontier/lean/LtsErrata/OrdowskiA298076Resolution.lean#ordowski_forward_universal_pos_base`, `research/forensic-errata-frontier/lean/LtsErrata/OrdowskiA298076Resolution.lean#ordowski_positive_base_refutation_12_12`, `research/forensic-errata-frontier/lean/LtsErrata/OrdowskiA298076Resolution.lean#ordowski_positive_base_refutation_72_8`
+- **LTS-ready:** no. A positive-base drop-in is prepared under `lts-compat/proofs/oeis-a298076.lean` at `(b = 12, n = 12)`, but `tools/check.sh` was not executed locally against `OMAStatements`.
+
+The live 2-line disproof refutes only the forward direction using negative base `b = -2`, `n = 4`, where `.natAbs` flips `-5` to `+5`. `ordowski_forward_universal_pos_base` proves the forward direction holds universally for every positive base `b >= 2` and `n >= 2`; `ordowski_neg_base_even_n_sign_flip_law` proves the exact negative-base sign-flip obstruction for all `k >= 2` and even `n >= 4`; and `ordowski_positive_base_refutation_12_12` and `ordowski_positive_base_refutation_72_8` certify genuine positive-base counterexamples to the reverse direction via omitted cyclotomic factors `Phi_4` and `Phi_6`.
+
+## F13 `wpc-hilbert-twelfth-problem`
+
+- **Kind:** vacuous hypothesis
+- **Status:** open. Both statement and 6-line `True.intro` proof are live on commit `a88cb2ed` and credited `162` pending points.
+- **LTS file:** `proofs/wpc-hilbert-twelfth-problem.lean` at `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c`
+- **Statement file:** `statements/wpc-hilbert-twelfth-problem.lean`
+- **Theorem:** `OMA.S_wpc_hilbert_twelfth_problem.main`
+- **Statement SHA-256:** `3d360bdae644582020fa291566e27d752dd1e6b2e38ed2c20e63e25f383a2e67`
+- **Checked file SHA-256:** `6b979fa36daa727f975af0b12bd72a9261aaf0e115339d7f698639961002faed`
+- **Lean:** `research/forensic-errata-frontier/lean/LtsErrata/GrandConjectureVacuityCollapses.lean#existential_phantom_prop_always_provable`, `research/forensic-errata-frontier/lean/LtsErrata/GrandConjectureVacuityCollapses.lean#existential_phantom_prop_negation_also_provable`
+- **LTS-ready:** no. This is a statement-vacuity erratum requiring statement replacement rather than a proof of `OMA.disproof`.
+
+The live 6-line pending proof (`162` pts, `#171287`) discharges `OMA.S_wpc_hilbert_twelfth_problem.main` by `⟨⟨fun z => z, True, True⟩, True.intro, True.intro⟩` because `AnalyticGenerator` stores `isAnalyticOnDomain : Prop` and `specialValuesGenerateAllAbelianExtensions : Prop` as unconstrained `Prop` fields. `existential_phantom_prop_always_provable` and `existential_phantom_prop_negation_also_provable` prove with zero axioms that any existential record with unconstrained `Prop` fields is trivially satisfied for both positive and negated conclusions.
+
+## F14 `wpc-final-state-conjecture`
+
+- **Kind:** vacuous hypothesis
+- **Status:** open. Both statement and 8-line `Unit/True/False` disproof are live on commit `a88cb2ed` and credited `144` pending points.
+- **LTS file:** `proofs/wpc-final-state-conjecture.lean` at `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c`
+- **Statement file:** `statements/wpc-final-state-conjecture.lean`
+- **Theorem:** `OMA.S_wpc_final_state_conjecture.main`
+- **Statement SHA-256:** `b92ca0148c6ed86a167e50a16523eef2abddb5dc7f27533e7adb7182ce2126d3`
+- **Checked file SHA-256:** `67aae0a0ec7f84c0ec156fae51a74445304c85dd39d63574d5ce9716a8908ada`
+- **Lean:** `research/forensic-errata-frontier/lean/LtsErrata/GrandConjectureVacuityCollapses.lean#universal_phantom_interface_always_refutable`
+- **LTS-ready:** no. This is a statement-vacuity erratum exposing an unconstrained interface record.
+
+The live 8-line pending disproof (`144` pts, `#204181`) refutes `OMA.S_wpc_final_state_conjecture.main` by instantiating `PhysicalModel` with `Data := Unit`, hypotheses `fun _ => True`, and `evolvesTo := fun _ _ => False`. `universal_phantom_interface_always_refutable` proves with zero axioms that universal quantification over an unconstrained predicate-record interface is unconditionally refutable in one term (the exact logical dual of F13).
+
+## F15 `wp-first-order-theories`
+
+- **Kind:** degenerate witness
+- **Status:** open. Live statement omits a positivity/uncountability guard on `card`, and the live 13-line disproof instantiates `card = 0`.
+- **LTS file:** `proofs/wp-first-order-theories.lean` at `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c`
+- **Statement file:** `statements/wp-first-order-theories.lean`
+- **Theorem:** `OMA.S_wp_first_order_theories.main`
+- **Statement SHA-256:** `154b91886d2bb72fd0940b76c2ee93c0d6fcf4124e57dbd85f5d4727250cef9a`
+- **Checked file SHA-256:** `536895dc8878332cfaf96aa18da7a0efc50c632521039a62a337384c4521a40f`
+- **Lean:** `research/forensic-errata-frontier/lean/LtsErrata/GrandConjectureVacuityCollapses.lean#zero_cardinal_lower_bound_collapse`
+- **LTS-ready:** no. This is a missing-hypothesis boundary erratum rather than a Mathlib proof.
+
+The live 13-line pending disproof (`96` pts, `#222826`) refutes Shelah's uncountable main-gap statement solely by setting the cardinal parameter `card = 0`, deriving `Cardinal.mk ∅ < 0`. `zero_cardinal_lower_bound_collapse` records with zero axioms that `∀ κ, ∃ c, c < κ` fails identically at `κ = 0` while restoring `0 < κ` removes the degenerate collapse.
+
+## F16 `wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true`
+
+- **Kind:** degenerate witness
+- **Status:** open. Live statement does not restrict `n >= 1`, and the live disproof uses only `n = 0` without touching dimension 4 or dimensions >= 64.
+- **LTS file:** `proofs/wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true.lean` at `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c`
+- **Statement file:** `statements/wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true.lean`
+- **Theorem:** `OMA.S_wp_for_which_dimensions_of_sphere_differential_poincare_conjecture_is_true.main`
+- **Statement SHA-256:** `5b8b4d940d50c1c3cad4892d4451dea9fd63ad9c4714e604eb4075999b31a08c`
+- **Checked file SHA-256:** `f9d8aae3d977fe8ac31cb0513b4ea20fd513eef62bc2101bbe72f0d3fa1979a7`
+- **Lean:** `research/forensic-errata-frontier/lean/LtsErrata/GrandConjectureVacuityCollapses.lean#dpc_holds_at_dimension_zero`, `research/forensic-errata-frontier/lean/LtsErrata/GrandConjectureVacuityCollapses.lean#zero_dimension_refutes_unrestricted_disjunction`
+- **LTS-ready:** no. This is a missing `n >= 1` domain-guard erratum rather than a Mathlib proof of the 4D smooth Poincare conjecture.
+
+The live 46-line pending disproof (`96` pts, `#222823`) refutes the smooth generalized Poincare dimension-set statement solely at dimension `n = 0` (where every homotopy equivalence of discrete 0-manifolds is a bijection/diffeomorphism) because `0` is omitted from `{1,2,3,5,6,12,56,61}` and `{1,2,3,4,5,6,12,56,61}`. `dpc_holds_at_dimension_zero` and `zero_dimension_refutes_unrestricted_disjunction` formalize this zero-dimension boundary collapse with zero axioms.
 

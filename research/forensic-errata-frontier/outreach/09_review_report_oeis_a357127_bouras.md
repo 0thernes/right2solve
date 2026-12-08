@@ -16,9 +16,10 @@ The formal statement does not say what the problem says (mis-stated, vacuous, de
 
 In PR `#24312` (`@agchua`, `outcome = "open"`, 45 pts on 2026-12-07T12:29:33Z UTC; audited on commit `db57a046e3d54f637d35d9d9bae73afc8a145fe0`), `statements/oeis-a357127.lean` bundles Mohammed Bouras's two distinct OEIS A357127 conjectures (2022) into a single conjunction (`Conj1 ∧ Conj2`) and omits the non-triviality hypothesis $a(n) > 1$ from Conjecture 2 (`a(n) = a(m)`).
 
-1. **Degenerate Loophole in `proofs/oeis-a357127.lean` (`LtsErrata.BourasA357127Resolution.lts_agchua_bundle_bypass_at_16_18`):**
-   - `proofs/oeis-a357127.lean` refutes the entire bundled statement in a few lines solely by evaluating `a(16) = a(18) = 1` (since $\operatorname{gpf}(16^3 - 1) = 13 < 16$ and $\operatorname{gpf}(18^3 - 1) = 17 < 18$, both hit the fallback branch `"otherwise 1"`), obtaining $1 \neq 16 + 18 + 1 = 35$.
-   - This leaves **Conjecture 1 completely untouched** and never tests **any** non-trivial pair with $a(n) = a(m) > 1$.
+1. **Degenerate Loophole & Fourth Confirmed `prooflen.py` Silent Overwrite in `proofs/oeis-a357127.lean` (`LtsErrata.BourasA357127Resolution.oeis_a357127_trivial_self_bypass`):**
+   - `content/open_review.json` (`confirmed`) explicitly states: *"Conjecture 2 fails with a != 1 (so not via the degenerate a = 1 case): a(35) = a(61) = 97 = 35+61+1"*.
+   - Yet `proofs/oeis-a357127.lean` on `main` (`a88cb2ed`) was silently overwritten to refute the entire bundled statement solely by evaluating `a(16) = a(18) = 1` (since $\operatorname{gpf}(16^3 - 1) = 13 < 16$ and $\operatorname{gpf}(18^3 - 1) = 17 < 18$, both hit the fallback branch `"otherwise 1"`), obtaining $1 \neq 16 + 18 + 1 = 35$.
+   - This is the **fourth** confirmed `prooflen.py` silent overwrite regression (joining `mo-107437`, `mo-217457`, and `mo-463783`) and leaves **Conjecture 1 completely untouched** while never testing **any** non-trivial pair with $a(n) = a(m) > 1$.
 
 2. **Our Complete Universal Resolution in Zero-Mathlib Lean 4.35.0 (`LtsErrata.BourasA357127Resolution` — 21 proved theorems, zero `sorry`, `leanchecker --fresh` verified):**
    - **Bouras Conjecture 1 is TRUE universally (`bouras_conj1_universal`):** For **every** $n \ge 2$, whenever $a(n) = p > 1$, we have $p \equiv 1 \pmod 6$. (Proof: $p \mid (n-1)(n^2+n+1)$ with $p > n$ forces $p \mid (n^2+n+1)$, so $p \nmid 2$, $p \nmid 3$, and $p$ divides a primitive 3rd cyclotomic factor, yielding $p \equiv 1 \pmod 6$ via quadratic reciprocity / $\Phi_3$.)

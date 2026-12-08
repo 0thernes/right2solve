@@ -138,8 +138,42 @@ def python_exact_oracle() -> dict:
             else:
                 by_val[val] = n
 
+    # E15: Ordowski OEIS A298076 positive-base check across n in {4, 6, 8, 9, 10, 12}, 2 <= b <= 150
+    def small_prime_factors(x: int) -> list[int]:
+        fs: list[int] = []
+        d = 2
+        while d * d <= x and d <= 200_000:
+            if x % d == 0:
+                fs.append(d)
+                while x % d == 0:
+                    x //= d
+            d += 1 if d == 2 else 2
+        if x > 1:
+            fs.append(x)
+        return fs
+
+    ord_fwd_fails = 0
+    ord_rev_refs: list[list[int]] = []
+    for n in (4, 6, 8, 9, 10, 12):
+        pdivs = small_prime_factors(n)
+        for b in range(2, 151):
+            weak_fermat = pow(b, n, n) == (b % n)
+            vn = (pow(b, n) - 1) // (b - 1)
+            if vn % n == 1 and not weak_fermat:
+                ord_fwd_fails += 1
+            if not weak_fermat:
+                continue
+            rhs_ok = True
+            for p in pdivs:
+                vp = (pow(b, p) - 1) // (b - 1)
+                if any(q % n != 1 for q in small_prime_factors(vp)):
+                    rhs_ok = False
+                    break
+            if rhs_ok and any(q % n != 1 for q in small_prime_factors(vn)):
+                ord_rev_refs.append([b, n])
+
     return {
-        "oracle": "python-exact-fraction-1.1.0",
+        "oracle": "python-exact-fraction-1.2.0",
         "w4_small_primes": w4_small,
         "direct_apery_exact_bigint": direct_apery_check,
         "mo217457_comonotonic_D1": d1_com,
@@ -153,6 +187,11 @@ def python_exact_oracle() -> dict:
             "conj2_sum_fails": b_conj2_sum_fails,
             "gcd_refutations": b_gcd_refutations,
             "obstruction_law_ok": b_obstruction_ok,
+        },
+        "ordowski_a298076_pos_base": {
+            "fwd_fails": ord_fwd_fails,
+            "rev_refutations_count": len(ord_rev_refs),
+            "rev_refutations": ord_rev_refs,
         },
     }
 
@@ -273,6 +312,12 @@ def main() -> int:
         discrepancies.append("bouras_a357127_5000 mismatch between rust and python")
     if rust_res["bouras_a357127_5000"]["conj1_fails"] != 0 or rust_res["bouras_a357127_5000"]["conj2_sum_fails"] != 0:
         discrepancies.append("bouras_a357127_5000 universal conjecture failure detected")
+
+    # Check Ordowski OEIS A298076 positive-base differential agreement: Rust vs Python
+    if rust_res["ordowski_a298076_pos_base"] != py_res["ordowski_a298076_pos_base"]:
+        discrepancies.append("ordowski_a298076_pos_base mismatch between rust and python")
+    if rust_res["ordowski_a298076_pos_base"]["fwd_fails"] != 0:
+        discrepancies.append("ordowski_a298076_pos_base unexpected forward failure")
 
     # Save canonical summary artifact (omitting verbose w4_all array which lives in rust_oracle_w4_5000.json)
     rust_summary = {k: v for k, v in rust_res.items() if k != "w4_all"}

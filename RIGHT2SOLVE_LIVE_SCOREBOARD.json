@@ -1,0 +1,633 @@
+{
+  "generated_utc": "2026-12-08T02:13:50Z",
+  "lts_source": "snapshot:live_solved_now.json",
+  "handle": "0thernes",
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "live_lts_ledger": {
+    "total_rows": 49906,
+    "total_points": 1398539,
+    "unique_contributors": 1487,
+    "counts_by_outcome": {
+      "pending": 16593,
+      "step": 19735,
+      "known": 8476,
+      "misstated": 1927,
+      "open": 3093,
+      "warmup": 82
+    },
+    "points_by_outcome": {
+      "pending": 764019,
+      "step": 91625,
+      "known": 308871,
+      "misstated": 93865,
+      "open": 139966,
+      "warmup": 193
+    },
+    "non_confirmed_open_points": 1258573,
+    "non_confirmed_open_pct": 89.99
+  },
+  "actual_live_score": {
+    "handle": "0thernes",
+    "credited_rows": 0,
+    "credited_points": 0,
+    "note": "Exact live credited points on lefttosolve.com/api/solved; zero fabricated points."
+  },
+  "modeled_potential_and_audited_value": {
+    "disclaimer": "Modeled / audited equivalents ONLY \u2014 NOT credited live LTS points until submitted and confirmed via official channels.",
+    "registry_findings_total": 16,
+    "registry_findings_open": 14,
+    "registry_open_audited_lts_points": 1036,
+    "prepared_dropin_lts_points": 107,
+    "full_corpus_claimed_ids": 180,
+    "full_corpus_matched_live_rows": 113,
+    "full_corpus_audited_lts_points": 6894,
+    "non_pr_review_dossiers_staged_pillar3": 14,
+    "benchmark_thresholds": {
+      "top10_confirmed_open_pts": 3386,
+      "rank1_confirmed_open_pts": 29717,
+      "rank1_overall_raw_pts": 115134,
+      "gap_actual_to_top10_open": 3386,
+      "gap_actual_to_rank1_open": 29717
+    }
+  },
+  "right2solve_formal_corpus": {
+    "lake_packages": 12,
+    "proof_files": 141,
+    "theorem_declarations": 1844,
+    "packages": [
+      {
+        "package": "errata/ame-sovereign-errata/lean",
+        "proof_files": 13,
+        "theorems": 95
+      },
+      {
+        "package": "errata/causality-quandle-s4-tower/lean",
+        "proof_files": 12,
+        "theorems": 204
+      },
+      {
+        "package": "errata/formal-errata-frontier/lean",
+        "proof_files": 14,
+        "theorems": 240
+      },
+      {
+        "package": "errata/formal-errata-sentinel/lean",
+        "proof_files": 10,
+        "theorems": 94
+      },
+      {
+        "package": "errata-collapse/lean",
+        "proof_files": 16,
+        "theorems": 163
+      },
+      {
+        "package": "lean",
+        "proof_files": 7,
+        "theorems": 52
+      },
+      {
+        "package": "research/autoimplicit-covering-frontier/lean",
+        "proof_files": 9,
+        "theorems": 106
+      },
+      {
+        "package": "research/chebyshev-erdos-errata/lean",
+        "proof_files": 11,
+        "theorems": 168
+      },
+      {
+        "package": "research/epistemic-collapse-frontier/lean",
+        "proof_files": 13,
+        "theorems": 207
+      },
+      {
+        "package": "research/forensic-errata-frontier/lean",
+        "proof_files": 15,
+        "theorems": 200
+      },
+      {
+        "package": "research/spectral-errata-atlas/lean",
+        "proof_files": 11,
+        "theorems": 112
+      },
+      {
+        "package": "suites/lts-forensic-soundness-frontier/lean",
+        "proof_files": 10,
+        "theorems": 203
+      }
+    ]
+  },
+  "registry_findings": [
+    {
+      "id": "F01",
+      "lts_id": "mo-107437",
+      "kind": "degenerate_witness",
+      "status": "open",
+      "live_outcome": "open",
+      "live_points": 62,
+      "live_handle": "koolkao",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35021",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F02",
+      "lts_id": "mo-298064",
+      "kind": "degenerate_witness",
+      "status": "open",
+      "live_outcome": "open",
+      "live_points": 62,
+      "live_handle": "yhay81",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24510",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F03",
+      "lts_id": "mo-217457",
+      "kind": "degenerate_witness",
+      "status": "open",
+      "live_outcome": "open",
+      "live_points": 62,
+      "live_handle": "ricnov",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/28432",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F04",
+      "lts_id": "mo-331165",
+      "kind": "degenerate_witness",
+      "status": "open",
+      "live_outcome": "open",
+      "live_points": 62,
+      "live_handle": "Genbox",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24394",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F05",
+      "lts_id": "oeis-a357127",
+      "kind": "degenerate_witness",
+      "status": "open",
+      "live_outcome": "open",
+      "live_points": 45,
+      "live_handle": "agchua",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/24312",
+      "prepare_drop_in": true,
+      "lts_ready": false
+    },
+    {
+      "id": "F06",
+      "lts_id": "mo-137989",
+      "kind": "counterexample",
+      "status": "open",
+      "live_outcome": "open",
+      "live_points": 62,
+      "live_handle": "rexmhall09",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/37848",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F07",
+      "lts_id": "oeis-a221902",
+      "kind": "vacuous_hypothesis",
+      "status": "open",
+      "live_outcome": "unmatched",
+      "live_points": 0,
+      "live_handle": "",
+      "pr_url": "",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F08",
+      "lts_id": "mo-263955",
+      "kind": "vacuous_hypothesis",
+      "status": "open",
+      "live_outcome": "pending",
+      "live_points": 62,
+      "live_handle": "marcusbuffett",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60330",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F09",
+      "lts_id": "erdos-689",
+      "kind": "erratum_or_typo",
+      "status": "open",
+      "live_outcome": "pending",
+      "live_points": 59,
+      "live_handle": "bigdegenenergy",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215840",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F10",
+      "lts_id": "mo-474314",
+      "kind": "statement_drift",
+      "status": "no_longer_applies",
+      "live_outcome": "pending",
+      "live_points": 45,
+      "live_handle": "kent234535",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179021#proofs/mo-474314.lean",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F11",
+      "lts_id": "wp-what-is-the-smallest-skewes-s-number",
+      "kind": "statement_drift",
+      "status": "no_longer_applies",
+      "live_outcome": "pending",
+      "live_points": 96,
+      "live_handle": "cdev9",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213545",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F12",
+      "lts_id": "oeis-a298076",
+      "kind": "degenerate_witness",
+      "status": "open",
+      "live_outcome": "open",
+      "live_points": 62,
+      "live_handle": "rexmhall09",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/30495",
+      "prepare_drop_in": true,
+      "lts_ready": false
+    },
+    {
+      "id": "F13",
+      "lts_id": "wpc-hilbert-twelfth-problem",
+      "kind": "vacuous_hypothesis",
+      "status": "open",
+      "live_outcome": "pending",
+      "live_points": 162,
+      "live_handle": "AndrewG179",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171287",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F14",
+      "lts_id": "wpc-final-state-conjecture",
+      "kind": "vacuous_hypothesis",
+      "status": "open",
+      "live_outcome": "pending",
+      "live_points": 144,
+      "live_handle": "faddat",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204181",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F15",
+      "lts_id": "wp-first-order-theories",
+      "kind": "degenerate_witness",
+      "status": "open",
+      "live_outcome": "pending",
+      "live_points": 96,
+      "live_handle": "wqty123",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222826",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    },
+    {
+      "id": "F16",
+      "lts_id": "wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true",
+      "kind": "degenerate_witness",
+      "status": "open",
+      "live_outcome": "pending",
+      "live_points": 96,
+      "live_handle": "wqty123",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222823",
+      "prepare_drop_in": false,
+      "lts_ready": false
+    }
+  ],
+  "live_top10_overall": [
+    {
+      "rank": 1,
+      "handle": "faddat",
+      "total_points": 115134,
+      "open_solves": 0,
+      "open_points": 0
+    },
+    {
+      "rank": 2,
+      "handle": "marcusbuffett",
+      "total_points": 83725,
+      "open_solves": 160,
+      "open_points": 7510
+    },
+    {
+      "rank": 3,
+      "handle": "AndrewG179",
+      "total_points": 57725,
+      "open_solves": 0,
+      "open_points": 0
+    },
+    {
+      "rank": 4,
+      "handle": "xor2k",
+      "total_points": 57022,
+      "open_solves": 31,
+      "open_points": 1389
+    },
+    {
+      "rank": 5,
+      "handle": "Genbox",
+      "total_points": 49908,
+      "open_solves": 128,
+      "open_points": 6137
+    },
+    {
+      "rank": 6,
+      "handle": "jleguina",
+      "total_points": 44564,
+      "open_solves": 698,
+      "open_points": 29717
+    },
+    {
+      "rank": 7,
+      "handle": "kent234535",
+      "total_points": 38599,
+      "open_solves": 0,
+      "open_points": 0
+    },
+    {
+      "rank": 8,
+      "handle": "ivillar",
+      "total_points": 38279,
+      "open_solves": 176,
+      "open_points": 7574
+    },
+    {
+      "rank": 9,
+      "handle": "DanielZagaynov",
+      "total_points": 36821,
+      "open_solves": 1,
+      "open_points": 50
+    },
+    {
+      "rank": 10,
+      "handle": "caa1982",
+      "total_points": 29663,
+      "open_solves": 98,
+      "open_points": 4319
+    }
+  ],
+  "live_top10_confirmed_open": [
+    {
+      "rank": 1,
+      "handle": "jleguina",
+      "open_points": 29717,
+      "open_solves": 698,
+      "total_points": 44564
+    },
+    {
+      "rank": 2,
+      "handle": "ivillar",
+      "open_points": 7574,
+      "open_solves": 176,
+      "total_points": 38279
+    },
+    {
+      "rank": 3,
+      "handle": "marcusbuffett",
+      "open_points": 7510,
+      "open_solves": 160,
+      "total_points": 83725
+    },
+    {
+      "rank": 4,
+      "handle": "Genbox",
+      "open_points": 6137,
+      "open_solves": 128,
+      "total_points": 49908
+    },
+    {
+      "rank": 5,
+      "handle": "Volkopat",
+      "open_points": 5520,
+      "open_solves": 121,
+      "total_points": 28350
+    },
+    {
+      "rank": 6,
+      "handle": "agchua",
+      "open_points": 5260,
+      "open_solves": 122,
+      "total_points": 15264
+    },
+    {
+      "rank": 7,
+      "handle": "caa1982",
+      "open_points": 4319,
+      "open_solves": 98,
+      "total_points": 29663
+    },
+    {
+      "rank": 8,
+      "handle": "connoranderson",
+      "open_points": 3867,
+      "open_solves": 71,
+      "total_points": 10251
+    },
+    {
+      "rank": 9,
+      "handle": "KoaOkano",
+      "open_points": 3580,
+      "open_solves": 83,
+      "total_points": 6241
+    },
+    {
+      "rank": 10,
+      "handle": "Salofe",
+      "open_points": 3386,
+      "open_solves": 77,
+      "total_points": 10859
+    }
+  ],
+  "next_unclaimed_high_point_targets": {
+    "pending_ge_89_pts": [
+      {
+        "problem_id": "itp-relay-channel",
+        "points": 125,
+        "polarity": "disproof",
+        "handle": "YOHSUKE-TAKAHASHI",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/40259"
+      },
+      {
+        "problem_id": "opg-3-decomposition-conjecture",
+        "points": 102,
+        "polarity": "proof",
+        "handle": "ChimdinduDenalexOrakwue",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207750"
+      },
+      {
+        "problem_id": "aist-border-rank-3x3-matrix-multiplication",
+        "points": 98,
+        "polarity": "proof",
+        "handle": "jbasdekis7",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217860"
+      },
+      {
+        "problem_id": "opg-fixed-point-logic-with-counting",
+        "points": 93,
+        "polarity": "proof",
+        "handle": "xor2k",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179213"
+      },
+      {
+        "problem_id": "arxiv-1806.10878",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "marcusbuffett",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/57365"
+      },
+      {
+        "problem_id": "arxiv-1901.09258",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "marcusbuffett",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60198"
+      },
+      {
+        "problem_id": "arxiv-1906.01229",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "marcusbuffett",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/59127"
+      },
+      {
+        "problem_id": "arxiv-1910.09751",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "marcusbuffett",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/58705"
+      },
+      {
+        "problem_id": "arxiv-2001.05138",
+        "points": 89,
+        "polarity": "disproof",
+        "handle": "marcusbuffett",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/57730"
+      },
+      {
+        "problem_id": "arxiv-2001.11011",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "alireza-karimi",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/59779"
+      },
+      {
+        "problem_id": "arxiv-2006.01502",
+        "points": 89,
+        "polarity": "disproof",
+        "handle": "ishaanko",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/63969"
+      },
+      {
+        "problem_id": "arxiv-2008.03163",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "marcusbuffett",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/65482"
+      }
+    ],
+    "open_ge_62_pts": [
+      {
+        "problem_id": "tarski-finite-basis-semigroups",
+        "points": 140,
+        "polarity": "proof",
+        "handle": "AbelCz",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/29945"
+      },
+      {
+        "problem_id": "itp-entropy-region",
+        "points": 132,
+        "polarity": "disproof",
+        "handle": "YOHSUKE-TAKAHASHI",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/34235"
+      },
+      {
+        "problem_id": "burdzy-synchronous-coupling-exterior-of-disc",
+        "points": 99,
+        "polarity": "proof",
+        "handle": "pmaster",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/48795"
+      },
+      {
+        "problem_id": "opg-a-conjecture-about-direct-product-of-funcoids",
+        "points": 92,
+        "polarity": "proof",
+        "handle": "coracle-us",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36502"
+      },
+      {
+        "problem_id": "opg-a-funcoid-related-to-directed-topological-spaces",
+        "points": 92,
+        "polarity": "disproof",
+        "handle": "KoaOkano",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/14318"
+      },
+      {
+        "problem_id": "opg-atomicity-of-the-poset-of-multifuncoids-0",
+        "points": 92,
+        "polarity": "disproof",
+        "handle": "dk8827",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/14553"
+      },
+      {
+        "problem_id": "opg-outward-reloid-of-composition-vs-composition-of-outward-reloids",
+        "points": 92,
+        "polarity": "disproof",
+        "handle": "AkiRA-COM-FP",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/14753"
+      },
+      {
+        "problem_id": "opg-switching-reconstruction-of-digraphs",
+        "points": 92,
+        "polarity": "proof",
+        "handle": "marcusbuffett",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/30488"
+      },
+      {
+        "problem_id": "arxiv-1801.06737",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "ricnov",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/16417"
+      },
+      {
+        "problem_id": "arxiv-1803.00823",
+        "points": 89,
+        "polarity": "disproof",
+        "handle": "grp06",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/14496"
+      },
+      {
+        "problem_id": "arxiv-1810.07219",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "tatashbar",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25226"
+      },
+      {
+        "problem_id": "arxiv-2008.10398",
+        "points": 89,
+        "polarity": "proof",
+        "handle": "rleshner",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/6635"
+      }
+    ]
+  }
+}

@@ -26,7 +26,12 @@ $Issues = @(
     @{ Title = "Review: arxiv-2603.18243 — fixed survey depth N=10000 vs asymptotic scaling order"; File = "07_erratum_arxiv_2603_18243_fixed_cutoff_drift.md" },
     @{ Title = "Review: mo-427161 — already-answered MO/MSE metadata drift (also mo-260379)"; File = "08_audit_already_answered_mo_mse_confirmed.md" },
     @{ Title = "Review: oeis-a357127 — fallback-branch loophole on bundled conjectures + universal Lean 4 resolution"; File = "09_review_report_oeis_a357127_bouras.md" },
-    @{ Title = "Review: arxiv-2610.17046 — prior-work collision (Zenodo DOI 10.5281/zenodo.24618574) & Dec 7 ledger audit"; File = "10_review_report_2026_12_07_live_census_and_prior_work.md" }
+    @{ Title = "Review: arxiv-2610.17046 — prior-work collision (Zenodo DOI 10.5281/zenodo.24618574) & Dec 7 ledger audit"; File = "10_review_report_2026_12_07_live_census_and_prior_work.md" },
+    @{ Title = "Review: oeis-a298076 — negative-base natAbs sign-flip loophole vs universal positive-base resolution"; File = "11_review_report_oeis_a298076_ordowski.md" },
+    @{ Title = "Review: wpc-hilbert-twelfth-problem — unconstrained phantom-Prop structure tautology (162 pts)"; File = "12_review_report_wpc_hilbert_twelfth_problem.md" },
+    @{ Title = "Review: wpc-final-state-conjecture — unconstrained PhysicalModel Unit/True/False interface collapse (144 pts)"; File = "13_review_report_wpc_final_state_conjecture.md" },
+    @{ Title = "Review: wp-first-order-theories — missing positivity guard allowing card=0 collapse (96 pts)"; File = "14_review_report_wp_first_order_theories.md" },
+    @{ Title = "Review: wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true — missing 1<=n guard allowing n=0 collapse (96 pts)"; File = "15_review_report_wp_differential_poincare_dim0.md" }
 )
 
 if ($Execute) {
@@ -51,6 +56,6 @@ foreach ($item in $Issues) {
 
 if (-not $Execute) {
     Write-Host ""
-    Write-Host "Dry-run complete (9 non-security review-report issues validated; Dossier 01 held for private disclosure)."
+    Write-Host "Dry-run complete (14 non-security review-report issues validated; Dossier 01 held for private disclosure)."
     Write-Host "After privately disclosing 01_lts_maintainer_verifier_security_patch.md and authenticating with 'gh auth login -h github.com', re-run with -Execute."
 }

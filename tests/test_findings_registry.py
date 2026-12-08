@@ -28,7 +28,7 @@ def test_generated_records_match_registry() -> None:
     assert sum(counts["by_status"].values()) == counts["total"]
     assert all(row["lts_ready"] is False for row in payload["findings"])
     ready_ids = [row["lts_id"] for row in payload["findings"] if row["prepare_drop_in"]]
-    assert ready_ids == ["oeis-a357127"]
+    assert ready_ids == ["oeis-a357127", "oeis-a298076"]
     drop = (ROOT / "lts-compat" / "proofs" / "oeis-a357127.lean").read_text(encoding="utf-8")
     assert "import OMAStatements.S_oeis_a357127" in drop
     assert "theorem OMA.disproof" in drop

@@ -9,14 +9,14 @@
 
 - Version: `1.3.0` (`VERSION`).
 - Lean toolchain for the scoring package: `leanprover/lean4:v4.35.0`.
-- Lean files: 254.
+- Lean files: 267.
 - Lake packages: 12.
-- Theorem declarations outside challenge stubs and upstream snapshots: 1610.
-- Mathematical findings in `findings.json`: 11.
-- By kind: disproof by counterexample 1, vacuous hypothesis 2, degenerate witness 5, statement drift 2, erratum or typo 1.
-- By status: fixed_upstream 0, no_longer_applies 2, open 9.
+- Theorem declarations outside challenge stubs and upstream snapshots: 1641.
+- Mathematical findings in `findings.json`: 16.
+- By kind: disproof by counterexample 1, vacuous hypothesis 4, degenerate witness 8, statement drift 2, erratum or typo 1.
+- By status: fixed_upstream 0, no_longer_applies 2, open 14.
 - LTS-ready (`tools/check.sh` executed here): 0.
-- Drop-ins prepared and not executed: 1.
+- Drop-ins prepared and not executed: 2.
 - LeftToSolve commit recorded in the registry: `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c`.
 - Epistemic notice, copied from `LIMITATIONS.md`: Independent scientific & forensic audit — not peer reviewed. Mega-Atlas grand problems retired there: 0 / 2,000.
 - Axiom lines in `lean/AXIOMS_VERBATIM.txt`: 48.

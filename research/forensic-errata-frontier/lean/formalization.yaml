@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
 version: v0.4
-release_version: 2.0.0
+release_version: 2.1.0
 project:
   name: 'The Right2Solve Forensic Errata & Mathematical Resolution Frontier'
-  description: 'Zero-Mathlib Lean 4.35.0 formalization (163 machine-checked theorems across 10 Palomar flagship claims) combining a live forensic audit of lefttosolve.com, wiki.lefttosolve.com, and lefttosolve2/open-math-agents (14 verified errata & verifier defects, E01-E14) with complete universal mathematical resolutions: (1) full directed-cycle Routh-Hurwitz spectral dichotomy (mo-107437); (2) non-degenerate and strict full-support 8-corner insurance determinant refutations (mo-217457); (3) universal prime-field m=2 symmetric trace-rank classification via stereographic parametrization plus m=3 certificates (mo-298064); (4) exact symbolic 1-jet curl characterization and rapidly decaying PDE counterexample (mo-331165); (5) universal mod-3 vacuity proof across all 9 wiki euler_mersenne reductions plus Euler 1747 mod-4 odd-perfect theorem (oeis-a161323); (6) universal all-prime trinomial Apery mod-p^2 supercongruence and exact all-prime mod-p^3 Franel-4 harmonic obstruction law W_4(p) (mo-137989); (7) fixed-cutoff block-density obstruction (arxiv-2603.18243) plus formal verifier soundness separation (tools/lint.py V1); (8) universal resolution of Bouras OEIS A357127 conjectures and exact GCD obstruction law d | (p^2+3) and 3 not-dividing d (oeis-a357127, E13); and (9) zero-axiom conservation and collapse proofs over the live 48,938-row 2026-12-07 /api/solved ledger (E14).'
+  description: 'Zero-Mathlib Lean 4.35.0 formalization (200 machine-checked theorems across 12 Palomar flagship claims) combining a live forensic audit of lefttosolve.com, wiki.lefttosolve.com, and lefttosolve2/open-math-agents (19 verified errata & verifier defects, E01-E19) with complete universal mathematical resolutions including Bouras OEIS A357127 (E13), live ledger conservation (E14), Ordowski OEIS A298076 positive-base forward proof & cyclotomic refutations (E15), and zero-axiom grand-conjecture phantom-Prop/boundary collapse theorems (E16-E19).'
   authors: &id001
   - name: Alexander Stephen Donahue
     github: 0thernes
@@ -39,7 +39,7 @@ sources:
   relationship: other
   note: Audited upstream commit db57a046e3d54f637d35d9d9bae73afc8a145fe0, wiki snapshot bbb6516520f25cab040f7d79443838f3ec29202c, and live 2026-12-07T12:29:33Z /api/solved ledger (48,938 rows).
 status:
-  scope: 163 zero-Mathlib Lean 4.35.0 theorems verified locally via lean4 v4.35.0, leanchecker --fresh (LtsErrata, Solution, PalomarSolution), verbatim axiom audit, and 4 live negative tamper gates; Ubuntu CI adds Palomar comparator and external kernels. No grand open conjectures (Odd Perfect Numbers, Mersenne infinitude, properly scaled Hyman Conjecture 3.17) are claimed solved.
+  scope: 200 zero-Mathlib Lean 4.35.0 theorems verified locally via lean4 v4.35.0, leanchecker --fresh (LtsErrata, Solution, PalomarSolution), verbatim axiom audit, and 4 live negative tamper gates across 12 Palomar claims; Ubuntu CI adds Palomar comparator and external kernels. No grand open conjectures are claimed solved.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -85,18 +85,20 @@ legacy_metadata:
   zero_native_decide_verified: true
   zero_custom_axioms_verified: true
   theorem_counts:
-    total_lean_theorems: 163
+    total_lean_theorems: 200
     bouras_a357127_resolution: 21
     digraph_spectral_dichotomy: 12
     finite_field_trace_rank: 30
+    grand_conjecture_vacuity_collapses: 7
     live_census_2026_12_07: 7
     mod3_vacuity_and_euler1747: 12
     nondegenerate_insurance_and_verifier: 15
+    ordowski_a298076_resolution: 26
     rat_exact: 3
     solenoidal_current_pde: 7
     trinomial_apery_supercongruence: 24
     witnesses_and_adversarial: 12
-    solution_and_palomar: 20
+    solution_and_palomar: 24
   kernels_verified_locally:
   - lean4 (v4.35.0)
   - leanchecker --fresh (LtsErrata, Solution, PalomarSolution)

@@ -45,4 +45,10 @@ theorem main_bouras_a357127_universal : Claim_BourasA357127Universal :=
 theorem main_live_census_2026_12_07 : Claim_LiveCensus20261207 :=
   proof_live_census_2026_12_07
 
+theorem main_ordowski_a298076_universal : Claim_OrdowskiA298076Universal :=
+  proof_ordowski_a298076_universal
+
+theorem main_grand_conjecture_vacuity_collapses : Claim_GrandConjectureVacuityCollapses :=
+  proof_grand_conjecture_vacuity_collapses
+
 end Palomar

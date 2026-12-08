@@ -22,6 +22,8 @@ open LtsErrata.NonDegenerateInsuranceAndVerifier
 open LtsErrata.WitnessesAndAdversarial
 open LtsErrata.BourasA357127Resolution
 open LtsErrata.LiveCensus20261207
+open LtsErrata.OrdowskiA298076Resolution
+open LtsErrata.GrandConjectureVacuityCollapses
 
 theorem proof_digraph_spectral_dichotomy : Claim_DigraphSpectralDichotomy :=
   ⟨c4_is_simple_zero_one, directed_cycle4_eigenvalue_neg_i,
@@ -83,5 +85,11 @@ theorem proof_live_census_2026_12_07 : Claim_LiveCensus20261207 :=
    ⟨census_pending_review_collapse.2.1, census_pending_review_collapse.2.2.2⟩,
    ⟨census_oeis_dominance_and_zero_wikipedia.1, census_oeis_dominance_and_zero_wikipedia.2.2⟩,
    ⟨census_top25_zero_open_concentration.1, census_top25_zero_open_concentration.2.1⟩⟩
+
+theorem proof_ordowski_a298076_universal : Claim_OrdowskiA298076Universal :=
+  main_ordowski_a298076_universal
+
+theorem proof_grand_conjecture_vacuity_collapses : Claim_GrandConjectureVacuityCollapses :=
+  main_grand_conjecture_vacuity_collapses
 
 end LtsErrata.Solution

@@ -11,6 +11,8 @@ import LtsErrata.NonDegenerateInsuranceAndVerifier
 import LtsErrata.WitnessesAndAdversarial
 import LtsErrata.BourasA357127Resolution
 import LtsErrata.LiveCensus20261207
+import LtsErrata.OrdowskiA298076Resolution
+import LtsErrata.GrandConjectureVacuityCollapses
 
 /-!
 # Challenge Interface (`Challenge`)
@@ -31,6 +33,8 @@ open LtsErrata.NonDegenerateInsuranceAndVerifier
 open LtsErrata.WitnessesAndAdversarial
 open LtsErrata.BourasA357127Resolution
 open LtsErrata.LiveCensus20261207
+open LtsErrata.OrdowskiA298076Resolution
+open LtsErrata.GrandConjectureVacuityCollapses
 
 /-- **Flagship Claim 1 (E1 `mo-107437`):** Exact `C₄` simple strongly-connected digraph with
 exact `ℤ[i]` eigenvector for eigenvalue `-i`, universal unit-circle three-regime Routh–Hurwitz
@@ -161,5 +165,44 @@ def Claim_LiveCensus20261207 : Prop :=
   (countPending * 100 > 197 * dec05Pending ∧ ptsPending * 10000 > 5451 * ptsTotal) ∧
   (openOEIS * 10000 > 8819 * countOpen ∧ openWiki = 0) ∧
   (top25ZeroOpenPts.length = 7 ∧ top25ZeroOpenPts.foldl (· + ·) 0 = 287399)
+
+/-- **Flagship Claim 11 (E15 `oeis-a298076`):** Complete universal resolution of Ordowski's 2018
+conjecture: positive-base forward theorem for ALL `b ≥ 2, n ≥ 2`, exact negative-base sign-flip law
+for ALL `k ≥ 2` and even `n ≥ 4`, upstream `(b = -2, n = 4)` reproduction, universal `Φ_4`
+obstruction, and minimal positive-base refutations `(12, 12)` and `(72, 8)`. -/
+def Claim_OrdowskiA298076Universal : Prop :=
+  (∀ b n : Nat, 2 ≤ b → 2 ≤ n →
+    (∀ d : Nat, d ∣ geomSum b n → d % n = 1) →
+    b ^ n % n = b % n ∧ ∀ p : Nat, p ∣ n → ∀ q : Nat, q ∣ geomSum b p → q % n = 1) ∧
+  (∀ k m : Nat, 2 ≤ k → 2 ≤ m →
+    absNegEvenRepunit k m % (2 * m) = 1 →
+    k ^ (2 * m) % (2 * m) = (k + 2) % (2 * m) ∧ k ^ (2 * m) % (2 * m) ≠ k % (2 * m)) ∧
+  (absNegEvenRepunit 2 2 = 5 ∧ 2 ^ 4 % 4 ≠ 2 % 4) ∧
+  (∀ b : Nat, 5 ∣ b * b + 1 → 5 ∣ geomSum b 8 ∧ 5 % 8 ≠ 1) ∧
+  ((12 ^ 12 % 12 = 12 % 12) ∧
+    (∀ p : Nat, IsPrimeNat p → p ∣ 12 →
+      ∀ q : Nat, IsPrimeNat q → q ∣ geomSum 12 p → q % 12 = 1) ∧
+    (5 ∣ geomSum 12 12 ∧ 5 % 12 ≠ 1) ∧
+    (7 ∣ geomSum 12 12 ∧ 7 % 12 ≠ 1)) ∧
+  ((72 ^ 8 % 8 = 72 % 8) ∧
+    (∀ p : Nat, IsPrimeNat p → p ∣ 8 →
+      ∀ q : Nat, IsPrimeNat q → q ∣ geomSum 72 p → q % 8 = 1) ∧
+    (5 ∣ geomSum 72 8 ∧ 5 % 8 ≠ 1))
+
+/-- **Flagship Claim 12 (E16–E19 Grand-Conjecture Pending Collapses — Zero Axioms `[]`):**
+Formal duality of existential phantom-`Prop` collapse (`wpc-hilbert-twelfth-problem`, 162 pts),
+universal phantom-interface refutation (`wpc-final-state-conjecture`, 144 pts), zero-cardinality
+lower-bound collapse (`wp-first-order-theories`, 96 pts), and discrete 0-manifold boundary
+omission (`wp-...-differential-poincare-conjecture`, 96 pts). -/
+def Claim_GrandConjectureVacuityCollapses : Prop :=
+  (∀ (_ : Nat), ∃ r : PhantomExistentialRecord (Nat → Nat), r.propA ∧ r.propB) ∧
+  (∀ (_ : Nat), ∃ r : PhantomExistentialRecord (Nat → Nat), ¬ r.propA ∧ ¬ r.propB) ∧
+  (¬ ∀ (M : PhantomUniversalInterface Nat) (d : M.Data),
+      M.hyp1 d ∧ M.hyp2 d ∧ M.hyp3 d → ∃ s : Nat, M.evolvesTo d s ∧ s = s) ∧
+  ((¬ ∀ κ : Nat, ∃ c : Nat, c < κ) ∧ (∀ κ : Nat, 0 < κ → ∃ c : Nat, c < κ)) ∧
+  (dpcAtZeroHolds ∧
+    ∀ (DPC : Nat → Prop), DPC 0 →
+      ¬ ((∀ n : Nat, DPC n ↔ n ∈ [1, 2, 3, 5, 6, 12, 56, 61]) ∨
+         (∀ n : Nat, DPC n ↔ n ∈ [1, 2, 3, 4, 5, 6, 12, 56, 61])))
 
 end LtsErrata.ChallengeSpec

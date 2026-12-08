@@ -154,6 +154,40 @@
       "conj2_sum_fails": 0,
       "gcd_refutations": 29,
       "obstruction_law_ok": true
+    },
+    "ordowski_a298076_pos_base": {
+      "fwd_fails": 0,
+      "rev_refutations_count": 7,
+      "rev_refutations": [
+        [
+          72,
+          8
+        ],
+        [
+          88,
+          8
+        ],
+        [
+          96,
+          8
+        ],
+        [
+          112,
+          8
+        ],
+        [
+          136,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          108,
+          12
+        ]
+      ]
     }
   },
   "zig": {
@@ -238,7 +272,7 @@
     }
   },
   "python_exact": {
-    "oracle": "python-exact-fraction-1.1.0",
+    "oracle": "python-exact-fraction-1.2.0",
     "w4_small_primes": {
       "2": 0,
       "3": 2,
@@ -316,6 +350,40 @@
       "conj2_sum_fails": 0,
       "gcd_refutations": 29,
       "obstruction_law_ok": true
+    },
+    "ordowski_a298076_pos_base": {
+      "fwd_fails": 0,
+      "rev_refutations_count": 7,
+      "rev_refutations": [
+        [
+          72,
+          8
+        ],
+        [
+          88,
+          8
+        ],
+        [
+          96,
+          8
+        ],
+        [
+          112,
+          8
+        ],
+        [
+          136,
+          8
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          108,
+          12
+        ]
+      ]
     }
   }
 }

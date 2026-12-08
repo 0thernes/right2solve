@@ -24,7 +24,7 @@ Requests** are opened against upstream.
    Donahue to review and send manually; no emails or GitHub issues are transmitted autonomously
    without explicit authorization.
 
-## Dossier Index (v2.0.0 — 10 Dossiers Covering `E01`–`E14`)
+## Dossier Index (v2.1.0 — 15 Dossiers Covering `E01`–`E19`)
 
 | File | Target Audience / LTS PRs | Errata Covered | Primary Evidence |
 |---|---|---|---|
@@ -38,3 +38,8 @@ Requests** are opened against upstream.
 | `08_audit_already_answered_mo_mse_confirmed.md` | `review-report` (`#26551`, `#35403`) & Review Team | E07 | `data/forensic_evidence_2026_12_06.json` |
 | `09_review_report_oeis_a357127_bouras.md` | `review-report` (`#24312`, `@agchua`) & OEIS A357127 | E13 | `BourasA357127Resolution.lean`, `data/live_census_2026_12_07.json` |
 | `10_review_report_2026_12_07_live_census_and_prior_work.md` | `review-report` (`#164101`, `@LocalSymmetry`) & Ledger Team | E14 | `LiveCensus20261207.lean`, `data/live_census_2026_12_07.json` |
+| `11_review_report_oeis_a298076_ordowski.md` | `review-report` (`#30495`, `@rexmhall09`) & OEIS A298076 | E15 (F12) | `OrdowskiA298076Resolution.lean`, `lts-compat/proofs/oeis-a298076.lean` |
+| `12_review_report_wpc_hilbert_twelfth_problem.md` | `review-report` (`#171287`, `@AndrewG179`, 162 pts) | E16 (F13) | `GrandConjectureVacuityCollapses.lean` |
+| `13_review_report_wpc_final_state_conjecture.md` | `review-report` (`#204181`, `@faddat`, 144 pts) | E17 (F14) | `GrandConjectureVacuityCollapses.lean` |
+| `14_review_report_wp_first_order_theories.md` | `review-report` (`#222826`, `@wqty123`, 96 pts) | E18 (F15) | `GrandConjectureVacuityCollapses.lean` |
+| `15_review_report_wp_differential_poincare_dim0.md` | `review-report` (`#222823`, `@wqty123`, 96 pts) | E19 (F16) | `GrandConjectureVacuityCollapses.lean` |

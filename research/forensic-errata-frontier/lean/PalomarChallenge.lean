@@ -25,5 +25,7 @@ theorem main_nonvacuity_and_adversarial_sharpness : Claim_NonVacuityAndAdversari
 
 theorem main_bouras_a357127_universal : Claim_BourasA357127Universal := by sorry
 theorem main_live_census_2026_12_07 : Claim_LiveCensus20261207 := by sorry
+theorem main_ordowski_a298076_universal : Claim_OrdowskiA298076Universal := by sorry
+theorem main_grand_conjecture_vacuity_collapses : Claim_GrandConjectureVacuityCollapses := by sorry
 
 end Palomar

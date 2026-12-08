@@ -21,3 +21,5 @@ All outputs must lie strictly within Lean's standard logical kernel
 #print axioms Palomar.main_nonvacuity_and_adversarial_sharpness
 #print axioms Palomar.main_bouras_a357127_universal
 #print axioms Palomar.main_live_census_2026_12_07
+#print axioms Palomar.main_ordowski_a298076_universal
+#print axioms Palomar.main_grand_conjecture_vacuity_collapses

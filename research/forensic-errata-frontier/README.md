@@ -1,11 +1,11 @@
 # The Right2Solve Forensic Errata & Mathematical Resolution Frontier
 
-Cryptographically pinned forensic audit (**E01**–**E14**) of Left to Solve (`lefttosolve.com`, `wiki.lefttosolve.com`, `lefttosolve2/open-math-agents`) paired with **163 zero-Mathlib Lean 4.35.0 theorems** across **10 Palomar flagship claims**, **six independent polyglot verification oracles**, a tested **66-line static-verifier hardening patch**, **10 `review-report.yml` outreach dossiers**, and a **13-page AMS-LaTeX preprint** integrated into [`0thernes/right2solve`](https://github.com/0thernes/right2solve).
+Cryptographically pinned forensic audit (**E01**–**E19**) of Left to Solve (`lefttosolve.com`, `wiki.lefttosolve.com`, `lefttosolve2/open-math-agents`) paired with **200 zero-Mathlib Lean 4.35.0 theorems** across **12 Palomar flagship claims**, **six independent polyglot verification oracles**, a tested **66-line static-verifier hardening patch**, **15 `review-report.yml` outreach dossiers**, and a **13-page AMS-LaTeX preprint** integrated into [`0thernes/right2solve`](https://github.com/0thernes/right2solve).
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](../../VERSION)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](../../VERSION)
 [![License: Code](https://img.shields.io/badge/License-Apache_2.0-green.svg)](../../LICENSE)
 [![License: Docs](https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey.svg)](../../LICENSE-DOCS)
-[![Lean](https://img.shields.io/badge/Lean-v4.35.0_(163_theorems,_zero_Mathlib)-purple.svg)](lean/lean-toolchain)
+[![Lean](https://img.shields.io/badge/Lean-v4.35.0_(200_theorems,_zero_Mathlib)-purple.svg)](lean/lean-toolchain)
 [![Peer Review](https://img.shields.io/badge/peer_review-not_peer_reviewed-orange.svg)](LIMITATIONS.md)
 
 **Maintenance status:** `status: active` (independent research preprint; not externally peer reviewed; `0 / 2,000` grand open conjectures retired).
@@ -20,7 +20,9 @@ Auditing `lefttosolve2/open-math-agents` (pinned commit `db57a046e3d54f637d35d9d
 
 | Area | Key Result | Primary Artifact |
 |---|---|---|
-| **E13 (`oeis-a357127`, Bouras)** | Exposes `@agchua` PR `#24312` self-authored bundle bypass at `a(16)=a(18)=1`; proves **Bouras Conjecture 1 universally for all $n \ge 2$**, proves **$a(n)=n+m+1$ universally** for Conjecture 2, proves the **exact GCD obstruction law** $d \mid (p^2+3) \land 3 \nmid d$, and certifies minimal sharp refutations `(35, 61)` ($p=97, 13 \mid 97^2+3$) and `(88, 284)` ($p=373, 7 \mid 373^2+3$); cross-checked over $2 \le n \le 5{,}000$ (`4,046` non-trivial, `419` pairs, `29` GCD refutations, `0` discrepancies) | `lean/LtsErrata/BourasA357127Resolution.lean`, `data/live_census_2026_12_07.json` |
+| **E15 (`oeis-a298076`, `#30495`)** | Exposes `@rexmhall09` 2-line negative-base `.natAbs` sign-flip witness (`b = -2, n = 4`); proves **universally for ALL positive $b \ge 2$** that Ordowski's forward direction holds, proves the exact negative-base even-$n$ sign-flip law, and certifies **genuine positive-base refutations** via omitted cyclotomic factors $\Phi_4, \Phi_6$ at **`(12, 12)`** and **`(72, 8)`** (strictly `[propext, Quot.sound]`, zero `Classical.choice`; Rust & Python agree on `0` forward failures and `7` positive-base refutations for $b \le 150, n \le 12$) | `lean/LtsErrata/OrdowskiA298076Resolution.lean`, `../../lts-compat/proofs/oeis-a298076.lean` |
+| **E16–E19 (Grand Pending Collapses, `498` pts)** | **Zero-axiom (`[]`)** meta-theorems exposing the #1 (`wpc-hilbert-twelfth-problem`, `162` pts, `#171287`, `@AndrewG179`, existential phantom-`Prop` tautology `⟨⟨fun z => z, True, True⟩, True.intro, True.intro⟩`) and #2 (`wpc-final-state-conjecture`, `144` pts, `#204181`, `@faddat`, dual universal `PhysicalModel` `Unit/True/False` collapse) highest-point pending entries on LTS, plus `wp-first-order-theories` (`96` pts, `card = 0`) and `wp-...-differential-poincare-conjecture` (`96` pts, `n = 0` discrete 0-manifold) | `lean/LtsErrata/GrandConjectureVacuityCollapses.lean`, `outreach/12_*`..`15_*` |
+| **E13 (`oeis-a357127`, Bouras)** | Exposes `@agchua` PR `#24312` self-authored bundle bypass at `a(16)=a(18)=1` (4th confirmed `prooflen.py` silent overwrite vs `open_review.json`); proves **Bouras Conjecture 1 universally for all $n \ge 2$**, proves **$a(n)=n+m+1$ universally** for Conjecture 2, proves the **exact GCD obstruction law** $d \mid (p^2+3) \land 3 \nmid d$, and certifies minimal sharp refutations `(35, 61)` ($p=97, 13 \mid 97^2+3$) and `(88, 284)` ($p=373, 7 \mid 373^2+3$); cross-checked over $2 \le n \le 5{,}000$ (`4,046` non-trivial, `419` pairs, `29` GCD refutations, `0` discrepancies) | `lean/LtsErrata/BourasA357127Resolution.lean`, `data/live_census_2026_12_07.json` |
 | **E14 (Live 2026-12-07 Census)** | **Zero-axiom (`[]`)** machine-checked conservation & collapse proofs over all **48,938** merged entries (`1,378,986` pts, `1,456` contributors): `89.85%` non-confirmed-open point share (`1,239,020 / 1,378,986`), `+97.69%` 48-hour `pending` surge (`8,258 -> 16,325`), and **7/25 Top-25 leaders** (including `#1 @faddat`, `114,682` pts) with `0` confirmed-open solves (`287,399` pts = `20.84%`) | `lean/LtsErrata/LiveCensus20261207.lean`, `data/live_census_2026_12_07.json` |
 | **E09 (`mo-137989`, `#37848`)** | Universal all-prime mod-$p^2$ trinomial Apéry supercongruence $A_{p-1}^{(3)} \equiv 1 \pmod{p^2}$ + exact all-prime mod-$p^3$ Franel-4 harmonic obstruction law $W_4(p)$; 669-prime scan ($p \le 5000$) reveals **solitary odd-prime accidental vanishing at $p = 5$** (`[2, 5]` only!) | `lean/LtsErrata/TrinomialAperySupercongruence.lean`, `data/rust_oracle_w4_5000.json` |
 | **E01 (`mo-107437`, `#35021`)** | Exposes `prooflen.py` silent overwrite to degenerate $n=1, A=0$; proves universal $C_n$ three-regime Routh–Hurwitz dichotomy $H(c) = -2c(1-c)(2(c-1)^2+1)$, exact $\mathbb{Z}[i]$ $C_4$ eigenvector ($\lambda = -i$), and exact $\mathbb{Z}[\sqrt{5}]$ $C_5$ strict-LHP instability | `lean/LtsErrata/DigraphSpectralDichotomy.lean` |
@@ -95,6 +97,8 @@ Synchronized byte-for-byte against `lean/AXIOMS.txt` (enforced by `scripts/check
 'Palomar.main_nonvacuity_and_adversarial_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Palomar.main_bouras_a357127_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Palomar.main_live_census_2026_12_07' does not depend on any axioms
+'Palomar.main_ordowski_a298076_universal' depends on axioms: [propext, Quot.sound]
+'Palomar.main_grand_conjecture_vacuity_collapses' does not depend on any axioms
 ```
 <!-- END_VERBATIM_AXIOMS -->
 

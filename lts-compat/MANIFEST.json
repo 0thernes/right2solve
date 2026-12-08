@@ -9,6 +9,13 @@
       "type": "\u00ac (type_of% @OMA.S_oeis_a357127.main)",
       "import": "OMAStatements.S_oeis_a357127",
       "why_not_ready": "A drop-in file is prepared under `lts-compat/proofs/oeis-a357127.lean` because `a` in the live statement is the same greatest-prime-factor definition. It was not run under `tools/check.sh` (that needs the formal-conjectures cache), so it is not marked ready."
+    },
+    {
+      "lts_id": "oeis-a298076",
+      "theorem": "OMA.disproof",
+      "type": "\u00ac (type_of% @OMA.S_oeis_a298076.main)",
+      "import": "OMAStatements.S_oeis_a298076",
+      "why_not_ready": "A positive-base drop-in is prepared under `lts-compat/proofs/oeis-a298076.lean` at `(b = 12, n = 12)`, but `tools/check.sh` was not executed locally against `OMAStatements`."
     }
   ],
   "not_prepared": [
@@ -51,9 +58,26 @@
     {
       "lts_id": "wp-what-is-the-smallest-skewes-s-number",
       "why": "There is no proof here of the live theorem or of its negation."
+    },
+    {
+      "lts_id": "wpc-hilbert-twelfth-problem",
+      "why": "This is a statement-vacuity erratum requiring statement replacement rather than a proof of `OMA.disproof`."
+    },
+    {
+      "lts_id": "wpc-final-state-conjecture",
+      "why": "This is a statement-vacuity erratum exposing an unconstrained interface record."
+    },
+    {
+      "lts_id": "wp-first-order-theories",
+      "why": "This is a missing-hypothesis boundary erratum rather than a Mathlib proof."
+    },
+    {
+      "lts_id": "wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true",
+      "why": "This is a missing `n >= 1` domain-guard erratum rather than a Mathlib proof of the 4D smooth Poincare conjecture."
     }
   ],
   "files": [
-    "lts-compat/proofs/oeis-a357127.lean"
+    "lts-compat/proofs/oeis-a357127.lean",
+    "lts-compat/proofs/oeis-a298076.lean"
   ]
 }
