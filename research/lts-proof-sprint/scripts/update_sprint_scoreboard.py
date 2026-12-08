@@ -123,8 +123,8 @@ def build_payload() -> dict[str, object]:
     )
     done_set = set(sprint_done_ids)
     remaining_top100 = [c for c in top100 if str(c.get("problem_id")) not in done_set]
-    top100_total_est_pts = sum(int(c.get("est_lts_pts", 40)) for c in top100)
-    remaining_est_pts = sum(int(c.get("est_lts_pts", 40)) for c in remaining_top100)
+    top100_total_est_pts = sum(int(c.get("est_pts", c.get("est_lts_pts", 40))) for c in top100)
+    remaining_est_pts = sum(int(c.get("est_pts", c.get("est_lts_pts", 40))) for c in remaining_top100)
 
     errata = (
         json.loads(LTS_ERRATA_JSON.read_text(encoding="utf-8"))
@@ -192,7 +192,7 @@ def build_payload() -> dict[str, object]:
                     "rank": c.get("rank"),
                     "problem_id": c.get("problem_id"),
                     "pool": c.get("pool"),
-                    "est_lts_pts": c.get("est_lts_pts"),
+                    "est_lts_pts": c.get("est_pts", c.get("est_lts_pts", 40)),
                     "domain": c.get("domain"),
                 }
                 for c in remaining_top100[:15]
@@ -273,7 +273,7 @@ def render_markdown(p: dict[str, object]) -> str:
         "1. Pick an unclaimed `problem_id` from Section 3 (or mine a live-unsolved `extra3` ID absent from `completed_problem_ids` and `lts_solved_live.json`).",
         "2. Write a self-contained Lean 4.33.1 proof under `research/lts-proof-sprint/proofs/<stem>.lean` obeying Rules 1–6 (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, trailing `#print axioms`).",
         "3. Verify via `python research/lts-proof-sprint/scripts/compile_sprint.py <stem>`.",
-        "4. Refresh this scoreboard across both workspaces via `python scripts/update_live_scoreboard.py`.",
+        "4. Refresh this scoreboard across both workspaces via `python research/lts-proof-sprint/scripts/update_sprint_scoreboard.py`.",
         "",
     ])
     return "\n".join(lines)

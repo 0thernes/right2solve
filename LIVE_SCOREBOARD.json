@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-08T03:54:16Z",
+  "generated_utc": "2026-12-08T03:55:05Z",
   "handle": "0thernes",
   "author": "Alexander Stephen Donahue",
   "orcid": "0009-0006-8168-9648",
@@ -58,105 +58,105 @@
         "rank": 9,
         "problem_id": "mo-499646",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Probability / Measure Theory"
       },
       {
         "rank": 12,
         "problem_id": "mo-33359",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Algebraic Combinatorics"
       },
       {
         "rank": 16,
         "problem_id": "mo-179168",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Linear Algebra / Combinatorics"
       },
       {
         "rank": 17,
         "problem_id": "mo-21544",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Linear Algebra"
       },
       {
         "rank": 18,
         "problem_id": "mo-230767",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Finite Fields"
       },
       {
         "rank": 19,
         "problem_id": "mo-328366",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Convex Geometry"
       },
       {
         "rank": 20,
         "problem_id": "mo-136548",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Algebra / Witt Vectors"
       },
       {
         "rank": 21,
         "problem_id": "mo-364141",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Real Analysis / Inequalities"
       },
       {
         "rank": 22,
         "problem_id": "mo-368964",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Lie / Geometric Group Theory"
       },
       {
         "rank": 23,
         "problem_id": "mo-419631",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Group Theory"
       },
       {
         "rank": 24,
         "problem_id": "mo-507444",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Representation Theory"
       },
       {
         "rank": 25,
         "problem_id": "mo-97194",
         "pool": "extra3",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Graph Theory"
       },
       {
         "rank": 26,
         "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1",
         "pool": "oma_reduction_step",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Finite Geometry (SAT)"
       },
       {
         "rank": 27,
         "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2",
         "pool": "oma_reduction_step",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Finite Geometry (SAT)"
       },
       {
         "rank": 28,
         "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H3",
         "pool": "oma_reduction_step",
-        "est_lts_pts": null,
+        "est_lts_pts": 40,
         "domain": "Finite Geometry (SAT)"
       }
     ]
