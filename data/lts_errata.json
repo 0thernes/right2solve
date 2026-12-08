@@ -566,8 +566,8 @@
       "title": "E1-E8 Constructive Treewidth-0 FO Collapse Errata",
       "scope": "6-kernel Lean 4.35.0 formal errata + constructive FO collapse compiler + 5-lang/ASM oracles",
       "source_path": "errata-collapse/paper/main.tex",
-      "bytes": 171051,
-      "sha256": "b1eaad76344b935969db20d677a171bbedf04c86375e1890cc0a2e6f113e482b",
+      "bytes": 175463,
+      "sha256": "350e53289805e535c1d2ee28c1242341755fd9b7999d781a4fb014b7cf775bd6",
       "github_url": "https://github.com/0thernes/right2solve/blob/main/dist/Donahue_2026_lts_errata_collapse.pdf"
     },
     {
