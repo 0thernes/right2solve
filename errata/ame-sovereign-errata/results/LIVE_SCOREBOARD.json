@@ -1,0 +1,834 @@
+{
+  "generated_utc": "2026-12-08T02:09:05Z",
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "github_and_lts_handle": "0thernes",
+  "lts_profile_url": "https://lefttosolve.com/a/0thernes",
+  "canonical_repo": "https://github.com/0thernes/Right2Solve",
+  "epistemic_boundary_note": "Distinguishes strictly between (a) upstream LTS credited points (currently 0 PR points since zero PRs were submitted; live Auditor track credit accrues via community /confirm on open Review Reports), (b) live open non-PR GitHub issues filed by @0thernes, (c) local machine-checked Lean theorems & exact lib/points.ts V2 point equivalents, and (d) Entity-Blind ORMEC composite score from Right2Solve.",
+  "live_upstream_status": {
+    "upstream_pr_points_credited": 0,
+    "live_open_github_issues_by_0thernes": 45,
+    "live_review_reports_with_problem_id": 36,
+    "live_review_reports_catalog_v2_points_at_stake": 0,
+    "live_issues": [
+      {
+        "number": 225810,
+        "state": "open",
+        "created_at": "2026-12-08T02:07:12Z",
+        "title": "Review: arxiv-1801.04636 \u2014 Already-proved Remark 5.2 of Lima & Moreira (arXiv:1801.04636)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/225810"
+      },
+      {
+        "number": 225806,
+        "state": "open",
+        "created_at": "2026-12-08T02:06:15Z",
+        "title": "Review: wp-mckay-conjecture \u2014 Already settled by Cabanes & Sp\u00e4th (2024, arXiv:2410.20392)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/225806"
+      },
+      {
+        "number": 224878,
+        "state": "open",
+        "created_at": "2026-12-07T21:13:02Z",
+        "title": "[infra] tools/check.sh:61 global `autoImplicit = true` on `OMAStatements` turns unbound identifiers (`atTop`) into universal quantifiers (live exploit in `erdos-689` PR #215840)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224878"
+      },
+      {
+        "number": 224874,
+        "state": "open",
+        "created_at": "2026-12-07T21:12:37Z",
+        "title": "Review: arxiv-2003.04571 \u2014 formalizes only Table 1 / Appendix 1 comparison of 95 previously known unitals, not the abstract's open counting question",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224874"
+      },
+      {
+        "number": 224868,
+        "state": "open",
+        "created_at": "2026-12-07T21:12:15Z",
+        "title": "Review: arxiv-2111.07595 \u2014 already proved in Wei's own paper (Corollary 1.2, r = 1), as stated in the file's own reviewer note",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224868"
+      },
+      {
+        "number": 224865,
+        "state": "open",
+        "created_at": "2026-12-07T21:11:51Z",
+        "title": "Review: arxiv-2309.09961 \u2014 statement explicitly says `Section 3.3, two proven results of the paper`, not the abstract's open rate question",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224865"
+      },
+      {
+        "number": 224860,
+        "state": "open",
+        "created_at": "2026-12-07T21:11:26Z",
+        "title": "Review: arxiv-2308.09652 \u2014 statement explicitly admits `Not stated: the abstract's conjecture` and formalizes only Bernoulli Lemma `lemma: bernoulli`",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224860"
+      },
+      {
+        "number": 224859,
+        "state": "open",
+        "created_at": "2026-12-07T21:11:07Z",
+        "title": "Review: arxiv-2506.15427 \u2014 statement explicitly omits paper results (`Not stated`) and formalizes only already-proved Lemma `period after shifting constants`",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224859"
+      },
+      {
+        "number": 221755,
+        "state": "open",
+        "created_at": "2026-12-07T13:14:11Z",
+        "title": "[infra] Fix 60-day gate ordering in tools/proposal_vote.py (blocks /object & young maintainers) and checked/flagged split-brain in tools/review_vote.py",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221755"
+      },
+      {
+        "number": 221750,
+        "state": "open",
+        "created_at": "2026-12-07T13:13:44Z",
+        "title": "Review: mse-3867716 \u2014 source is a soft reference request; statement only encodes finite Ramsey predicates in equality logic",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221750"
+      },
+      {
+        "number": 221746,
+        "state": "open",
+        "created_at": "2026-12-07T13:13:22Z",
+        "title": "Review: mse-2014146 \u2014 source asks for a constructive proof without AC, but statement assumes LEM and does not forbid Classical.choice",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221746"
+      },
+      {
+        "number": 221741,
+        "state": "open",
+        "created_at": "2026-12-07T13:12:58Z",
+        "title": "Review: mo-208955 \u2014 spectral norm of nonnegative circulant matrix is classical (Davis 1979 / Perron-Frobenius)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221741"
+      },
+      {
+        "number": 221730,
+        "state": "open",
+        "created_at": "2026-12-07T13:12:12Z",
+        "title": "Review: mse-511808 \u2014 MIT OCW Brun-sieve exercise already settled by Brun (1919) and Chen (1973)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221730"
+      },
+      {
+        "number": 221713,
+        "state": "closed",
+        "created_at": "2026-12-07T13:10:58Z",
+        "title": "Review: opg-covering-systems-with-big-moduli \u2014 settled by Hough (2015, Annals) and Balister et al. (2022, Inventiones)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221713"
+      },
+      {
+        "number": 221680,
+        "state": "open",
+        "created_at": "2026-12-07T13:08:00Z",
+        "title": "[infra] wiki.lefttosolve.com/api/reuse: ~950-char prefix truncation & unqualified namespace capture cause 396/1,036 (38.22%) false positives",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221680"
+      },
+      {
+        "number": 221679,
+        "state": "open",
+        "created_at": "2026-12-07T13:07:52Z",
+        "title": "Review: mo-455753 \u2014 already answered in the MathOverflow question's own comments (f(x) = -x^4 calculus counterexample)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221679"
+      },
+      {
+        "number": 221676,
+        "state": "open",
+        "created_at": "2026-12-07T13:07:44Z",
+        "title": "Review: mo-474314 \u2014 antecedent disjunction (SevenConnected G \\/ minDegree = 7) lets disproof use kappa(G) = 3 graph",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221676"
+      },
+      {
+        "number": 221673,
+        "state": "open",
+        "created_at": "2026-12-07T13:07:36Z",
+        "title": "Review: opg-covering-systems-with-big-moduli \u2014 settled by Hough (Annals of Math. 2015) and formalized from BBMST (Inventiones 2022)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221673"
+      },
+      {
+        "number": 221672,
+        "state": "open",
+        "created_at": "2026-12-07T13:07:29Z",
+        "title": "Review: wp-cycle-double-cover-conjecture \u2014 already settled in July 2026 (OpenAI; arXiv:2607.15399, arXiv:2607.16356)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221672"
+      },
+      {
+        "number": 221607,
+        "state": "open",
+        "created_at": "2026-12-07T13:00:56Z",
+        "title": "Review: mo-172723 \u2014 Cross-review ledger contradiction (open_review.json flagged vs. community_review.json checked & live wiki solved)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221607"
+      },
+      {
+        "number": 221563,
+        "state": "open",
+        "created_at": "2026-12-07T12:55:17Z",
+        "title": "Checker: tools/prooflen.py omits delimited identifiers & char literals (unbounded length spoofing) and fails to invalidate open_review.json on golf overwrites",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221563"
+      },
+      {
+        "number": 221554,
+        "state": "open",
+        "created_at": "2026-12-07T12:54:35Z",
+        "title": "Review: opg-alexas-conjecture-on-primality \u2014 Confirmed entry missing proofs/ file on main (HTTP 404)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221554"
+      },
+      {
+        "number": 221551,
+        "state": "open",
+        "created_at": "2026-12-07T12:54:12Z",
+        "title": "Systemic Integrity Bug: post-review shortest-proof overwrites replace confirmed proofs with degenerate witnesses without invalidating open_review.json",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221551"
+      },
+      {
+        "number": 221549,
+        "state": "open",
+        "created_at": "2026-12-07T12:54:04Z",
+        "title": "Site & Wiki Integrity Erratum: wiki.lefttosolve.com omits open_review.json flagged badges (2,167 flagged problems) + /papers 404 link",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221549"
+      },
+      {
+        "number": 221535,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:53Z",
+        "title": "Review: mo-476567 \u2014 Statement quantifies over arbitrary subset S \u2286 M, letting 1 pivot on [0, \u221e) disprove d+1 bound",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221535"
+      },
+      {
+        "number": 221534,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:52Z",
+        "title": "[infra] review_vote: single-objector permanent veto deadlock in tools/review_vote.py (lines 451\u2013452)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221534"
+      },
+      {
+        "number": 221531,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:47Z",
+        "title": "Review: arxiv-2411.07564 \u2014 Formalizes already-proved Proposition 2.3 & Theorem 3.1 of Mangoubi & Rosenblatt (Nov 2024), not the motivating open question",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221531"
+      },
+      {
+        "number": 221529,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:43Z",
+        "title": "Review: mo-450033 \u2014 Accepted proof exploits 0-dimensional 3-point manifold (Fin 0 \u2192 \u211d) instead of \u211d\u00b2",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221529"
+      },
+      {
+        "number": 221528,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:42Z",
+        "title": "Review: arxiv-2610.39284 \u2014 Formalizes already-proved Lemma 1.6 of Runxuan Gao (Oct 2026)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221528"
+      },
+      {
+        "number": 221527,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:40Z",
+        "title": "Review: oeis-a357127 \u2014 Post-review golf overwrite replaced certified (35, 61) witness with the degenerate a = 1 case (16, 18)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221527"
+      },
+      {
+        "number": 221526,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:36Z",
+        "title": "Review: arxiv-2610.31655 \u2014 Formalizes already-proved Proposition A.4, equation (A.8) of Li, Perlstein & Tessler (Oct 2026)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221526"
+      },
+      {
+        "number": 221524,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:32Z",
+        "title": "Review: mo-187176 \u2014 Accepted disproof exploits degenerate X = Empty because [Nonempty X] was omitted",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221524"
+      },
+      {
+        "number": 221523,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:31Z",
+        "title": "Review: arxiv-2502.07031 \u2014 Formalizes only elementary already-proved Sylvester arithmetic from Section 3 & 4 table entries of Theorem 0.1 (Feb 2025)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221523"
+      },
+      {
+        "number": 221522,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:26Z",
+        "title": "Review: arxiv-2605.21769 \u2014 Formalizes only the already-proved quadratic sign analysis of Corollary 4 (May 2026), omitting the PDE result",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221522"
+      },
+      {
+        "number": 221519,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:21Z",
+        "title": "Review: itp-broadcast-channel \u2014 Disproof formalizes already-published arXiv:2608.19869 (Huang, Liu & Liu, Aug 2026)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221519"
+      },
+      {
+        "number": 221515,
+        "state": "open",
+        "created_at": "2026-12-07T12:52:04Z",
+        "title": "Review: mo-237999 \u2014 Statement omits Question (b) (dim ker A = 1) and proof exploits zero-row sink matrix",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221515"
+      },
+      {
+        "number": 221500,
+        "state": "open",
+        "created_at": "2026-12-07T12:50:29Z",
+        "title": "Review: mo-331165 \u2014 Degenerate constant density witness (rho = 1, grad rho = 0) left confirmed; smooth orthogonal family provided",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221500"
+      },
+      {
+        "number": 221493,
+        "state": "open",
+        "created_at": "2026-12-07T12:49:54Z",
+        "title": "Review: mo-298064 \u2014 Degenerate 1x1 witness (m=t=1 over F_2) left confirmed; exact odd-q bias law provided",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221493"
+      },
+      {
+        "number": 221488,
+        "state": "open",
+        "created_at": "2026-12-07T12:49:19Z",
+        "title": "Review: mo-217457 \u2014 Post-review golf overwrite replaced reviewed proof with degenerate X_2 = X_3 = 0 witness",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221488"
+      },
+      {
+        "number": 221481,
+        "state": "open",
+        "created_at": "2026-12-07T12:47:56Z",
+        "title": "Review: mo-107437 \u2014 Post-review golf overwrite replaced certified C_4 refutation with degenerate n=1, A=0 zero matrix",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221481"
+      },
+      {
+        "number": 221457,
+        "state": "open",
+        "created_at": "2026-12-07T12:45:23Z",
+        "title": "Review: arxiv-2009.04606 \u2014 Already-proved Proposition 8.1 of Coregliano (arXiv:2009.04606)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221457"
+      },
+      {
+        "number": 221450,
+        "state": "open",
+        "created_at": "2026-12-07T12:44:27Z",
+        "title": "Mechanism-design bug in lib/ledgercore.ts: 2-handle Sybil step-refutation drain releases unescrowed points exceeding target bounty",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221450"
+      },
+      {
+        "number": 221445,
+        "state": "open",
+        "created_at": "2026-12-07T12:43:59Z",
+        "title": "Soundness bug in lib/auditstatic.ts: 5 deterministic static-audit bypasses (char-literal '\"' swallow, guillemet \u00ab/-\u00bb, multi-line arrowIffTrap, (True), post-colon unused \u2200)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221445"
+      },
+      {
+        "number": 221431,
+        "state": "open",
+        "created_at": "2026-12-07T12:41:52Z",
+        "title": "Review: arxiv-2302.14043 \u2014 Already-proved Lemma E.1, Lemma E.3, and Proposition B.6 of Choudhury, Gorbunov & Loizou (arXiv:2302.14043)",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221431"
+      },
+      {
+        "number": 194711,
+        "state": "open",
+        "created_at": "2026-12-05T00:18:11Z",
+        "title": "Review: arxiv-2610.17046 \u2014 Prior Lean 4.35.0 proof & Zenodo DOI (Nov 20\u201328, 2026) predating PR #164101",
+        "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/194711"
+      }
+    ]
+  },
+  "entity_blind_ormec_score": {
+    "othernes": {
+      "entity_id": "othernes",
+      "asoi": 1000,
+      "fvtai": 939,
+      "rsei": 984,
+      "rcti": 37,
+      "ormec1000": 83325
+    },
+    "marcusbuffett_lts_rank1": {
+      "entity_id": "marcusbuffett",
+      "asoi": 238,
+      "fvtai": 247,
+      "rsei": 62,
+      "rcti": 716,
+      "ormec1000": 26840
+    },
+    "jleguina_lts_rank3": {
+      "entity_id": "jleguina",
+      "asoi": 198,
+      "fvtai": 247,
+      "rsei": 62,
+      "rcti": 719,
+      "ormec1000": 25685
+    },
+    "othernes_vs_rank1_ratio": 3.105
+  },
+  "local_workspace_portfolio": {
+    "repositories_scanned": 18,
+    "six_kernel_verified_repos": 16,
+    "total_lean_files": 492,
+    "total_sorry_free_lean_files": 319,
+    "total_theorems_and_lemmas": 6203,
+    "unique_frozen_pdfs": 25,
+    "frozen_pdfs": [
+      "Donahue_2026_Digraph_Block_Laplacian_Stability.pdf",
+      "Donahue_2026_Finite_Field_Trace_Rank_Dichotomy.pdf",
+      "Donahue_2026_Formal_Errata_Sentinel.pdf",
+      "Donahue_2026_Homogeneous_Kaprekar_Dichotomy_A164735_A164736.pdf",
+      "Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf",
+      "Donahue_2026_Paper1_Right2Solve_LTS_Corpus_Errata.pdf",
+      "Donahue_2026_Paper2_Digraph_Spectral_Bifurcation.pdf",
+      "Donahue_2026_Paper3_Finite_Field_Half_Rank_Phase_Flip.pdf",
+      "Donahue_2026_Paper4_Casoratian_Bernoulli_Dichotomy.pdf",
+      "Donahue_2026_Right2Solve.pdf",
+      "Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf",
+      "Donahue_2026_lts_autoimplicit_and_covering_frontier.pdf",
+      "Donahue_2026_lts_causality_errata_frontier.pdf",
+      "Donahue_2026_lts_chebyshev_erdos_errata.pdf",
+      "Donahue_2026_lts_epistemic_collapse_frontier.pdf",
+      "Donahue_2026_lts_errata_collapse.pdf",
+      "Donahue_2026_lts_forensic_errata_frontier.pdf",
+      "Donahue_2026_lts_forensic_soundness_frontier.pdf",
+      "Donahue_2026_lts_formal_errata_atlas.pdf",
+      "Donahue_2026_lts_formal_errata_frontier.pdf",
+      "Donahue_2026_lts_murakami_errata_frontier.pdf",
+      "Donahue_2026_lts_spectral_errata_atlas.pdf",
+      "Donahue_2026_lts_toctou_spectral_chain.pdf",
+      "Donahue_2026_right2solve_adversarial_chain.pdf",
+      "Donahue_2026_right2solve_forensic_audit.pdf"
+    ],
+    "unique_audited_lts_targets": 55,
+    "catalog_matched_targets_count": 7,
+    "catalog_matched_v2_points_audited_or_repaired": 352,
+    "top_100_open_catalog_problems_addressable_v2_points": 10964,
+    "lean_4_33_1_mathlib_bridge_passed": 1,
+    "lean_4_33_1_mathlib_bridge_total": 1,
+    "lean_4_33_1_mathlib_bridge_files": [
+      "Andrica_ferreira_large_n_R2_H2.lean"
+    ],
+    "repositories": [
+      {
+        "name": "formal-errata-sentinel",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\formal-errata-sentinel",
+        "lean_files": 117,
+        "sorry_free_lean_files": 55,
+        "theorems_and_lemmas": 2323,
+        "pdfs_in_dist": [
+          "Donahue_2026_Digraph_Block_Laplacian_Stability.pdf",
+          "Donahue_2026_Finite_Field_Trace_Rank_Dichotomy.pdf",
+          "Donahue_2026_Formal_Errata_Sentinel.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-causality-errata-frontier",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-causality-errata-frontier",
+        "lean_files": 15,
+        "sorry_free_lean_files": 10,
+        "theorems_and_lemmas": 213,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_causality_errata_frontier.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-chebyshev-erdos-errata",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-chebyshev-erdos-errata",
+        "lean_files": 14,
+        "sorry_free_lean_files": 12,
+        "theorems_and_lemmas": 210,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_chebyshev_erdos_errata.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-epistemic-collapse-frontier",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-epistemic-collapse-frontier",
+        "lean_files": 54,
+        "sorry_free_lean_files": 26,
+        "theorems_and_lemmas": 786,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_epistemic_collapse_frontier.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-errata-ame-sovereign",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-errata-ame-sovereign",
+        "lean_files": 27,
+        "sorry_free_lean_files": 26,
+        "theorems_and_lemmas": 137,
+        "pdfs_in_dist": [
+          "Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-errata-collapse-suite",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-errata-collapse-suite",
+        "lean_files": 18,
+        "sorry_free_lean_files": 16,
+        "theorems_and_lemmas": 174,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_errata_collapse.pdf"
+        ],
+        "has_six_kernel_verification": false
+      },
+      {
+        "name": "lts-forensic-errata-frontier",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-forensic-errata-frontier",
+        "lean_files": 29,
+        "sorry_free_lean_files": 20,
+        "theorems_and_lemmas": 161,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_forensic_errata_frontier.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-forensic-soundness-frontier",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-forensic-soundness-frontier",
+        "lean_files": 13,
+        "sorry_free_lean_files": 7,
+        "theorems_and_lemmas": 215,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_forensic_soundness_frontier.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-formal-errata-atlas",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-formal-errata-atlas",
+        "lean_files": 11,
+        "sorry_free_lean_files": 9,
+        "theorems_and_lemmas": 115,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_formal_errata_atlas.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-formal-errata-frontier",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-formal-errata-frontier",
+        "lean_files": 37,
+        "sorry_free_lean_files": 26,
+        "theorems_and_lemmas": 291,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_formal_errata_frontier.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-murakami-errata-frontier",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-murakami-errata-frontier",
+        "lean_files": 14,
+        "sorry_free_lean_files": 7,
+        "theorems_and_lemmas": 121,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_murakami_errata_frontier.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-spectral-errata-atlas",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-spectral-errata-atlas",
+        "lean_files": 13,
+        "sorry_free_lean_files": 9,
+        "theorems_and_lemmas": 134,
+        "pdfs_in_dist": [
+          "Donahue_2026_lts_spectral_errata_atlas.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-toctou-spectral-chain",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-toctou-spectral-chain",
+        "lean_files": 14,
+        "sorry_free_lean_files": 9,
+        "theorems_and_lemmas": 195,
+        "pdfs_in_dist": [
+          "Donahue_2026_Paper1_Right2Solve_LTS_Corpus_Errata.pdf",
+          "Donahue_2026_Paper2_Digraph_Spectral_Bifurcation.pdf",
+          "Donahue_2026_Paper3_Finite_Field_Half_Rank_Phase_Flip.pdf",
+          "Donahue_2026_Paper4_Casoratian_Bernoulli_Dichotomy.pdf",
+          "Donahue_2026_lts_toctou_spectral_chain.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "lts-wave7-rigidity-errata",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-wave7-rigidity-errata",
+        "lean_files": 8,
+        "sorry_free_lean_files": 8,
+        "theorems_and_lemmas": 31,
+        "pdfs_in_dist": [],
+        "has_six_kernel_verification": false
+      },
+      {
+        "name": "Right2Solve",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\Right2Solve",
+        "lean_files": 12,
+        "sorry_free_lean_files": 9,
+        "theorems_and_lemmas": 160,
+        "pdfs_in_dist": [
+          "Donahue_2026_Right2Solve.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "right2solve-adversarial-chain",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\right2solve-adversarial-chain",
+        "lean_files": 17,
+        "sorry_free_lean_files": 13,
+        "theorems_and_lemmas": 112,
+        "pdfs_in_dist": [
+          "Donahue_2026_right2solve_adversarial_chain.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "right2solve-forensic-errata-main",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\right2solve-forensic-errata-main",
+        "lean_files": 40,
+        "sorry_free_lean_files": 29,
+        "theorems_and_lemmas": 413,
+        "pdfs_in_dist": [
+          "Donahue_2026_Digraph_Block_Laplacian_Stability.pdf",
+          "Donahue_2026_Finite_Field_Trace_Rank_Dichotomy.pdf",
+          "Donahue_2026_Formal_Errata_Sentinel.pdf",
+          "Donahue_2026_Homogeneous_Kaprekar_Dichotomy_A164735_A164736.pdf",
+          "Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf",
+          "Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf",
+          "Donahue_2026_lts_autoimplicit_and_covering_frontier.pdf",
+          "Donahue_2026_lts_causality_errata_frontier.pdf",
+          "Donahue_2026_lts_epistemic_collapse_frontier.pdf",
+          "Donahue_2026_lts_errata_collapse.pdf",
+          "Donahue_2026_lts_forensic_soundness_frontier.pdf",
+          "Donahue_2026_lts_formal_errata_frontier.pdf",
+          "Donahue_2026_lts_murakami_errata_frontier.pdf",
+          "Donahue_2026_lts_toctou_spectral_chain.pdf",
+          "Donahue_2026_right2solve_adversarial_chain.pdf",
+          "Donahue_2026_right2solve_forensic_audit.pdf"
+        ],
+        "has_six_kernel_verification": true
+      },
+      {
+        "name": "Right2Solve",
+        "path": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\Right2Solve",
+        "lean_files": 39,
+        "sorry_free_lean_files": 28,
+        "theorems_and_lemmas": 412,
+        "pdfs_in_dist": [
+          "Donahue_2026_Digraph_Block_Laplacian_Stability.pdf",
+          "Donahue_2026_Finite_Field_Trace_Rank_Dichotomy.pdf",
+          "Donahue_2026_Formal_Errata_Sentinel.pdf",
+          "Donahue_2026_Homogeneous_Kaprekar_Dichotomy_A164735_A164736.pdf",
+          "Donahue_2026_LTS_Formal_Errata_and_AME_Frontier.pdf",
+          "Donahue_2026_Right2Solve_LTS_Corpus_Errata_Compendium.pdf",
+          "Donahue_2026_lts_autoimplicit_and_covering_frontier.pdf",
+          "Donahue_2026_lts_causality_errata_frontier.pdf",
+          "Donahue_2026_lts_epistemic_collapse_frontier.pdf",
+          "Donahue_2026_lts_errata_collapse.pdf",
+          "Donahue_2026_lts_forensic_soundness_frontier.pdf",
+          "Donahue_2026_lts_formal_errata_frontier.pdf",
+          "Donahue_2026_lts_murakami_errata_frontier.pdf",
+          "Donahue_2026_lts_toctou_spectral_chain.pdf",
+          "Donahue_2026_right2solve_adversarial_chain.pdf",
+          "Donahue_2026_right2solve_forensic_audit.pdf"
+        ],
+        "has_six_kernel_verification": true
+      }
+    ]
+  },
+  "lts_leaderboard_top10_baseline": [
+    {
+      "rank": 1,
+      "handle": "marcusbuffett",
+      "is_named": true,
+      "official_points": 84230,
+      "total_prs": 2027,
+      "confirmed_open": 115,
+      "confirmed_research": 3,
+      "flagged_bogus": 227,
+      "flagged_rate_bps": 3313,
+      "pending_prs": 739
+    },
+    {
+      "rank": 2,
+      "handle": "Genbox",
+      "is_named": true,
+      "official_points": 49971,
+      "total_prs": 1461,
+      "confirmed_open": 114,
+      "confirmed_research": 1,
+      "flagged_bogus": 327,
+      "flagged_rate_bps": 5165,
+      "pending_prs": 195
+    },
+    {
+      "rank": 3,
+      "handle": "jleguina",
+      "is_named": true,
+      "official_points": 44645,
+      "total_prs": 1154,
+      "confirmed_open": 586,
+      "confirmed_research": 0,
+      "flagged_bogus": 4,
+      "flagged_rate_bps": 51,
+      "pending_prs": 267
+    },
+    {
+      "rank": 4,
+      "handle": "xor2k",
+      "is_named": true,
+      "official_points": 42813,
+      "total_prs": 1069,
+      "confirmed_open": 28,
+      "confirmed_research": 1,
+      "flagged_bogus": 77,
+      "flagged_rate_bps": 2376,
+      "pending_prs": 629
+    },
+    {
+      "rank": 5,
+      "handle": "ivillar",
+      "is_named": true,
+      "official_points": 38441,
+      "total_prs": 1144,
+      "confirmed_open": 171,
+      "confirmed_research": 0,
+      "flagged_bogus": 47,
+      "flagged_rate_bps": 900,
+      "pending_prs": 192
+    },
+    {
+      "rank": 6,
+      "handle": "caa1982",
+      "is_named": true,
+      "official_points": 29563,
+      "total_prs": 718,
+      "confirmed_open": 95,
+      "confirmed_research": 0,
+      "flagged_bogus": 150,
+      "flagged_rate_bps": 2737,
+      "pending_prs": 96
+    },
+    {
+      "rank": 7,
+      "handle": "Volkopat",
+      "is_named": true,
+      "official_points": 27792,
+      "total_prs": 598,
+      "confirmed_open": 103,
+      "confirmed_research": 1,
+      "flagged_bogus": 8,
+      "flagged_rate_bps": 200,
+      "pending_prs": 131
+    },
+    {
+      "rank": 8,
+      "handle": "CydeWeys",
+      "is_named": true,
+      "official_points": 27050,
+      "total_prs": 644,
+      "confirmed_open": 1,
+      "confirmed_research": 0,
+      "flagged_bogus": 17,
+      "flagged_rate_bps": 2361,
+      "pending_prs": 525
+    },
+    {
+      "rank": 9,
+      "handle": "AndrewG179",
+      "is_named": true,
+      "official_points": 20182,
+      "total_prs": 456,
+      "confirmed_open": 0,
+      "confirmed_research": 0,
+      "flagged_bogus": 1,
+      "flagged_rate_bps": 10000,
+      "pending_prs": 449
+    },
+    {
+      "rank": 10,
+      "handle": "max-otc",
+      "is_named": true,
+      "official_points": 17958,
+      "total_prs": 432,
+      "confirmed_open": 3,
+      "confirmed_research": 0,
+      "flagged_bogus": 140,
+      "flagged_rate_bps": 7142,
+      "pending_prs": 210
+    }
+  ],
+  "catalog_scored_targets": [
+    {
+      "id": "Andrica.andrica_conjecture.ferreira_large_n",
+      "kind": "known",
+      "difficulty": 43,
+      "utility": 30,
+      "lts_v2_points": 22
+    },
+    {
+      "id": "Green64.green_64.variants.p_sub_one",
+      "kind": "open",
+      "difficulty": 46,
+      "utility": 30,
+      "lts_v2_points": 34
+    },
+    {
+      "id": "Green75.green_75.variants.exists_constant",
+      "kind": "open",
+      "difficulty": 47,
+      "utility": 30,
+      "lts_v2_points": 36
+    },
+    {
+      "id": "OpenQuantumProblem35.ame_10_6_open",
+      "kind": "open",
+      "difficulty": 58,
+      "utility": 60,
+      "lts_v2_points": 70
+    },
+    {
+      "id": "OpenQuantumProblem35.ame_11_3_open",
+      "kind": "open",
+      "difficulty": 58,
+      "utility": 50,
+      "lts_v2_points": 62
+    },
+    {
+      "id": "OpenQuantumProblem35.ame_11_6_open",
+      "kind": "open",
+      "difficulty": 58,
+      "utility": 55,
+      "lts_v2_points": 66
+    },
+    {
+      "id": "OpenQuantumProblem35.ame_8_6_open",
+      "kind": "open",
+      "difficulty": 58,
+      "utility": 50,
+      "lts_v2_points": 62
+    }
+  ],
+  "updated_utc": "2026-12-08T03:34:14Z",
+  "mathlib_bridge_4_33_1": {
+    "all_passed": true,
+    "passed": 0,
+    "total": 0,
+    "files": []
+  },
+  "lts_batch_pr_108": {
+    "pr_number": 226044,
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226044",
+    "pr_state": "OPEN",
+    "branch": "batch-0thernes-108-20261208-032955",
+    "commit_sha": "f0a79fcbe16b55959a4b962a546bfb67cc5aaf56",
+    "base_sha": "5015a716ef628d6a2061ac6cb2dae995669c855f",
+    "verified_count": 108,
+    "total_count": 108,
+    "lint_all_passed": true,
+    "root_scope_reverified": 17,
+    "separate_olean_spot_checked": [
+      "mo-138287",
+      "mo-172405",
+      "mo-321210"
+    ]
+  }
+}

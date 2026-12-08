@@ -322,44 +322,70 @@ def run_one_cycle(cycle_num: int) -> dict:
         reg.add(4, f"Bridge contains #print axioms: {fn}", "#print axioms" in txt, "gap")
         reg.add(4, f"Bridge output prints depends on axioms: {fn}", "depends on axioms:" in entry.get("output", ""), "gap")
 
-    reg.add(4, "mathlib_bridge_report.json all_passed == true", bool(bridge.get("all_passed")), "error")
+    extra_bridge_files = [
+        "Green64_p_sub_one_R2_H2.lean",
+        "Green75_exists_constant_R1_H1.lean",
+        "Andrica_ferreira_large_n_R2_H2.lean",
+    ]
+    all_11_bridge = bridge_files + extra_bridge_files
+
+    def _clean_bridge_ok(fn: str, thm: str) -> bool:
+        p = ROOT / "lean-bridge" / fn
+        txt = read_text_safe(p)
+        code = "\n".join(ln.split("--")[0] for ln in txt.splitlines())
+        e = bf_rep.get(fn, {})
+        return (
+            p.exists()
+            and bool(e.get("pass"))
+            and e.get("rc") == 0
+            and e.get("banned_hits") == []
+            and (f"theorem {thm}" in txt)
+            and ("#print axioms" in txt)
+            and ("depends on axioms:" in e.get("output", ""))
+            and re.search(r"\b(?:sorry|admit|native_decide|unsafe)\b|^\s*axiom\s+", code, re.M) is None
+        )
+
+    reg.add(4, "mathlib_bridge_report.json all_passed == true and 11 files verified",
+            bool(bridge.get("all_passed")) and len(bf_rep) == 11, "error")
     reg.add(4, "Bridge toolchain is v4.33.1", bridge.get("toolchain") == "leanprover/lean4:v4.33.1", "issue")
-    reg.add(4, "AME 10_6 imports FormalConjectures.OpenQuantumProblems.35",
-            "FormalConjectures.OpenQuantumProblems.\u00ab35\u00bb" in read_text_safe(ROOT / "lean-bridge" / bridge_files[0]), "gap")
-    reg.add(4, "AME 11_3 imports FormalConjectures.OpenQuantumProblems.35",
-            "FormalConjectures.OpenQuantumProblems.\u00ab35\u00bb" in read_text_safe(ROOT / "lean-bridge" / bridge_files[1]), "gap")
-    reg.add(4, "AME 8_6 & 11_6 imports FormalConjectures.OpenQuantumProblems.35",
-            "FormalConjectures.OpenQuantumProblems.\u00ab35\u00bb" in read_text_safe(ROOT / "lean-bridge" / bridge_files[2]), "gap")
+    reg.add(4, "All 3 AME bridge files import FormalConjectures.OpenQuantumProblems.35",
+            all("FormalConjectures.OpenQuantumProblems.\u00ab35\u00bb" in read_text_safe(ROOT / "lean-bridge" / f) for f in bridge_files[:3]), "gap")
     reg.add(4, "AME 10_6 proves proof_ame_10_6_open_R1_H2",
             "theorem proof_ame_10_6_open_R1_H2" in read_text_safe(ROOT / "lean-bridge" / bridge_files[0]), "gap")
     reg.add(4, "AME 11_3 proves proof_ame_11_3_open_R1_H2",
             "theorem proof_ame_11_3_open_R1_H2" in read_text_safe(ROOT / "lean-bridge" / bridge_files[1]), "gap")
     reg.add(4, "AME 8_6/11_6 proves proof_ame_weyl_R1_H2",
             "theorem proof_ame_weyl_R1_H2" in read_text_safe(ROOT / "lean-bridge" / bridge_files[2]), "gap")
-    reg.add(4, "MO107437 repair uses Fin 4 c4Adj",
-            "Fin 4" in read_text_safe(ROOT / "lean-bridge" / bridge_files[3]) and "c4Adj" in read_text_safe(ROOT / "lean-bridge" / bridge_files[3]), "gap")
-    reg.add(4, "MO107437 repair proves repair_mo_107437",
-            "theorem repair_mo_107437" in read_text_safe(ROOT / "lean-bridge" / bridge_files[3]), "gap")
-    reg.add(4, "MO298064 repair uses ZMod 3 Fin 2",
-            "ZMod 3" in read_text_safe(ROOT / "lean-bridge" / bridge_files[4]) and "Fin 2" in read_text_safe(ROOT / "lean-bridge" / bridge_files[4]), "gap")
-    reg.add(4, "MO298064 repair proves repair_mo_298064",
-            "theorem repair_mo_298064" in read_text_safe(ROOT / "lean-bridge" / bridge_files[4]), "gap")
+    reg.add(4, "Green64 R2.H2 PASS, zero banned/sorry, proves proof_green64_p_sub_one_R2_H2",
+            _clean_bridge_ok(extra_bridge_files[0], "proof_green64_p_sub_one_R2_H2"), "error")
+    reg.add(4, "Green75 R1.H1 PASS, zero banned/sorry, proves proof_green75_exists_constant_R1_H1",
+            _clean_bridge_ok(extra_bridge_files[1], "proof_green75_exists_constant_R1_H1"), "error")
+    reg.add(4, "Andrica R2.H2 PASS, zero banned/sorry, proves proof_andrica_ferreira_large_n_R2_H2",
+            _clean_bridge_ok(extra_bridge_files[2], "proof_andrica_ferreira_large_n_R2_H2"), "error")
+    reg.add(4, "New 3 reduction proofs import FormalConjectures (64, 75, Andrica)",
+            ("FormalConjectures.GreensOpenProblems.\u00ab64\u00bb" in read_text_safe(ROOT / "lean-bridge" / extra_bridge_files[0]))
+            and ("FormalConjectures.GreensOpenProblems.\u00ab75\u00bb" in read_text_safe(ROOT / "lean-bridge" / extra_bridge_files[1]))
+            and ("FormalConjectures.Wikipedia.Andrica" in read_text_safe(ROOT / "lean-bridge" / extra_bridge_files[2])), "gap")
+    reg.add(4, "MO107437 repair uses Fin 4 c4Adj and proves repair_mo_107437",
+            "Fin 4" in read_text_safe(ROOT / "lean-bridge" / bridge_files[3]) and "c4Adj" in read_text_safe(ROOT / "lean-bridge" / bridge_files[3]) and "theorem repair_mo_107437" in read_text_safe(ROOT / "lean-bridge" / bridge_files[3]), "gap")
+    reg.add(4, "MO298064 repair uses ZMod 3 Fin 2 and proves repair_mo_298064",
+            "ZMod 3" in read_text_safe(ROOT / "lean-bridge" / bridge_files[4]) and "Fin 2" in read_text_safe(ROOT / "lean-bridge" / bridge_files[4]) and "theorem repair_mo_298064" in read_text_safe(ROOT / "lean-bridge" / bridge_files[4]), "gap")
     reg.add(4, "OEIS A357127 proves conjecture1_universal",
             "theorem conjecture1_universal" in read_text_safe(ROOT / "lean-bridge" / bridge_files[5]), "gap")
     reg.add(4, "OEIS A357127 proves repair_oeis_a357127 at (35, 61)",
             "theorem repair_oeis_a357127" in read_text_safe(ROOT / "lean-bridge" / bridge_files[5]) and "35" in read_text_safe(ROOT / "lean-bridge" / bridge_files[5]) and "61" in read_text_safe(ROOT / "lean-bridge" / bridge_files[5]), "gap")
-    reg.add(4, "MO331165 repair uses Real.exp non-constant density",
-            "Real.exp" in read_text_safe(ROOT / "lean-bridge" / bridge_files[6]), "gap")
-    reg.add(4, "MO331165 repair proves repair_mo_331165",
-            "theorem repair_mo_331165" in read_text_safe(ROOT / "lean-bridge" / bridge_files[6]), "gap")
-    reg.add(4, "MO217457 repair uses non-degenerate 1/4, 3/4 PMF",
-            "1 / 4" in read_text_safe(ROOT / "lean-bridge" / bridge_files[7]) and "3 / 4" in read_text_safe(ROOT / "lean-bridge" / bridge_files[7]), "gap")
-    reg.add(4, "MO217457 repair proves repair_mo_217457",
-            "theorem repair_mo_217457" in read_text_safe(ROOT / "lean-bridge" / bridge_files[7]), "gap")
+    reg.add(4, "MO331165 repair uses Real.exp non-constant density and proves repair_mo_331165",
+            "Real.exp" in read_text_safe(ROOT / "lean-bridge" / bridge_files[6]) and "theorem repair_mo_331165" in read_text_safe(ROOT / "lean-bridge" / bridge_files[6]), "gap")
+    reg.add(4, "MO217457 repair uses non-degenerate 1/4, 3/4 PMF and proves repair_mo_217457",
+            "1 / 4" in read_text_safe(ROOT / "lean-bridge" / bridge_files[7]) and "3 / 4" in read_text_safe(ROOT / "lean-bridge" / bridge_files[7]) and "theorem repair_mo_217457" in read_text_safe(ROOT / "lean-bridge" / bridge_files[7]), "gap")
     reg.add(4, "MO217457 repair uses PMF.ofFintype (zero deprecated PMF.bernoulli)",
             "PMF.bernoulli" not in read_text_safe(ROOT / "lean-bridge" / bridge_files[7]), "concern")
-    reg.add(4, "All 8 bridge outputs free of sorryAx",
-            all("sorryAx" not in bf_rep.get(fn, {}).get("output", "") for fn in bridge_files), "bug")
+    reg.add(4, "All 11 bridge files declare SPDX-License-Identifier: Apache-2.0",
+            all("SPDX-License-Identifier: Apache-2.0" in read_text_safe(ROOT / "lean-bridge" / fn) for fn in all_11_bridge), "concern")
+    reg.add(4, "All 11 bridge files free of sorry/admit/native_decide/custom axiom/unsafe",
+            all(re.search(r"\b(?:sorry|admit|native_decide|unsafe)\b|^\s*axiom\s+", "\n".join(ln.split("--")[0] for ln in read_text_safe(ROOT / "lean-bridge" / fn).splitlines()), re.M) is None for fn in all_11_bridge), "bug")
+    reg.add(4, "All 11 bridge outputs free of sorryAx and report depends on axioms",
+            all(("sorryAx" not in bf_rep.get(fn, {}).get("output", "")) and ("depends on axioms:" in bf_rep.get(fn, {}).get("output", "")) for fn in all_11_bridge), "bug")
     assert len(reg.records) == 400
 
     # CHAPTER 5 (H0401..H0500)

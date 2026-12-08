@@ -1,0 +1,1296 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "total": 108,
+  "passed": 108,
+  "failed_count": 0,
+  "failed_ids": [],
+  "all_passed": true,
+  "records": [
+    {
+      "id": "mo-106892",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-106892.lean"
+    },
+    {
+      "id": "mo-107981",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-107981.lean"
+    },
+    {
+      "id": "mo-120545",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-120545.lean"
+    },
+    {
+      "id": "mo-126161",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-126161.lean"
+    },
+    {
+      "id": "mo-130105",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-130105.lean"
+    },
+    {
+      "id": "mo-135078",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-135078.lean"
+    },
+    {
+      "id": "mo-137659",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-137659.lean"
+    },
+    {
+      "id": "mo-138287",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-138287.lean"
+    },
+    {
+      "id": "mo-139299",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-139299.lean"
+    },
+    {
+      "id": "mo-139793",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-139793.lean"
+    },
+    {
+      "id": "mo-147042",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-147042.lean"
+    },
+    {
+      "id": "mo-149397",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-149397.lean"
+    },
+    {
+      "id": "mo-158836",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-158836.lean"
+    },
+    {
+      "id": "mo-164983",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-164983.lean"
+    },
+    {
+      "id": "mo-172405",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-172405.lean"
+    },
+    {
+      "id": "mo-175738",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-175738.lean"
+    },
+    {
+      "id": "mo-182948",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-182948.lean"
+    },
+    {
+      "id": "mo-187699",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-187699.lean"
+    },
+    {
+      "id": "mo-188699",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-188699.lean"
+    },
+    {
+      "id": "mo-193485",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-193485.lean"
+    },
+    {
+      "id": "mo-194855",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-194855.lean"
+    },
+    {
+      "id": "mo-194961",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-194961.lean"
+    },
+    {
+      "id": "mo-200925",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-200925.lean"
+    },
+    {
+      "id": "mo-206211",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-206211.lean"
+    },
+    {
+      "id": "mo-208147",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-208147.lean"
+    },
+    {
+      "id": "mo-210278",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-210278.lean"
+    },
+    {
+      "id": "mo-214871",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-214871.lean"
+    },
+    {
+      "id": "mo-220040",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-220040.lean"
+    },
+    {
+      "id": "mo-229999",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-229999.lean"
+    },
+    {
+      "id": "mo-230490",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-230490.lean"
+    },
+    {
+      "id": "mo-231675",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-231675.lean"
+    },
+    {
+      "id": "mo-237041",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-237041.lean"
+    },
+    {
+      "id": "mo-238012",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-238012.lean"
+    },
+    {
+      "id": "mo-250339",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-250339.lean"
+    },
+    {
+      "id": "mo-250671",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-250671.lean"
+    },
+    {
+      "id": "mo-255022",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-255022.lean"
+    },
+    {
+      "id": "mo-262054",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-262054.lean"
+    },
+    {
+      "id": "mo-263535",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-263535.lean"
+    },
+    {
+      "id": "mo-266008",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-266008.lean"
+    },
+    {
+      "id": "mo-270860",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-270860.lean"
+    },
+    {
+      "id": "mo-275343",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-275343.lean"
+    },
+    {
+      "id": "mo-291080",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-291080.lean"
+    },
+    {
+      "id": "mo-291946",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-291946.lean"
+    },
+    {
+      "id": "mo-297439",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-297439.lean"
+    },
+    {
+      "id": "mo-307567",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-307567.lean"
+    },
+    {
+      "id": "mo-315215",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-315215.lean"
+    },
+    {
+      "id": "mo-320464",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-320464.lean"
+    },
+    {
+      "id": "mo-320639",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-320639.lean"
+    },
+    {
+      "id": "mo-321210",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-321210.lean"
+    },
+    {
+      "id": "mo-321862",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-321862.lean"
+    },
+    {
+      "id": "mo-331213",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-331213.lean"
+    },
+    {
+      "id": "mo-332885",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-332885.lean"
+    },
+    {
+      "id": "mo-333515",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-333515.lean"
+    },
+    {
+      "id": "mo-333764",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-333764.lean"
+    },
+    {
+      "id": "mo-335696",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-335696.lean"
+    },
+    {
+      "id": "mo-336955",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-336955.lean"
+    },
+    {
+      "id": "mo-346962",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-346962.lean"
+    },
+    {
+      "id": "mo-34968",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-34968.lean"
+    },
+    {
+      "id": "mo-352596",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-352596.lean"
+    },
+    {
+      "id": "mo-356257",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-356257.lean"
+    },
+    {
+      "id": "mo-362173",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-362173.lean"
+    },
+    {
+      "id": "mo-364141",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-364141.lean"
+    },
+    {
+      "id": "mo-364769",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-364769.lean"
+    },
+    {
+      "id": "mo-36738",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-36738.lean"
+    },
+    {
+      "id": "mo-372469",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-372469.lean"
+    },
+    {
+      "id": "mo-376076",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-376076.lean"
+    },
+    {
+      "id": "mo-380192",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-380192.lean"
+    },
+    {
+      "id": "mo-381308",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-381308.lean"
+    },
+    {
+      "id": "mo-381382",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-381382.lean"
+    },
+    {
+      "id": "mo-401078",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-401078.lean"
+    },
+    {
+      "id": "mo-402575",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-402575.lean"
+    },
+    {
+      "id": "mo-404528",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-404528.lean"
+    },
+    {
+      "id": "mo-410216",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-410216.lean"
+    },
+    {
+      "id": "mo-412023",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-412023.lean"
+    },
+    {
+      "id": "mo-412640",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-412640.lean"
+    },
+    {
+      "id": "mo-413403",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-413403.lean"
+    },
+    {
+      "id": "mo-417212",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-417212.lean"
+    },
+    {
+      "id": "mo-421717",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-421717.lean"
+    },
+    {
+      "id": "mo-424366",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-424366.lean"
+    },
+    {
+      "id": "mo-424665",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-424665.lean"
+    },
+    {
+      "id": "mo-425498",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-425498.lean"
+    },
+    {
+      "id": "mo-426829",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-426829.lean"
+    },
+    {
+      "id": "mo-435725",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-435725.lean"
+    },
+    {
+      "id": "mo-437752",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-437752.lean"
+    },
+    {
+      "id": "mo-446552",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-446552.lean"
+    },
+    {
+      "id": "mo-455425",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-455425.lean"
+    },
+    {
+      "id": "mo-458321",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-458321.lean"
+    },
+    {
+      "id": "mo-458564",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-458564.lean"
+    },
+    {
+      "id": "mo-458806",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-458806.lean"
+    },
+    {
+      "id": "mo-462876",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-462876.lean"
+    },
+    {
+      "id": "mo-4672",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-4672.lean"
+    },
+    {
+      "id": "mo-48669",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-48669.lean"
+    },
+    {
+      "id": "mo-513707",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-513707.lean"
+    },
+    {
+      "id": "mo-58182",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-58182.lean"
+    },
+    {
+      "id": "mo-71234",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-71234.lean"
+    },
+    {
+      "id": "mo-76941",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-76941.lean"
+    },
+    {
+      "id": "mo-85443",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-85443.lean"
+    },
+    {
+      "id": "mo-92112",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-92112.lean"
+    },
+    {
+      "id": "mo-94143",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mo-94143.lean"
+    },
+    {
+      "id": "mse-2066932",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mse-2066932.lean"
+    },
+    {
+      "id": "mse-2069657",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mse-2069657.lean"
+    },
+    {
+      "id": "mse-4157573",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mse-4157573.lean"
+    },
+    {
+      "id": "mse-4263930",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mse-4263930.lean"
+    },
+    {
+      "id": "mse-4265002",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mse-4265002.lean"
+    },
+    {
+      "id": "mse-4499061",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mse-4499061.lean"
+    },
+    {
+      "id": "mse-4782732",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mse-4782732.lean"
+    },
+    {
+      "id": "mse-5011086",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/mse-5011086.lean"
+    },
+    {
+      "id": "opg-circular-choosability-of-planar-graphs",
+      "lint_ok": true,
+      "compiles_and_guard_ok": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "file": "proofs/opg-circular-choosability-of-planar-graphs.lean"
+    }
+  ]
+}

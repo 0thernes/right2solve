@@ -4,56 +4,77 @@
     "OpenQuantumProblem35_ame_10_6_open_R1_H2.lean": {
       "pass": true,
       "rc": 0,
-      "elapsed_s": 23.151,
+      "elapsed_s": 21.193,
       "banned_hits": [],
       "output": "'SovereignBridge.AME106_R1_H2.proof_ame_10_6_open_R1_H2' depends on axioms: [propext, Classical.choice, Quot.sound]"
     },
     "OpenQuantumProblem35_ame_11_3_open_R1_H2.lean": {
       "pass": true,
       "rc": 0,
-      "elapsed_s": 20.571,
+      "elapsed_s": 18.737,
       "banned_hits": [],
       "output": "'SovereignBridge.AME113_R1_H2.proof_ame_11_3_open_R1_H2' depends on axioms: [propext, Classical.choice, Quot.sound]"
     },
     "OpenQuantumProblem35_ame_8_6_and_11_6_open_R1_H2.lean": {
       "pass": true,
       "rc": 0,
-      "elapsed_s": 37.778,
+      "elapsed_s": 21.165,
       "banned_hits": [],
       "output": "'SovereignBridge.AME_Weyl_R1_H2.proof_ame_weyl_R1_H2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "Green64_p_sub_one_R2_H2.lean": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 17.108,
+      "banned_hits": [],
+      "output": "'SovereignBridge.Green64R2H2.proof_green64_p_sub_one_R2_H2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "Green75_exists_constant_R1_H1.lean": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 17.536,
+      "banned_hits": [],
+      "output": "'SovereignBridge.Green75R1H1.proof_green75_exists_constant_R1_H1' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    "Andrica_ferreira_large_n_R2_H2.lean": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 19.219,
+      "banned_hits": [],
+      "output": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-errata-ame-sovereign\\lean-bridge\\Andrica_ferreira_large_n_R2_H2.lean:94:51: warning: Variable name `hp` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hp\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'SovereignBridge.AndricaR2H2.proof_andrica_ferreira_large_n_R2_H2' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
     },
     "MO107437_NonDegenerateRepair.lean": {
       "pass": true,
       "rc": 0,
-      "elapsed_s": 24.919,
+      "elapsed_s": 19.468,
       "banned_hits": [],
       "output": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-errata-ame-sovereign\\lean-bridge\\MO107437_NonDegenerateRepair.lean:91:6: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nZ:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-errata-ame-sovereign\\lean-bridge\\MO107437_NonDegenerateRepair.lean:91:6: warning: Unused tactic linter: `norm_num` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'SovereignBridge.MO107437_Repair.repair_mo_107437' depends on axioms: [propext, Classical.choice, Quot.sound]"
     },
     "MO298064_NonDegenerateRepair.lean": {
       "pass": true,
       "rc": 0,
-      "elapsed_s": 18.129,
+      "elapsed_s": 19.625,
       "banned_hits": [],
       "output": "'SovereignBridge.MO298064_Repair.repair_mo_298064' depends on axioms: [propext, Classical.choice, Quot.sound]"
     },
     "OEIS_A357127_CompleteRepair.lean": {
       "pass": true,
       "rc": 0,
-      "elapsed_s": 29.987,
+      "elapsed_s": 25.822,
       "banned_hits": [],
       "output": "'SovereignBridge.OEIS_A357127_Repair.conjecture1_universal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SovereignBridge.OEIS_A357127_Repair.repair_oeis_a357127' depends on axioms: [propext, Classical.choice, Quot.sound]"
     },
     "MO331165_NonDegenerateRepair.lean": {
       "pass": true,
       "rc": 0,
-      "elapsed_s": 14.648,
+      "elapsed_s": 9.526,
       "banned_hits": [],
       "output": "'SovereignBridge.MO331165_Repair.repair_mo_331165' depends on axioms: [propext, Classical.choice, Quot.sound]"
     },
     "MO217457_NonDegenerateRepair.lean": {
       "pass": true,
       "rc": 0,
-      "elapsed_s": 20.285,
+      "elapsed_s": 19.841,
       "banned_hits": [],
       "output": "'SovereignBridge.MO217457_Repair.repair_mo_217457' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
