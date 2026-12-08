@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you cite this platform, formalization, or white paper, please use these metadata. Code is Apache-2.0; manuscripts, datasets, and documentation are CC-BY-4.0."
 title: "right2solve: Entity-Blind Formal Benchmarking, Multi-Kernel Verification & Passive Web/SRE Forensics of Automated Proof Mills"
-abstract: "Solo-operated scientific benchmarking platform, zero-Mathlib Lean 4.35.0 scoring verification suite, passive web/SRE forensic counter-architecture, and AMS-LaTeX white paper comparing the 0thernes multi-kernel corpus against lefttosolve.com / open-math-agents."
+abstract: "Solo-operated scientific benchmarking platform, zero-Mathlib Lean scoring verification, a machine-checked mathematical findings registry for public LeftToSolve statements, and an AMS-LaTeX white paper. Independent scientific and forensic audit — not peer reviewed."
 type: software
 authors:
   - family-names: "Donahue"
@@ -26,3 +26,4 @@ keywords:
   - "web security"
   - "reproducible research"
   - "cryptographic provenance"
+  - "mathematical audit"

@@ -1,0 +1,266 @@
+{
+  "lts_repository": "lefttosolve2/open-math-agents",
+  "lts_commit": "a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c",
+  "lts_commit_date": "2026-12-08T00:22:53Z",
+  "lean_toolchain_lts": "leanprover/lean4:v4.33.1",
+  "note": "Each row was re-read against that commit. A statement file's own `sorry` is the unproved claim, not a finished proof. Status `open` means the recorded mathematical defect is still present in the file named here. `no_longer_applies` means the live file does not support the stronger reading.",
+  "findings": [
+    {
+      "id": "F01",
+      "lts_id": "mo-107437",
+      "lts_file": "proofs/mo-107437.lean",
+      "lts_statement_file": "statements/mo-107437.lean",
+      "lts_theorem": "OMA.S_mo_107437.main",
+      "statement_sha256": "89dd55a4253fe1a48a160dba4303e8e8337e328bc6b4490cccd30395a2df8197",
+      "kind": "degenerate_witness",
+      "claim": "The live disproof of `OMA.S_mo_107437.main` is still the 1 by 1 zero matrix: `blockM` of the zero matrix on `Fin 1` is zero, so the characteristic polynomial has a double root at 0. The statement text is unchanged and still asks for every strongly connected 0-1 adjacency matrix. In the zero-Mathlib integer model, `mo107437_n1_degeneracy` records that same matrix and `directed_cycle4_eigenvalue_neg_i` gives the loop-free directed 4-cycle a nonzero eigenvector for an eigenvalue of real part 0.",
+      "lean_theorems": [
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/DigraphSpectralDichotomy.lean",
+          "name": "mo107437_n1_degeneracy"
+        },
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/DigraphSpectralDichotomy.lean",
+          "name": "directed_cycle4_eigenvalue_neg_i"
+        }
+      ],
+      "status": "open",
+      "status_reason": "Statement SHA-256 matches the in-repo snapshot, and the live proof still begins with the 1 by 1 zero matrix.",
+      "lts_ready": false,
+      "lts_ready_reason": "The machine-checked eigenvector is an integer block matrix, not Mathlib `charpoly.roots` of `OMA.S_mo_107437.blockM`. Importing `OMAStatements.S_mo_107437` and closing `OMA.disproof` was not compiled here.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F02",
+      "lts_id": "mo-298064",
+      "lts_file": "proofs/mo-298064.lean",
+      "lts_statement_file": "statements/mo-298064.lean",
+      "lts_theorem": "OMA.S_mo_298064.main",
+      "statement_sha256": "8fd0a6aa9545a42f23af93a1393ed13fa657fed412dbb73371d07c1487c50de8",
+      "kind": "degenerate_witness",
+      "claim": "The live disproof still uses 1 by 1 matrices over `ZMod 2` (`m = 1`, `t = 1`): the nonzero-trace family is nonempty and the zero-trace family is empty. The statement is unchanged and quantifies over every finite field and every size. `mo298064_refuted_every_prime_m2` is a separate 2 by 2 count: for every prime `p` and every `0 < a < p`, either the rank-1 zero-trace count is strictly smaller than the trace-`a` count, or the same holds at rank 2.",
+      "lean_theorems": [
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/FiniteFieldTraceRank.lean",
+          "name": "mo298064_m1_degeneracy"
+        },
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/FiniteFieldTraceRank.lean",
+          "name": "mo298064_refuted_every_prime_m2"
+        }
+      ],
+      "status": "open",
+      "status_reason": "Statement SHA-256 matches the snapshot, and the live proof still opens with `h (ZMod 2) 1 1 1`.",
+      "lts_ready": false,
+      "lts_ready_reason": "`S2Rank1` / `S2Rank2` are not `Nat.card (traceRankFamily _)`. The file would not be a proof of `OMA.disproof` without that identification.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F03",
+      "lts_id": "mo-217457",
+      "lts_file": "proofs/mo-217457.lean",
+      "lts_statement_file": "statements/mo-217457.lean",
+      "lts_theorem": "OMA.S_mo_217457.main",
+      "statement_sha256": "fb101d3645c420a210a2ebd9f18622ce8fcaadecc42ad721f2911a92f05e5463",
+      "kind": "degenerate_witness",
+      "claim": "The live disproof still pushes the second and third claim coordinates to the constant 0, via `(PMF.uniformOfFintype Bool).map` sending `true` to `(1,0,0)` and `false` to `(0,0,0)`. The statement is unchanged. `mo217457_full_support_strict_refutation` is a separate exact-rational witness with all eight corners of `{0,1}^3` strictly positive, on which both determinant sequences fail to be monotone.",
+      "lean_theorems": [
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/NonDegenerateInsuranceAndVerifier.lean",
+          "name": "mo217457_lts_witness_is_degenerate"
+        },
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/NonDegenerateInsuranceAndVerifier.lean",
+          "name": "mo217457_full_support_strict_refutation"
+        }
+      ],
+      "status": "open",
+      "status_reason": "Statement SHA-256 matches the snapshot, and the live proof still builds that two-point law.",
+      "lts_ready": false,
+      "lts_ready_reason": "The positive witness is computed in a private rational recurrence, not in Mathlib `PMF` as used by `OMA.S_mo_217457.detAt`.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F04",
+      "lts_id": "mo-331165",
+      "lts_file": "proofs/mo-331165.lean",
+      "lts_statement_file": "statements/mo-331165.lean",
+      "lts_theorem": "OMA.S_mo_331165.main",
+      "statement_sha256": "6df0fb9c1da56b58d64abb6fb536bfe2d29f035b833ba66e5a82b16fcad0b238",
+      "proof_sha256": "1a53c7588e5474ad40473bd818905f3f66ef4b66fad3189cacfab99c1cd730ea",
+      "kind": "degenerate_witness",
+      "claim": "The live disproof is the constant density `ρ = 1` with velocity the first basis vector. Its gradient is zero, so the parallelism conclusion fails while the divergence hypothesis holds. The statement does not ask for a non-constant density. `mo331165_const_density_degeneracy` records that constant case in a 1-jet calculus, and `mo331165_decaying_counterexample_at_010` gives a strictly positive decaying field whose momentum is curl-free and not parallel to the density gradient at `(0,1,0)`.",
+      "lean_theorems": [
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/SolenoidalCurrentPDE.lean",
+          "name": "mo331165_const_density_degeneracy"
+        },
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/SolenoidalCurrentPDE.lean",
+          "name": "mo331165_decaying_counterexample_at_010"
+        }
+      ],
+      "status": "open",
+      "status_reason": "The statement file is byte-identical to the snapshot, and the live proof file (339 bytes) is the constant-density argument.",
+      "lts_ready": false,
+      "lts_ready_reason": "The decaying witness is a polynomial 1-jet identity, not Mathlib `Differentiable` on `Fin 3 → ℝ`.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F05",
+      "lts_id": "oeis-a357127",
+      "lts_file": "proofs/oeis-a357127.lean",
+      "lts_statement_file": "statements/oeis-a357127.lean",
+      "lts_theorem": "OMA.S_oeis_a357127.main",
+      "statement_sha256": "755b58785cb97939b0d20fc7431419705ed900b5a49c7714e94a09294ab17cf4",
+      "proof_sha256": "6db748aa1054c6bb35d482606d4d858aeacd93427e1f63ed4fe3bb36955ce4ee",
+      "kind": "degenerate_witness",
+      "claim": "The live disproof still uses `a 16 = 1` and `a 18 = 1`, then the second conjunct's demand that the gcd equal `n + m + 1`. Both values are the trivial branch of `a`. The statement still conjoins Bouras's two printed conjectures. `oeis_a357127_trivial_self_bypass` rechecks the pair `(16, 18)` in the same arithmetic definition, and `bouras_conj2_minimal_nontrivial_refutation` shows the non-trivial pairs `(35, 61)` and `(88, 284)`, where `a(n) = a(m) = n + m + 1 > 1` but the gcd is a proper multiple of that value.",
+      "lean_theorems": [
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/BourasA357127Resolution.lean",
+          "name": "oeis_a357127_trivial_self_bypass"
+        },
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/BourasA357127Resolution.lean",
+          "name": "bouras_conj2_minimal_nontrivial_refutation"
+        }
+      ],
+      "status": "open",
+      "status_reason": "Statement SHA-256 matches the snapshot. The live proof file is still the `(16, 18)` argument.",
+      "lts_ready": false,
+      "lts_ready_reason": "A drop-in file is prepared under `lts-compat/proofs/oeis-a357127.lean` because `a` in the live statement is the same greatest-prime-factor definition. It was not run under `tools/check.sh` (that needs the formal-conjectures cache), so it is not marked ready.",
+      "prepare_drop_in": true
+    },
+    {
+      "id": "F06",
+      "lts_id": "mo-137989",
+      "lts_file": "proofs/mo-137989.lean",
+      "lts_statement_file": "statements/mo-137989.lean",
+      "lts_theorem": "OMA.S_mo_137989.main",
+      "statement_sha256": "42d23cddc15ceffa37ba8ecb280e5c8cf4b0e0e80a1b7194808bb1b00b804d61",
+      "proof_sha256": "00c6bbe796449d7c7d463358e222acc7030da8cf3794f05f3ffa0416f41bd226",
+      "kind": "counterexample",
+      "claim": "The live statement still asserts `apery (n * p - 1) ≡ apery (n - 1) [MOD p ^ 3]` for every prime `p` and every positive `n`. The live disproof is the single point `p = 3`, `n = 1`. In the zero-Mathlib double-sum encoding, `mo137989_complete_prime_landscape` includes `apery3Double 2 % 27 = 19`.",
+      "lean_theorems": [
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/TrinomialAperySupercongruence.lean",
+          "name": "mo137989_complete_prime_landscape"
+        }
+      ],
+      "status": "open",
+      "status_reason": "The statement file matches the snapshot and the live proof is still `h 3 1`.",
+      "lts_ready": false,
+      "lts_ready_reason": "`apery3Double` is not identified with Mathlib's `apery`, so the landscape theorem is not yet a proof of `¬ OMA.S_mo_137989.main`.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F07",
+      "lts_id": "oeis-a221902",
+      "lts_file": "reductions/oeis-a221902.R1.lean",
+      "lts_statement_file": "statements/oeis-a221902.lean",
+      "lts_theorem": "OMA.R_oeis_a221902_R1.H2",
+      "statement_sha256": "1160067e2d42663d1fc3d11cf55d96608cf8e21bcdf463fe503158d0d40e064b",
+      "proof_sha256": "fd2e916dfded52cd24ad2089ed95cc7688b3923546970294740341736b3f6856",
+      "kind": "vacuous_hypothesis",
+      "claim": "Reduction `oeis-a221902.R1` still defines `H2` as the case `f n % 3 = 2`, with `f n = 2 * n^2 + 10 * n + 3`. For the parameter `m = 1`, `fQuad 1 n` is that same polynomial, and `fQuad_never_two_mod3` shows it is never `2` mod `3`. The hypothesis of `H2` is therefore empty. `H1` (`f n % 3 = 1`) is not discharged.",
+      "lean_theorems": [
+        {
+          "file": "research/forensic-errata-frontier/lean/LtsErrata/Mod3QuadraticVacuityRing.lean",
+          "name": "fQuad_never_two_mod3"
+        }
+      ],
+      "status": "open",
+      "status_reason": "The live reduction file still contains `f n % 3 = 2` as the guard of `H2`. The other eight quadratics in the same module were not re-fetched one by one on this commit.",
+      "lts_ready": false,
+      "lts_ready_reason": "`tools/check.sh` for this reduction expects `H1 → H2 → OMA.S_oeis_a221902.main`. Emptiness of `H2` does not prove `H1`.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F08",
+      "lts_id": "mo-263955",
+      "lts_file": "statements/mo-263955.lean",
+      "lts_statement_file": "statements/mo-263955.lean",
+      "lts_theorem": "OMA.S_mo_263955.main",
+      "statement_sha256": "abd7cdb1897200b861d1d16ec1765a5e99718b1a6647d230fa5ed056f2bc9386",
+      "kind": "vacuous_hypothesis",
+      "claim": "The live statement still assumes `@T2Space` on a topology of `Opens X` together with `sierpinskiExponential`. In the zero-Mathlib encoding, `mo_263955_vacuity_collapse` shows those two hypotheses force `X` to be empty, and therefore every pair of maps `X → Y` agrees. The merged proof file was not re-downloaded on this pass.",
+      "lean_theorems": [
+        {
+          "file": "errata/causality-quandle-s4-tower/lean/LtsCausality/SierpinskiVacuity.lean",
+          "name": "mo_263955_vacuity_collapse"
+        }
+      ],
+      "status": "open",
+      "status_reason": "The statement signature on this commit still contains `T2Space` and `sierpinskiExponential`. The proof file returned HTTP 429 and was not compared.",
+      "lts_ready": false,
+      "lts_ready_reason": "The vacuity proof uses this repository's `TopSpace`, not Mathlib's `TopologicalSpace`.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F09",
+      "lts_id": "erdos-689",
+      "lts_file": "tools/check.sh",
+      "lts_statement_file": "statements/erdos-689.lean",
+      "lts_theorem": "OMA.S_erdos_689.main",
+      "statement_sha256": "c5e0358b51073449c308724deffbd02a99a61eaa7e088d0700e2d3cea647d02f",
+      "proof_sha256": "c55e2bb843b262dfffc4ec9d13a83c282bd6a21086fa1448fb13e394722b2b1a",
+      "kind": "erratum_or_typo",
+      "claim": "The live statement is `∀ᶠ n in atTop, TwoCoveringResidues n`, which names the real filter `atTop`. In `tools/check.sh`, `-DautoImplicit=false` is passed only when the submission type is `reduction` or `statement`. A proof file is elaborated with `lake env lean`, and the script's own comment says that command does not pick up the package `leanOptions`. An unbound filter name is then a bound variable. `proper_ghost_filter_collapses_to_universal` shows that `Frequently` over every proper filter is pointwise truth of the predicate.",
+      "lean_theorems": [
+        {
+          "file": "research/autoimplicit-covering-frontier/lean/AutoImplicitCovering/GhostFilterSoundness.lean",
+          "name": "proper_ghost_filter_collapses_to_universal"
+        }
+      ],
+      "status": "open",
+      "status_reason": "On this commit, `tools/check.sh` still restricts the strict auto-implicit flags to reductions and statements. The statement file itself names `atTop`.",
+      "lts_ready": false,
+      "lts_ready_reason": "The ghost-filter theorem is not `¬ OMA.S_erdos_689.main`. The live statement uses `atTop`, and the finite covering obstructions in this repository do not close that asymptotic claim.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F10",
+      "lts_id": "mo-474314",
+      "lts_file": "proofs/mo-474314.lean",
+      "lts_statement_file": "statements/mo-474314.lean",
+      "lts_theorem": "OMA.S_mo_474314.main",
+      "statement_sha256": "a7f1edb1e01cabfd167c93be07492c7e04d5842c4462076ab2982f79cd80af24",
+      "proof_sha256": "b31d0eaff97eceaf4f9ef4ae3014d31e721c33f444c6a79cb05da1360cb8f3a5",
+      "kind": "statement_drift",
+      "claim": "The live theorem is: a 1-planar graph that is 7-connected or has minimum degree 7 is 5-colorable. The live proof file's header describes a 48-vertex straight-line 1-planar graph. `mo474314_complete_connectivity_refutation` proves a minimum-degree and connectivity statement for a concrete graph and does not prove `IsOnePlanar`. It therefore does not refute the live theorem. This pass did not re-check the Mathlib development inside that proof.",
+      "lean_theorems": [
+        {
+          "file": "suites/lts-forensic-soundness-frontier/lean/LtsFrontier/Mo474314Refutation.lean",
+          "name": "mo474314_complete_connectivity_refutation"
+        }
+      ],
+      "status": "no_longer_applies",
+      "status_reason": "A reading that the merged proof simply drops `IsOnePlanar` does not match the current proof header, which states a 1-planar construction.",
+      "lts_ready": false,
+      "lts_ready_reason": "The local theorem omits `IsOnePlanar`, so it is not `¬ OMA.S_mo_474314.main`.",
+      "prepare_drop_in": false
+    },
+    {
+      "id": "F11",
+      "lts_id": "wp-what-is-the-smallest-skewes-s-number",
+      "lts_file": "statements/wp-what-is-the-smallest-skewes-s-number.lean",
+      "lts_statement_file": "statements/wp-what-is-the-smallest-skewes-s-number.lean",
+      "lts_theorem": "OMA.S_wp_what_is_the_smallest_skewes_s_number.main",
+      "statement_sha256": "0198f8cd7dddf68351ded2d6722b4504bc852df5c0fc99cc20ca3df137a8816b",
+      "kind": "statement_drift",
+      "claim": "The live theorem quantifies `Nat.primeCounting` against `li`. `offset_Li_collapses_skewes_to_2` proves that any function `L` with `L 2 = 0` and nonnegative values at 0 and 1 is first crossed by `primePi` at 2. That hypothesis is a different function from `li`, so the theorem is not a refutation of the live statement. The merged proof file was not re-downloaded on this pass.",
+      "lean_theorems": [
+        {
+          "file": "errata/causality-quandle-s4-tower/lean/LtsCausality/SkewesCollapse.lean",
+          "name": "offset_Li_collapses_skewes_to_2"
+        }
+      ],
+      "status": "no_longer_applies",
+      "status_reason": "The live statement names `li`. The offset collapse does not mention that function.",
+      "lts_ready": false,
+      "lts_ready_reason": "There is no proof here of the live theorem or of its negation.",
+      "prepare_drop_in": false
+    }
+  ]
+}

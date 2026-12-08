@@ -4,6 +4,12 @@ All notable changes to `0thernes/right2solve` are documented here following Keep
 
 ## [Unreleased]
 
+- **Mathematical findings registry.** `findings/registry.json` is compiled by `scripts/build_findings.py` into `findings.json`, `findings.csv`, and `FINDINGS.md`. Each row names an LTS id, the commit `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c`, the file, the claim, one kind, the Lean theorem, and a status. Wording stays on the mathematics.
+- **LTS compatibility lane (`lts-compat/`).** Lean `4.33.1` pin and a prepared `OMA.disproof` drop-in for `oeis-a357127`. It is not marked LTS-ready: `tools/check.sh` was not run here. The other rows stay unprepared because their machine-checked theorems are not the Mathlib type of `OMA.S_*.main`.
+- **Lean hygiene and build entry points.** `scripts/lean_hygiene.py` rejects `sorry`, `admit`, `native_decide`, and custom `axiom` declarations in proof modules. `scripts/build_all_lean.sh` runs `lake build --wfail` in every Lake package. `scripts/axiom_report.sh` prints `#print axioms` for every `VerifyAxioms.lean`.
+- **Informational Lean CI.** `.github/workflows/lean.yml` builds `lean/` with `leanprover/lean-action`, runs the hygiene check, and uploads the scoring axiom report. It is not a required status check.
+- **README numbers.** `scripts/render_readme.py` rewrites `README.md` from file counts, `findings.json`, `VERSION`, and `lean/AXIOMS_VERBATIM.txt`. The previous long README is kept at `docs/readme-v1.3.0.md`.
+- **Notice.** Added root `NOTICE` (Apache-2.0). `CITATION.cff` already carried ORCID `0009-0006-8168-9648`.
 - Custom-domain `right2solve.com` Squarespace DNS cutover (`A @ 216.198.79.1`, `CNAME www`) once Squarespace passkey/2FA confirmation completes.
 - Owner GitHub sudo/2FA SSH key upload (`https://github.com/0thernes.keys`) to enable signed `POST https://lefttosolve.com/api/submit`.
 

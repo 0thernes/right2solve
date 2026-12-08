@@ -19,6 +19,15 @@ data:
     python3 scripts/build_datasets.py --verify-only
     python3 scripts/verify_scoring_oracle.py
 
+# Rebuild the findings table, the LTS drop-in manifest, and check README numbers
+findings:
+    python3 scripts/build_findings.py
+    python3 scripts/render_readme.py --check
+
+# Reject sorry, admit, native_decide, and custom axioms in proof modules
+hygiene:
+    python3 scripts/lean_hygiene.py
+
 # Build and kernel-verify Lean 4.35.0 formal proofs + README axiom parity
 lean:
     cd lean && lake build --wfail && lake env leanchecker --fresh Right2SolveScoring && lake env lean VerifyAxioms.lean

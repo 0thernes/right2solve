@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+#
+# Informational Lean build (R1–R3). Not a required status check.
+# Red runs are findings fixed forward on main.
+
+name: Lean build, hygiene, and axiom report
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  records:
+    name: Findings registry and README numbers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Rebuild findings and require a clean tree
+        run: |
+          python3 scripts/build_findings.py
+          python3 scripts/render_readme.py --check
+          python3 scripts/lean_hygiene.py
+          git add -N findings.json findings.csv FINDINGS.md lts-compat README.md
+          git diff --exit-code -- findings.json findings.csv FINDINGS.md lts-compat README.md
+
+  scoring:
+    name: lean-action scoring package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build lean/ with lean-action
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: "true"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          build-args: "--wfail"
+
+      - name: Reject sorry, admit, native_decide, and custom axioms
+        run: python3 scripts/lean_hygiene.py
+
+      - name: Print axioms for the scoring headlines
+        run: |
+          export PATH="${HOME}/.elan/bin:${PATH}"
+          cd lean
+          lake env lean VerifyAxioms.lean | tee "${GITHUB_WORKSPACE}/axiom-report.txt"
+
+      - name: Publish the axiom report
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiom-report
+          path: axiom-report.txt
+          retention-days: 14

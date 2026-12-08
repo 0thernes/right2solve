@@ -1,0 +1,59 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "lts_commit": "a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c",
+  "lts_ready": [],
+  "prepared_not_executed": [
+    {
+      "lts_id": "oeis-a357127",
+      "theorem": "OMA.disproof",
+      "type": "\u00ac (type_of% @OMA.S_oeis_a357127.main)",
+      "import": "OMAStatements.S_oeis_a357127",
+      "why_not_ready": "A drop-in file is prepared under `lts-compat/proofs/oeis-a357127.lean` because `a` in the live statement is the same greatest-prime-factor definition. It was not run under `tools/check.sh` (that needs the formal-conjectures cache), so it is not marked ready."
+    }
+  ],
+  "not_prepared": [
+    {
+      "lts_id": "mo-107437",
+      "why": "The machine-checked eigenvector is an integer block matrix, not Mathlib `charpoly.roots` of `OMA.S_mo_107437.blockM`. Importing `OMAStatements.S_mo_107437` and closing `OMA.disproof` was not compiled here."
+    },
+    {
+      "lts_id": "mo-298064",
+      "why": "`S2Rank1` / `S2Rank2` are not `Nat.card (traceRankFamily _)`. The file would not be a proof of `OMA.disproof` without that identification."
+    },
+    {
+      "lts_id": "mo-217457",
+      "why": "The positive witness is computed in a private rational recurrence, not in Mathlib `PMF` as used by `OMA.S_mo_217457.detAt`."
+    },
+    {
+      "lts_id": "mo-331165",
+      "why": "The decaying witness is a polynomial 1-jet identity, not Mathlib `Differentiable` on `Fin 3 \u2192 \u211d`."
+    },
+    {
+      "lts_id": "mo-137989",
+      "why": "`apery3Double` is not identified with Mathlib's `apery`, so the landscape theorem is not yet a proof of `\u00ac OMA.S_mo_137989.main`."
+    },
+    {
+      "lts_id": "oeis-a221902",
+      "why": "`tools/check.sh` for this reduction expects `H1 \u2192 H2 \u2192 OMA.S_oeis_a221902.main`. Emptiness of `H2` does not prove `H1`."
+    },
+    {
+      "lts_id": "mo-263955",
+      "why": "The vacuity proof uses this repository's `TopSpace`, not Mathlib's `TopologicalSpace`."
+    },
+    {
+      "lts_id": "erdos-689",
+      "why": "The ghost-filter theorem is not `\u00ac OMA.S_erdos_689.main`. The live statement uses `atTop`, and the finite covering obstructions in this repository do not close that asymptotic claim."
+    },
+    {
+      "lts_id": "mo-474314",
+      "why": "The local theorem omits `IsOnePlanar`, so it is not `\u00ac OMA.S_mo_474314.main`."
+    },
+    {
+      "lts_id": "wp-what-is-the-smallest-skewes-s-number",
+      "why": "There is no proof here of the live theorem or of its negation."
+    }
+  ],
+  "files": [
+    "lts-compat/proofs/oeis-a357127.lean"
+  ]
+}

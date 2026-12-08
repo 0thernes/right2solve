@@ -22,7 +22,7 @@
     "reproducible research",
     "cryptographic provenance"
   ],
-  "notes": "Dual open license: code (web/, lean/, scripts/, .github/) under Apache-2.0; manuscripts, frozen PDFs, documentation, and datasets (paper/, dist/, docs/, data/, README.md) under CC-BY-4.0. Independent scientific & forensic audit — not peer reviewed.",
+  "notes": "Dual open license: code (web/, lean/, scripts/, .github/) under Apache-2.0; manuscripts, frozen PDFs, documentation, and datasets (paper/, dist/, docs/, data/, README.md) under CC-BY-4.0. Independent scientific & forensic audit — not peer reviewed. Mathematical findings are generated from findings/registry.json into findings.json, findings.csv, and FINDINGS.md.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/0thernes/right2solve",
