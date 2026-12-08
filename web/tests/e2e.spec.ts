@@ -426,7 +426,7 @@ test.describe("right2solve E2E Verification Suite", () => {
     });
 
     await page.goto("/errata", { waitUntil: "load" });
-    await expect(page.getByTestId("voice-page-heading")).toContainText("31 Live Disproof");
+    await expect(page.getByTestId("voice-page-heading")).toContainText("43 Live Disproof");
     await expect(page.locator("main")).toContainText("#221672");
     await expect(page.locator("main")).toContainText("#221676");
     await page.screenshot({

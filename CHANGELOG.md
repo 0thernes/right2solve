@@ -4,6 +4,8 @@ All notable changes to `0thernes/right2solve` are documented here following Keep
 
 ## [Unreleased]
 
+- **E2E test expectation aligned with the site.** `web/tests/e2e.spec.ts:429` expected the `/errata` heading "31 Live Disproof", but `web/src/lib/voice.ts` has shown "43 Live Disproof & Errata Issues Filed Against OMA" since v1.3.0. The Playwright job in `Verification & Provenance` failed on this. Only the test expectation changed; the site text is untouched.
+
 - **Mathematical findings registry.** `findings/registry.json` is compiled by `scripts/build_findings.py` into `findings.json`, `findings.csv`, and `FINDINGS.md`. Each row names an LTS id, the commit `a88cb2ed2c11a8486f985c6999cbbbd1bc364e9c`, the file, the claim, one kind, the Lean theorem, and a status. Wording stays on the mathematics.
 - **LTS compatibility lane (`lts-compat/`).** Lean `4.33.1` pin and a prepared `OMA.disproof` drop-in for `oeis-a357127`. It is not marked LTS-ready: `tools/check.sh` was not run here. The other rows stay unprepared because their machine-checked theorems are not the Mathlib type of `OMA.S_*.main`.
 - **Lean hygiene and build entry points.** `scripts/lean_hygiene.py` rejects `sorry`, `admit`, `native_decide`, and custom `axiom` declarations in proof modules. `scripts/build_all_lean.sh` runs `lake build --wfail` in every Lake package. `scripts/axiom_report.sh` prints `#print axioms` for every `VerifyAxioms.lean`.
