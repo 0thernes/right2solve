@@ -1,0 +1,1039 @@
+{
+  "generated_utc": "2026-12-08T01:48:01Z",
+  "handle": "0thernes",
+  "legal_author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "canonical_repo": "https://github.com/0thernes/Right2Solve",
+  "lts_profile": "https://lefttosolve.com/a/0thernes",
+  "live_lts_ledger": {
+    "total_rows": 49906,
+    "total_points": 1398539,
+    "non_confirmed_open_points": 1258573,
+    "non_confirmed_open_pct": 89.99,
+    "by_outcome_rows": {
+      "open": 3093,
+      "pending": 16587,
+      "misstated": 1927,
+      "known": 8482,
+      "warmup": 82,
+      "step": 19735
+    },
+    "by_outcome_points": {
+      "pending": 763714,
+      "step": 91625,
+      "known": 309176,
+      "misstated": 93865,
+      "open": 139966,
+      "warmup": 193
+    }
+  },
+  "othernes_score": {
+    "recorded_solver_points": 0,
+    "recorded_open_points": 0,
+    "recorded_solves": 0,
+    "total_filed_issues": 43,
+    "review_issues_count": 34,
+    "infra_issues_count": 9,
+    "ready_to_record_2of2_findings": 10,
+    "ready_to_record_2of2_audited_points": 466,
+    "half_confirmed_1of2_findings": 11,
+    "half_confirmed_1of2_audited_points": 640,
+    "awaiting_confirm_0of2_findings": 8,
+    "awaiting_confirm_0of2_audited_points": 425,
+    "contested_findings": 4,
+    "contested_audited_points": 164,
+    "closed_review_issues": 1,
+    "total_uncontested_open_review_findings": 29,
+    "total_uncontested_open_audited_points": 1531,
+    "local_corpus_unique_targets": 45,
+    "local_unfiled_targets_count": 31,
+    "local_unfiled_audited_points": 1743
+  },
+  "top10_lts_solvers": [
+    {
+      "handle": "faddat",
+      "total_pts": 115134,
+      "open_pts": 0,
+      "solves": 3430
+    },
+    {
+      "handle": "marcusbuffett",
+      "total_pts": 83725,
+      "open_pts": 7510,
+      "solves": 2027
+    },
+    {
+      "handle": "AndrewG179",
+      "total_pts": 57725,
+      "open_pts": 0,
+      "solves": 1264
+    },
+    {
+      "handle": "xor2k",
+      "total_pts": 57022,
+      "open_pts": 1389,
+      "solves": 1559
+    },
+    {
+      "handle": "Genbox",
+      "total_pts": 49908,
+      "open_pts": 6137,
+      "solves": 1461
+    },
+    {
+      "handle": "jleguina",
+      "total_pts": 44564,
+      "open_pts": 29717,
+      "solves": 1163
+    },
+    {
+      "handle": "kent234535",
+      "total_pts": 38599,
+      "open_pts": 0,
+      "solves": 953
+    },
+    {
+      "handle": "ivillar",
+      "total_pts": 38279,
+      "open_pts": 7574,
+      "solves": 1144
+    },
+    {
+      "handle": "DanielZagaynov",
+      "total_pts": 36821,
+      "open_pts": 50,
+      "solves": 763
+    },
+    {
+      "handle": "caa1982",
+      "total_pts": 29663,
+      "open_pts": 4319,
+      "solves": 721
+    }
+  ],
+  "top_lts_auditors_parsed": [],
+  "coordination_registry": {
+    "already_filed_problem_ids": [
+      "arxiv-2003.04571",
+      "arxiv-2009.04606",
+      "arxiv-2111.07595",
+      "arxiv-2302.14043",
+      "arxiv-2308.09652",
+      "arxiv-2309.09961",
+      "arxiv-2411.07564",
+      "arxiv-2502.07031",
+      "arxiv-2506.15427",
+      "arxiv-2605.21769",
+      "arxiv-2610.17046",
+      "arxiv-2610.31655",
+      "arxiv-2610.39284",
+      "itp-broadcast-channel",
+      "mo-107437",
+      "mo-172723",
+      "mo-187176",
+      "mo-208955",
+      "mo-217457",
+      "mo-237999",
+      "mo-298064",
+      "mo-331165",
+      "mo-450033",
+      "mo-455753",
+      "mo-474314",
+      "mo-476567",
+      "mse-2014146",
+      "mse-3867716",
+      "mse-511808",
+      "oeis-a357127",
+      "opg-alexas-conjecture-on-primality",
+      "opg-covering-systems-with-big-moduli",
+      "wp-cycle-double-cover-conjecture"
+    ],
+    "local_audited_problem_ids": [
+      "aist-optimal-komlos-constant",
+      "arxiv-2202.11520",
+      "arxiv-2207.08322",
+      "arxiv-2207.09757",
+      "arxiv-2411.07564",
+      "arxiv-2502.07031",
+      "arxiv-2509.03544",
+      "arxiv-2603.18243",
+      "arxiv-2605.21769",
+      "arxiv-2609.27384",
+      "arxiv-2610.31655",
+      "arxiv-2610.39284",
+      "erdos-1011",
+      "erdos-558",
+      "itp-broadcast-channel",
+      "mo-107437",
+      "mo-137989",
+      "mo-172350",
+      "mo-172684",
+      "mo-172723",
+      "mo-196390",
+      "mo-217457",
+      "mo-237999",
+      "mo-260379",
+      "mo-263955",
+      "mo-266659",
+      "mo-288872",
+      "mo-298064",
+      "mo-326021",
+      "mo-331165",
+      "mo-371684",
+      "mo-427161",
+      "mo-45330",
+      "mo-463783",
+      "mo-474314",
+      "mse-2615963",
+      "oeis-a022292",
+      "oeis-a161323",
+      "oeis-a161323.r1",
+      "oeis-a164735",
+      "oeis-a357127",
+      "wp-bost-conjecture",
+      "wp-holyhedron",
+      "wp-manin-conjecture",
+      "wp-what-is-the-smallest-skewes-s-number"
+    ],
+    "local_unfiled_problem_ids": [
+      "aist-optimal-komlos-constant",
+      "arxiv-2202.11520",
+      "arxiv-2207.08322",
+      "arxiv-2207.09757",
+      "arxiv-2509.03544",
+      "arxiv-2603.18243",
+      "arxiv-2609.27384",
+      "erdos-1011",
+      "erdos-558",
+      "mo-137989",
+      "mo-172350",
+      "mo-172684",
+      "mo-196390",
+      "mo-260379",
+      "mo-263955",
+      "mo-266659",
+      "mo-288872",
+      "mo-326021",
+      "mo-371684",
+      "mo-427161",
+      "mo-45330",
+      "mo-463783",
+      "mse-2615963",
+      "oeis-a022292",
+      "oeis-a161323",
+      "oeis-a161323.r1",
+      "oeis-a164735",
+      "wp-bost-conjecture",
+      "wp-holyhedron",
+      "wp-manin-conjecture",
+      "wp-what-is-the-smallest-skewes-s-number"
+    ]
+  },
+  "live_issues": [
+    {
+      "number": 224878,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "[infra] tools/check.sh:61 global `autoImplicit = true` on `OMAStatements` turns unbound identifiers (`atTop`) into universal quantifiers (live exploit in `erdos-689` PR #215840)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224878",
+      "created_at": "2026-12-07T21:13:02Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 224874,
+      "state": "open",
+      "problem_id": "arxiv-2003.04571",
+      "is_review": true,
+      "title": "Review: arxiv-2003.04571 \u2014 formalizes only Table 1 / Appendix 1 comparison of 95 previously known unitals, not the abstract's open counting question",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224874",
+      "created_at": "2026-12-07T21:12:37Z",
+      "confirms": [],
+      "objections": [
+        "jswiergo"
+      ],
+      "confirm_count": 0,
+      "objection_count": 1,
+      "lts_points": 57,
+      "lts_outcome": "pending",
+      "lts_solver": "faddat"
+    },
+    {
+      "number": 224868,
+      "state": "open",
+      "problem_id": "arxiv-2111.07595",
+      "is_review": true,
+      "title": "Review: arxiv-2111.07595 \u2014 already proved in Wei's own paper (Corollary 1.2, r = 1), as stated in the file's own reviewer note",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224868",
+      "created_at": "2026-12-07T21:12:15Z",
+      "confirms": [
+        "joseantoniovegaruiz2",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 57,
+      "lts_outcome": "pending",
+      "lts_solver": "bigdegenenergy"
+    },
+    {
+      "number": 224865,
+      "state": "open",
+      "problem_id": "arxiv-2309.09961",
+      "is_review": true,
+      "title": "Review: arxiv-2309.09961 \u2014 statement explicitly says `Section 3.3, two proven results of the paper`, not the abstract's open rate question",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224865",
+      "created_at": "2026-12-07T21:11:51Z",
+      "confirms": [
+        "joseantoniovegaruiz2",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 59,
+      "lts_outcome": "pending",
+      "lts_solver": "kent234535"
+    },
+    {
+      "number": 224860,
+      "state": "open",
+      "problem_id": "arxiv-2308.09652",
+      "is_review": true,
+      "title": "Review: arxiv-2308.09652 \u2014 statement explicitly admits `Not stated: the abstract's conjecture` and formalizes only Bernoulli Lemma `lemma: bernoulli`",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224860",
+      "created_at": "2026-12-07T21:11:26Z",
+      "confirms": [
+        "joseantoniovegaruiz2",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 59,
+      "lts_outcome": "pending",
+      "lts_solver": "bigdegenenergy"
+    },
+    {
+      "number": 224859,
+      "state": "open",
+      "problem_id": "arxiv-2506.15427",
+      "is_review": true,
+      "title": "Review: arxiv-2506.15427 \u2014 statement explicitly omits paper results (`Not stated`) and formalizes only already-proved Lemma `period after shifting constants`",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/224859",
+      "created_at": "2026-12-07T21:11:07Z",
+      "confirms": [
+        "joseantoniovegaruiz2",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 60,
+      "lts_outcome": "pending",
+      "lts_solver": "bigdegenenergy"
+    },
+    {
+      "number": 221755,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "[infra] Fix 60-day gate ordering in tools/proposal_vote.py (blocks /object & young maintainers) and checked/flagged split-brain in tools/review_vote.py",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221755",
+      "created_at": "2026-12-07T13:14:11Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 221750,
+      "state": "open",
+      "problem_id": "mse-3867716",
+      "is_review": true,
+      "title": "Review: mse-3867716 \u2014 source is a soft reference request; statement only encodes finite Ramsey predicates in equality logic",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221750",
+      "created_at": "2026-12-07T13:13:44Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 0,
+      "lts_outcome": "not_in_api_solved",
+      "lts_solver": ""
+    },
+    {
+      "number": 221746,
+      "state": "open",
+      "problem_id": "mse-2014146",
+      "is_review": true,
+      "title": "Review: mse-2014146 \u2014 source asks for a constructive proof without AC, but statement assumes LEM and does not forbid Classical.choice",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221746",
+      "created_at": "2026-12-07T13:13:22Z",
+      "confirms": [
+        "Ezio99",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 0,
+      "lts_outcome": "not_in_api_solved",
+      "lts_solver": ""
+    },
+    {
+      "number": 221741,
+      "state": "open",
+      "problem_id": "mo-208955",
+      "is_review": true,
+      "title": "Review: mo-208955 \u2014 spectral norm of nonnegative circulant matrix is classical (Davis 1979 / Perron-Frobenius)",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221741",
+      "created_at": "2026-12-07T13:12:58Z",
+      "confirms": [
+        "Ezio99",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 41,
+      "lts_outcome": "known",
+      "lts_solver": "mjsechrest2"
+    },
+    {
+      "number": 221730,
+      "state": "open",
+      "problem_id": "mse-511808",
+      "is_review": true,
+      "title": "Review: mse-511808 \u2014 MIT OCW Brun-sieve exercise already settled by Brun (1919) and Chen (1973)",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221730",
+      "created_at": "2026-12-07T13:12:12Z",
+      "confirms": [
+        "Ezio99",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 29,
+      "lts_outcome": "known",
+      "lts_solver": "deetilya"
+    },
+    {
+      "number": 221713,
+      "state": "closed",
+      "problem_id": "opg-covering-systems-with-big-moduli",
+      "is_review": true,
+      "title": "Review: opg-covering-systems-with-big-moduli \u2014 settled by Hough (2015, Annals) and Balister et al. (2022, Inventiones)",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221713",
+      "created_at": "2026-12-07T13:10:58Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 55,
+      "lts_outcome": "known",
+      "lts_solver": "DavidZag"
+    },
+    {
+      "number": 221680,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "[infra] wiki.lefttosolve.com/api/reuse: ~950-char prefix truncation & unqualified namespace capture cause 396/1,036 (38.22%) false positives",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221680",
+      "created_at": "2026-12-07T13:08:00Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 221679,
+      "state": "open",
+      "problem_id": "mo-455753",
+      "is_review": true,
+      "title": "Review: mo-455753 \u2014 already answered in the MathOverflow question's own comments (f(x) = -x^4 calculus counterexample)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221679",
+      "created_at": "2026-12-07T13:07:52Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 0,
+      "lts_outcome": "not_in_api_solved",
+      "lts_solver": ""
+    },
+    {
+      "number": 221676,
+      "state": "open",
+      "problem_id": "mo-474314",
+      "is_review": true,
+      "title": "Review: mo-474314 \u2014 antecedent disjunction (SevenConnected G \\/ minDegree = 7) lets disproof use kappa(G) = 3 graph",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221676",
+      "created_at": "2026-12-07T13:07:44Z",
+      "confirms": [],
+      "objections": [
+        "jswiergo"
+      ],
+      "confirm_count": 0,
+      "objection_count": 1,
+      "lts_points": 45,
+      "lts_outcome": "pending",
+      "lts_solver": "kent234535"
+    },
+    {
+      "number": 221673,
+      "state": "open",
+      "problem_id": "opg-covering-systems-with-big-moduli",
+      "is_review": true,
+      "title": "Review: opg-covering-systems-with-big-moduli \u2014 settled by Hough (Annals of Math. 2015) and formalized from BBMST (Inventiones 2022)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221673",
+      "created_at": "2026-12-07T13:07:36Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 55,
+      "lts_outcome": "known",
+      "lts_solver": "DavidZag"
+    },
+    {
+      "number": 221672,
+      "state": "open",
+      "problem_id": "wp-cycle-double-cover-conjecture",
+      "is_review": true,
+      "title": "Review: wp-cycle-double-cover-conjecture \u2014 already settled in July 2026 (OpenAI; arXiv:2607.15399, arXiv:2607.16356)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221672",
+      "created_at": "2026-12-07T13:07:29Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 98,
+      "lts_outcome": "pending",
+      "lts_solver": "mjkang-estrella"
+    },
+    {
+      "number": 221607,
+      "state": "open",
+      "problem_id": "mo-172723",
+      "is_review": true,
+      "title": "Review: mo-172723 \u2014 Cross-review ledger contradiction (open_review.json flagged vs. community_review.json checked & live wiki solved)",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221607",
+      "created_at": "2026-12-07T13:00:56Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 63,
+      "lts_outcome": "misstated",
+      "lts_solver": "marcusbuffett"
+    },
+    {
+      "number": 221563,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "Checker: tools/prooflen.py omits delimited identifiers & char literals (unbounded length spoofing) and fails to invalidate open_review.json on golf overwrites",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221563",
+      "created_at": "2026-12-07T12:55:17Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 221554,
+      "state": "open",
+      "problem_id": "opg-alexas-conjecture-on-primality",
+      "is_review": true,
+      "title": "Review: opg-alexas-conjecture-on-primality \u2014 Confirmed entry missing proofs/ file on main (HTTP 404)",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221554",
+      "created_at": "2026-12-07T12:54:35Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 9,
+      "lts_outcome": "open",
+      "lts_solver": "loopstudioapp"
+    },
+    {
+      "number": 221551,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "Systemic Integrity Bug: post-review shortest-proof overwrites replace confirmed proofs with degenerate witnesses without invalidating open_review.json",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221551",
+      "created_at": "2026-12-07T12:54:12Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 221549,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "Site & Wiki Integrity Erratum: wiki.lefttosolve.com omits open_review.json flagged badges (2,167 flagged problems) + /papers 404 link",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221549",
+      "created_at": "2026-12-07T12:54:04Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 221535,
+      "state": "open",
+      "problem_id": "mo-476567",
+      "is_review": true,
+      "title": "Review: mo-476567 \u2014 Statement quantifies over arbitrary subset S \u2286 M, letting 1 pivot on [0, \u221e) disprove d+1 bound",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221535",
+      "created_at": "2026-12-07T12:52:53Z",
+      "confirms": [],
+      "objections": [
+        "jswiergo",
+        "mradon1337"
+      ],
+      "confirm_count": 0,
+      "objection_count": 2,
+      "lts_points": 0,
+      "lts_outcome": "not_in_api_solved",
+      "lts_solver": ""
+    },
+    {
+      "number": 221534,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "[infra] review_vote: single-objector permanent veto deadlock in tools/review_vote.py (lines 451\u2013452)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221534",
+      "created_at": "2026-12-07T12:52:52Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 221531,
+      "state": "open",
+      "problem_id": "arxiv-2411.07564",
+      "is_review": true,
+      "title": "Review: arxiv-2411.07564 \u2014 Formalizes already-proved Proposition 2.3 & Theorem 3.1 of Mangoubi & Rosenblatt (Nov 2024), not the motivating open question",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221531",
+      "created_at": "2026-12-07T12:52:47Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 59,
+      "lts_outcome": "pending",
+      "lts_solver": "kent234535"
+    },
+    {
+      "number": 221529,
+      "state": "open",
+      "problem_id": "mo-450033",
+      "is_review": true,
+      "title": "Review: mo-450033 \u2014 Accepted proof exploits 0-dimensional 3-point manifold (Fin 0 \u2192 \u211d) instead of \u211d\u00b2",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221529",
+      "created_at": "2026-12-07T12:52:43Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 45,
+      "lts_outcome": "pending",
+      "lts_solver": "cdev9"
+    },
+    {
+      "number": 221528,
+      "state": "open",
+      "problem_id": "arxiv-2610.39284",
+      "is_review": true,
+      "title": "Review: arxiv-2610.39284 \u2014 Formalizes already-proved Lemma 1.6 of Runxuan Gao (Oct 2026)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221528",
+      "created_at": "2026-12-07T12:52:42Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 60,
+      "lts_outcome": "pending",
+      "lts_solver": "kaceymon"
+    },
+    {
+      "number": 221527,
+      "state": "open",
+      "problem_id": "oeis-a357127",
+      "is_review": true,
+      "title": "Review: oeis-a357127 \u2014 Post-review golf overwrite replaced certified (35, 61) witness with the degenerate a = 1 case (16, 18)",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221527",
+      "created_at": "2026-12-07T12:52:40Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 45,
+      "lts_outcome": "open",
+      "lts_solver": "agchua"
+    },
+    {
+      "number": 221526,
+      "state": "open",
+      "problem_id": "arxiv-2610.31655",
+      "is_review": true,
+      "title": "Review: arxiv-2610.31655 \u2014 Formalizes already-proved Proposition A.4, equation (A.8) of Li, Perlstein & Tessler (Oct 2026)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221526",
+      "created_at": "2026-12-07T12:52:36Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 60,
+      "lts_outcome": "pending",
+      "lts_solver": "DanielZagaynov"
+    },
+    {
+      "number": 221524,
+      "state": "open",
+      "problem_id": "mo-187176",
+      "is_review": true,
+      "title": "Review: mo-187176 \u2014 Accepted disproof exploits degenerate X = Empty because [Nonempty X] was omitted",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221524",
+      "created_at": "2026-12-07T12:52:32Z",
+      "confirms": [
+        "CydeWeys",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 45,
+      "lts_outcome": "pending",
+      "lts_solver": "faddat"
+    },
+    {
+      "number": 221523,
+      "state": "open",
+      "problem_id": "arxiv-2502.07031",
+      "is_review": true,
+      "title": "Review: arxiv-2502.07031 \u2014 Formalizes only elementary already-proved Sylvester arithmetic from Section 3 & 4 table entries of Theorem 0.1 (Feb 2025)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221523",
+      "created_at": "2026-12-07T12:52:31Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 60,
+      "lts_outcome": "pending",
+      "lts_solver": "faddat"
+    },
+    {
+      "number": 221522,
+      "state": "open",
+      "problem_id": "arxiv-2605.21769",
+      "is_review": true,
+      "title": "Review: arxiv-2605.21769 \u2014 Formalizes only the already-proved quadratic sign analysis of Corollary 4 (May 2026), omitting the PDE result",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221522",
+      "created_at": "2026-12-07T12:52:26Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 60,
+      "lts_outcome": "pending",
+      "lts_solver": "DanielZagaynov"
+    },
+    {
+      "number": 221519,
+      "state": "open",
+      "problem_id": "itp-broadcast-channel",
+      "is_review": true,
+      "title": "Review: itp-broadcast-channel \u2014 Disproof formalizes already-published arXiv:2608.19869 (Huang, Liu & Liu, Aug 2026)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221519",
+      "created_at": "2026-12-07T12:52:21Z",
+      "confirms": [
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 143,
+      "lts_outcome": "pending",
+      "lts_solver": "PhantasticUniverse"
+    },
+    {
+      "number": 221515,
+      "state": "open",
+      "problem_id": "mo-237999",
+      "is_review": true,
+      "title": "Review: mo-237999 \u2014 Statement omits Question (b) (dim ker A = 1) and proof exploits zero-row sink matrix",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221515",
+      "created_at": "2026-12-07T12:52:04Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 62,
+      "lts_outcome": "open",
+      "lts_solver": "koolkao"
+    },
+    {
+      "number": 221500,
+      "state": "open",
+      "problem_id": "mo-331165",
+      "is_review": true,
+      "title": "Review: mo-331165 \u2014 Degenerate constant density witness (rho = 1, grad rho = 0) left confirmed; smooth orthogonal family provided",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221500",
+      "created_at": "2026-12-07T12:50:29Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 62,
+      "lts_outcome": "open",
+      "lts_solver": "Genbox"
+    },
+    {
+      "number": 221493,
+      "state": "open",
+      "problem_id": "mo-298064",
+      "is_review": true,
+      "title": "Review: mo-298064 \u2014 Degenerate 1x1 witness (m=t=1 over F_2) left confirmed; exact odd-q bias law provided",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221493",
+      "created_at": "2026-12-07T12:49:54Z",
+      "confirms": [],
+      "objections": [
+        "jswiergo"
+      ],
+      "confirm_count": 0,
+      "objection_count": 1,
+      "lts_points": 62,
+      "lts_outcome": "open",
+      "lts_solver": "yhay81"
+    },
+    {
+      "number": 221488,
+      "state": "open",
+      "problem_id": "mo-217457",
+      "is_review": true,
+      "title": "Review: mo-217457 \u2014 Post-review golf overwrite replaced reviewed proof with degenerate X_2 = X_3 = 0 witness",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221488",
+      "created_at": "2026-12-07T12:49:19Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 62,
+      "lts_outcome": "open",
+      "lts_solver": "ricnov"
+    },
+    {
+      "number": 221481,
+      "state": "open",
+      "problem_id": "mo-107437",
+      "is_review": true,
+      "title": "Review: mo-107437 \u2014 Post-review golf overwrite replaced certified C_4 refutation with degenerate n=1, A=0 zero matrix",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221481",
+      "created_at": "2026-12-07T12:47:56Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0,
+      "lts_points": 62,
+      "lts_outcome": "open",
+      "lts_solver": "koolkao"
+    },
+    {
+      "number": 221457,
+      "state": "open",
+      "problem_id": "arxiv-2009.04606",
+      "is_review": true,
+      "title": "Review: arxiv-2009.04606 \u2014 Already-proved Proposition 8.1 of Coregliano (arXiv:2009.04606)",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221457",
+      "created_at": "2026-12-07T12:45:23Z",
+      "confirms": [
+        "Ezio99",
+        "jswiergo"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 57,
+      "lts_outcome": "pending",
+      "lts_solver": "kaceymon"
+    },
+    {
+      "number": 221450,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "Mechanism-design bug in lib/ledgercore.ts: 2-handle Sybil step-refutation drain releases unescrowed points exceeding target bounty",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221450",
+      "created_at": "2026-12-07T12:44:27Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 221445,
+      "state": "open",
+      "problem_id": null,
+      "is_review": false,
+      "title": "Soundness bug in lib/auditstatic.ts: 5 deterministic static-audit bypasses (char-literal '\"' swallow, guillemet \u00ab/-\u00bb, multi-line arrowIffTrap, (True), post-colon unused \u2200)",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221445",
+      "created_at": "2026-12-07T12:43:59Z",
+      "confirms": [],
+      "objections": [],
+      "confirm_count": 0,
+      "objection_count": 0
+    },
+    {
+      "number": 221431,
+      "state": "open",
+      "problem_id": "arxiv-2302.14043",
+      "is_review": true,
+      "title": "Review: arxiv-2302.14043 \u2014 Already-proved Lemma E.1, Lemma E.3, and Proposition B.6 of Choudhury, Gorbunov & Loizou (arXiv:2302.14043)",
+      "labels": [
+        "review-report"
+      ],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/221431",
+      "created_at": "2026-12-07T12:41:52Z",
+      "confirms": [
+        "CydeWeys",
+        "mradon1337"
+      ],
+      "objections": [],
+      "confirm_count": 2,
+      "objection_count": 0,
+      "lts_points": 59,
+      "lts_outcome": "pending",
+      "lts_solver": "faddat"
+    },
+    {
+      "number": 194711,
+      "state": "open",
+      "problem_id": "arxiv-2610.17046",
+      "is_review": true,
+      "title": "Review: arxiv-2610.17046 \u2014 Prior Lean 4.35.0 proof & Zenodo DOI (Nov 20\u201328, 2026) predating PR #164101",
+      "labels": [],
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/issues/194711",
+      "created_at": "2026-12-05T00:18:11Z",
+      "confirms": [
+        "CydeWeys"
+      ],
+      "objections": [],
+      "confirm_count": 1,
+      "objection_count": 0,
+      "lts_points": 60,
+      "lts_outcome": "pending",
+      "lts_solver": "LocalSymmetry"
+    }
+  ]
+}
