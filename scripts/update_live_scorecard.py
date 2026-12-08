@@ -297,8 +297,10 @@ def main() -> int:
     ]:
         md_dest.parent.mkdir(parents=True, exist_ok=True)
         js_dest.parent.mkdir(parents=True, exist_ok=True)
-        md_dest.write_text(md_text, encoding="utf-8", newline="\n")
-        js_dest.write_text(json_text, encoding="utf-8", newline="\n")
+        with md_dest.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(md_text)
+        with js_dest.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json_text)
 
     print(
         f"Updated live scorecard ({now_utc}): "
