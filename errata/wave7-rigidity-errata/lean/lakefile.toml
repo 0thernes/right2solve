@@ -1,0 +1,11 @@
+name = "lts_wave7_rigidity_errata"
+version = "0.1.0"
+defaultTargets = ["LtsWave7", "LtsWave7.All"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LtsWave7"
+roots = ["LtsWave7", "LtsWave7.All"]

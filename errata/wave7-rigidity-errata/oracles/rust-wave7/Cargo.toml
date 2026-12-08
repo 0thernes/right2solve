@@ -1,0 +1,12 @@
+[package]
+name = "rust-wave7-oracle"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Alexander Stephen Donahue <0_0@0thernes.art>"]
+description = "Safe Rust differential verification oracle for Wave-7 Bernstein rigidity, Grothendieck covers, and prime-counting variance"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

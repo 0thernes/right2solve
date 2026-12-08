@@ -1,0 +1,77 @@
+{
+  "suite": "LtsWave7",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_4_35_wfail": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 0.203,
+      "stderr_tail": ""
+    },
+    "leanchecker_fresh": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 44.142,
+      "stderr_tail": ""
+    },
+    "leanchecker_paranoid_fresh": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 51.475,
+      "stderr_tail": ""
+    },
+    "con_leche_verified": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 0.511,
+      "stdout_tail": "con-leche: accepted 1586 declarations (--verified)\n",
+      "stderr_tail": ""
+    },
+    "con_ron_verified": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 0.414,
+      "stdout_tail": "con-ron: accepted 1586 declarations (--verified)\n",
+      "stderr_tail": ""
+    },
+    "nanoda_bin": {
+      "passed": true,
+      "rc": 0,
+      "seconds": 0.452,
+      "stdout_tail": "Checked 1763 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+      "stderr_tail": ""
+    }
+  },
+  "static_scan": {
+    "passed": true,
+    "files_scanned": 7,
+    "hits": []
+  },
+  "axioms": {
+    "passed": true,
+    "rc": 0,
+    "seconds": 0.903,
+    "theorem_count": 25,
+    "zero_axiom_count": 12,
+    "unique_axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "bad_axioms": []
+  },
+  "tamper_gate": {
+    "passed": true,
+    "rejected_with_rc": 1,
+    "seconds": 1.281,
+    "diagnostic": "E:\\Temp\\lts_wave7_export_y_y02ch3\\TamperTest.lean:1:54: error: Tactic `decide` proved that the proposition\n  2051 = 0\nis false"
+  },
+  "all_passed": true,
+  "leanexport": {
+    "passed": true,
+    "rc": 0,
+    "bytes": 5566134,
+    "targets": 25,
+    "seconds": 1.602,
+    "stderr_tail": ""
+  }
+}

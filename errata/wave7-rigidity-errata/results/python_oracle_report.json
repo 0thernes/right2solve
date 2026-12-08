@@ -1,0 +1,35 @@
+{
+  "oracle": "python-wave7-exact",
+  "bernstein_fin4_scan": {
+    "max_d": 40,
+    "total_simplex_points": 135750,
+    "dirac_solutions": 160,
+    "uniform_interior_solutions": 10,
+    "spurious_solutions": 0
+  },
+  "hypercube_2k_rigidity": {
+    "k_min": 2,
+    "k_max": 10,
+    "all_passed": true
+  },
+  "grothendieck_finite_covers": {
+    "roberts_bool_surjective": true,
+    "roberts_bool_singleton_refinements": 0,
+    "fin3_total_surjective_2covers": 540,
+    "fin3_non_singleton_refinable_2covers": 252
+  },
+  "prime_pi_scaled_variance": {
+    "pi_10": 4,
+    "pi_20": 8,
+    "pi_50": 15,
+    "pi_100": 25,
+    "pi_1000": 168,
+    "pi_10000": 1229,
+    "scaled_var_20": 2051,
+    "scaled_var_50": 43116,
+    "scaled_var_100": 490400,
+    "scaled_var_1000": 2158972871,
+    "scaled_var_10000": 11802507411184
+  },
+  "all_passed": true
+}

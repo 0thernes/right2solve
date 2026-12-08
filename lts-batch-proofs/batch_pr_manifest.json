@@ -1,0 +1,107 @@
+{
+  "handle": "@0thernes",
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "total_verified": 10,
+  "batch_pr_ready_count": 8,
+  "batch_pr_ready_points_v2": 233,
+  "independent_alt_count": 2,
+  "total_nominal_points_v2": 294,
+  "live_onsite_credit": 0,
+  "batch_pr_files": [
+    {
+      "id": "mo-435725",
+      "polarity": "proof",
+      "points_v2": 31,
+      "target_path": "proofs/mo-435725.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "mse-122690",
+      "polarity": "proof",
+      "points_v2": 28,
+      "target_path": "proofs/mse-122690.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "mse-2271294",
+      "polarity": "proof",
+      "points_v2": 28,
+      "target_path": "proofs/mse-2271294.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "mse-3626640",
+      "polarity": "proof",
+      "points_v2": 29,
+      "target_path": "proofs/mse-3626640.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "mse-4781908",
+      "polarity": "proof",
+      "points_v2": 28,
+      "target_path": "proofs/mse-4781908.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "mse-4782732",
+      "polarity": "proof",
+      "points_v2": 27,
+      "target_path": "proofs/mse-4782732.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "mo-506150",
+      "polarity": "proof",
+      "points_v2": 31,
+      "target_path": "proofs/mo-506150.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "mo-265088",
+      "polarity": "disproof",
+      "points_v2": 31,
+      "target_path": "proofs/mo-265088.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "excluded_already_on_upstream_main": [
+    "mo-298479",
+    "mo-514052"
+  ]
+}

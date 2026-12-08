@@ -1,0 +1,29 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+import LtsWave7.All
+
+#print axioms LtsWave7.BernsteinRigidity.dirac_satisfies_every_independence_pair
+#print axioms LtsWave7.BernsteinRigidity.unif4_bernstein_and_full_support
+#print axioms LtsWave7.BernsteinRigidity.bernstein_fin4_full_support_unique_uniform
+#print axioms LtsWave7.BernsteinRigidity.bernstein_fin4_exact_five_points
+#print axioms LtsWave7.BernsteinRigidity.pair_parity_indep_forces_half
+#print axioms LtsWave7.BernsteinRigidity.hypercube_pair_parity_forces_uniform_all_k
+#print axioms LtsWave7.GrothendieckCoverErratum.mo432845_empty_cover_vacuity
+#print axioms LtsWave7.GrothendieckCoverErratum.surjective_contains_id
+#print axioms LtsWave7.GrothendieckCoverErratum.surjective_stable_under_pullback
+#print axioms LtsWave7.GrothendieckCoverErratum.surjective_stable_under_comp
+#print axioms LtsWave7.GrothendieckCoverErratum.robertsBoolCover_surjective
+#print axioms LtsWave7.GrothendieckCoverErratum.roberts_bool_cover_no_singleton_refinement
+#print axioms LtsWave7.PrimeSubstitutionErratum.sumSqDev_nonneg
+#print axioms LtsWave7.PrimeSubstitutionErratum.mo355437_decoupled_from_primes
+#print axioms LtsWave7.PrimeSubstitutionErratum.primePi_checkpoints
+#print axioms LtsWave7.PrimeSubstitutionErratum.prime_pi_window_variance_strictly_positive
+#print axioms LtsWave7.PrimeSubstitutionErratum.wave7_audited_points_exact
+#print axioms LtsWave7.NonVacuity.nonvac_unif4_bernstein
+#print axioms LtsWave7.NonVacuity.nonvac_hypercube_k3
+#print axioms LtsWave7.NonVacuity.nonvac_roberts_cover
+#print axioms LtsWave7.NonVacuity.nonvac_mo355437_zero_dummy
+#print axioms LtsWave7.AdversarialTests.skewed4_fails_bernstein
+#print axioms LtsWave7.AdversarialTests.dirac0_bernstein_but_not_full_support
+#print axioms LtsWave7.AdversarialTests.nonhalf_marginal_fails_pair_parity
+#print axioms LtsWave7.AdversarialTests.const_seq_zero_variance

@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "lts_wave7_rigidity_errata",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
