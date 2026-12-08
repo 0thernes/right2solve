@@ -1,0 +1,9 @@
+# File: mo_121887.lean
+# ExitCode: 0
+# ElapsedSeconds: 9.02
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO121887.isZeroDim_iff_t1Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO121887.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+

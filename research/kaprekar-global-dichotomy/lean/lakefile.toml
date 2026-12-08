@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+name = "kaprekar-global-dichotomy"
+version = "1.0.0"
+defaultTargets = ["KaprekarGlobal"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "KaprekarGlobal"

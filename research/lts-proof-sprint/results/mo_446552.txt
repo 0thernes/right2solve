@@ -1,0 +1,10 @@
+# File: mo_446552.lean
+# ExitCode: 0
+# ElapsedSeconds: 11.71
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO446552.lipschitzWith_baireApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO446552.antitone_baireApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO446552.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+

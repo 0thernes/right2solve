@@ -120,7 +120,7 @@ arena and referee readings. The longer pillar writeup is archived at
 
 ![Entity-blind ORMEC figure](paper/figures/fig1_ormec_composite.png)
 
-## Build
+## Quickstart
 
 ```bash
 git clone https://github.com/0thernes/right2solve.git

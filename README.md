@@ -9,9 +9,9 @@
 
 - Version: `1.3.0` (`VERSION`).
 - Lean toolchain for the scoring package: `leanprover/lean4:v4.35.0`.
-- Lean files: 267.
-- Lake packages: 12.
-- Theorem declarations outside challenge stubs and upstream snapshots: 1641.
+- Lean files: 426.
+- Lake packages: 15.
+- Theorem declarations outside challenge stubs and upstream snapshots: 2001.
 - Mathematical findings in `findings.json`: 16.
 - By kind: disproof by counterexample 1, vacuous hypothesis 4, degenerate witness 8, statement drift 2, erratum or typo 1.
 - By status: fixed_upstream 0, no_longer_applies 2, open 14.
@@ -34,7 +34,7 @@ arena and referee readings. The longer pillar writeup is archived at
 
 ![Entity-blind ORMEC figure](paper/figures/fig1_ormec_composite.png)
 
-## Build
+## Quickstart
 
 ```bash
 git clone https://github.com/0thernes/right2solve.git

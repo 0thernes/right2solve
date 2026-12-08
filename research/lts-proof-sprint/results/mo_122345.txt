@@ -1,0 +1,8 @@
+# File: mo_122345.lean
+# ExitCode: 0
+# ElapsedSeconds: 10.87
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO122345.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+

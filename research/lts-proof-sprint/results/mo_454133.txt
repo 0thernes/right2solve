@@ -1,0 +1,9 @@
+# File: mo_454133.lean
+# ExitCode: 0
+# ElapsedSeconds: 14.6
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO454133.card_regions_le_schlafli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO454133.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+

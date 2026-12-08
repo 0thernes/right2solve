@@ -1,0 +1,11 @@
+# File: mo_267199.lean
+# ExitCode: 0
+# ElapsedSeconds: 10.42
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO267199.sum_char_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO267199.column_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO267199.partA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO267199.partB' depends on axioms: [propext, Classical.choice, Quot.sound]
+

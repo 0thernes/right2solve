@@ -1,0 +1,10 @@
+# File: mo_44918.lean
+# ExitCode: 0
+# ElapsedSeconds: 9.65
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO44918.norm_transitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO44918.norm_comp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO44918.trace_transitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+

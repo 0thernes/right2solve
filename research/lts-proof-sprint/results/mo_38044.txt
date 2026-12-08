@@ -1,0 +1,11 @@
+# File: mo_38044.lean
+# ExitCode: 0
+# ElapsedSeconds: 10.41
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO38044.rAssocStirling_one_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO38044.rAssocStirling_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO38044.rAssocStirling_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO38044.card_rAssocPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+

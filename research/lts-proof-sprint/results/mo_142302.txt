@@ -1,0 +1,10 @@
+# File: mo_142302.lean
+# ExitCode: 0
+# ElapsedSeconds: 13.26
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO142302.isAmenable_of_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO142302.not_isParadoxical_of_isAmenable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO142302.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+

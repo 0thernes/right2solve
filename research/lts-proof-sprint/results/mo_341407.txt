@@ -1,0 +1,11 @@
+# File: mo_341407.lean
+# ExitCode: 0
+# ElapsedSeconds: 9.5
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO341407.isFree_of_isAzumaya_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO341407.center_eq_bot_of_isAzumaya_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO341407.projective_enveloping_of_isAzumaya_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO341407.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+

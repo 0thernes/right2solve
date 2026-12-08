@@ -1,0 +1,30 @@
+=== 1. lake build --wfail ===
+✔ [3/5] Built KaprekarGlobal.GlobalDichotomy (107s)
+✔ [4/5] Built KaprekarGlobal (2.0s)
+Build completed successfully (5 jobs).
+=== 2. lake env leanchecker --fresh KaprekarGlobal ===
+=== 3. lake env lean VerifyAxioms.lean ===
+'KaprekarGlobal.GlobalDichotomy.homogStep_u_eq_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.homogStep_face5' depends on axioms: [propext, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.homogStep_face4' depends on axioms: [propext, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.homogStep_face3' depends on axioms: [propext, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.homogStep_face2' depends on axioms: [propext, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.homogStep_second_lyapunov_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.fastStep_exit_C_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.bridge_period2_steps' depends on axioms: [propext, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.bridge_period3_steps' depends on axioms: [propext, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.periodic_exit_C_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.periodic_v4_zero_fixed_or_enters_C' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.homogStep_global_unconditional_period_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.homogStep_exterior_periodic_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KaprekarGlobal.GlobalDichotomy.homogStep_strict_exterior_orbit_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,14 @@
+# File: mo_471764.lean
+# ExitCode: 0
+# ElapsedSeconds: 32.99
+# HygieneErrors: []
+# BadAxioms: []
+---
+Z:\[Vibe Coded (AI)]\ANTIGRAVITY\RIGHT 2 SOLVE WEBSITE MOGGING\research\lts-proof-sprint\proofs\mo_471764.lean:412:24: warning: Variable name `hIne` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hIne
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'LtsSprint.MO471764.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+

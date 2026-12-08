@@ -1,0 +1,216 @@
+{
+  "generated_utc": "2026-12-08T03:54:16Z",
+  "handle": "0thernes",
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "repository": "https://github.com/0thernes/right2solve",
+  "epistemic_notice": "Independent scientific & forensic audit — not peer reviewed",
+  "score_separation_note": "Live merged LTS leaderboard points are strictly separated from locally compiled unsubmitted Lean proofs and from the entity-blind ORMEC-1000 scorecard.",
+  "live_lts_status": {
+    "othernes_merged_prs": 0,
+    "othernes_live_lts_points": 0,
+    "othernes_live_oma_issues": 43,
+    "othernes_review_reports": 34,
+    "othernes_infra_reports": 9,
+    "benchmark_leader": {
+      "handle": "faddat",
+      "official_points": 115134,
+      "pending_prs": 2355,
+      "runner_up_handle": "marcusbuffett",
+      "runner_up_points": 83704,
+      "snapshot_solved_total": 49918,
+      "snapshot_date_utc": "2026-12-07"
+    }
+  },
+  "verified_local_proof_sprint": {
+    "compiled_clean": 15,
+    "total_files": 15,
+    "failed": 0,
+    "verified_theorems": 38,
+    "estimated_lts_points_if_merged": 675,
+    "completed_problem_ids": [
+      "mo-121887",
+      "mo-122345",
+      "mo-142302",
+      "mo-143909",
+      "mo-261948",
+      "mo-267199",
+      "mo-341407",
+      "mo-361251",
+      "mo-38044",
+      "mo-416421",
+      "mo-446552",
+      "mo-44918",
+      "mo-454133",
+      "mo-456764",
+      "mo-471764"
+    ],
+    "table_path": "research/lts-proof-sprint/PROOF_SPRINT_TABLE.md"
+  },
+  "top100_target_queue": {
+    "total_ranked": 100,
+    "completed_locally": 13,
+    "remaining_open": 87,
+    "total_potential_lts_points": 4000,
+    "remaining_potential_lts_points": 3480,
+    "next_unclaimed_targets": [
+      {
+        "rank": 9,
+        "problem_id": "mo-499646",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Probability / Measure Theory"
+      },
+      {
+        "rank": 12,
+        "problem_id": "mo-33359",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Algebraic Combinatorics"
+      },
+      {
+        "rank": 16,
+        "problem_id": "mo-179168",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Linear Algebra / Combinatorics"
+      },
+      {
+        "rank": 17,
+        "problem_id": "mo-21544",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Linear Algebra"
+      },
+      {
+        "rank": 18,
+        "problem_id": "mo-230767",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Finite Fields"
+      },
+      {
+        "rank": 19,
+        "problem_id": "mo-328366",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Convex Geometry"
+      },
+      {
+        "rank": 20,
+        "problem_id": "mo-136548",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Algebra / Witt Vectors"
+      },
+      {
+        "rank": 21,
+        "problem_id": "mo-364141",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Real Analysis / Inequalities"
+      },
+      {
+        "rank": 22,
+        "problem_id": "mo-368964",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Lie / Geometric Group Theory"
+      },
+      {
+        "rank": 23,
+        "problem_id": "mo-419631",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Group Theory"
+      },
+      {
+        "rank": 24,
+        "problem_id": "mo-507444",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Representation Theory"
+      },
+      {
+        "rank": 25,
+        "problem_id": "mo-97194",
+        "pool": "extra3",
+        "est_lts_pts": null,
+        "domain": "Graph Theory"
+      },
+      {
+        "rank": 26,
+        "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1",
+        "pool": "oma_reduction_step",
+        "est_lts_pts": null,
+        "domain": "Finite Geometry (SAT)"
+      },
+      {
+        "rank": 27,
+        "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2",
+        "pool": "oma_reduction_step",
+        "est_lts_pts": null,
+        "domain": "Finite Geometry (SAT)"
+      },
+      {
+        "rank": 28,
+        "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H3",
+        "pool": "oma_reduction_step",
+        "est_lts_pts": null,
+        "domain": "Finite Geometry (SAT)"
+      }
+    ]
+  },
+  "kaprekar_global_dichotomy": {
+    "present": true,
+    "package": "research/kaprekar-global-dichotomy/lean",
+    "theorems": 14,
+    "choice_free": 6,
+    "classical": 8,
+    "forbidden_axioms": [],
+    "receipt": "research/kaprekar-global-dichotomy/results/lean_axioms.txt"
+  },
+  "right2solve_lean_corpus": {
+    "lean_files": 426,
+    "lake_packages": 15,
+    "lake_package_paths": [
+      "errata-collapse/lean",
+      "errata/ame-sovereign-errata/lean",
+      "errata/causality-quandle-s4-tower/lean",
+      "errata/formal-errata-frontier/lean",
+      "errata/formal-errata-sentinel/lean",
+      "errata/wave7-rigidity-errata/lean",
+      "lean",
+      "research/autoimplicit-covering-frontier/lean",
+      "research/chebyshev-erdos-errata/lean",
+      "research/epistemic-collapse-frontier/lean",
+      "research/forensic-errata-frontier/lean",
+      "research/kaprekar-global-dichotomy/lean",
+      "research/papers-queue-audit-frontier/lean",
+      "research/spectral-errata-atlas/lean",
+      "suites/lts-forensic-soundness-frontier/lean"
+    ],
+    "theorem_declarations": 2001
+  },
+  "findings_registry": {
+    "total": 16,
+    "lts_ready": 0,
+    "drop_in_prepared": 2,
+    "by_kind_label": {
+      "disproof by counterexample": 1,
+      "vacuous hypothesis": 4,
+      "degenerate witness": 8,
+      "statement drift": 2,
+      "erratum or typo": 1
+    }
+  },
+  "ormec1000_benchmark": {
+    "othernes_ormec1000_bps": 83325,
+    "othernes_asoi": 1000,
+    "othernes_fvtai": 939,
+    "othernes_rsei": 984,
+    "othernes_rcti": 37,
+    "lts_best_entity": "marcusbuffett",
+    "lts_best_ormec1000_bps": 26840
+  }
+}

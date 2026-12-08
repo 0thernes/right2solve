@@ -1,0 +1,10 @@
+# File: mo_261948.lean
+# ExitCode: 0
+# ElapsedSeconds: 6.18
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO261948.isNoetherianRing_of_powerSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO261948.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO261948.polynomial_noetherian_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+

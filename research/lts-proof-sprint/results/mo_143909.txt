@@ -1,0 +1,9 @@
+# File: mo_143909.lean
+# ExitCode: 0
+# ElapsedSeconds: 8.55
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO143909.comm_of_pairwiseCommonCyclic' depends on axioms: [propext]
+'LtsSprint.MO143909.pairwiseCommonCyclic_iff_fg_isCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+

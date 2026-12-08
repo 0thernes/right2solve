@@ -1,0 +1,1002 @@
+[
+  {
+    "rank": 1,
+    "problem_id": "mo-44918",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 10.0,
+    "domain": "Algebra",
+    "description": "Known theorem (Bourbaki Algebra III.9): Transitivity of algebra norms N_{A/C} = N_{B/C} ∘ N_{A/B} and traces for finite free algebras",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 2,
+    "problem_id": "mo-143909",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 8.0,
+    "domain": "Group Theory",
+    "description": "Known theorem (Fuchs / Robinson): Every pair in a common cyclic subgroup iff every f.g. subgroup is cyclic (locally cyclic => abelian)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 3,
+    "problem_id": "mo-416421",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 8.0,
+    "domain": "Algebra / Symmetric Functions",
+    "description": "Known identity (Newton identities / Macdonald I.2): Z[(n-1)! p_n] = Z[n! h_n] in symmetric functions",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 4,
+    "problem_id": "mo-361251",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 6.0,
+    "domain": "Algebraic NT / Polynomials",
+    "description": "Known theorem (Stickelberger 1897 / Schur 1929): Monic f,g in Z[X] with f ≡ g (mod 2) and odd Δ_f satisfy Δ_f ≡ Δ_g (mod 8)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 5,
+    "problem_id": "mo-121887",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 5.0,
+    "domain": "Commutative Algebra / Topology",
+    "description": "Known theorem (Atiyah-MacDonald / Stacks 00PD): Zero-dimensional commutative ring <=> Spec(R) is Hausdorff (plus AC equivalence context)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 6,
+    "problem_id": "mo-471764",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 5.0,
+    "domain": "Noncommutative Ring Theory",
+    "description": "Known theorem (Goldie 1960 / Lam §11): Semiprime right nonsingular ring of finite uniform dim has y ∈ I with I ∩ r.ann(y) = 0",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 7,
+    "problem_id": "mo-122345",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 4.0,
+    "domain": "Linear Algebra",
+    "description": "Known theorem (Frobenius 1910 / Taussky-Zassenhaus 1959): Every n×n matrix A over a field F is similar to its transpose A^T",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 8,
+    "problem_id": "mo-454133",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 4.0,
+    "domain": "Discrete Geometry / Combinatorics",
+    "description": "Known theorem (Schläfli 1852 / Zaslavsky 1975): Hyperplane arrangement region bound ∑_{j=0}^k C(n,j) + degree-d surface bound",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 9,
+    "problem_id": "mo-499646",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 4.0,
+    "domain": "Probability / Measure Theory",
+    "description": "Known counterexample (Bingham / Purves-Sudderth): CLT fails for finitely additive probability measures",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 10,
+    "problem_id": "mo-142302",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 3.0,
+    "domain": "Group Theory / Amenability",
+    "description": "Known theorem (Tarski 1929 / von Neumann): Extension of non-paradoxical groups is non-paradoxical",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 11,
+    "problem_id": "mo-267199",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 3.0,
+    "domain": "Finite Group Representations",
+    "description": "Known theorem (Frobenius 1896): Character table formula for commutators (Parts A & B)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 12,
+    "problem_id": "mo-33359",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 3.0,
+    "domain": "Algebraic Combinatorics",
+    "description": "Known identity (Eğecioğlu-Remmel 1990): Kostka matrix inverse identity K^{-1} K = I",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 13,
+    "problem_id": "mo-341407",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 3.0,
+    "domain": "Commutative Algebra",
+    "description": "Known theorem (Auslander-Goldman 1960): Equivalence of Azumaya algebra and central separable algebra over local rings",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 14,
+    "problem_id": "mo-446552",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 3.0,
+    "domain": "Real Analysis",
+    "description": "Known theorem (Baire 1899): Upper semicontinuous bounded functions on [0,1] are pointwise limits of Lipschitz functions",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 15,
+    "problem_id": "mo-456764",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 3.0,
+    "domain": "Number Theory / Bernoulli",
+    "description": "Known theorem (Sylvester 1861 / Lipschitz 1884): a^{k+1}(a^{2k}-1) B_{2k}/(2k) ∈ Z for all a ∈ Z, k ≥ 1",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 16,
+    "problem_id": "mo-179168",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.5,
+    "domain": "Linear Algebra / Combinatorics",
+    "description": "Hyperplane avoiding two linearly independent sets over F_5 (Alon-Jaeger-Tarsi small/general analysis)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 17,
+    "problem_id": "mo-21544",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.5,
+    "domain": "Linear Algebra",
+    "description": "Known theorem (Gow 1980 / Horn-Merino 1995): Every square matrix over a field is congruent to its transpose",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 18,
+    "problem_id": "mo-230767",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.5,
+    "domain": "Finite Fields",
+    "description": "Splitting subspaces W ⊕ Wθ ⊕ ... ⊕ Wθ^{m-1} = GF(q^{mn}) => W = a·GF(q^n)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 19,
+    "problem_id": "mo-328366",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.5,
+    "domain": "Convex Geometry",
+    "description": "Known theorem (Cauchy 1841): Cauchy surface area formula (average shadow area = 1/4 surface area in R^3)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 20,
+    "problem_id": "mo-136548",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Algebra / Witt Vectors",
+    "description": "Known theorem: W(k_1) ⊗_{Z_p} W(k) ≅ ⊕ W(l_i) for finite field k_1 / F_p and perfect field k",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 21,
+    "problem_id": "mo-364141",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Real Analysis / Inequalities",
+    "description": "Sharp Hardy-type weighted integral inequality on [0,1]",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 22,
+    "problem_id": "mo-368964",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Lie / Geometric Group Theory",
+    "description": "Known theorem (Cartan / Mostow): Closed connected semisimple subgroup of E(n) fixes a point, hence conjugate into O(n)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 23,
+    "problem_id": "mo-419631",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Group Theory",
+    "description": "Permuting finite-index subgroups of finitely generated residually finite groups of polynomial growth",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 24,
+    "problem_id": "mo-507444",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Representation Theory",
+    "description": "Known theorem (Young / Frobenius-Schur): Every complex irreducible representation of S_n is real (indicator +1)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 25,
+    "problem_id": "mo-97194",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Graph Theory",
+    "description": "Special Hamiltonian 1-factorization of (k+1)-regular bipartite graphs",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 26,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 5 7 12 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 27,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 5 7 13 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 28,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1.R1.H3",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 5 7 14 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 29,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 3 8 11 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 30,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 3 8 15 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 31,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 3 8 16 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 32,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 4 6 10 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 33,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 4 6 17 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 34,
+    "problem_id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 2.0,
+    "domain": "Finite Geometry (SAT)",
+    "description": "Unsolved finite reduction step: Triple M 4 6 18 → False on Fin 92",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 35,
+    "problem_id": "Erdos827.erdos_827.variants.n_five_le",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.5,
+    "domain": "Discrete Geometry",
+    "description": "Known theorem (Martínez-Roldán-Pensado 2015, Thm 1.2): n_5 ≤ 37 distinct circumradii",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 36,
+    "problem_id": "OeisA249609.conjecture.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 1.5,
+    "domain": "Combinatorial NT",
+    "description": "Unsolved modular step: q % 9450 ∈ [952, 2842, 4732] evil binomial coeff",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 37,
+    "problem_id": "OeisA249609.conjecture.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2",
+    "pool": "oma_reduction_step",
+    "est_lts_points": 11,
+    "est_proofs_per_hour": 1.5,
+    "domain": "Combinatorial NT",
+    "description": "Unsolved modular step: q % 9450 ∈ [3682, 5572, 9352] evil binomial coeff",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 38,
+    "problem_id": "Erdos1.erdos_1.variants.least_N_9",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.2,
+    "domain": "Additive Combinatorics",
+    "description": "Known finite result (OEIS A276661 / Bohman 1996): Minimal N for 9-element sum-distinct set is 161",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 39,
+    "problem_id": "Firoozbakht.firoozbakht_conjecture_consequence",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.2,
+    "domain": "Analytic NT",
+    "description": "Known theorem (Sinha 2010 / Kourbatov 2015): Firoozbakht conjecture => p_{n+1} - p_n < (log p_n)^2 - log p_n for n > 4",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 40,
+    "problem_id": "Erdos1182.erdos_1182.variants.small_values",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.0,
+    "domain": "Graph Theory",
+    "description": "Known finite table (BEFRS80 / BBH98): Exact values of F(n), f(n) for n = 2..12",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 41,
+    "problem_id": "Erdos23.erdos_23.variants.n5",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.0,
+    "domain": "Graph Theory",
+    "description": "Known finite result (Balogh-Clemen-Lidický / McKay): Every triangle-free 25-vertex graph is 25-edge-close to bipartite",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 42,
+    "problem_id": "Erdos60.erdos_60.variants.two_copies",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.0,
+    "domain": "Extremal Graph Theory",
+    "description": "Known theorem (He-Ma-Yang 2021): Above ex(n, C_4) guarantees ≥ 2 copies of C_4",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 43,
+    "problem_id": "OeisA247824.conjecture_2",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.0,
+    "domain": "Computational NT",
+    "description": "Known disproof (Nguyen-Dang 2026): Counterexample n = 1,322,164 to a(n) < n(n-1)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 44,
+    "problem_id": "SnakeInBox.coil_small_dimensions",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.0,
+    "domain": "Combinatorics",
+    "description": "Known finite result: Longest coil-in-the-box for d = 0..8 is [0,0,4,6,8,14,26,48,96]",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 45,
+    "problem_id": "SnakeInBox.snake_small_dimensions",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 1.0,
+    "domain": "Combinatorics",
+    "description": "Known finite result: Longest snake-in-the-box for d = 0..8 is [0,1,2,4,7,13,26,50,98]",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 46,
+    "problem_id": "Green5.green_5.variants.kedlaya",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.9,
+    "domain": "Group Theory / Comb",
+    "description": "Known theorem (Kedlaya 1997 / Babai-Sós 1985): Product-free sets in finite groups lower bound",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 47,
+    "problem_id": "erdos-634",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.8,
+    "domain": "Geometry",
+    "description": "Already-merged statement: Beeson-Roşu (2026) prime p ≡ 3 (mod 4), p > 3 cannot cut triangle into p congruent pieces",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 48,
+    "problem_id": "mse-3925067",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.8,
+    "domain": "Group Theory",
+    "description": "Already-merged statement: No group G has Aut(G) ≅ (ℝ, +)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 49,
+    "problem_id": "Erdos504.erdos_504.variants.sendov",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.8,
+    "domain": "Discrete Geometry",
+    "description": "Known theorem (Sendov 1995): Exact minimax angle α_N for 2^{n-1} < N ≤ 2^n",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 50,
+    "problem_id": "Erdos697.erdos_697.parts.i",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.8,
+    "domain": "Number Theory",
+    "description": "Known theorem (Hall 1992): δ(m, α) → 0 for α < 1/log 2",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 51,
+    "problem_id": "Erdos697.erdos_697.parts.ii",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.8,
+    "domain": "Number Theory",
+    "description": "Known theorem (Hall 1992): δ(m, α) → 1 for α > 1/log 2",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 52,
+    "problem_id": "mo-439892",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.7,
+    "domain": "Additive NT",
+    "description": "Already-merged statement: Goldbach with {1}∪Primes implies standard Goldbach",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 53,
+    "problem_id": "Erdos402.erdos_402",
+    "pool": "formal_conjectures",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.7,
+    "domain": "Number Theory",
+    "description": "Known theorem (Graham conj., Balasubramanian-Soundararajan 1996): ∃ a,b ∈ A, gcd(a,b) ≤ a/|A|",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 54,
+    "problem_id": "arxiv-2608.27058",
+    "pool": "oma_statements",
+    "est_lts_points": 50,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Combinatorics",
+    "description": "Already-merged statement: Euler zigzag preperiod(p^r) ≥ r - 2 for odd prime p",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 55,
+    "problem_id": "mo-144208",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: (∑_{k=1}^n k^a)^b = ∑_{k=1}^n k^c classification",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 56,
+    "problem_id": "mo-153208",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Graph Theory / Posets",
+    "description": "Already-merged statement: Poset of n-vertex graphs (n ≥ 5) is automorphism-free",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 57,
+    "problem_id": "mo-273976",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Finite Groups",
+    "description": "Is every group of order 2^p - 1 (p prime) abelian?",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 58,
+    "problem_id": "mo-302095",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Nonvanishing of Hankel Möbius determinants det[μ(i+j-1)] and det[μ(i+j)^2]",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 59,
+    "problem_id": "mo-315770",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: ∑_{d|n} 1/(d+1) is never an integer",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 60,
+    "problem_id": "mo-405593",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Polynomials",
+    "description": "Already-merged statement: Irreducibility of Erdős polynomials ∑_{0≤i,j≤n} x^{ij} over Q",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 61,
+    "problem_id": "mo-415812",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Diophantine",
+    "description": "Already-merged statement: Rational points on y^3 = x^4 + x + 1",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 62,
+    "problem_id": "mo-476578",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: {σ(n)/φ(n) : n ≥ 1} = {r ∈ Q : r ≥ 1}",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 63,
+    "problem_id": "mo-515472",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.6,
+    "domain": "Finite Groups / Linear Algebra",
+    "description": "Pascal matrix P_n and P_n^T generate SL_n(F_p) for p > n ≥ 2",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 64,
+    "problem_id": "arxiv-1807.00908",
+    "pool": "oma_statements",
+    "est_lts_points": 50,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Dynamical Systems",
+    "description": "Already-merged statement: 7x ± 1 map orbit reaches 1",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 65,
+    "problem_id": "arxiv-1809.04421",
+    "pool": "oma_statements",
+    "est_lts_points": 50,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Combinatorics",
+    "description": "Already-merged statement: Infinitely many infertility numbers",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 66,
+    "problem_id": "arxiv-1907.01249",
+    "pool": "oma_statements",
+    "est_lts_points": 50,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Graph Theory",
+    "description": "Already-merged statement: Elegant odd-prime path labeling for all n ≥ 2",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 67,
+    "problem_id": "arxiv-2506.01830",
+    "pool": "oma_statements",
+    "est_lts_points": 50,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Divisor-sum Collatz map reaches 1",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 68,
+    "problem_id": "arxiv-2603.17434",
+    "pool": "oma_statements",
+    "est_lts_points": 50,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: |{1 ≤ a < n : n | a^2-1, a | n^2-1}| ≤ 3",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 69,
+    "problem_id": "mo-131973",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: p | ∑_{k=1}^{p-1} k^k iff p ∈ {17, 19}",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 70,
+    "problem_id": "mo-239499",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: N = n^2 + 4 (odd n) prime iff N | 2^{(N-1)/2} + 1",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 71,
+    "problem_id": "mo-306760",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Are all nonunitary perfect numbers of the form 4k (k even perfect)?",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 72,
+    "problem_id": "mo-324865",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Polynomials",
+    "description": "Irreducibility of q-factorial plus 1 over Q[q]",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 73,
+    "problem_id": "mo-331984",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: ∀ m > 1, ∃ 1 ≤ n ≤ m^2 - m, φ(m+n) | n",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 74,
+    "problem_id": "mo-342353",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Converse of Morley's congruence mod n^3",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 75,
+    "problem_id": "mo-417511",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Record totient values φ(m) < φ(n) ∀ m < n => n prime",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 76,
+    "problem_id": "mo-44865",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Largely composite iff fully composite",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 77,
+    "problem_id": "mo-450771",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: n! + 1 = k(k+1)/2 => n! + 1 = 3",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 78,
+    "problem_id": "mo-480766",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Diophantine",
+    "description": "Already-merged statement: Infinitely many integer solutions to x^4 + y^3 + z^2 + 1 = 0",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 79,
+    "problem_id": "mo-490792",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Is n^6 + 6^n composite for all odd n > 1?",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 80,
+    "problem_id": "mo-491716",
+    "pool": "extra3",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Finite Fields / Polynomials",
+    "description": "Irreducibility of x^{(p^p-1)/(p-1)} - x - 1 over GF(p)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 81,
+    "problem_id": "mse-16887",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Diophantine",
+    "description": "Already-merged statement: Positive integer solutions to x^4 + y^4 + 1 = z^2",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 82,
+    "problem_id": "mse-1803721",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: n^2 | 3^n + 2^n + 1 (n > 1) => n = 3",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 83,
+    "problem_id": "mse-3219050",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: 2^n - n and 2^n + n both prime => n ∈ {3, 9}",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 84,
+    "problem_id": "mse-3336724",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Base-3 Fermat pseudoprime of form k^4 + 1",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 85,
+    "problem_id": "mse-3587363",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: n! + k = a^b (k > 3, b ≥ 2) => n ≤ k",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 86,
+    "problem_id": "mse-3897185",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: (n-1)^n + n composite for n ≥ 4",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 87,
+    "problem_id": "mse-437110",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Odd square > 1 with decimal digits in {0, 1}",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 88,
+    "problem_id": "mse-4887134",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: 3·2^k + 1 prime iff 2^{3·2^k} ≡ 1 (mod 3·2^k + 1)",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 89,
+    "problem_id": "mse-5154430",
+    "pool": "oma_statements",
+    "est_lts_points": 45,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Prime in (n^2, n^2 + (n+1)/2] for n ≠ 5",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 90,
+    "problem_id": "oeis-a064708",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: No 9 consecutive integers with ω(m+i) = 2",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 91,
+    "problem_id": "oeis-a072177",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: No factorial has exactly 34 digit-3s",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 92,
+    "problem_id": "oeis-a072208",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: No factorial has exactly 54 digit-8s",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 93,
+    "problem_id": "oeis-a072220",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: No factorial has exactly 11 digit-9s",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 94,
+    "problem_id": "oeis-a074987",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Every n ≥ 1 has totient twin m ≠ n, m ≤ 2n",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 95,
+    "problem_id": "oeis-a152763",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Combinatorics",
+    "description": "Already-merged statement: d(C_{2^k - 1}) < d(C_{2^k - 2}) for k ≥ 3",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 96,
+    "problem_id": "oeis-a242425",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Square k^2 < p whose modular inverse mod p is prime",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 97,
+    "problem_id": "oeis-a320572",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Smallest multiple containing all nonzero digits ≤ 15",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 98,
+    "problem_id": "oeis-a340462",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: No primitive Pythagorean triple of triangular numbers",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 99,
+    "problem_id": "oeis-a347228",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Dirichlet inverse of gcd(σ(n), ψ(n)) has no zeros",
+    "live_unsolved_verified": true
+  },
+  {
+    "rank": 100,
+    "problem_id": "oeis-a402459",
+    "pool": "oma_statements",
+    "est_lts_points": 40,
+    "est_proofs_per_hour": 0.5,
+    "domain": "Number Theory",
+    "description": "Already-merged statement: Base-3 {0,1} square whose digit-increment is square",
+    "live_unsolved_verified": true
+  }
+]

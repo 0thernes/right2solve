@@ -1,0 +1,19 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+
+import KaprekarGlobal
+
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_u_eq_faces
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_face5
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_face4
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_face3
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_face2
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_second_lyapunov_global
+#print axioms KaprekarGlobal.GlobalDichotomy.fastStep_exit_C_iff
+#print axioms KaprekarGlobal.GlobalDichotomy.bridge_period2_steps
+#print axioms KaprekarGlobal.GlobalDichotomy.bridge_period3_steps
+#print axioms KaprekarGlobal.GlobalDichotomy.periodic_exit_C_exact
+#print axioms KaprekarGlobal.GlobalDichotomy.periodic_v4_zero_fixed_or_enters_C
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_global_unconditional_period_dichotomy
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_exterior_periodic_classification
+#print axioms KaprekarGlobal.GlobalDichotomy.homogStep_strict_exterior_orbit_fixed

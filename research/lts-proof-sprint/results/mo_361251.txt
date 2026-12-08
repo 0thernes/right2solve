@@ -1,0 +1,9 @@
+# File: mo_361251.lean
+# ExitCode: 0
+# ElapsedSeconds: 8.8
+# HygieneErrors: []
+# BadAxioms: []
+---
+'LtsSprint.MO361251.exists_discriminant_schur_polys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO361251.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+

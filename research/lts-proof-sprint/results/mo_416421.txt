@@ -1,0 +1,13 @@
+# File: mo_416421.lean
+# ExitCode: 0
+# ElapsedSeconds: 9.38
+# HygieneErrors: []
+# BadAxioms: []
+---
+Z:\[Vibe Coded (AI)]\ANTIGRAVITY\RIGHT 2 SOLVE WEBSITE MOGGING\research\lts-proof-sprint\proofs\mo_416421.lean:204:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LtsSprint.MO416421.subring_closure_eq_of_newton_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO416421.newton_completeHomog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LtsSprint.MO416421.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
