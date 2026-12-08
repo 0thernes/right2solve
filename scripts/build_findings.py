@@ -263,7 +263,9 @@ def main() -> int:
             "lts_ready",
             "lts_ready_reason",
         ]
-        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
+        writer = csv.DictWriter(
+            handle, fieldnames=fields, extrasaction="ignore", lineterminator="\n"
+        )
         writer.writeheader()
         for row in rows:
             out = dict(row)
