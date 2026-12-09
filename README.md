@@ -9,9 +9,9 @@
 
 - Version: `1.3.0` (`VERSION`).
 - Lean toolchain for the scoring package: `leanprover/lean4:v4.35.0`.
-- Lean files: 426.
-- Lake packages: 15.
-- Theorem declarations outside challenge stubs and upstream snapshots: 2001.
+- Lean files: 415.
+- Lake packages: 14.
+- Theorem declarations outside challenge stubs and upstream snapshots: 1897.
 - Mathematical findings in `findings.json`: 16.
 - By kind: disproof by counterexample 1, vacuous hypothesis 4, degenerate witness 8, statement drift 2, erratum or typo 1.
 - By status: fixed_upstream 0, no_longer_applies 2, open 14.
@@ -32,7 +32,7 @@ problem families is stated in [LIMITATIONS.md](LIMITATIONS.md), in both the
 arena and referee readings. The longer pillar writeup is archived at
 [docs/readme-v1.3.0.md](docs/readme-v1.3.0.md).
 
-![Entity-blind ORMEC figure](paper/figures/fig1_ormec_composite.png)
+![0thernes vs the live LTS top 10 and all of LTS, Dec 9 2026](paper/figures/fig1_ormec_composite.png)
 
 ## Quickstart
 

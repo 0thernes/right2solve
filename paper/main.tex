@@ -712,12 +712,18 @@ zero-denominator fidelity branches) is non-vacuously inhabited.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig1_ormec_composite.pdf}
-  \caption{Entity-blind \codefn{ORMEC} evaluation (\codefn{data/scorecard.json} \&
-  \codefn{Dominance.lean}): (a)~weighted pillar contributions under baseline $(30,30,25,15)$
-  showing \codefn{0thernes} ($83.33$) exceeding $3\times$ the top LTS leader ($80.52$);
-  (b)~simplex sensitivity across $w_C \in [0,100]\%$, contrasting kernel-proved dominance for
-  $w_C \le 50\%$ ($154{,}751$ integer weight vectors) with the sharp reversal at $w_C = 51\%$
-  and honest pure-speed LTS victory at $w_C = 100\%$.}
+  \caption{Live contrast snapshot, 2026-12-09 10:20~UTC
+  (\codefn{data/snapshots/lts\_live\_2026-12-09.json}). (a)~Live merged LTS points for the
+  top~10 (\codefn{faddat} leads with $116{,}675$) against \codefn{0thernes} at $0$ points
+  (one merged PR, no proof score); (b)~Lean proofs accepted by the LTS checker, split into proofs
+  and refutations; (c)~the \codefn{ORMEC} rubric, which \codefn{0thernes} authored, at
+  $(30,30,25,15)$: the Dec~5 claim ($83.33$), a Dec~9 re-measure from a regex survey of 87 public
+  repositories with live throughput set to $0$ ($74.58$), each top-10 solver (ranges where
+  per-solver review data is unknown) and all of LTS scored as one entity ($37.91$); (d)~\codefn{0thernes}
+  against all of LTS combined on a log scale. Live points, repository counts and \codefn{ORMEC}
+  stay in separate panels and are never summed (Rules R5--R6). The Dec~5 dominance theorems
+  in this section concern the Dec~5 entity set only; the superseded Dec~5 figure is reproducible
+  with \codefn{python scripts/generate\_paper\_figures.py fig1\_dec5}.}
   \label{fig:ormec}
 \end{figure}
 

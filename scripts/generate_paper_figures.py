@@ -93,7 +93,8 @@ def save_dual(fig: plt.Figure, stem: str) -> None:
     print(f"Wrote {pdf_path.relative_to(REPO_ROOT)} and {png_path.relative_to(REPO_ROOT)}")
 
 
-def build_fig1_ormec_composite(scorecard: dict[str, Any]) -> None:
+def build_fig1_ormec_composite_dec5(scorecard: dict[str, Any]) -> None:
+    """Superseded Dec 5 fig1 (kept for audit continuity; writes *_dec5 files)."""
     entities = scorecard["entities"]
     scores_by_id = {e["id"]: compute_entity_scores(e) for e in entities}
     stored = {s["entity_id"]: s for s in scorecard["scores"]}
@@ -229,6 +230,148 @@ def build_fig1_ormec_composite(scorecard: dict[str, Any]) -> None:
     ax2.spines["right"].set_visible(False)
     ax2.legend(loc="lower left", fontsize=6.7, framealpha=0.94, borderpad=0.35, handlelength=1.4)
 
+    save_dual(fig, "fig1_ormec_composite_dec5")
+
+
+LIVE_SNAPSHOT = DATA_DIR / "snapshots" / "lts_live_2026-12-09.json"
+
+
+def _fmt_int(v: int) -> str:
+    return f"{v:,}"
+
+
+def build_fig1_ormec_composite(snap: dict[str, Any]) -> None:
+    """Dec 9 contrast figure: 0thernes vs the live LTS top 10 and vs all of LTS combined.
+
+    Reads only data/snapshots/lts_live_2026-12-09.json and re-derives every ORMEC value
+    with scripts/verify_scoring_oracle.py so the figure cannot drift from the oracle.
+    Live points, local repo counts and the self-authored ORMEC rubric stay in separate
+    panels (Rules R5-R6); nothing is summed across them.
+    """
+    top10 = snap["top10"]
+    live0 = snap["othernes_live"]
+    lts = snap["lts_all"]
+    survey = snap["othernes_repo_survey"]
+    ormec = {e["id"]: e for e in snap["ormec"]["entities"]}
+    for e in ormec.values():
+        for key_in, key_out in (("inputs", "ormec_low"), ("inputs_low", "ormec_low"), ("inputs_high", "ormec_high")):
+            if key_in in e:
+                assert ormec1000(compute_entity_scores(e[key_in]), 30, 30, 25, 15) == e[key_out], e["id"]
+
+    fig, axes = plt.subplots(2, 2, figsize=(13.2, 9.6), gridspec_kw={"height_ratios": [1.0, 1.0]})
+    fig.subplots_adjust(wspace=0.42, hspace=0.42, top=0.93)
+    (ax_a, ax_b), (ax_c, ax_d) = axes
+
+    names = [f"@{r['handle']} (#{r['rank']})" for r in top10] + ["@0thernes"]
+    y = np.arange(len(names))[::-1]
+    lts_color = [NAVY if i else BLUE for i in range(len(top10))]
+
+    # (a) live points
+    pts = [r["points"] for r in top10] + [live0["points"]]
+    ax_a.barh(y, pts, height=0.62, color=lts_color + [CRIMSON])
+    for yp, v in zip(y[:-1], pts[:-1]):
+        ax_a.text(v + 1200, yp, _fmt_int(v), va="center", fontsize=7.6)
+    ax_a.text(1200, y[-1], f"0 pts · {live0['merged_prs']} merged PR, no proof score", va="center",
+              fontsize=7.6, color=CRIMSON, fontweight="bold")
+    ax_a.set_yticks(y)
+    ax_a.set_yticklabels(names)
+    ax_a.get_yticklabels()[-1].set_color(CRIMSON)
+    ax_a.get_yticklabels()[-1].set_fontweight("bold")
+    ax_a.set_xlim(0, max(pts) * 1.2)
+    ax_a.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{int(v / 1000)}k"))
+    ax_a.set_xlabel("Live LTS points (merged, Lean-checked)")
+    ax_a.set_title("(a) Live leaderboard: top 10 vs 0thernes", pad=8)
+    ax_a.grid(axis="x", linestyle=":")
+    ax_a.set_axisbelow(True)
+
+    # (b) Lean proofs checked on LTS, split proofs vs refutations
+    solved = np.array([r["lean_proofs_solved"] for r in top10] + [live0["lean_proofs_checked"]])
+    refuted = np.array([r["refuted"] for r in top10] + [0])
+    ax_b.barh(y, solved - refuted, height=0.62, color=lts_color + [CRIMSON], label="Proofs")
+    ax_b.barh(y, refuted, left=solved - refuted, height=0.62, color=AMBER_LIGHT, label="Refutations (disproofs)")
+    for yp, v, rf in zip(y[:-1], solved[:-1], refuted[:-1]):
+        ax_b.text(v + 40, yp, f"{_fmt_int(int(v))} ({100.0 * rf / v:.0f}% ref.)", va="center", fontsize=7.3)
+    ax_b.text(40, y[-1], "0 checked on LTS", va="center", fontsize=7.6, color=CRIMSON, fontweight="bold")
+    ax_b.set_yticks(y)
+    ax_b.set_yticklabels(names)
+    ax_b.get_yticklabels()[-1].set_color(CRIMSON)
+    ax_b.set_xlim(0, solved.max() * 1.32)
+    ax_b.set_xlabel("Lean proofs accepted by the LTS checker")
+    ax_b.set_title("(b) Checked output: top 10 vs 0thernes", pad=8)
+    ax_b.grid(axis="x", linestyle=":")
+    ax_b.set_axisbelow(True)
+    ax_b.legend(loc="lower right", fontsize=7.0)
+
+    # (c) ORMEC-1000 composite at 30/30/25/15
+    c_ids = ["othernes_dec5_claim", "othernes_dec9_remeasured"] + [r["handle"] for r in top10] + ["LTS_ALL"]
+    c_labels = ["0thernes · Dec 5 claim", "0thernes · Dec 9 re-measured"] + [f"@{r['handle']}" for r in top10] + ["All of LTS as one entity"]
+    yc = np.arange(len(c_ids))[::-1]
+    for yp, cid in zip(yc, c_ids):
+        e = ormec[cid]
+        lo, hi = e["ormec_low"] / 1000.0, e["ormec_high"] / 1000.0
+        col = CRIMSON if cid.startswith("othernes") else (TEAL if cid == "LTS_ALL" else NAVY)
+        alpha = 0.45 if cid == "othernes_dec5_claim" else 1.0
+        ax_c.barh(yp, lo, height=0.62, color=col, alpha=alpha)
+        if hi > lo:
+            ax_c.barh(yp, hi - lo, left=lo, height=0.62, color=col, alpha=0.25, hatch="////", edgecolor=col, linewidth=0)
+            ax_c.text(hi + 1.0, yp, f"{lo:.1f}–{hi:.1f} (review data unknown)", va="center", fontsize=7.0, color=SLATE_MID)
+        else:
+            ax_c.text(lo + 1.0, yp, f"{lo:.2f}", va="center", fontsize=7.6,
+                      fontweight="bold" if cid.startswith("othernes") else "normal")
+    ax_c.set_yticks(yc)
+    ax_c.set_yticklabels(c_labels)
+    for i in (0, 1):
+        ax_c.get_yticklabels()[i].set_color(CRIMSON)
+    ax_c.set_xlim(0, 100)
+    ax_c.set_xlabel("ORMEC-1000 composite (0–100; weights 30/30/25/15)")
+    ax_c.set_title("(c) ORMEC rubric (authored by 0thernes)", pad=8)
+    ax_c.grid(axis="x", linestyle=":")
+    ax_c.set_axisbelow(True)
+    ax_c.text(0.0, -0.2,
+              "The rubric rewards DOIs, kernels and timestamps that LTS solvers are hard-coded to lack.\n"
+              "Dec 9 re-measure uses the repo survey, and live LTS throughput (RCTI) of 0.",
+              transform=ax_c.transAxes, fontsize=6.6, color=SLATE_MID, va="top")
+
+    # (d) 0thernes vs all of LTS combined, log scale
+    metrics = [
+        ("People\ncontributing", 1, lts["contributors_ever_joined"]),
+        ("Points\n(LTS: top-100 sum,\nlower bound)", live0["points"], lts["top100_points_sum"]),
+        ("Lean proofs\nchecked on LTS", live0["lean_proofs_checked"], lts["lean_proofs_total"]),
+        ("Open problems\nconfirmed solved\non LTS", 0, lts["open_problems_solved_confirmed"]),
+        ("Lean decls in own\nrepos* vs LTS-\nchecked proofs", survey["theorem_lemma_decls_extended"], lts["lean_proofs_total"]),
+    ]
+    yd = np.arange(len(metrics))[::-1] * 1.0
+    h = 0.36
+    floor = 0.6
+    for yp, (lbl, o_val, l_val) in zip(yd, metrics):
+        ax_d.barh(yp + h / 2, max(o_val, floor), height=h, color=CRIMSON if o_val else "#FFFFFF", edgecolor=CRIMSON, linewidth=0.8)
+        ax_d.barh(yp - h / 2, l_val, height=h, color=TEAL)
+        ax_d.text(max(o_val, floor) * 1.25, yp + h / 2, _fmt_int(o_val), va="center", fontsize=7.2, color=CRIMSON, fontweight="bold")
+        ax_d.text(l_val * 1.25, yp - h / 2, _fmt_int(l_val), va="center", fontsize=7.2, color=TEAL)
+    ax_d.set_xscale("log")
+    ax_d.set_xlim(floor, 4e7)
+    ax_d.set_yticks(yd)
+    ax_d.set_yticklabels([m[0] for m in metrics])
+    ax_d.set_xlabel("Count (log scale; 0 drawn as an empty bar)")
+    ax_d.set_title("(d) 0thernes vs all of LTS combined", pad=8)
+    ax_d.grid(axis="x", linestyle=":")
+    ax_d.set_axisbelow(True)
+    from matplotlib.patches import Patch
+    ax_d.legend(handles=[Patch(color=CRIMSON, label="0thernes"), Patch(color=TEAL, label="All of LTS")],
+                loc="upper right", fontsize=7.0)
+    gen_pct = 100.0 * survey["decls_in_7_template_generated_repos"] / survey["theorem_lemma_decls_extended"]
+    ax_d.text(0.0, -0.2,
+              f"*Regex count over {survey['public_repos']} public 0thernes repos, not kernel-checked; "
+              f"{gen_pct:.0f}% sit in 7 template-generated repos.",
+              transform=ax_d.transAxes, fontsize=6.6, color=SLATE_MID, va="top")
+
+    for ax in (ax_a, ax_b, ax_c, ax_d):
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    fig.suptitle(
+        f"0thernes vs LefToSolve, live snapshot {snap['snapshot_utc'][:16].replace('T', ' ')} UTC  ·  "
+        "independent audit, not peer reviewed  ·  live points, repo counts and ORMEC kept separate (R5–R6)",
+        fontsize=9.0, y=0.985, color=SLATE_DARK)
     save_dual(fig, "fig1_ormec_composite")
 
 
@@ -635,10 +778,17 @@ def main() -> int:
     audit = load_json("audit.json")
     wf = load_json("web_forensics_baseline.json")
 
-    build_fig1_ormec_composite(scorecard)
-    build_fig2_lts_noise_breakdown(scorecard)
-    build_fig3_solver_signal_vs_noise(solvers, scorecard)
-    build_fig4_rule_r7_dual_audit(audit, wf, solvers)
+    only = set(sys.argv[1:])  # e.g. `python scripts/generate_paper_figures.py fig1`
+    if not only or "fig1" in only:
+        build_fig1_ormec_composite(json.loads(LIVE_SNAPSHOT.read_text(encoding="utf-8")))
+    if "fig1_dec5" in only:
+        build_fig1_ormec_composite_dec5(scorecard)
+    if not only or "fig2" in only:
+        build_fig2_lts_noise_breakdown(scorecard)
+    if not only or "fig3" in only:
+        build_fig3_solver_signal_vs_noise(solvers, scorecard)
+    if not only or "fig4" in only:
+        build_fig4_rule_r7_dual_audit(audit, wf, solvers)
     return 0
 
 

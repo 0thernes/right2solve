@@ -118,7 +118,7 @@ problem families is stated in [LIMITATIONS.md](LIMITATIONS.md), in both the
 arena and referee readings. The longer pillar writeup is archived at
 [docs/readme-v1.3.0.md](docs/readme-v1.3.0.md).
 
-![Entity-blind ORMEC figure](paper/figures/fig1_ormec_composite.png)
+![0thernes vs the live LTS top 10 and all of LTS, Dec 9 2026](paper/figures/fig1_ormec_composite.png)
 
 ## Quickstart
 
