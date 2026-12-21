@@ -384,6 +384,7 @@ jobs:
           PYEOF
 
       - name: Attest SLSA build provenance for frozen research & formal artifacts
+        if: github.event_name != 'pull_request'
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
